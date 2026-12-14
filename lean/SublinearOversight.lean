@@ -2,3 +2,4 @@ import SublinearOversight.Core
 import SublinearOversight.TwoSided
 import SublinearOversight.LocalBall
 import SublinearOversight.Correlated
+import SublinearOversight.EnvUtilityAudit

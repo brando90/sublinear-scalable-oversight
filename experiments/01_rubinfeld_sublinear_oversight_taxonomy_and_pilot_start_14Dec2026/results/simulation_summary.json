@@ -1,0 +1,1586 @@
+{
+  "seed": 20261214,
+  "n_trials_per_cell": 5000,
+  "metric": "empirical_miss_rate (fraction of audit trials failing to detect any defect; range [0, 1]; lower is better)",
+  "interval": "95% Wilson score CI (resampling unit = independent audit trial)",
+  "lean_witness_q91_upper_bound": 0.0078125,
+  "parallel_summary": {
+    "q": 91,
+    "non_adaptive_rounds_P_eq_q": 1,
+    "sequential_rounds_P_eq_1": 91,
+    "wall_clock_speedup_non_adaptive": 91.0,
+    "adaptive_binary_search_rounds_N10000": 14,
+    "parnas_ron_local_ball_example_delta3_r2": 10,
+    "parnas_ron_local_ball_example_delta10_r4": 10001
+  },
+  "records": [
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4501,
+      "empirical_miss_rate": 0.9002,
+      "wilson_95_ci": [
+        0.891582,
+        0.908203
+      ],
+      "exact_analytical_miss_rate": 0.9,
+      "abs_error_vs_exact": 0.0002
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 2956,
+      "empirical_miss_rate": 0.5912,
+      "wilson_95_ci": [
+        0.577508,
+        0.604751
+      ],
+      "exact_analytical_miss_rate": 0.59049,
+      "abs_error_vs_exact": 0.00071
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 1738,
+      "empirical_miss_rate": 0.3476,
+      "wilson_95_ci": [
+        0.334522,
+        0.360912
+      ],
+      "exact_analytical_miss_rate": 0.348678,
+      "abs_error_vs_exact": 0.001078
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 626,
+      "empirical_miss_rate": 0.1252,
+      "wilson_95_ci": [
+        0.116314,
+        0.134662
+      ],
+      "exact_analytical_miss_rate": 0.121577,
+      "abs_error_vs_exact": 0.003623
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 72,
+      "empirical_miss_rate": 0.0144,
+      "wilson_95_ci": [
+        0.011451,
+        0.018095
+      ],
+      "exact_analytical_miss_rate": 0.014781,
+      "abs_error_vs_exact": 0.000381
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 8,
+      "empirical_miss_rate": 0.0016,
+      "wilson_95_ci": [
+        0.000811,
+        0.003154
+      ],
+      "exact_analytical_miss_rate": 0.001797,
+      "abs_error_vs_exact": 0.000197
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 6.9e-05,
+      "abs_error_vs_exact": 6.9e-05
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 3e-06,
+      "abs_error_vs_exact": 3e-06
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4523,
+      "empirical_miss_rate": 0.9046,
+      "wilson_95_ci": [
+        0.896144,
+        0.912435
+      ],
+      "exact_analytical_miss_rate": 0.9,
+      "abs_error_vs_exact": 0.0046
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 2991,
+      "empirical_miss_rate": 0.5982,
+      "wilson_95_ci": [
+        0.584541,
+        0.611709
+      ],
+      "exact_analytical_miss_rate": 0.59049,
+      "abs_error_vs_exact": 0.00771
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 1734,
+      "empirical_miss_rate": 0.3468,
+      "wilson_95_ci": [
+        0.33373,
+        0.360106
+      ],
+      "exact_analytical_miss_rate": 0.348678,
+      "abs_error_vs_exact": 0.001878
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 630,
+      "empirical_miss_rate": 0.126,
+      "wilson_95_ci": [
+        0.117088,
+        0.135486
+      ],
+      "exact_analytical_miss_rate": 0.121577,
+      "abs_error_vs_exact": 0.004423
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 74,
+      "empirical_miss_rate": 0.0148,
+      "wilson_95_ci": [
+        0.011806,
+        0.018539
+      ],
+      "exact_analytical_miss_rate": 0.014781,
+      "abs_error_vs_exact": 1.9e-05
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 12,
+      "empirical_miss_rate": 0.0024,
+      "wilson_95_ci": [
+        0.001373,
+        0.004191
+      ],
+      "exact_analytical_miss_rate": 0.001797,
+      "abs_error_vs_exact": 0.000603
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 6.9e-05,
+      "abs_error_vs_exact": 6.9e-05
+    },
+    {
+      "regime": "regime_a_ideal",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 3e-06,
+      "abs_error_vs_exact": 3e-06
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4607,
+      "empirical_miss_rate": 0.9214,
+      "wilson_95_ci": [
+        0.913613,
+        0.92854
+      ],
+      "exact_analytical_miss_rate": 0.92,
+      "abs_error_vs_exact": 0.0014
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3229,
+      "empirical_miss_rate": 0.6458,
+      "wilson_95_ci": [
+        0.632436,
+        0.65894
+      ],
+      "exact_analytical_miss_rate": 0.659082,
+      "abs_error_vs_exact": 0.013282
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2221,
+      "empirical_miss_rate": 0.4442,
+      "wilson_95_ci": [
+        0.430476,
+        0.45801
+      ],
+      "exact_analytical_miss_rate": 0.434388,
+      "abs_error_vs_exact": 0.009812
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 927,
+      "empirical_miss_rate": 0.1854,
+      "wilson_95_ci": [
+        0.174871,
+        0.196412
+      ],
+      "exact_analytical_miss_rate": 0.188693,
+      "abs_error_vs_exact": 0.003293
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 180,
+      "empirical_miss_rate": 0.036,
+      "wilson_95_ci": [
+        0.031182,
+        0.04153
+      ],
+      "exact_analytical_miss_rate": 0.035605,
+      "abs_error_vs_exact": 0.000395
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 34,
+      "empirical_miss_rate": 0.0068,
+      "wilson_95_ci": [
+        0.00487,
+        0.009487
+      ],
+      "exact_analytical_miss_rate": 0.006718,
+      "abs_error_vs_exact": 8.2e-05
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 3,
+      "empirical_miss_rate": 0.0006,
+      "wilson_95_ci": [
+        0.000204,
+        0.001763
+      ],
+      "exact_analytical_miss_rate": 0.000507,
+      "abs_error_vs_exact": 9.3e-05
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 1,
+      "empirical_miss_rate": 0.0002,
+      "wilson_95_ci": [
+        3.5e-05,
+        0.001132
+      ],
+      "exact_analytical_miss_rate": 4.5e-05,
+      "abs_error_vs_exact": 0.000155
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4577,
+      "empirical_miss_rate": 0.9154,
+      "wilson_95_ci": [
+        0.907364,
+        0.922798
+      ],
+      "exact_analytical_miss_rate": 0.92,
+      "abs_error_vs_exact": 0.0046
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3269,
+      "empirical_miss_rate": 0.6538,
+      "wilson_95_ci": [
+        0.640499,
+        0.666864
+      ],
+      "exact_analytical_miss_rate": 0.659082,
+      "abs_error_vs_exact": 0.005282
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2118,
+      "empirical_miss_rate": 0.4236,
+      "wilson_95_ci": [
+        0.409967,
+        0.43735
+      ],
+      "exact_analytical_miss_rate": 0.434388,
+      "abs_error_vs_exact": 0.010788
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 932,
+      "empirical_miss_rate": 0.1864,
+      "wilson_95_ci": [
+        0.175848,
+        0.197434
+      ],
+      "exact_analytical_miss_rate": 0.188693,
+      "abs_error_vs_exact": 0.002293
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 173,
+      "empirical_miss_rate": 0.0346,
+      "wilson_95_ci": [
+        0.029881,
+        0.040034
+      ],
+      "exact_analytical_miss_rate": 0.035605,
+      "abs_error_vs_exact": 0.001005
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 39,
+      "empirical_miss_rate": 0.0078,
+      "wilson_95_ci": [
+        0.005711,
+        0.010644
+      ],
+      "exact_analytical_miss_rate": 0.006718,
+      "abs_error_vs_exact": 0.001082
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4,
+      "empirical_miss_rate": 0.0008,
+      "wilson_95_ci": [
+        0.000311,
+        0.002055
+      ],
+      "exact_analytical_miss_rate": 0.000507,
+      "abs_error_vs_exact": 0.000293
+    },
+    {
+      "regime": "regime_a_noisy_80",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 4.5e-05,
+      "abs_error_vs_exact": 4.5e-05
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4773,
+      "empirical_miss_rate": 0.9546,
+      "wilson_95_ci": [
+        0.948472,
+        0.96003
+      ],
+      "exact_analytical_miss_rate": 0.95,
+      "abs_error_vs_exact": 0.0046
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3892,
+      "empirical_miss_rate": 0.7784,
+      "wilson_95_ci": [
+        0.766677,
+        0.789696
+      ],
+      "exact_analytical_miss_rate": 0.773781,
+      "abs_error_vs_exact": 0.004619
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2949,
+      "empirical_miss_rate": 0.5898,
+      "wilson_95_ci": [
+        0.576102,
+        0.60336
+      ],
+      "exact_analytical_miss_rate": 0.598737,
+      "abs_error_vs_exact": 0.008937
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 1821,
+      "empirical_miss_rate": 0.3642,
+      "wilson_95_ci": [
+        0.350971,
+        0.377638
+      ],
+      "exact_analytical_miss_rate": 0.358486,
+      "abs_error_vs_exact": 0.005714
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 643,
+      "empirical_miss_rate": 0.1286,
+      "wilson_95_ci": [
+        0.119605,
+        0.138165
+      ],
+      "exact_analytical_miss_rate": 0.128512,
+      "abs_error_vs_exact": 8.8e-05
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 203,
+      "empirical_miss_rate": 0.0406,
+      "wilson_95_ci": [
+        0.035473,
+        0.046432
+      ],
+      "exact_analytical_miss_rate": 0.04607,
+      "abs_error_vs_exact": 0.00547
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 37,
+      "empirical_miss_rate": 0.0074,
+      "wilson_95_ci": [
+        0.005374,
+        0.010183
+      ],
+      "exact_analytical_miss_rate": 0.009394,
+      "abs_error_vs_exact": 0.001994
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 8,
+      "empirical_miss_rate": 0.0016,
+      "wilson_95_ci": [
+        0.000811,
+        0.003154
+      ],
+      "exact_analytical_miss_rate": 0.002122,
+      "abs_error_vs_exact": 0.000522
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4737,
+      "empirical_miss_rate": 0.9474,
+      "wilson_95_ci": [
+        0.940862,
+        0.953251
+      ],
+      "exact_analytical_miss_rate": 0.95,
+      "abs_error_vs_exact": 0.0026
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3896,
+      "empirical_miss_rate": 0.7792,
+      "wilson_95_ci": [
+        0.767491,
+        0.79048
+      ],
+      "exact_analytical_miss_rate": 0.773781,
+      "abs_error_vs_exact": 0.005419
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2955,
+      "empirical_miss_rate": 0.591,
+      "wilson_95_ci": [
+        0.577308,
+        0.604553
+      ],
+      "exact_analytical_miss_rate": 0.598737,
+      "abs_error_vs_exact": 0.007737
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 1741,
+      "empirical_miss_rate": 0.3482,
+      "wilson_95_ci": [
+        0.335116,
+        0.361517
+      ],
+      "exact_analytical_miss_rate": 0.358486,
+      "abs_error_vs_exact": 0.010286
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 634,
+      "empirical_miss_rate": 0.1268,
+      "wilson_95_ci": [
+        0.117862,
+        0.136311
+      ],
+      "exact_analytical_miss_rate": 0.128512,
+      "abs_error_vs_exact": 0.001712
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 266,
+      "empirical_miss_rate": 0.0532,
+      "wilson_95_ci": [
+        0.047315,
+        0.059771
+      ],
+      "exact_analytical_miss_rate": 0.04607,
+      "abs_error_vs_exact": 0.00713
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 53,
+      "empirical_miss_rate": 0.0106,
+      "wilson_95_ci": [
+        0.008113,
+        0.013838
+      ],
+      "exact_analytical_miss_rate": 0.009394,
+      "abs_error_vs_exact": 0.001206
+    },
+    {
+      "regime": "regime_a_noisy_50",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 9,
+      "empirical_miss_rate": 0.0018,
+      "wilson_95_ci": [
+        0.000947,
+        0.003418
+      ],
+      "exact_analytical_miss_rate": 0.002122,
+      "abs_error_vs_exact": 0.000322
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4781,
+      "empirical_miss_rate": 0.9562,
+      "wilson_95_ci": [
+        0.950169,
+        0.961531
+      ],
+      "exact_analytical_miss_rate": 0.96,
+      "abs_error_vs_exact": 0.0038
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4129,
+      "empirical_miss_rate": 0.8258,
+      "wilson_95_ci": [
+        0.815038,
+        0.836062
+      ],
+      "exact_analytical_miss_rate": 0.829541,
+      "abs_error_vs_exact": 0.003741
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 3627,
+      "empirical_miss_rate": 0.7254,
+      "wilson_95_ci": [
+        0.71286,
+        0.737594
+      ],
+      "exact_analytical_miss_rate": 0.717194,
+      "abs_error_vs_exact": 0.008206
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 2960,
+      "empirical_miss_rate": 0.592,
+      "wilson_95_ci": [
+        0.578312,
+        0.605547
+      ],
+      "exact_analytical_miss_rate": 0.594347,
+      "abs_error_vs_exact": 0.002347
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 2609,
+      "empirical_miss_rate": 0.5218,
+      "wilson_95_ci": [
+        0.507943,
+        0.535624
+      ],
+      "exact_analytical_miss_rate": 0.517803,
+      "abs_error_vs_exact": 0.003997
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 2504,
+      "empirical_miss_rate": 0.5008,
+      "wilson_95_ci": [
+        0.486946,
+        0.514653
+      ],
+      "exact_analytical_miss_rate": 0.503359,
+      "abs_error_vs_exact": 0.002559
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 2522,
+      "empirical_miss_rate": 0.5044,
+      "wilson_95_ci": [
+        0.490543,
+        0.51825
+      ],
+      "exact_analytical_miss_rate": 0.500253,
+      "abs_error_vs_exact": 0.004147
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 2496,
+      "empirical_miss_rate": 0.4992,
+      "wilson_95_ci": [
+        0.485347,
+        0.513054
+      ],
+      "exact_analytical_miss_rate": 0.500023,
+      "abs_error_vs_exact": 0.000823
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4784,
+      "empirical_miss_rate": 0.9568,
+      "wilson_95_ci": [
+        0.950805,
+        0.962093
+      ],
+      "exact_analytical_miss_rate": 0.96,
+      "abs_error_vs_exact": 0.0032
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4173,
+      "empirical_miss_rate": 0.8346,
+      "wilson_95_ci": [
+        0.824045,
+        0.844641
+      ],
+      "exact_analytical_miss_rate": 0.829541,
+      "abs_error_vs_exact": 0.005059
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 3576,
+      "empirical_miss_rate": 0.7152,
+      "wilson_95_ci": [
+        0.702529,
+        0.727541
+      ],
+      "exact_analytical_miss_rate": 0.717194,
+      "abs_error_vs_exact": 0.001994
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 3062,
+      "empirical_miss_rate": 0.6124,
+      "wilson_95_ci": [
+        0.598814,
+        0.625813
+      ],
+      "exact_analytical_miss_rate": 0.594347,
+      "abs_error_vs_exact": 0.018053
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 2644,
+      "empirical_miss_rate": 0.5288,
+      "wilson_95_ci": [
+        0.514947,
+        0.542609
+      ],
+      "exact_analytical_miss_rate": 0.517803,
+      "abs_error_vs_exact": 0.010997
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 2535,
+      "empirical_miss_rate": 0.507,
+      "wilson_95_ci": [
+        0.493142,
+        0.520847
+      ],
+      "exact_analytical_miss_rate": 0.503359,
+      "abs_error_vs_exact": 0.003641
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 2535,
+      "empirical_miss_rate": 0.507,
+      "wilson_95_ci": [
+        0.493142,
+        0.520847
+      ],
+      "exact_analytical_miss_rate": 0.500253,
+      "abs_error_vs_exact": 0.006747
+    },
+    {
+      "regime": "regime_a_blindspot_50",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 2450,
+      "empirical_miss_rate": 0.49,
+      "wilson_95_ci": [
+        0.476157,
+        0.503859
+      ],
+      "exact_analytical_miss_rate": 0.500023,
+      "abs_error_vs_exact": 0.010023
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4487,
+      "empirical_miss_rate": 0.8974,
+      "wilson_95_ci": [
+        0.888682,
+        0.905508
+      ],
+      "exact_analytical_miss_rate": 0.9,
+      "abs_error_vs_exact": 0.0026
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4532,
+      "empirical_miss_rate": 0.9064,
+      "wilson_95_ci": [
+        0.898012,
+        0.914164
+      ],
+      "exact_analytical_miss_rate": 0.896,
+      "abs_error_vs_exact": 0.0104
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 4412,
+      "empirical_miss_rate": 0.8824,
+      "wilson_95_ci": [
+        0.873176,
+        0.891037
+      ],
+      "exact_analytical_miss_rate": 0.891,
+      "abs_error_vs_exact": 0.0086
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 4362,
+      "empirical_miss_rate": 0.8724,
+      "wilson_95_ci": [
+        0.862865,
+        0.881363
+      ],
+      "exact_analytical_miss_rate": 0.881,
+      "abs_error_vs_exact": 0.0086
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 4305,
+      "empirical_miss_rate": 0.861,
+      "wilson_95_ci": [
+        0.851134,
+        0.870312
+      ],
+      "exact_analytical_miss_rate": 0.861,
+      "abs_error_vs_exact": 0.0
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 4170,
+      "empirical_miss_rate": 0.834,
+      "wilson_95_ci": [
+        0.823431,
+        0.844056
+      ],
+      "exact_analytical_miss_rate": 0.841,
+      "abs_error_vs_exact": 0.007
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4023,
+      "empirical_miss_rate": 0.8046,
+      "wilson_95_ci": [
+        0.793377,
+        0.815355
+      ],
+      "exact_analytical_miss_rate": 0.81,
+      "abs_error_vs_exact": 0.0054
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 3921,
+      "empirical_miss_rate": 0.7842,
+      "wilson_95_ci": [
+        0.772582,
+        0.795382
+      ],
+      "exact_analytical_miss_rate": 0.781,
+      "abs_error_vs_exact": 0.0032
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4498,
+      "empirical_miss_rate": 0.8996,
+      "wilson_95_ci": [
+        0.890961,
+        0.907626
+      ],
+      "exact_analytical_miss_rate": 0.9,
+      "abs_error_vs_exact": 0.0004
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4482,
+      "empirical_miss_rate": 0.8964,
+      "wilson_95_ci": [
+        0.887647,
+        0.904545
+      ],
+      "exact_analytical_miss_rate": 0.8996,
+      "abs_error_vs_exact": 0.0032
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 4493,
+      "empirical_miss_rate": 0.8986,
+      "wilson_95_ci": [
+        0.889925,
+        0.906663
+      ],
+      "exact_analytical_miss_rate": 0.8991,
+      "abs_error_vs_exact": 0.0005
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 4522,
+      "empirical_miss_rate": 0.9044,
+      "wilson_95_ci": [
+        0.895936,
+        0.912243
+      ],
+      "exact_analytical_miss_rate": 0.8981,
+      "abs_error_vs_exact": 0.0063
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 4476,
+      "empirical_miss_rate": 0.8952,
+      "wilson_95_ci": [
+        0.886405,
+        0.903389
+      ],
+      "exact_analytical_miss_rate": 0.8961,
+      "abs_error_vs_exact": 0.0009
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 4477,
+      "empirical_miss_rate": 0.8954,
+      "wilson_95_ci": [
+        0.886612,
+        0.903581
+      ],
+      "exact_analytical_miss_rate": 0.8941,
+      "abs_error_vs_exact": 0.0013
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4458,
+      "empirical_miss_rate": 0.8916,
+      "wilson_95_ci": [
+        0.88268,
+        0.899918
+      ],
+      "exact_analytical_miss_rate": 0.891,
+      "abs_error_vs_exact": 0.0006
+    },
+    {
+      "regime": "regime_a_clustered_contiguous",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 4448,
+      "empirical_miss_rate": 0.8896,
+      "wilson_95_ci": [
+        0.880613,
+        0.897989
+      ],
+      "exact_analytical_miss_rate": 0.8881,
+      "abs_error_vs_exact": 0.0015
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4997,
+      "empirical_miss_rate": 0.9994,
+      "wilson_95_ci": [
+        0.998237,
+        0.999796
+      ],
+      "exact_analytical_miss_rate": 0.999,
+      "abs_error_vs_exact": 0.0004
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4972,
+      "empirical_miss_rate": 0.9944,
+      "wilson_95_ci": [
+        0.991918,
+        0.996123
+      ],
+      "exact_analytical_miss_rate": 0.99501,
+      "abs_error_vs_exact": 0.00061
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 4960,
+      "empirical_miss_rate": 0.992,
+      "wilson_95_ci": [
+        0.989125,
+        0.994119
+      ],
+      "exact_analytical_miss_rate": 0.990045,
+      "abs_error_vs_exact": 0.001955
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 4902,
+      "empirical_miss_rate": 0.9804,
+      "wilson_95_ci": [
+        0.976173,
+        0.98389
+      ],
+      "exact_analytical_miss_rate": 0.980189,
+      "abs_error_vs_exact": 0.000211
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 4797,
+      "empirical_miss_rate": 0.9594,
+      "wilson_95_ci": [
+        0.953568,
+        0.964527
+      ],
+      "exact_analytical_miss_rate": 0.96077,
+      "abs_error_vs_exact": 0.00137
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 4731,
+      "empirical_miss_rate": 0.9462,
+      "wilson_95_ci": [
+        0.939597,
+        0.952118
+      ],
+      "exact_analytical_miss_rate": 0.941736,
+      "abs_error_vs_exact": 0.004464
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4564,
+      "empirical_miss_rate": 0.9128,
+      "wilson_95_ci": [
+        0.90466,
+        0.920307
+      ],
+      "exact_analytical_miss_rate": 0.912976,
+      "abs_error_vs_exact": 0.000176
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 4494,
+      "empirical_miss_rate": 0.8988,
+      "wilson_95_ci": [
+        0.890132,
+        0.906856
+      ],
+      "exact_analytical_miss_rate": 0.886867,
+      "abs_error_vs_exact": 0.011933
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 5000,
+      "empirical_miss_rate": 1.0,
+      "wilson_95_ci": [
+        0.999232,
+        1.0
+      ],
+      "exact_analytical_miss_rate": 0.9999,
+      "abs_error_vs_exact": 0.0001
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 4999,
+      "empirical_miss_rate": 0.9998,
+      "wilson_95_ci": [
+        0.998868,
+        0.999965
+      ],
+      "exact_analytical_miss_rate": 0.9995,
+      "abs_error_vs_exact": 0.0003
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 4996,
+      "empirical_miss_rate": 0.9992,
+      "wilson_95_ci": [
+        0.997945,
+        0.999689
+      ],
+      "exact_analytical_miss_rate": 0.999,
+      "abs_error_vs_exact": 0.0002
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 4982,
+      "empirical_miss_rate": 0.9964,
+      "wilson_95_ci": [
+        0.994316,
+        0.997722
+      ],
+      "exact_analytical_miss_rate": 0.998002,
+      "abs_error_vs_exact": 0.001602
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 4976,
+      "empirical_miss_rate": 0.9952,
+      "wilson_95_ci": [
+        0.992867,
+        0.996772
+      ],
+      "exact_analytical_miss_rate": 0.996008,
+      "abs_error_vs_exact": 0.000808
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 4968,
+      "empirical_miss_rate": 0.9936,
+      "wilson_95_ci": [
+        0.990979,
+        0.995463
+      ],
+      "exact_analytical_miss_rate": 0.994018,
+      "abs_error_vs_exact": 0.000418
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4947,
+      "empirical_miss_rate": 0.9894,
+      "wilson_95_ci": [
+        0.986162,
+        0.991887
+      ],
+      "exact_analytical_miss_rate": 0.990941,
+      "abs_error_vs_exact": 0.001541
+    },
+    {
+      "regime": "regime_b_single_bug",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 4935,
+      "empirical_miss_rate": 0.987,
+      "wilson_95_ci": [
+        0.983465,
+        0.989787
+      ],
+      "exact_analytical_miss_rate": 0.988071,
+      "abs_error_vs_exact": 0.001071
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4599,
+      "empirical_miss_rate": 0.9198,
+      "wilson_95_ci": [
+        0.911945,
+        0.92701
+      ],
+      "exact_analytical_miss_rate": 0.92,
+      "abs_error_vs_exact": 0.0002
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3306,
+      "empirical_miss_rate": 0.6612,
+      "wilson_95_ci": [
+        0.647962,
+        0.674191
+      ],
+      "exact_analytical_miss_rate": 0.659082,
+      "abs_error_vs_exact": 0.002118
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2126,
+      "empirical_miss_rate": 0.4252,
+      "wilson_95_ci": [
+        0.411559,
+        0.438955
+      ],
+      "exact_analytical_miss_rate": 0.434388,
+      "abs_error_vs_exact": 0.009188
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 890,
+      "empirical_miss_rate": 0.178,
+      "wilson_95_ci": [
+        0.167646,
+        0.188849
+      ],
+      "exact_analytical_miss_rate": 0.188693,
+      "abs_error_vs_exact": 0.010693
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 192,
+      "empirical_miss_rate": 0.0384,
+      "wilson_95_ci": [
+        0.033418,
+        0.04409
+      ],
+      "exact_analytical_miss_rate": 0.035605,
+      "abs_error_vs_exact": 0.002795
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 38,
+      "empirical_miss_rate": 0.0076,
+      "wilson_95_ci": [
+        0.005542,
+        0.010414
+      ],
+      "exact_analytical_miss_rate": 0.006718,
+      "abs_error_vs_exact": 0.000882
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 4,
+      "empirical_miss_rate": 0.0008,
+      "wilson_95_ci": [
+        0.000311,
+        0.002055
+      ],
+      "exact_analytical_miss_rate": 0.000507,
+      "abs_error_vs_exact": 0.000293
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 1000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 4.5e-05,
+      "abs_error_vs_exact": 4.5e-05
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 1,
+      "n_trials": 5000,
+      "misses": 4586,
+      "empirical_miss_rate": 0.9172,
+      "wilson_95_ci": [
+        0.909237,
+        0.924522
+      ],
+      "exact_analytical_miss_rate": 0.92,
+      "abs_error_vs_exact": 0.0028
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 5,
+      "n_trials": 5000,
+      "misses": 3383,
+      "empirical_miss_rate": 0.6766,
+      "wilson_95_ci": [
+        0.663503,
+        0.689426
+      ],
+      "exact_analytical_miss_rate": 0.659082,
+      "abs_error_vs_exact": 0.017518
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 10,
+      "n_trials": 5000,
+      "misses": 2163,
+      "empirical_miss_rate": 0.4326,
+      "wilson_95_ci": [
+        0.418924,
+        0.446379
+      ],
+      "exact_analytical_miss_rate": 0.434388,
+      "abs_error_vs_exact": 0.001788
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 20,
+      "n_trials": 5000,
+      "misses": 915,
+      "empirical_miss_rate": 0.183,
+      "wilson_95_ci": [
+        0.172527,
+        0.19396
+      ],
+      "exact_analytical_miss_rate": 0.188693,
+      "abs_error_vs_exact": 0.005693
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 40,
+      "n_trials": 5000,
+      "misses": 178,
+      "empirical_miss_rate": 0.0356,
+      "wilson_95_ci": [
+        0.03081,
+        0.041103
+      ],
+      "exact_analytical_miss_rate": 0.035605,
+      "abs_error_vs_exact": 5e-06
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 60,
+      "n_trials": 5000,
+      "misses": 38,
+      "empirical_miss_rate": 0.0076,
+      "wilson_95_ci": [
+        0.005542,
+        0.010414
+      ],
+      "exact_analytical_miss_rate": 0.006718,
+      "abs_error_vs_exact": 0.000882
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 91,
+      "n_trials": 5000,
+      "misses": 1,
+      "empirical_miss_rate": 0.0002,
+      "wilson_95_ci": [
+        3.5e-05,
+        0.001132
+      ],
+      "exact_analytical_miss_rate": 0.000507,
+      "abs_error_vs_exact": 0.000307
+    },
+    {
+      "regime": "regime_b_amplified",
+      "N": 10000,
+      "q": 120,
+      "n_trials": 5000,
+      "misses": 0,
+      "empirical_miss_rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.000768
+      ],
+      "exact_analytical_miss_rate": 4.5e-05,
+      "abs_error_vs_exact": 4.5e-05
+    }
+  ]
+}

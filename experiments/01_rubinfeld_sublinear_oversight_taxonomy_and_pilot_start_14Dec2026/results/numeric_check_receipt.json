@@ -1,0 +1,11 @@
+{
+  "check_type": "exact_fraction_verification",
+  "requested": 1246,
+  "executed": 1701,
+  "failed": 0,
+  "invalid": 0,
+  "skipped": 97,
+  "worst_upper_bound_ratio_lhs_over_rhs": 1.0,
+  "counterexamples": [],
+  "outcome": "passed"
+}

@@ -1,0 +1,5 @@
+name = "sublinear-oversight"
+defaultTargets = ["SublinearOversight"]
+
+[[lean_lib]]
+name = "SublinearOversight"

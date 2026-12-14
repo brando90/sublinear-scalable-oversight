@@ -1,0 +1,1200 @@
+{
+  "accessed_date": "12-14-2026",
+  "cache_dir": "/tmp/rubinfeld_sublinear_cache",
+  "courses": [
+    {
+      "course_id": "MIT_6.5240_F26",
+      "course_name": "MIT 6.5240 Sublinear Time Algorithms (Fall 2026)",
+      "base_url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/"
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "course_name": "Tel Aviv University 0368.416701 Sublinear Time Algorithms (Fall 2014)",
+      "base_url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/"
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "course_name": "MIT 6.896 Sublinear Time Algorithms (Spring 2006/2007 archive)",
+      "base_url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/index.html"
+    }
+  ],
+  "summary": {
+    "total_lecture_entries": 41,
+    "total_files_attempted": 42,
+    "http_200_count": 42,
+    "text_extracted_count": 42,
+    "image_only_scan_count": 0,
+    "fetch_failed_count": 0
+  },
+  "lectures": [
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 1,
+      "title": "Overview; Diameter of a point set; Estimating average degree",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe1.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe1.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 226844,
+          "sha256": "036a05f8051e8ee54ddaae7a662420a9b17011f522b8181c2bdbf692cef5bda8",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 14458,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 Suppose that there are p \u2208 Z\u22650 points. Then D \u2208 Rp\u00d7p",
+            "Algorithm 1 Two-Approximately Estimating Diameter",
+            "Lemma 2 Algorithm 1 runs in time O( n).",
+            "Lemma 3 If Algorithm 1 outputs (k, l), then Dkl \u2265 12 maxi,j Dij .",
+            "Theorem 4 Algorithm 1 runs in O( n)-time and 2-approximates the diameter of a point set.",
+            "Theorem 5 No sublinear time deterministic algorithm can achieve better than a 2-approximation for",
+            "Definition 6 Given a graph G = (V, E) where |V | = n and |E| = m, an approximation parameter",
+            "Algorithm 2 Random Sampling",
+            "Lemma 7 Algorithm 2 runs in time linear in n.",
+            "1 Technically, we provide an upperbound on the smallest s, so this proof provides an upper bound on run time. But",
+            "Theorem 8 (Ultrasparse Lower Bound) The approximate average degree problem requires at least"
+          ],
+          "error": null
+        },
+        {
+          "rel_url": "Handouts/F26lec1slides.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/F26lec1slides.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 1436330,
+          "sha256": "ea051272affd3e2be4bb50ee626487646a2516e8448ed39cd76024fd9088d1e9",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 5457,
+          "headings": [
+            "6.5240 Sub-linear Time Algorithms",
+            "Algorithm",
+            "Algorithm:"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 2,
+      "title": "Average degree (cont.); Connected components and MST weight",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe2.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe2.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 224503,
+          "sha256": "201532da870853c91f13e16583bca3ec59af15c9de959e87c318e02173455600",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 15728,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Lemma 1. For every u \u2208 V , \u20d31/\u02c6\ufe01",
+            "Corollary 2. |C \u2212 C|",
+            "Algorithm 1 Computing \u02c6\ufe01",
+            "Algorithm 2 Estimating C",
+            "Lemma 3 (Chernoff bound). Let",
+            "Theorem 4. For a sufficiently large absolute constant b, we have",
+            "Lemma 5. For every i \u2208 {1, . . . , w}, every minimum spanning tree contains exactly n \u2212 C (i) edges",
+            "Lemma 6. We have",
+            "Algorithm 3 Estimating the MST weight"
+          ],
+          "error": null
+        },
+        {
+          "rel_url": "Handouts/F26lec2slides.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/F26lec2slides.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 148085,
+          "sha256": "19f336d23f2382a8f739961bb40ac103ba3966c8afb3dc435fae297e703649a9",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 1614,
+          "headings": [
+            "Algorithm na\u00efve:"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 3,
+      "title": "Sublinear-time algorithm for coloring",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe3.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe3.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 137018,
+          "sha256": "cea64b24fe4c55c855f1d369c9e4aa1aef6630760953d78d1dcda14aa05f2f6a",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 5890,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 A proper k-coloring of G assigns a color cv \u2208 {1, . . . , k} to each vertex v \u2208 V such that",
+            "Algorithm 1 Greedy (\u2206 + 1)-coloring",
+            "Theorem 1 (Assadi, Chen, Khanna)",
+            "Algorithm 2 Randomized (\u2206 + 1)-coloring"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 4,
+      "title": "Finish coloring",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe4.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe4.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 209960,
+          "sha256": "0a9c2d318d3906e4104ca2b3ce94e6cf40b0c6afd4fe2f3e79cbaef59e48bf7c",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 11983,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 (\u2206 + 1)-coloring problem: Given an undirected graph G(V, E) with (bounded but not",
+            "Algorithm 1 Randomized O\u0303(n n)-time (\u2206 + 1)-coloring",
+            "Definition 2 Define a set of random variables Xi for i \u2208 {1, \u00b7 \u00b7 \u00b7 n}, where Xi is the number of queries",
+            "Definition 3 The preceding degree of a vertex deg< (vi ) is the number of neighbors of vi that appear",
+            "Claim 4 The expected number of edge queries for processing vertex i can be bounded as:",
+            "Claim 5 Under a uniformly random ordering of vertices \u03a0, the relative rank of vi in the set of neighbors"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 5,
+      "title": "Design sublinear algorithm from distributed algorithms (Parnas-Ron)",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe5.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe5.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 199642,
+          "sha256": "4b7cd8a1c16db94c98284f69039797e543238702d16c285c35e0eda7865fedf0",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 7015,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 V \u2032 \u2286 V is a vertex cover (VC) if for all (u, v) \u2208 E, either u \u2208 V \u2032 or v \u2208 V \u2032 .",
+            "Definition 2 y\u0302 is an (\u03b1, \u03f5)-approximation of the solution value y for a minimization problem if",
+            "Definition 3 A fractional matching assigns weights xe \u2208 [0, 1] to edges e such that for all v,",
+            "Lemma 4 Any fractional matching value \u2264 min V.C. (In particular, this holds for the max fractional",
+            "Lemma 5 Output V.C. \u2264 2(1 + \u03b3)\u00b7 (our) fractional matching value."
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 6,
+      "title": "Local Computation Algorithm: Maximal Independent Set (MIS)",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe6.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe6.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 174008,
+          "sha256": "b774c73ee5f725f1b3aae9da0a378499522ff607ff8e2b0d938277d8f11d7552",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 9030,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1. Given a graph G = (V, E), a set of vertices U \u2286 V is a maximal independent set if:",
+            "Algorithm 1: greedy-mis",
+            "Definition 2. Let \u03c0 map the inputs to outputs of a given problem such that \u03c0(x) is the set of all",
+            "Algorithm 2: luby",
+            "Lemma 1. If a node v is live at the start of a round of of luby, the probability that v is added to M",
+            "Theorem 1. Pr(the number of rounds required for all nodes to be set to \u201cinactive\u201d \u2265 8\u2206 log n \u2264 n1 .",
+            "Algorithm 3: luby-status",
+            "Algorithm 4: lca-mis(v)",
+            "Lemma 2. Fix the random bits r and the node IDs. Then the answers of lca-mis to all queries are"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 7,
+      "title": "Finish LCA for MIS",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe7.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe7.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 252143,
+          "sha256": "f3d587b74a2e16bd174230ee3d29a97722aa8023fc28761ab13d09e8e84a587a",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 8766,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Algorithm 1 Luby-Status",
+            "Algorithm 2 LCA-MIS(v)",
+            "Claim 1 After c \u2206 log \u2206 rounds, with probability at least 2/3 (over the random table), every connected",
+            "Definition 5 G(3) is the graph on the same vertex set V as G, whose edge set E (3) is defined by",
+            "Claim 6 Let U be an alive connected component of G. Then G(3) contains a tree T \u2286 U such that",
+            "Corollary 8 In an N -node graph of maximum degree at most d, the number of subtrees with w nodes"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 8,
+      "title": "Design sublinear algorithm from greedy algorithms; intro property testing",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe8.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe8.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 250779,
+          "sha256": "91b23a3b0873b738080cd2f5c36b0f727a6b1771580297dfc431036524876b2b",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 9341,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1. A matching is a set M \u2286 E whose edges have pairwise disjoint endpoints. It is",
+            "Definition 2. In the edge-deletion model, a graph G of maximum degree at most \u2206 is \u03b5-close to"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 9,
+      "title": "Property testing for planar graphs (partition oracle)",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe9.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe9.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 296697,
+          "sha256": "b64bbd7badad41124d15ee51422259ba7920e187fbf9ac5538bc6b1d4174e7bc",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 18212,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 (\u03b5-close). A degree \u2264 \u2206 graph G is \u03b5-close to having property P if \u2264 \u03b5\u2206n edges can",
+            "Definition 2 (Planar). A graph is planar if it can be drawn in the plane such that edges only",
+            "Definition 3 (Minor). A minor H of graph G is a graph obtained from G by a sequence of removing",
+            "Definition 4 (K5 ). K5 is the complete graph on five nodes.",
+            "Definition 5 (K3,3 ). K3,3 is the complete bipartite graph with",
+            "Definition 6 (Hyperfinite). A graph G is (\u03b5, k)-hyperfinite if at most \u03b5n edges can be removed",
+            "Theorem 7 (Hyperfiniteness of degree-bounded planar graphs). For all 0 < \u03b5 \u2264 1 and \u2206 > 1, there",
+            "Algorithm for Testing Planarity",
+            "Algorithm",
+            "Claim (sample size m). With m = \u230824/\u03b52 \u2309,",
+            "Claim (sample size l). Let B \u2286 V with |B| > \u03b5n"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 10,
+      "title": "Finish partition oracle; Property testing for monotonicity",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe10.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe10.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 203692,
+          "sha256": "d7bdc776d917f272a537c2d4e19d79552c7abda77172a371245fe6b5713acd81",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 9282,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "1 Partition Oracles",
+            "1.1 Recap of Lecture 9 (Planarity Testing) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+            "1.2 Constructing Partition Oracles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+            "2 Monotonicity Testing",
+            "2.1 Monotonicity Testing of Lists . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+            "2.2 Monotonicity Testing on The Boolean Hypercube . . . . . . . . . . . . . . . . . . . . . . .",
+            "Definition 1 A graph G is (\u03b5, k)\u2013hyperfinite if one can remove \u2264 \u03b5n edges such that all remaining",
+            "Theorem 2 For all \u03b5 and \u2206, there exists a constant c such that every planar graph of maximum degree",
+            "Algorithm 1 The partition oracle.",
+            "Definition 3 A subset of vertices S \u2286 V (G) is a (\u03b4, k)\u2013isolated neighborhood of v if:",
+            "Algorithm 2 Global partitioning algorithm."
+          ],
+          "error": null
+        },
+        {
+          "rel_url": "Handouts/F26lec10monotonicitytest.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/F26lec10monotonicitytest.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 1634033,
+          "sha256": "1781c274969fb98a787fd049b09ade0c0face7e8a56cb219a7463e6734af6983",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 8420,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition: a list of size n is e-close to sorted if can",
+            "Claim. Swapping in dimension \ud835\udc56 does not increase \ud835\udc49$ for all dimensions \ud835\udc57 \u2260 \ud835\udc56"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 11,
+      "title": "Monotonicity (cont.); Testing via implicit learning; L1 monotonicity",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe11.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe11.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 231831,
+          "sha256": "103f8b2eb5856b619565c3333d6670d4a5b51c111796d1d149f541daec2865ef",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 14964,
+          "headings": [
+            "Algorithm and Analysis",
+            "Algorithm 1: Edge tester for monotonicity on the Boolean cube",
+            "Lemma 1.1. For any f : {0, 1}n \u2192 {0, 1}, there exists monotone f \u2032 : {0, 1}n \u2192 {0, 1} of",
+            "Algorithm 2: Repairing f to construct a monotone function f \u2032",
+            "1 Function Repair(i):",
+            "Lemma 1.2. For any i \u0338= j, running Repair(i) does not increase Vj .",
+            "Theorem 2.1. If y is monotone, the tester always accepts. If y is \u03f5-far from monotone, the",
+            "Algorithm 3: L1 tester for monotonicity on [n]",
+            "1 Q1 \u2190 {j \u00b7 \u03b5n/2 : j = 1, . . . , 2/\u03b5}",
+            "2 Q2 \u2190 a set of 4/\u03b5 independent uniformly random samples from [n]",
+            "3 Query f on all of Q \u2190 Q1 \u222a Q2",
+            "Theorem 3.1. Algorithm 3 makes O(1/\u03f5) queries. If f is monotone, it always accepts. If"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 12,
+      "title": "Local Computation Algorithm (LCA) for Spanner",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe12.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe12.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 204134,
+          "sha256": "78b8ed95714fbe4305b31c57de094b30cf0b4fb556b3fcfd6d8488ece86f2517",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 10872,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1.1 (t-spanner) A t-spanner of G is a subgraph H = (V, E \u2032 ) on the same set of vertices,",
+            "Proposition 1.2 ([ADD+ 93]) The resulting graph H is a (2k \u2212 1)-spanner with",
+            "Claim 5.1 With high probability, 1 \u2264 |Cv | \u2264 O(log n) for every heavy vertex v \u2208 Vi .",
+            "Claim 5.2 With high probability, every query uses O\u0303( n) probes.",
+            "Claim 5.3 With high probability |E(H)| = O\u0303(n3/2 ).",
+            "Claim 5.4 The resulting graph is a 3-spanner."
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 13,
+      "title": "Lower Bound via Yao's Principle",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe13.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe13.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 282501,
+          "sha256": "c5bd3a36313c07568534aa83d6b8ba73343a899bca7dd8c152d655630d4f88d8",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 10765,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 (\u03b5-far) w \u2208 {0, 1}n is \u03b5-far from Pn \u2286 {0, 1}n if \u2200y \u2208 Pn we have that Hamming(w, y) >",
+            "Definition 2 (Property tester) A property tester A of Pn \u2286 {0, 1}n satisfies the following guarantees:",
+            "Definition 3 (Palindrome) For even n,",
+            "Algorithm 1 Palindrome Property Tester",
+            "Definition 4 (Concatenation of Palindromes) For even n,",
+            "Theorem 5 Any property tester for Ln requires \u2126( n) probes.",
+            "Lemma 6 (Yao\u2019s principle) If there exists a distribution D over \u201cpositive\u201d and \u201cnegative\u201d instances",
+            "Claim 7 If t = o(n), then \u2200\u2113 at depth t, we have",
+            "Claim 8 If t = o( n), then \u2200\u2113 at depth t, we have"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 14,
+      "title": "Property Testing over Dense Graphs: Bipartiteness (handwritten only)",
+      "files": [
+        {
+          "rel_url": "Handouts/F26lec14densebipartite.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/F26lec14densebipartite.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 4004900,
+          "sha256": "7acdbc3c5cf1c15c034db42c0ca98482cd00841a56d781c69a48c2e380409225",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 8769,
+          "headings": [
+            "Algorithm",
+            "2 UuW,"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 15,
+      "title": "Finish Property Testing over Dense Graphs: Bipartiteness (uses Lec 14 notes)",
+      "files": []
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 16,
+      "title": "Szemeredi's Regularity Lemma and Testing Triangle Freeness over Dense Graphs",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe16.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe16.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 154209,
+          "sha256": "231ec0a6f4e226f3bf822fa048bff8b11789aa2f11100d49ed84e5a81bf05983",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 4853,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 (Density and regular pairs) Let A, B \u2286 V be disjoint, nonempty sets. Write e(A, B)",
+            "Lemma 2 For every 0 < \u03b7 < 1, there exist \u03b3, \u03b4 > 0, depending only on \u03b7, with the following property. If",
+            "Claim 3 |A\u2217 | \u2265 (1 \u2212 2\u03b3)|A|.",
+            "Theorem 4 (Szemere\u0301di\u2019s Regularity Lemma) For every positive integer m and every \u03b5 > 0, there",
+            "Theorem 5 For every \u03b5 > 0, there exists \u03b4 > 0,(\ufe01 depending"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 17,
+      "title": "Lower bound for testing triangle freeness",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe17.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe17.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 215679,
+          "sha256": "53ca9b60a8644785955a1822b6a0ff1f4428c7609ccb7a8ec21a4604430b2a1f",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 13682,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Definition 1 For 0 \u2264 \u03b3 \u2264 1, we say that a bipartite graph G = (A \u222a B, E) is \u03b3-regular if for all subsets",
+            "Lemma 2 (Triangle Counting Lemma) For all 0 < \u03b7 \u2264 1/2 there are \u03b3 \u2206 (\u03b7) = \u03b7/2 and \u03b4 \u2206 (\u03b7) =",
+            "Lemma 3 (Szemere\u0301di\u2019s Regularity Lemma) For all m \u2208 Z+ and \u03b5\u2032 > 0 there is a constant T =",
+            "Corollary 4 The above algorithm always accepts triangle-free graphs, and it rejects graphs that are \u03b5-far",
+            "Lemma 5 (Triangle Removal Lemma) For all \u03b5 > 0 there exists a \u03b4 = \u03b4(\u03b5) such that for all n-node",
+            "Lemma 6 (Additive Combinatorics Lemma) For every m \u2208 Z+ there exists a subset X \u2286 M =",
+            "Claim 6.1 For every B \u2265 0, we have XB \u2286 {0, . . . , m \u2212 1}.",
+            "Claim 6.2 For every B \u2265 0, the set XB contains no non-trivial solution to x + y = 2z.",
+            "Claim 6.3 There is a B \u2265 0 such that |XB | \u2265 m/e10 L ."
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 18,
+      "title": "Testing distributions: uniformity",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe18.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe18.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 492530,
+          "sha256": "1435d01c3b1f140d6fcfd1b2874a0e6dd41815a29997aa174fe8214b8d82c6c4",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6548,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Theorem 1 (Large Sum-Free Subset). For every sufficiently large integer m, there exists a set",
+            "Theorem 2. There exists a constant c such that any one-sided tester for triangle-freeness needs",
+            "Definition 3. A one-sided tester can never reject a triangle-free graph.",
+            "Theorem 4. Given a graph with an adjacency matrix and a graph property P, and an adaptive",
+            "Definition 5. Graph properties must be invariant under renaming of nodes (e.g., trianglefreeness).",
+            "Claim 6. The intended triangles are edge-disjoint.",
+            "Definition 7 (Testing Uniformity). Testing Uniformity Let UD be uniform on D. A tester should",
+            "Proposition 8. We have the following inequality for l1 and l2 norm comparison"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 19,
+      "title": "Testing distributions: uniformity (cont., uses Lec 18 notes)",
+      "files": []
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 20,
+      "title": "Testing distributions: closeness",
+      "files": [
+        {
+          "rel_url": "Handouts/scribe20.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe20.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 200679,
+          "sha256": "b13ca9b5cc9a37ce0e673a07735732ee4c0a7c3e003be9efb2bc3d340f769c35",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 12964,
+          "headings": [
+            "6.5240 Sublinear Time Algorithms",
+            "Algorithm 1 Uniformity tester",
+            "Lemma 1. We have Exp[c\u0302] = \u2225p\u222522 and Var[c\u0302] = O(\u2225p\u222522 /s2 + \u2225p\u222532 /s).",
+            "Theorem 2. Any uniformity tester in the \u21131 metric requires \u2126( n) samples.",
+            "Theorem 3. There is a uniformity tester in the \u21131 metric using O(\u03b5\u22124 \u00b7",
+            "Theorem 4. If p and q are distributions on [n] such that",
+            "Algorithm 2 Flattening",
+            "Lemma 5. We have \u2225p \u2212 q\u22251 = \u2225p\u2032 \u2212 q \u2032 \u22251 . In particular, the implications p = q =\u21d2 p\u2032 = q \u2032 and",
+            "Lemma 6. We have Exp[\u2225p\u2032 \u222522 ] \u2264 1/m.",
+            "Corollary 7. If b = min{\u2225p\u22252 , \u2225q\u22252 }, then we can distinguish between the cases p = q and \u2225p\u2212q\u22251 >",
+            "Algorithm 3 A property tester for \u21131 closeness",
+            "Lemma 5 and Corollary 7 ensure that this procedure is correct with high probability. Because the"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 21,
+      "title": "Testing linearity (handwritten only)",
+      "files": [
+        {
+          "rel_url": "Handouts/fa26lec21lintest.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/fa26lec21lintest.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 3256859,
+          "sha256": "b15e8f3579e16e9967177cffddb902753bc36e60c3a52a4fafc33dd36752015b",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6691,
+          "headings": [
+            "Claim 3"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.5240_F26",
+      "lecture_num": 22,
+      "title": "Lower bound via communication complexity (handwritten only)",
+      "files": [
+        {
+          "rel_url": "Handouts/fa26lec22cclb.pdf",
+          "url": "https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/fa26lec22cclb.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 2584202,
+          "sha256": "3045836433601e8889746f802f5ee00f5ede5f3a3bed922584a7a457d723e88c",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 5763,
+          "headings": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 1,
+      "title": "Intro; Property testing; Diameter; Monotonicity; Element distinctness",
+      "files": [
+        {
+          "rel_url": "LECS/Lec01_scribes.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/Lec01_scribes.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 169885,
+          "sha256": "9be20ba3a54d18b208e6b651001af6d7f2285c74bdb73a9698e90808e5582ebc",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 10141,
+          "headings": [
+            "Algorithm",
+            "Claim 1 Dkl \u2265 Dij /2.",
+            "Definition 2 A list of size n is \u000f-close to sorted if at most \u000fn of its entries can be deleted to make it",
+            "Algorithm. Perform the following test O(1/\u000f) times:",
+            "Algorithm (Will be discussed in the next lecture)"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 2,
+      "title": "Element distinctness; Testing properties of distributions (uniformity)",
+      "files": [
+        {
+          "rel_url": "LECS/lecture2scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lecture2scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 210052,
+          "sha256": "763aa62b6acca0f252f30df383387f2f0d3b37c20a2e3249d181ee23603eb782",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 13001,
+          "headings": [
+            "Algorithm 1 Property Testing for Element Distinctness Problem",
+            "Claim 1 If the number of distinct elements is less than (1 \u2212 \u03b5)n, then |P | \u2265 \u03b5n",
+            "Algorithm 2 Property Testing for Element Distinctness Problem (reformulation)",
+            "Lemma shows that F will be large enough with high probability.",
+            "Lemma 2 |F | \u2265 \u03b512n with probability greater than 56 .",
+            "Lemma 3 If |F | \u2265 \u03b512n then S2 samples an element which is associated with the second part of an",
+            "Theorem 4 Alg. 2 is a property tester with sample complexity of O( \u03b5n ).",
+            "Definition 5 Let l1 \u2261 ||p \u2212 q||1 = \u03a3i\u2208D |pi \u2212 qi |.",
+            "Definition 6 Let l2 \u2261 ||p \u2212 q||2 = \u03a3i\u2208D (pi \u2212 qi )2 .",
+            "Algorithm 3 \u201dPlug-in\u201d Estimate Algorithm",
+            "Corollary 7 We can find the distance between P and U using the known fact that (||U ||2 )2 = n1 , and"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 3,
+      "title": "More testing properties of distributions",
+      "files": [
+        {
+          "rel_url": "LECS/lec3scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec3scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 217692,
+          "sha256": "a2cfa4e6d5d7a5570bd8669b9078e8df63a60e73b40d2ca7c8d1710eadb4e0ea",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 7709,
+          "headings": [
+            "Algorithm",
+            "Lemma 1 V ar( i,j \u03c3ij ) \u2264 4( 2s ||p||22 ) 2",
+            "Corollary 4 To test uniformity in l1 norm, it is sufficient to take sample size s \u2265 \u2126( \u000f14 n)."
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 4,
+      "title": "Connected components; MST; Distributed computing vs. sublinear time",
+      "files": [
+        {
+          "rel_url": "LECS/scribe4.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/scribe4.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 277229,
+          "sha256": "f718c5e22f108c99ba664dc19dc71b659e5818cfaa986e056ded0ef88226d9d1",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 15108,
+          "headings": [
+            "Definition 1 A connected component of an undirected graph is a sub-graph in which any two vertices",
+            "Algorithm: Estimate the number of connected components in undirected graph G",
+            "Definition 2 Let v be a vertex in V . We define nv as the number of vertices in the connected",
+            "Lemma 4 \u2200u. n1u \u2212 n1v \u2264 2\u03b5",
+            "Corollary 5 |c \u2212 c\u0302| \u2264 \u03b5n",
+            "Algorithm: Find a lower bound on the size of this connected component",
+            "Algorithm: Estimate c\u0302, and estimation of c, the number of connected components.",
+            "Theorem 6 P r |c\u0303 \u2212 c\u0302| \u2264 \u03b52 \u2265 34",
+            "Corollary 7 P r (|c \u2212 c\u0303| \u2264 \u03b5n) \u2265 43 , since |c \u2212 c\u0303| \u2264 |c \u2212 c\u0302| + |c\u0302 \u2212 c\u0303|",
+            "Definition 8 Given a connected, undirected graph, a spanning tree of that graph is a subgraph that",
+            "Definition 9 Let T be a spanning tree in G. Let w (T ) be the sum of the weights of all edges in T .",
+            "Algorithm: Estimate the weight of the MST, M = w (T )"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 5,
+      "title": "Approximating vertex cover and maximal matching",
+      "files": [
+        {
+          "rel_url": "LECS/lec5scribe1.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec5scribe1.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 213896,
+          "sha256": "6d2fb135a87be30de67accb42d8aaf8dbf1dc77d83bfc85acc6f04093e040e95",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6415,
+          "headings": [
+            "Algorithm 1",
+            "Claim. The number of rounds for the algorithm is log d.",
+            "Claim. The algorithm output is a Vertex Cover of G",
+            "Theorem. Let V C (G) be the minimum size of any vertex cover of G",
+            "Claim. Let \u0398 be some minimal size vertex cover of G. On iteration i the algorithm removes at most",
+            "Algorithm 2 Greedy Sequential Matching",
+            "Claim. The output of the algorithm is a maximal matching",
+            "Algorithm 3",
+            "Algorithm 4 Checking if e \u2208 M",
+            "Claim. The number of queries per node made by O is 2O(d)",
+            "Corollary. The total query complexity of using O with the framework is 2 \u000f",
+            "Theorem. (Robertson\u0015Seymour)"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 6,
+      "title": "Testing planarity via H-minor freeness; Approximating average degree",
+      "files": [
+        {
+          "rel_url": "LECS/lec6scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec6scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 190641,
+          "sha256": "e007001358765a4e33fdc2b9c4a091b7708b26891d25e91fb8b42859264b573e",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 8771,
+          "headings": [
+            "Definition: G is (\u000f, k)\u2212Hyperfinite if can remove \u2264 \u000fn edges and remain with C.C of size \u2264 k",
+            "Claim: All H-m.f. graphs are hyperfinite",
+            "Algorithm - 1st Attempt",
+            "Claim: if G is H-m.f. with probability \u2265 0.9 then",
+            "Algorithm - 2nd Attempt",
+            "Algorithm:",
+            "Algorithm Correctness:",
+            "Definition: G0 := G without crossing edges",
+            "Definition: we say that G is \u000f-far from H-m.f if there needs to be removed \u2265 \u000fdn edges",
+            "Definition:"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 7,
+      "title": "Lower bound techniques: Yao's method; Communication complexity vs. property testing",
+      "files": [
+        {
+          "rel_url": "LECS/lec7scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec7scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 216992,
+          "sha256": "c55801d67a2ff2f9fa9e024f0221cdc9e5e3e286b4bb32d7e127d204010aeea1",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6317,
+          "headings": [
+            "Theorem. \u2126( n) queries are needed in order to test whether some input of length n belongs",
+            "Claim 1. If t = o(n) then \u2200l P rw\u2208D [w \u2208 E \u2212 (l)] \u2265 (( 12 \u2212 o(1))2\u2212t",
+            "Claim 2. If t = o( n) then \u2200l P rw\u2208D [w \u2208 E + (l)] \u2265 ( 12 \u2212 o(1))2\u2212t",
+            "Claim 2:"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 8,
+      "title": "Property testing in dense graphs: bipartiteness",
+      "files": [
+        {
+          "rel_url": "LECS/lec8scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec8scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 276626,
+          "sha256": "9f4a5d67b068f4b70ffb9b1a6cbc93b226ff9e20c0f5096f2581e1dabaae9a3e",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 9006,
+          "headings": [
+            "Definition 1 (Adjacency matrix) Given a graph G=(V,E), The adjacency matrix of G is the matrix",
+            "Definition 2 (\u000f-far from having a property) A graph G is \u000f-far from having property P if it takes",
+            "Definition 3 (Bipartiteness) A graph G=(V,E) is bipartite if (Both these definitions are equivalent)",
+            "Definition 4 (Violating edge) For a graph G=(V,E) and some partitioning (V1 , V2 ) of V, a violating",
+            "Algorithm 1: Proposed algorithm",
+            "Algorithm 2: Tester for graphs that are \u000f-far from bipartite",
+            "Algorithm 3: Another attempt at a bipartite tester",
+            "Definition 5 (partition oracle) Let U \u2286 V (G), and let (U1 , U2 ) be a partition of U . We define the",
+            "Algorithm 4: Algorithm1",
+            "2 Denote U = {u1 , v1 , u2 , v2 , ...}. Define a pair off of those vertices by P = {(u1 , v1 ), (u2 , v2 ), ...}.",
+            "3 Query the adjacency matrix A on every pair (u, v) \u2208 P .",
+            "Lemma 6 The probability there are at most 4\u000f n high degree nodes in V with no neighbour in U is at"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 9,
+      "title": "Property testing in dense graphs: triangle-freeness, Szemeredi regularity",
+      "files": [
+        {
+          "rel_url": "LECS/lec9scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec9scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 173158,
+          "sha256": "b250a1f81d956bb2cc028d12522afa61a0e4e69e3126de3725f81b6e9c09c579",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6246,
+          "headings": [
+            "Definition 1 G is 4-free if @x, y, z such that A(x, y) = A(x, z) = A(y, z) = 1 where A",
+            "Claim 2 (left for homework) If there is a property testing algorithm for 4-freeness then",
+            "Definition 3 In a random graph, for each edge we flip a coin in order to determine if it",
+            "Definition 4 4uvw =",
+            "Definition 6 For A, B \u2286 V such that (1) A \u2229 B = \u2205 (2) |A|, |B| > 1 let e(A, B) =",
+            "Lemma 7 (Triangle Counting) Komlos Simonovitz",
+            "Claim 8 |A\u2217 | \u2265 (1 \u2212 2\u03b3)|A|",
+            "Lemma 9 Useful version of the lemma",
+            "Definition 10 Our algorithm",
+            "Theorem",
+            "Corollary 12 Algorithm has desired behavior",
+            "5 T(\u000f,\u000f )"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 10,
+      "title": "Property testing in dense graphs: lower bound in epsilon",
+      "files": [
+        {
+          "rel_url": "LECS/lec10scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec10scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 209034,
+          "sha256": "95ac19a1ec4d013440a18a7c892f0e55a678d78617ecf2429030463583133c74",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 3554,
+          "headings": [
+            "Theorem (adjacent matrix model)",
+            "Claim: XB \u2264 M",
+            "Claim: XB is \u201dsum - free\u2014 if \u2200x, y, z \u2208 XB if x + y = 2z \u21d2 x = y = z",
+            "Lemma: # edge disjoint 40 s \u2265 m|x|s2"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 11,
+      "title": "Testing boolean functions: Fourier basics; Testing linearity (BLR)",
+      "files": [
+        {
+          "rel_url": "LECS/lec11scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec11scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 206882,
+          "sha256": "50b12437991e356260d14f7fe291df4e057e6440a2c53d92d98c3bcdebc15db4",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 8047,
+          "headings": [
+            "Definition 1 (Linearity) Assume that we have a function f : G \u2192 G where G is a finite group. f is",
+            "Definition 2 We say that f is \u000f-close to linear over G if there exist a linear function g such that f and",
+            "Lemma 2 {\u03c7S }S is orthonormal basis with respect to the inner product h\u00b7, \u00b7i.",
+            "1 XY Y",
+            "Definition 3 We define the Fourier Coefficients of a boolean function f as follows.",
+            "Theorem 3 \u2200f : {\u00b11}n \u2192 R there exist a unique representation of f as a multi-linear polynomial,",
+            "Lemma 5 \u2200S \u2208 [n] it holds that f\u02c6(S) = 1 \u2212 2 \u00b7 dist(f, \u03c7S ) = 1 \u2212 2 \u00b7 Prx [f (x) 6= \u03c7S (x)].",
+            "Theorem 7 (Plancherel\u2019s Theorem)",
+            "Corollary 8 (Parseval\u2019s Theorem)",
+            "Theorem 9 f is \u03b4f -close to some linear function."
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "TAU_0368.416701_F14",
+      "lecture_num": 12,
+      "title": "Testing boolean functions: dictatorships; Testing approximate correctness of delegated computations",
+      "files": [
+        {
+          "rel_url": "LECS/lec12scribe.pdf",
+          "url": "https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec12scribe.pdf",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 625427,
+          "sha256": "b3d435f0dfbd3cf497d5f7b899c4a67edd96b5ebe23ab88611e69c045a85987f",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 10212,
+          "headings": [
+            "Algorithm 1: A \u201crandom process\u201d.",
+            "Claim 1 E[y] =",
+            "Claim 2 \u03b3/\u03b7 is a good estimate of |S|=1 f\u02c6(S)p .",
+            "Algorithm 2: Verifying the proof",
+            "Algorithm 3: Verifying max-cut",
+            "Algorithm 4: Verifying bin-packing"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 1,
+      "title": "Introduction; Testing closeness of distributions",
+      "files": [
+        {
+          "rel_url": "l1.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l1.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 9332,
+          "sha256": "d1c4f30b2569c7f6a571f5711b28c11249f6cf0d8a54460635d889f9ca781c13",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 9330,
+          "headings": [
+            "Testing Global Properties of Distributions",
+            "Closeness",
+            "Testing Closeness of Two Distributions",
+            "Expectation"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 2,
+      "title": "More testing closeness of distributions",
+      "files": [
+        {
+          "rel_url": "l2.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l2.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 10326,
+          "sha256": "e0d0a11b16ebbf8ba83c5f5eea114f98ac41ee4f73464827fc908e09829ddf88",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 10320,
+          "headings": [
+            "$L_2$-Distance Testing",
+            "$L_1$-Distance Testing"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 3,
+      "title": "Closeness in L1 distance; Testing monotone distributions",
+      "files": [
+        {
+          "rel_url": "l3.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l3.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 6560,
+          "sha256": "d495dc015b7b33668a80f3c11e56a46e947205a722070a8a385c582ca51cb35a",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 6559,
+          "headings": [
+            "Useful Claims, Observations, and a Lemma",
+            "Behavior of the $L_1$ tester",
+            "$p=q$",
+            "$|p-q|_1>\\epsilon$"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 4,
+      "title": "Testing properties of monotone distributions",
+      "files": [
+        {
+          "rel_url": "l4.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l4.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 5078,
+          "sha256": "ca842ca016a6fbaa900b3dfefa3de1617f86de84a61260a34ea932bb8c5221f6",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 5077,
+          "headings": [
+            "Testing uniformity of a monotone distribution over a totally ordered set",
+            "Testing uniformity of a monotone distribution on Boolean cube"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 7,
+      "title": "Monotone distributions (finish); Estimating entropy",
+      "files": [
+        {
+          "rel_url": "l7.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l7.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 16848,
+          "sha256": "02706d24f0f9a37ef7ab2d3d0faabe87d129df3d81de585258eb1b8efcd40ea7",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 16842,
+          "headings": [
+            "Recap",
+            "Additive Chernoff Bound (Hoeffding)",
+            "Algorithm: Test Uniform",
+            "Analysis of Uniformity Test",
+            "Estimating the entropy of a distribution given via samples",
+            "Motivation",
+            "Multiplicative estimates for entropy",
+            "Entropy",
+            "Main small element lemma"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 8,
+      "title": "Estimating the number of distinct values",
+      "files": [
+        {
+          "rel_url": "l8.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l8.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 7816,
+          "sha256": "e9b8b936dcb1ca7af5e8bde1c5b397a8909f0f49e18047b3869fc375b245411d",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 7810,
+          "headings": [
+            "Huffman Coding and Entropy",
+            "Distinct Colors",
+            "Lempel Ziv"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "course_id": "MIT_6.896_S07",
+      "lecture_num": 12,
+      "title": "Formal definition of property testers; Dense graph bipartiteness",
+      "files": [
+        {
+          "rel_url": "l12.tex",
+          "url": "http://theory.csail.mit.edu/~ronitt/COURSE/S07/l12.tex",
+          "accessed_date": "12-14-2026",
+          "http_status": 200,
+          "bytes": 7421,
+          "sha256": "ddf09f351392eeec1f066d57552d9272c09e48c56d44f8025100409dfc03e3ba",
+          "status_label": "ok_text",
+          "text_extracted": true,
+          "text_chars": 7421,
+          "headings": [
+            "Intro to Property Testers",
+            "Informal Overview",
+            "Formal Definition",
+            "Bipartite Tester",
+            "Decision Algorithm",
+            "$\\epsilon$-far from $\\mathscr{P}$",
+            "Property Tester",
+            "1-sided Error Tester",
+            "Adjacency Matrix Model",
+            "Bipartite Graph",
+            "Violates",
+            "$\\epsilon$-far from bipartite"
+          ],
+          "error": null
+        }
+      ]
+    }
+  ]
+}

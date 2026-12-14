@@ -1,0 +1,74 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/Core.lean",
+  "declarations": [
+    "SublinearOversight.bernoulli_succ_pow",
+    "SublinearOversight.one_sub_inv_pow_le_half",
+    "SublinearOversight.one_sub_inv_pow_le_inv_pow2",
+    "SublinearOversight.sublinear_noisy_audit_bound",
+    "SublinearOversight.bernoulli_sub_one_lb",
+    "SublinearOversight.single_bug_linear_lower_bound",
+    "SublinearOversight.error_amplification_restores_sublinear",
+    "SublinearOversight.blind_spot_zero_detection",
+    "SublinearOversight.noisy_judge_strictly_higher_miss",
+    "SublinearOversight.witness_sublinear_noisy_audit",
+    "SublinearOversight.witness_single_bug_lb",
+    "SublinearOversight.witness_error_amplification"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/Core.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.bernoulli_succ_pow' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.one_sub_inv_pow_le_half' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.one_sub_inv_pow_le_inv_pow2' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.sublinear_noisy_audit_bound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.bernoulli_sub_one_lb' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.single_bug_linear_lower_bound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.error_amplification_restores_sublinear' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.blind_spot_zero_detection' depends on axioms: [propext]\n'SublinearOversight.noisy_judge_strictly_higher_miss' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_sublinear_noisy_audit' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_single_bug_lb' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_error_amplification' depends on axioms: [propext, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.bernoulli_succ_pow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.one_sub_inv_pow_le_half": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.one_sub_inv_pow_le_inv_pow2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.sublinear_noisy_audit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.bernoulli_sub_one_lb": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.single_bug_linear_lower_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.error_amplification_restores_sublinear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.blind_spot_zero_detection": [
+      "propext"
+    ],
+    "SublinearOversight.noisy_judge_strictly_higher_miss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_sublinear_noisy_audit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_single_bug_lb": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_error_amplification": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

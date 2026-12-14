@@ -2,15 +2,23 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/README.md>
 
-**TLDR:** Can a human or LLM judge get higher confidence in an AI agent's output by examining only a sublinear part of it, with provable guarantees? This repository applies sublinear-time algorithms, property testing, and local computation algorithms (inspired by Ronitt Rubinfeld's MIT 6.5240 *Sublinear Time Algorithms*, Fall 2026) to scalable oversight, and plans to formalize the guarantees in Lean while checking their assumptions against reality with differential testing (DT).
+**TLDR:** Lean 4's kernel already checks proofs mechanically and perfectly, so proofs do **not** need scalable oversight. The real scalable-oversight bottleneck as AI agents produce massive verified code and mathematics is auditing the **formal theorems, specifications (specs), and unproven claims**: can a human or Large Language Model (LLM) judge gain higher confidence that an agent's $N$ formal specs match human intent by examining only a sublinear $o(N)$ part of them, with provable guarantees? Inspired by Ronitt Rubinfeld's MIT 6.5240 *Sublinear Time Algorithms* (Fall 2026), this repository formalizes sublinear oversight guarantees in Lean 4 and tests their assumptions against reality via Differential Testing (DT).
 
-**Status:** early-stage. No experiments have been run and no results exist yet. Everything below is motivation, questions, and a plan.
+**Status:** Active (`12-14-2026`). Two studies and `26/26` Lean 4.36.0 declarations are live on `main`:
+- **Experiment 01** ([`results.md`](experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md)): Indexed `42/42` Rubinfeld course files into a 10-family spec-oversight map ([`rubinfeld_sublinear_oversight_map.md`](paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md)) and Lean-checked `12/12` Regime A/B + error-amplification + noisy-judge declarations in [`lean/SublinearOversight/Core.lean`](lean/SublinearOversight/Core.lean).
+- **Experiment 02** ([`results.md`](experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md)): Zero-spend empirical DT on real specification-coverage datasets (`CINT10`, `TTJ28`, `VB200`) falsified `A4` (`8.1%`/`14.7%` `BUG` sensitivity), `A5` (`1.0%–4.2%` valid FPR $\Rightarrow$ `61%–98%` 1-strike false-reject at $q=91$), and `A6` (`0.70–0.91` cross-family residual correlation), confirmed `A2`, and closed the DT $\to$ Lean 4 v2 loop in [`lean/SublinearOversight/TwoSided.lean`](lean/SublinearOversight/TwoSided.lean) (`14/14` declarations passed `lean_check.py`; `8/8` `pytest` passing).
 
 **Author:** Brando Miranda
 
 ## Motivation
 
-As AI agents produce longer outputs, longer reasoning traces, and more actions, a human or LLM judge cannot realistically review everything. Scalable oversight asks how a weaker overseer can reliably evaluate a stronger system. Sublinear algorithms offer a complementary angle: algorithms that answer a question about a large object by querying only a small, carefully chosen part of it, with guarantees on the error probability and on how far the answer can be from the truth.
+As AI agents produce massive formal libraries, specifications, and verified codebases, a human or LLM judge cannot realistically review every theorem statement or interface contract. Scalable oversight asks how a weaker overseer can reliably evaluate a stronger system. Sublinear algorithms offer a complementary angle: algorithms that answer a question about a large object by querying only a small, carefully chosen part of it, with guarantees on the error probability and on how far the answer can be from the truth.
+
+### Scope: Theorems and Specifications, Not Lean Proofs
+
+Following the Proof Completion ($P$) vs. Formal Specification Coverage ($C$) separation from Brando Miranda's Stanford CS PhD defense (`12-10-2026`):
+- **Proofs ($P$) do NOT need scalable oversight:** Once a Lean 4 proof compiles (zero `sorry`, core axioms only), the Lean kernel verifies the proof mechanically and perfectly.
+- **Theorems, formal specifications, and unproven claims ($C$) DO need scalable oversight:** When an agent generates $N$ formal specifications, interface contracts, or theorem statements (and proves 96–100% of them in Lean), Lean cannot tell whether those specs actually capture human intent—or whether the agent proved weakened, vacuous, or incomplete specs (e.g., proving `sort` returns a sorted list while dropping elements). Sublinear scalable oversight audits $o(N)$ of those specs/theorems with stated confidence guarantees.
 
 Property testing, for example, distinguishes objects that satisfy a property from objects that are far from satisfying it using a number of queries that grows much more slowly than the object (often independent of its size). Local computation algorithms answer a query about one part of a large solution without computing the whole solution. The research bet is that auditing an agent's output can be cast in these terms: instead of checking every step, the overseer samples and tests, and gets a stated confidence level in return.
 
@@ -45,7 +53,7 @@ sublinear-scalable-oversight/
 │   └── ideas/                # unstarted proposals
 ├── paper_latex_and_notes/    # papers, notes, course-note summaries, blog
 ├── src/                      # shared code (audit simulators, samplers, testers)
-├── lean/                     # planned: Lean 4 formalization of the guarantees
+├── lean/                     # Lean 4 formalization (`SublinearOversight/{Core,TwoSided}.lean`)
 ├── README.md  AGENTS.md  CLAUDE.md  LICENSE  .cursor/rules/
 ```
 

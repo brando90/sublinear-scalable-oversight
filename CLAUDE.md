@@ -24,8 +24,8 @@ Then read [README.md](README.md), including the core research questions from Bra
   - [experiments/](experiments/README.md): every study, with its scripts, protocols, logs, and results; unstarted proposals in `experiments/ideas/`.
   - [paper_latex_and_notes/](paper_latex_and_notes/README.md): papers, research notes, and summaries of the Rubinfeld course notes.
   - [src/](src/README.md): shared code (audit simulators, samplers, testers) and shared prompts.
-  - `lean/` (planned, created with the first formalization): Lean 4 formalization of the sublinear oversight guarantees.
-- **Status:** early-stage; no experiments or results yet. Never invent results, numbers, or citations.
+  - `lean/`: Lean 4 (`v4.36.0`) formalization of the sublinear oversight guarantees (`SublinearOversight/Core.lean`, `SublinearOversight/TwoSided.lean`).
+- **Status:** Active (`12-14-2026`): Experiments 01 and 02 plus `26/26` Lean-checked declarations are live on `main`. Never invent results, numbers, or citations.
 
 ## 2. Research workflow: numbered dated experiment folders straight to `main`
 
@@ -45,6 +45,7 @@ Do not create branches or pull requests for that work. Shared files such as
 
 ## 3. Research directions and standards
 
+- **Scope boundary — theorems and specs, not Lean proofs:** Lean 4's kernel already verifies proofs mechanically and perfectly (Proof Completion $P$), so **proofs do not need scalable oversight**. Every experiment, mapping, and formalization in this repo must target **formal specifications, theorem statements, interface contracts, and unproven theorems/requirements** (Formal Specification Coverage $C$): auditing an agent's massive set of $N$ specs/theorems by inspecting $o(N)$ of them. Never frame Lean-checked proofs as needing scalable oversight.
 - **Core question:** sublinear algorithms with guarantees for scalable oversight: higher confidence by looking only at a sublinear part of an agent's massive output (for example by a human or LLM judge). Sub-questions: how parallelism helps and what trade-offs or dependencies limit it; collecting the SOTA MIT notes (Ronitt Rubinfeld's course); encoding increasingly accurate assumptions so the (Lean) proofs approach reality; and whether differential testing (DT) with reality can supply accurate assumptions for the (Lean) maths.
 - **Lean formalization (planned):** guarantees stated as theorems are machine-checked in Lean 4 (pinned toolchain, zero `sorry`, `#print axioms` within `propext`, `Classical.choice`, `Quot.sound`, compiler output saved), alongside deterministic seeded `pytest` numerical checks. Label anything not Lean-checked explicitly (`"numerically checked, Lean pending"`, `"analytical"`, or `"cited"`).
 - **Differential testing of assumptions against reality (planned):** state each assumption a Lean theorem relies on explicitly, test it against real model outputs, judge behavior, and tasks, and record where the assumption holds or fails. Use the mismatches to refine the assumptions, and keep a record of which version of each assumption a proof uses.

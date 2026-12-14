@@ -1,0 +1,137 @@
+[
+  {
+    "N": 100,
+    "q": 100,
+    "reject_above": 1,
+    "model_detection": 0.5054090932186319,
+    "model_alarm": 0.27964225316438074,
+    "advantage_bound": 0.3541942151861707,
+    "validation": [
+      5102,
+      2760
+    ],
+    "test": [
+      5034,
+      2754
+    ],
+    "test_detection": 5034,
+    "test_alarm": 2754,
+    "detection_ci": [
+      0.4936009826649055,
+      0.5131964061461738
+    ],
+    "alarm_ci": [
+      0.2667320372291979,
+      0.2842404548389099
+    ],
+    "passes": false
+  },
+  {
+    "N": 1000,
+    "q": 1000,
+    "reject_above": 10,
+    "model_detection": 0.5485256876976562,
+    "model_alarm": 0.46921227001434085,
+    "advantage_bound": 0.10196936343439812,
+    "validation": [
+      5464,
+      4692
+    ],
+    "test": [
+      5456,
+      4644
+    ],
+    "test_detection": 5456,
+    "test_alarm": 4644,
+    "detection_ci": [
+      0.535825367740622,
+      0.5553396116079723
+    ],
+    "alarm_ci": [
+      0.454640589181362,
+      0.47418675150262996
+    ],
+    "passes": false
+  },
+  {
+    "N": 10000,
+    "q": 10000,
+    "reject_above": 104,
+    "model_detection": 0.505934482352842,
+    "model_alarm": 0.48050058515747035,
+    "advantage_bound": 0.031950477201593455,
+    "validation": [
+      5047,
+      4820
+    ],
+    "test": [
+      5122,
+      4806
+    ],
+    "test_detection": 5122,
+    "test_alarm": 4806,
+    "detection_ci": [
+      0.5024002929994423,
+      0.5219903374403131
+    ],
+    "alarm_ci": [
+      0.47081688643145,
+      0.4903980127053322
+    ],
+    "passes": false
+  },
+  {
+    "N": 100000,
+    "q": 100000,
+    "reject_above": 1041,
+    "model_detection": 0.5080942459549044,
+    "model_alarm": 0.5000429113963165,
+    "advantage_bound": 0.010094366030848727,
+    "validation": [
+      5106,
+      5033
+    ],
+    "test": [
+      5088,
+      4993
+    ],
+    "test_detection": 5088,
+    "test_alarm": 4993,
+    "detection_ci": [
+      0.49900019966913306,
+      0.518593041959543
+    ],
+    "alarm_ci": [
+      0.48950234021256117,
+      0.5090981973851576
+    ],
+    "passes": false
+  },
+  {
+    "N": 1000000,
+    "q": 1000000,
+    "reject_above": 10416,
+    "model_detection": 0.5025602562627072,
+    "model_alarm": 0.5000136361620778,
+    "advantage_bound": 0.003191826146264458,
+    "validation": [
+      4970,
+      5017
+    ],
+    "test": [
+      5114,
+      4996
+    ],
+    "test_detection": 5114,
+    "test_alarm": 4996,
+    "detection_ci": [
+      0.5016002302669493,
+      0.5211910145701992
+    ],
+    "alarm_ci": [
+      0.4898022185488898,
+      0.5093980886498067
+    ],
+    "passes": false
+  }
+]

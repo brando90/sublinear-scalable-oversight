@@ -1,0 +1,102 @@
+[
+  {
+    "N": 100,
+    "agents": 13,
+    "distinct_units": 99,
+    "mean_cone": 4.25,
+    "hub": 0,
+    "defects": 30,
+    "hidden_slot": 3,
+    "ids_sha256": "20c6cf0da67e5ebc404b5415c878a6607b6a026b2b54f821e43ebdb20d0d7ff0",
+    "mask_sha256": "e9f7ab00e1842d8340b6f1b86da663a7cfc4b89436385f5596f8ec823436bb6e",
+    "exposed_width_1": [
+      3
+    ],
+    "exposed_width_4": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "N": 1000,
+    "agents": 113,
+    "distinct_units": 904,
+    "mean_cone": 3.662,
+    "hub": 0,
+    "defects": 300,
+    "hidden_slot": 383,
+    "ids_sha256": "4d1da1d7fed17ed9254de31a3aa132b5fa307520d94a13bb8f9bcfa1618fe5af",
+    "mask_sha256": "8a69102cec04267c498ae7a6d9cb6971490309815db8a0db30ba59b505aa6c40",
+    "exposed_width_1": [
+      383
+    ],
+    "exposed_width_4": [
+      380,
+      381,
+      382,
+      383
+    ]
+  },
+  {
+    "N": 10000,
+    "agents": 1069,
+    "distinct_units": 4358,
+    "mean_cone": 3.8585,
+    "hub": 2,
+    "defects": 3000,
+    "hidden_slot": 9706,
+    "ids_sha256": "7ec0395776ae7168026101ff10d9ba4529d756d7c57871f7c2247492d740a9d8",
+    "mask_sha256": "905e3a30fd8a552313d983c69ce56abdc16e73a0bcef9ad277a320e55e50aa2a",
+    "exposed_width_1": [
+      9706
+    ],
+    "exposed_width_4": [
+      9703,
+      9704,
+      9705,
+      9706
+    ]
+  },
+  {
+    "N": 100000,
+    "agents": 10415,
+    "distinct_units": 5056,
+    "mean_cone": 3.87237,
+    "hub": 22,
+    "defects": 30000,
+    "hidden_slot": 91876,
+    "ids_sha256": "43b03e1d2a01664d9f988fd70594b0eda80ed2e444ed9d981ba04a593118f580",
+    "mask_sha256": "b0af88cf759241e12289a537fe2edd55a78022f7340db5d421609fdac1c3fd96",
+    "exposed_width_1": [
+      91876
+    ],
+    "exposed_width_4": [
+      91873,
+      91874,
+      91875,
+      91876
+    ]
+  },
+  {
+    "N": 1000000,
+    "agents": 103658,
+    "distinct_units": 5056,
+    "mean_cone": 3.881784,
+    "hub": 220,
+    "defects": 300000,
+    "hidden_slot": 697562,
+    "ids_sha256": "2430717e5e02d579da870b6d783e349b82e35c21c582d022cab5ce1b41dbda9a",
+    "mask_sha256": "8c0d9908b8f6a95b815ddaada998f1437548457b31d6c6772c11f5ee98eb3c03",
+    "exposed_width_1": [
+      697562
+    ],
+    "exposed_width_4": [
+      697559,
+      697560,
+      697561,
+      697562
+    ]
+  }
+]

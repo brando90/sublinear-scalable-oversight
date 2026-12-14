@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results/empirical_dt_results.json": "196d0b97e410035fe5018cff56d170e54476022586c4f095cad883e45cff2aff",
+    "experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results/input_provenance.json": "48d8918ffd1e4f07f3ef98884a885967e4364dc574c5f9ce8bc5cbdb28b06007",
+    "experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/scripts/run_exp03_spec_dependency_dt.py": "54633bfd55f460732b70e753c76986fb1499272291e58ffcf7585eed643ae152",
+    "experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results/exp04_spec_witness_results.json": "c2d1be25358470674df4da178f2974a7eb503166fa4914f43fc62450b889890a",
+    "experiments/04_delegated_spec_witness_amplification_start_14Dec2026/scripts/run_exp04_spec_witness_amplification.py": "8fb7d9d2cb2933de986084610682b7782b86ac3e68adc481e42818180bde3e08",
+    "experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results/exp05_correlated_and_dist_results.json": "e4582895817a1c4be2be1fb4630b06e17e11664a4f164e97f44eccd0e9f06d16"
+  },
+  "s": {
+    "k": 27,
+    "n": 41,
+    "rate": 0.658537,
+    "wilson_95_ci": [
+      0.505498,
+      0.784412
+    ]
+  },
+  "alpha": {
+    "k": 1,
+    "n": 96,
+    "rate": 0.010417,
+    "wilson_95_ci": [
+      0.001841,
+      0.056666
+    ]
+  },
+  "rho": 0.775121,
+  "design_effect": 2.550242,
+  "panel_n": 175,
+  "gold": {
+    "root": "lean_src/veribench",
+    "files": 896,
+    "sha256": "1897f57612fa2ba39fc725f5164f4150c419a89a98b83dbbc528da1dad20dd7d",
+    "statements": 4532,
+    "mean_cone": 3.9962488967343335
+  },
+  "agent": {
+    "root": "generated_agents",
+    "files": 368,
+    "sha256": "65c9baa860b9f3515cab07a53a5fff650b6fafd252145710fa97853eca31638d",
+    "statements": 524,
+    "mean_cone": 2.8740458015267176
+  },
+  "prototype_a": {
+    "files": 50,
+    "sha256": "866817891a312eb8e40a106a53c10667772cf1e7c128c39d31f0129a2ef4b38e",
+    "prior_q10": {
+      "k": 4611,
+      "n": 5000,
+      "rate": 0.9222,
+      "wilson_95_ci": [
+        0.914447,
+        0.929305
+      ]
+    }
+  },
+  "unit_key": "relative path, zero-based ordinal, parsed name, local cone size",
+  "ordered_units_sha256": "e446720f055ccf0cea8c716c75701ef5f128577700d6d6024e2cd9a748efe8e2",
+  "seed": 20261214,
+  "trials_per_condition_split": 10000,
+  "bootstrap_draws": 2000,
+  "python": "3.11.6",
+  "machine": "arm64",
+  "numpy": "2.2.6",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.7",
+  "pytest": "9.0.3",
+  "paid_api_usd": 0
+}

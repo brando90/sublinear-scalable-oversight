@@ -1,0 +1,20 @@
+---
+description: Standalone repo rules for brando90/sublinear-scalable-oversight - single main branch, numbered experiment folders, planned Lean + differential testing, opt-in QA
+alwaysApply: true
+---
+
+# Repo rules (Brando, 12-14-2026)
+
+**Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/.cursor/rules/repo-rules.mdc>
+
+**TLDR:** Early-stage standalone research repository (`brando90/sublinear-scalable-oversight`) on sublinear algorithms with guarantees for scalable oversight, on a single `main` branch; numbered dated experiment folders on `main`; planned Lean 4 formalization plus differential testing (DT) of assumptions against reality; model-reviewer QA only when requested.
+
+Read and follow the repository-root [AGENTS.md](../../AGENTS.md) before working in this project ([CLAUDE.md](../../CLAUDE.md) is byte-identical).
+
+1. **Standalone repository identity:** `origin` is `brando90/sublinear-scalable-oversight` (not a fork). Work lives on a single `main` branch.
+2. **Layout:** four buckets: `experiments/`, `paper_latex_and_notes/`, `src/`, plus `lean/` once formalization starts. No results exist yet; never invent any.
+3. **Research workflow:** Prefer numbered dated experiment folders on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`) over branches, PRs, or GitHub issues.
+4. **Lean + DT:** state every assumption a Lean theorem relies on, and test assumptions against real model, judge, and task behavior with differential testing.
+5. **Opt-in QA:** Model-reviewer QA (`light qa`, `mid qa`, `mega qa`) runs only when Brando explicitly requests it (`agents-config` Hard Rule 3).
+
+@AGENTS.md

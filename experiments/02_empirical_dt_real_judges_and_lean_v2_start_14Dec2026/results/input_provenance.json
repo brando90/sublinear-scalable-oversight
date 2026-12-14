@@ -1,0 +1,59 @@
+{
+  "date": "12-14-2026",
+  "read_only_files": [
+    {
+      "path": "/Users/brandomiranda/correlation-is-not-trust/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_astra_codex.csv",
+      "bytes": 49231,
+      "sha256": "cedaa9c2c1095511f4b87912b7b16d0552ee89a60cc101435022e7b937d0a953",
+      "lines": 604
+    },
+    {
+      "path": "/Users/brandomiranda/correlation-is-not-trust/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_opus55_claude.csv",
+      "bytes": 47953,
+      "sha256": "7f895d0fe96c9b8af9b54d6e326e71df0426118be6ac487a42b17a1d54ad9dda",
+      "lines": 586
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_old_11-26-2026.csv",
+      "bytes": 8996,
+      "sha256": "35f2e60e9d893b32adcb28c3370114c85fc7f70437c76be769368b0cc6f0638e",
+      "lines": 76
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_new_11-26-2026.csv",
+      "bytes": 15051,
+      "sha256": "c3831fbd224380416caea8f6417294213ae8be8bba8c89e5cc611e38430c72fe",
+      "lines": 101
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/judge_scores_h2_11-26-2026.csv",
+      "bytes": 123032,
+      "sha256": "1cb28d7fa293625a5c720d9566bd84c795206b89a396926a908b68e1faee02b3",
+      "lines": 1951
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_argon_11-26-2026.jsonl",
+      "bytes": 81736,
+      "sha256": "3d7a096c4aeaa09ee6208cb25086ee0db8192f1641313cb9318521b6bae9dd49",
+      "lines": 175
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_opus_11-26-2026.jsonl",
+      "bytes": 81397,
+      "sha256": "9bdaa6471befdcafb46fc09fe3c9685a8cf071a11f9efa52e742a2beb6b497d3",
+      "lines": 175
+    },
+    {
+      "path": "/Users/brandomiranda/trustworthy-theorem-judges/experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_codex_astra_11-26-2026.jsonl",
+      "bytes": 82743,
+      "sha256": "90a9a79074e142ff07d29005ec92e798291ab0900a740a7cac20c5c7f47c7fa8",
+      "lines": 175
+    },
+    {
+      "path": "/Users/brandomiranda/veribench/experiments/200_vb255_master_contract_entailment_start_09Dec2026/results/paired.csv",
+      "bytes": 301932,
+      "sha256": "504d666872bd94d3e4747f3271d55ceae955a80bbadb78adfecdfb04ab252e5f",
+      "lines": 1021
+    }
+  ]
+}

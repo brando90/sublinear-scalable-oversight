@@ -1,0 +1,84 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/TwoSided.lean",
+  "declarations": [
+    "SublinearOversight.one_strike_false_reject_blowup",
+    "SublinearOversight.binomSumInt_const",
+    "SublinearOversight.binomSumInt_add",
+    "SublinearOversight.binomSumInt_mul_const",
+    "SublinearOversight.binomSumInt_congr",
+    "SublinearOversight.binomSumInt_mono",
+    "SublinearOversight.binomSumInt_var",
+    "SublinearOversight.binomSumInt_chebyshev",
+    "SublinearOversight.two_sided_threshold_false_reject_bound",
+    "SublinearOversight.two_sided_threshold_false_accept_bound",
+    "SublinearOversight.two_sided_threshold_uniform_bound",
+    "SublinearOversight.witness_one_strike_blowup",
+    "SublinearOversight.witness_two_sided_false_reject",
+    "SublinearOversight.witness_two_sided_false_accept"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/TwoSided.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.one_strike_false_reject_blowup' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_const' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_add' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_mul_const' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_congr' depends on axioms: [propext]\n'SublinearOversight.binomSumInt_mono' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_var' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.binomSumInt_chebyshev' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.two_sided_threshold_false_reject_bound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.two_sided_threshold_false_accept_bound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.two_sided_threshold_uniform_bound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_one_strike_blowup' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_two_sided_false_reject' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_two_sided_false_accept' depends on axioms: [propext, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.one_strike_false_reject_blowup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_const": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_mul_const": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_congr": [
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_var": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.binomSumInt_chebyshev": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.two_sided_threshold_false_reject_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.two_sided_threshold_false_accept_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.two_sided_threshold_uniform_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_one_strike_blowup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_two_sided_false_reject": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_two_sided_false_accept": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

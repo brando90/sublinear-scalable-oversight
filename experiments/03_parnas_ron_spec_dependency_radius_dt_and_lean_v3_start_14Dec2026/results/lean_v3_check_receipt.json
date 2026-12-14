@@ -1,0 +1,55 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/LocalBall.lean",
+  "declarations": [
+    "SublinearOversight.ballBound_deg_one",
+    "SublinearOversight.ballBound_geom_identity",
+    "SublinearOversight.parnas_ron_total_reads_sublinear",
+    "SublinearOversight.hub_cone_linear_blowup",
+    "SublinearOversight.hierarchical_module_sublinear",
+    "SublinearOversight.witness_ballBound_d3_r2",
+    "SublinearOversight.witness_parnas_ron_sublinear",
+    "SublinearOversight.witness_hub_blowup",
+    "SublinearOversight.witness_hierarchical_module"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/LocalBall.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.ballBound_deg_one' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ballBound_geom_identity' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.parnas_ron_total_reads_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SublinearOversight.hub_cone_linear_blowup' depends on axioms: [propext]\n'SublinearOversight.hierarchical_module_sublinear' does not depend on any axioms\n'SublinearOversight.witness_ballBound_d3_r2' does not depend on any axioms\n'SublinearOversight.witness_parnas_ron_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SublinearOversight.witness_hub_blowup' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_hierarchical_module' depends on axioms: [propext, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.ballBound_deg_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ballBound_geom_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.parnas_ron_total_reads_sublinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.hub_cone_linear_blowup": [
+      "propext"
+    ],
+    "SublinearOversight.hierarchical_module_sublinear": [],
+    "SublinearOversight.witness_ballBound_d3_r2": [],
+    "SublinearOversight.witness_parnas_ron_sublinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_hub_blowup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_hierarchical_module": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

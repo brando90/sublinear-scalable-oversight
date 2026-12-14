@@ -1,0 +1,487 @@
+{
+  "date": "12-14-2026",
+  "seed": 20261214,
+  "n_trials": 5000,
+  "prototype_a": {
+    "n_files": 50,
+    "corpus_sha256": "866817891a312eb8e40a106a53c10667772cf1e7c128c39d31f0129a2ef4b38e",
+    "theorems_per_file_min": 6,
+    "theorems_per_file_mean": 17.3,
+    "theorems_per_file_max": 89,
+    "by_q": [
+      {
+        "q": 1,
+        "n_trials": 5000,
+        "raw_sampling_dropped_spec": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "raw_sampling_duplicate_collision": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "tau_bidirectional_pointer_audit": {
+          "k": 446,
+          "n": 5000,
+          "rate": 0.0892,
+          "wilson_95_ci": [
+            0.081612,
+            0.097419
+          ]
+        },
+        "tau_amplified_k4_crosscheck": {
+          "k": 1833,
+          "n": 5000,
+          "rate": 0.3666,
+          "wilson_95_ci": [
+            0.35335,
+            0.380054
+          ]
+        }
+      },
+      {
+        "q": 2,
+        "n_trials": 5000,
+        "raw_sampling_dropped_spec": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "raw_sampling_duplicate_collision": {
+          "k": 103,
+          "n": 5000,
+          "rate": 0.0206,
+          "wilson_95_ci": [
+            0.017015,
+            0.024921
+          ]
+        },
+        "tau_bidirectional_pointer_audit": {
+          "k": 844,
+          "n": 5000,
+          "rate": 0.1688,
+          "wilson_95_ci": [
+            0.158673,
+            0.179436
+          ]
+        },
+        "tau_amplified_k4_crosscheck": {
+          "k": 2788,
+          "n": 5000,
+          "rate": 0.5576,
+          "wilson_95_ci": [
+            0.543794,
+            0.571317
+          ]
+        }
+      },
+      {
+        "q": 3,
+        "n_trials": 5000,
+        "raw_sampling_dropped_spec": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "raw_sampling_duplicate_collision": {
+          "k": 301,
+          "n": 5000,
+          "rate": 0.0602,
+          "wilson_95_ci": [
+            0.053939,
+            0.067137
+          ]
+        },
+        "tau_bidirectional_pointer_audit": {
+          "k": 1276,
+          "n": 5000,
+          "rate": 0.2552,
+          "wilson_95_ci": [
+            0.243307,
+            0.267469
+          ]
+        },
+        "tau_amplified_k4_crosscheck": {
+          "k": 3396,
+          "n": 5000,
+          "rate": 0.6792,
+          "wilson_95_ci": [
+            0.666128,
+            0.691997
+          ]
+        }
+      },
+      {
+        "q": 5,
+        "n_trials": 5000,
+        "raw_sampling_dropped_spec": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "raw_sampling_duplicate_collision": {
+          "k": 707,
+          "n": 5000,
+          "rate": 0.1414,
+          "wilson_95_ci": [
+            0.132017,
+            0.151333
+          ]
+        },
+        "tau_bidirectional_pointer_audit": {
+          "k": 1844,
+          "n": 5000,
+          "rate": 0.3688,
+          "wilson_95_ci": [
+            0.355532,
+            0.382269
+          ]
+        },
+        "tau_amplified_k4_crosscheck": {
+          "k": 3991,
+          "n": 5000,
+          "rate": 0.7982,
+          "wilson_95_ci": [
+            0.786849,
+            0.809094
+          ]
+        }
+      },
+      {
+        "q": 10,
+        "n_trials": 5000,
+        "raw_sampling_dropped_spec": {
+          "k": 0,
+          "n": 5000,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.000768
+          ]
+        },
+        "raw_sampling_duplicate_collision": {
+          "k": 1831,
+          "n": 5000,
+          "rate": 0.3662,
+          "wilson_95_ci": [
+            0.352954,
+            0.379652
+          ]
+        },
+        "tau_bidirectional_pointer_audit": {
+          "k": 2930,
+          "n": 5000,
+          "rate": 0.586,
+          "wilson_95_ci": [
+            0.572287,
+            0.599581
+          ]
+        },
+        "tau_amplified_k4_crosscheck": {
+          "k": 4611,
+          "n": 5000,
+          "rate": 0.9222,
+          "wilson_95_ci": [
+            0.914447,
+            0.929305
+          ]
+        }
+      }
+    ]
+  },
+  "prototype_b": {
+    "n_tasks": 16,
+    "total_mutants": 160,
+    "kill_rate_full_spec": {
+      "k": 160,
+      "n": 160,
+      "rate": 1.0,
+      "wilson_95_ci": [
+        0.976554,
+        1.0
+      ]
+    },
+    "mean_amplification_1_over_E": {
+      "k": 100,
+      "n": 160,
+      "rate": 0.625,
+      "wilson_95_ci": [
+        0.547882,
+        0.696257
+      ]
+    },
+    "lean_v1_E_ceil": 2,
+    "lean_v1_q_for_99pct_detection_independent_of_N": 14,
+    "gate_ge_10pct_verdict": "SUPPORTED",
+    "sublinear_detection_curve": [
+      {
+        "q": 1,
+        "detection_rate": {
+          "k": 3087,
+          "n": 5000,
+          "rate": 0.6174,
+          "wilson_95_ci": [
+            0.603843,
+            0.630777
+          ]
+        }
+      },
+      {
+        "q": 2,
+        "detection_rate": {
+          "k": 4276,
+          "n": 5000,
+          "rate": 0.8552,
+          "wilson_95_ci": [
+            0.845173,
+            0.864681
+          ]
+        }
+      },
+      {
+        "q": 3,
+        "detection_rate": {
+          "k": 4714,
+          "n": 5000,
+          "rate": 0.9428,
+          "wilson_95_ci": [
+            0.936017,
+            0.948903
+          ]
+        }
+      },
+      {
+        "q": 5,
+        "detection_rate": {
+          "k": 4972,
+          "n": 5000,
+          "rate": 0.9944,
+          "wilson_95_ci": [
+            0.991918,
+            0.996123
+          ]
+        }
+      },
+      {
+        "q": 10,
+        "detection_rate": {
+          "k": 5000,
+          "n": 5000,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.999232,
+            1.0
+          ]
+        }
+      },
+      {
+        "q": 15,
+        "detection_rate": {
+          "k": 5000,
+          "n": 5000,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.999232,
+            1.0
+          ]
+        }
+      },
+      {
+        "q": 20,
+        "detection_rate": {
+          "k": 5000,
+          "n": 5000,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.999232,
+            1.0
+          ]
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "file": "cs_set/bubble_sort.py",
+        "function": "bubble_sort",
+        "sha256": "7d916df21793db62cd10d8e9ff8d5d2369250821651ea2af9457bfa9e618a606",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/insertion_sort.py",
+        "function": "insertion_sort",
+        "sha256": "526fda7e86c78e1f2a93acc80ffd6b5cab8739a717b6ebdc20fa56eeeb11ac6b",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/merge_sort.py",
+        "function": "merge_sort",
+        "sha256": "9fa602d71551ed125d5a66bd939c30ed88d012b23292062b31d645be98e2ec3a",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/quick_sort.py",
+        "function": "quick_sort",
+        "sha256": "031764ade3d517477f27c14c42d471bcb32cfa1c1a200775e6b443930492845f",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/selection_sort.py",
+        "function": "selection_sort",
+        "sha256": "27b431c28b810434a7f8dc2dfb279a68077ad6635de2b369be1ca56bb9c68aeb",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/heap_sort.py",
+        "function": "heap_sort",
+        "sha256": "dcb02f746ca074469a7ae12a5bb00708c50b758ddd876a085ef4b5b4271a1be8",
+        "family": "sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/counting_sort.py",
+        "function": "counting_sort",
+        "sha256": "75d7024e4bb55466e50d7406c1467cdeb696366cb7512d5c1191d7a728f79e99",
+        "family": "counting_sort",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 7,
+        "amplification_1_over_E": 0.7
+      },
+      {
+        "file": "cs_set/binary_search.py",
+        "function": "binary_search",
+        "sha256": "af3e0ad131a4396a7e8a2454b6e337c9ec1d3c4fcda8a5975deb20ff1e2f674c",
+        "family": "binary_search",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      },
+      {
+        "file": "cs_set/linear_search.py",
+        "function": "linear_search",
+        "sha256": "75ce8ea043e1def89f458aaa9c34b1db868e48e4e42a56cd7ea31c7a61b002f3",
+        "family": "linear_search",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      },
+      {
+        "file": "easy_set/1_MyAdd.py",
+        "function": "prog",
+        "sha256": "5255deea9226fdfc9a75924b5e3cfb4b70c0a0cf8f5ed3b5ebb535a61a49c5ed",
+        "family": "my_add",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      },
+      {
+        "file": "easy_set/2_MyMax.py",
+        "function": "prog",
+        "sha256": "3203300293b5884f41b5e1988f14c97baae178dc1138db3b678cd5b68bbf54dc",
+        "family": "my_max",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 5,
+        "amplification_1_over_E": 0.5
+      },
+      {
+        "file": "easy_set/33_MyMinimum.py",
+        "function": "my_min_list",
+        "sha256": "ddfd77b06c5f6d05d305c4c01f6f6c349756e8bddad9e0559ae93d6d22875b6c",
+        "family": "my_min",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 5,
+        "amplification_1_over_E": 0.5
+      },
+      {
+        "file": "easy_set/16_MyFactorial.py",
+        "function": "prog",
+        "sha256": "1fb64d2b8508ee60fdf82fa2b90aa758bcd54f08ebc59ab338ed518409a922d2",
+        "family": "factorial",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      },
+      {
+        "file": "easy_set/18_MyFibonacci.py",
+        "function": "prog",
+        "sha256": "a7fe9fb191343612ba2ddd900f33b36571ea4cb70b74ac715127892fa7bbfafe",
+        "family": "fibonacci",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      },
+      {
+        "file": "easy_set/21_is_palindrome.py",
+        "function": "is_palindrome",
+        "sha256": "e7ccbf3f23ea9bc6843f76f1d78f916fd1b918cb00f83fdb8969ce8afd7da6e8",
+        "family": "palindrome",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 5,
+        "amplification_1_over_E": 0.5
+      },
+      {
+        "file": "easy_set/39_triple_all.py",
+        "function": "triple_all",
+        "sha256": "d10e045247969dd525812b1660f4d596240f5b4517a2355ccaab0eb94e6df99b",
+        "family": "triple_all",
+        "n_mutants": 10,
+        "killed_by_full_spec": 10,
+        "survived_weak_spec_but_buggy": 6,
+        "amplification_1_over_E": 0.6
+      }
+    ]
+  }
+}

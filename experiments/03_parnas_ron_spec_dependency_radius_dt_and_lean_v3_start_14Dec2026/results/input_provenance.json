@@ -1,0 +1,9 @@
+{
+  "date": "12-14-2026",
+  "gold_root": "/Users/brandomiranda/veribench/veribench_dataset/lean_src/veribench",
+  "gold_n_files": 896,
+  "gold_corpus_sha256": "1897f57612fa2ba39fc725f5164f4150c419a89a98b83dbbc528da1dad20dd7d",
+  "agent_root": "/Users/brandomiranda/veribench/veribench_dataset/generated_agents",
+  "agent_n_files": 368,
+  "agent_corpus_sha256": "65c9baa860b9f3515cab07a53a5fff650b6fafd252145710fa97853eca31638d"
+}

@@ -4,9 +4,12 @@
 
 **TLDR:** Lean 4's kernel already checks proofs mechanically and perfectly, so proofs do **not** need scalable oversight. The real scalable-oversight bottleneck as AI agents produce massive verified code and mathematics is auditing the **formal theorems, specifications (specs), and unproven claims**: can a human or Large Language Model (LLM) judge gain higher confidence that an agent's $N$ formal specs match human intent by examining only a sublinear $o(N)$ part of them, with provable guarantees? Inspired by Ronitt Rubinfeld's MIT 6.5240 *Sublinear Time Algorithms* (Fall 2026), this repository formalizes sublinear oversight guarantees in Lean 4 and tests their assumptions against reality via Differential Testing (DT).
 
-**Status:** Active (`12-14-2026`). Two studies and `26/26` Lean 4.36.0 declarations are live on `main`:
-- **Experiment 01** ([`results.md`](experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md)): Indexed `42/42` Rubinfeld course files into a 10-family spec-oversight map ([`rubinfeld_sublinear_oversight_map.md`](paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md)) and Lean-checked `12/12` Regime A/B + error-amplification + noisy-judge declarations in [`lean/SublinearOversight/Core.lean`](lean/SublinearOversight/Core.lean).
-- **Experiment 02** ([`results.md`](experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md)): Zero-spend empirical DT on real specification-coverage datasets (`CINT10`, `TTJ28`, `VB200`) falsified `A4` (`8.1%`/`14.7%` `BUG` sensitivity), `A5` (`1.0%–4.2%` valid FPR $\Rightarrow$ `61%–98%` 1-strike false-reject at $q=91$), and `A6` (`0.70–0.91` cross-family residual correlation), confirmed `A2`, and closed the DT $\to$ Lean 4 v2 loop in [`lean/SublinearOversight/TwoSided.lean`](lean/SublinearOversight/TwoSided.lean) (`14/14` declarations passed `lean_check.py`; `8/8` `pytest` passing).
+**Status:** Active (`12-14-2026`). Five zero-spend studies and **`42/42` Lean 4.36.0 declarations** (`0` `sorry`, core axioms only) are live on `main` (see full synthesis in [`paper_latex_and_notes/sublinear_spec_oversight_report.md`](paper_latex_and_notes/sublinear_spec_oversight_report.md)):
+- **Experiment 01** ([`results.md`](experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md)): Indexed `42/42` Rubinfeld course files into a 10-family spec-oversight map ([`rubinfeld_sublinear_oversight_map.md`](paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md)) + Lean 4 v1 [`Core.lean`](lean/SublinearOversight/Core.lean) (`12/12` decls).
+- **Experiment 02** ([`results.md`](experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md)): Empirical DT on `CINT10`/`TTJ28`/`VB200` falsified `A4`, `A5`, `A6` and confirmed `A2` + Lean 4 v2 [`TwoSided.lean`](lean/SublinearOversight/TwoSided.lean) (`14/14` decls).
+- **Experiment 03** ([`results.md`](experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md)): Spec-only dependency-radius DT on `1,264` public VeriBench Lean 4 files falsified within-file `A1` (`89.8%` gold / `98.7%` agent need `>10%` of file defs) while confirming hierarchical corpus sublinearity (`100.0% < 1%`) + Lean 4 v3 [`LocalBall.lean`](lean/SublinearOversight/LocalBall.lean) (`9/9` decls).
+- **Experiment 04** ([`results.md`](experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md)): TAU F14 Lec 12 spec-witness prototypes (`50` Lean files: `0.0% -> 92.2%` detection of 1 dropped spec at $q=10$; `16` real VeriBench Python tasks / `160` mutants: `62.5%` amplification on 1 dropped clause $\Rightarrow$ `q=14` for `>=99.2%` detection).
+- **Experiment 05** ([`results.md`](experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md)): Equal-budget correlated spec-judge allocation (`mean_rho=0.775`, `DEFF=2.55`, `M_eff=1.18`; spreading calls beats ensembling for low-FPR judges) + Rubinfeld Family 5 distribution-shift audit + Lean 4 v4 [`Correlated.lean`](lean/SublinearOversight/Correlated.lean) (`7/7` decls).
 
 **Author:** Brando Miranda
 
@@ -53,7 +56,7 @@ sublinear-scalable-oversight/
 │   └── ideas/                # unstarted proposals
 ├── paper_latex_and_notes/    # papers, notes, course-note summaries, blog
 ├── src/                      # shared code (audit simulators, samplers, testers)
-├── lean/                     # Lean 4 formalization (`SublinearOversight/{Core,TwoSided}.lean`)
+├── lean/                     # Lean 4 formalization (`SublinearOversight/{Core,TwoSided,LocalBall,Correlated}.lean`)
 ├── README.md  AGENTS.md  CLAUDE.md  LICENSE  .cursor/rules/
 ```
 

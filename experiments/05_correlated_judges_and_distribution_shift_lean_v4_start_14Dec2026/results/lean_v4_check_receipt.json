@@ -1,0 +1,48 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/Correlated.lean",
+  "declarations": [
+    "SublinearOversight.correlated_variance_floor",
+    "SublinearOversight.correlated_variance_strictly_above_iid",
+    "SublinearOversight.spread_calls_beats_correlated_ensemble",
+    "SublinearOversight.design_effect_factorization",
+    "SublinearOversight.witness_correlated_floor",
+    "SublinearOversight.witness_spread_beats_ensemble",
+    "SublinearOversight.witness_design_effect"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/Correlated.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.correlated_variance_floor' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.correlated_variance_strictly_above_iid' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.spread_calls_beats_correlated_ensemble' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.design_effect_factorization' depends on axioms: [propext]\n'SublinearOversight.witness_correlated_floor' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_spread_beats_ensemble' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.witness_design_effect' depends on axioms: [propext]",
+  "axioms": {
+    "SublinearOversight.correlated_variance_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.correlated_variance_strictly_above_iid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.spread_calls_beats_correlated_ensemble": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.design_effect_factorization": [
+      "propext"
+    ],
+    "SublinearOversight.witness_correlated_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_spread_beats_ensemble": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.witness_design_effect": [
+      "propext"
+    ]
+  }
+}

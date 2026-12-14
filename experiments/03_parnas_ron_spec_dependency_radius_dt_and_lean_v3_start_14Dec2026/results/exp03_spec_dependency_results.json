@@ -1,0 +1,191 @@
+{
+  "date": "12-14-2026",
+  "gold": {
+    "corpus": "veribench_gold_896",
+    "n_files": 896,
+    "n_files_with_decls": 896,
+    "corpus_digest_sha256": "1897f57612fa2ba39fc725f5164f4150c419a89a98b83dbbc528da1dad20dd7d",
+    "total_defs": 8134,
+    "total_theorems": 4532,
+    "n_theorems_in_files_with_defs": 4532,
+    "spec_surface_char_share": 0.659457,
+    "proof_body_char_share": 0.340543,
+    "spec_surface_line_share": 0.581233,
+    "proof_body_line_share": 0.418767,
+    "defs_per_file": {
+      "mean": 9.078,
+      "median": 8.0,
+      "p95": 16.0,
+      "max": 77.0
+    },
+    "theorems_per_file": {
+      "mean": 5.058,
+      "median": 5.0,
+      "p95": 10.0,
+      "max": 89.0
+    },
+    "out_degree": {
+      "mean": 1.595,
+      "median": 2.0,
+      "p95": 3.0,
+      "max": 11.0
+    },
+    "read_cone_size": {
+      "mean": 3.996,
+      "median": 2.0,
+      "p95": 9.0,
+      "max": 51.0
+    },
+    "causal_depth_r": {
+      "mean": 2.173,
+      "median": 2.0,
+      "p95": 4.0,
+      "max": 9.0
+    },
+    "hub_fan_in_per_file": {
+      "mean": 4.662,
+      "median": 5.0,
+      "p95": 8.0,
+      "max": 76.0
+    },
+    "within_file_cone_fraction": {
+      "mean": 0.374387,
+      "median": 0.285714,
+      "p95": 0.875,
+      "frac_gt_10pct": {
+        "k": 4071,
+        "n": 4532,
+        "rate": 0.898279,
+        "wilson_95_ci": [
+          0.889138,
+          0.906745
+        ]
+      },
+      "frac_gt_25pct": {
+        "k": 2874,
+        "n": 4532,
+        "rate": 0.634157,
+        "wilson_95_ci": [
+          0.620026,
+          0.648061
+        ]
+      },
+      "frac_gt_50pct": {
+        "k": 957,
+        "n": 4532,
+        "rate": 0.211165,
+        "wilson_95_ci": [
+          0.19953,
+          0.22329
+        ]
+      }
+    },
+    "corpus_level_cone_fraction": {
+      "mean": 0.000394,
+      "median": 0.000237,
+      "p95": 0.00079,
+      "max": 0.004105,
+      "frac_lt_1pct": {
+        "k": 4532,
+        "n": 4532,
+        "rate": 1.0
+      }
+    },
+    "dt_a1_within_file_verdict": "FALSIFIED",
+    "dt_a1_hierarchical_corpus_verdict": "SUPPORTED"
+  },
+  "agent": {
+    "corpus": "veribench_generated_agents_368",
+    "n_files": 368,
+    "n_files_with_decls": 368,
+    "corpus_digest_sha256": "65c9baa860b9f3515cab07a53a5fff650b6fafd252145710fa97853eca31638d",
+    "total_defs": 1732,
+    "total_theorems": 524,
+    "n_theorems_in_files_with_defs": 524,
+    "spec_surface_char_share": 0.944604,
+    "proof_body_char_share": 0.055396,
+    "spec_surface_line_share": 0.867595,
+    "proof_body_line_share": 0.132405,
+    "defs_per_file": {
+      "mean": 4.707,
+      "median": 4.0,
+      "p95": 8.0,
+      "max": 18.0
+    },
+    "theorems_per_file": {
+      "mean": 1.424,
+      "median": 1.0,
+      "p95": 4.0,
+      "max": 9.0
+    },
+    "out_degree": {
+      "mean": 2.153,
+      "median": 2.0,
+      "p95": 3.0,
+      "max": 4.0
+    },
+    "read_cone_size": {
+      "mean": 2.874,
+      "median": 3.0,
+      "p95": 5.0,
+      "max": 12.0
+    },
+    "causal_depth_r": {
+      "mean": 1.466,
+      "median": 1.0,
+      "p95": 3.0,
+      "max": 5.0
+    },
+    "hub_fan_in_per_file": {
+      "mean": 1.391,
+      "median": 1.0,
+      "p95": 3.0,
+      "max": 9.0
+    },
+    "within_file_cone_fraction": {
+      "mean": 0.62578,
+      "median": 0.666667,
+      "p95": 1.0,
+      "frac_gt_10pct": {
+        "k": 517,
+        "n": 524,
+        "rate": 0.986641,
+        "wilson_95_ci": [
+          0.972685,
+          0.993514
+        ]
+      },
+      "frac_gt_25pct": {
+        "k": 470,
+        "n": 524,
+        "rate": 0.896947,
+        "wilson_95_ci": [
+          0.867961,
+          0.920155
+        ]
+      },
+      "frac_gt_50pct": {
+        "k": 326,
+        "n": 524,
+        "rate": 0.622137,
+        "wilson_95_ci": [
+          0.579877,
+          0.662621
+        ]
+      }
+    },
+    "corpus_level_cone_fraction": {
+      "mean": 0.001717,
+      "median": 0.001773,
+      "p95": 0.00266,
+      "max": 0.005762,
+      "frac_lt_1pct": {
+        "k": 524,
+        "n": 524,
+        "rate": 1.0
+      }
+    },
+    "dt_a1_within_file_verdict": "FALSIFIED",
+    "dt_a1_hierarchical_corpus_verdict": "SUPPORTED"
+  }
+}

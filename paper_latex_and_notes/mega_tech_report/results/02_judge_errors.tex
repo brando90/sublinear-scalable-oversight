@@ -1,0 +1,28 @@
+%% title: Where specification judges miss errors
+%% result-date: 12-14-2026
+%% result-time: 09:04
+%% experiment: 02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026
+% Provenance: experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md and its linked receipts.
+%% headline: The same judge flagged 3 of 37 semantic bugs and all 38 vacuous statements.
+A uniform sensitivity assumption can hide a sharp dependence on the kind of error. A blind spot matters most when the decision depends on one specific error.
+
+\subsection*{Frozen probe results}
+A flag means a score of at most three. Higher detection is better on defective probes, and lower false-flag rates are better on valid ones. Each denominator is the number of available probes in that class.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Judge & Semantic bugs & Vacuous statements & Valid probes flagged\\ \midrule
+GPT-6 Astra & 3/37 & 38/38 & 2/148\\
+Claude Opus 5.5 & 5/34 & 36/36 & 0/140\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidence boundary}
+These class counts describe one frozen specification-probe record. They are not independent training replicates. A judge that sometimes flags valid work can reject a clean batch more often as the audit grows. The 14 checked declarations in \texttt{TwoSided.lean} include a two-sided threshold argument under a positive separation between the flag rates. That separation can vary across defect classes.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/figures/empirical_dt_and_lean_v2.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/a92b74d}{\textcolor{blue}{Commit a92b74d}}

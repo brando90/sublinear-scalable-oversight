@@ -1,0 +1,30 @@
+%% title: How much does a second judge add?
+%% result-date: 12-14-2026
+%% result-time: 09:34
+%% experiment: 05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026
+% Provenance: experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md and its linked receipts.
+%% headline: Three correlated ratings had the variance of about 1.18 independent ratings.
+Across 175 human-rated files, the three judges' mean pairwise correlation of score minus human mean was 0.775. With equal variance the resulting design effect is 2.55. Dividing three ratings by that factor gives 1.18 independent-equivalent ratings for a mean.
+
+\subsection*{Equal budgets}
+At 90 calls, the measured balanced error is half the sum of false-rejection and false-acceptance rates. Lower is better. The held-out five-fold simulation compared clean batches with batches containing 30\% defective items, using 5,000 trials per point.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule Allocation & Balanced error\\ \midrule
+Three-judge majority on 30 items & 0.141\\
+Gemini 4 Argon on 90 items & 0.101\\
+Claude Opus 5.5 on 90 items & 0.112\\
+GPT-6 Astra on 90 items & 0.157\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidence boundary}
+Spreading calls helped two judges. For Astra the majority had lower error. The seven checked declarations in \texttt{Correlated.lean} describe variance, not the error rate of a particular decision rule. These point estimates share a fixed panel.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/figures/exp05_correlated_and_dist_shift.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}

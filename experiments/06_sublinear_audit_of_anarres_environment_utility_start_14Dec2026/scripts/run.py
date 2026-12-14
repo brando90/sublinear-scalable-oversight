@@ -11,30 +11,76 @@ import numpy as np
 import scipy
 
 from audit import (GRID, SEED, TARGET, TRIALS, check_replay, curve, environments,
-                   evaluate, gate, select)
-from release import (BUDGETS, CELLS, G, HERE, MATH, MEASUREMENT, N, load_forecast,
+                   evaluate, gate, score, select, utilities)
+from release import (ANALYSIS, BUDGETS, CELLS, G, HERE, MATH, MEASUREMENT, N, load_forecast,
                      load_groups, local_receipt, observed, read, require, verify)
 
 
-def vero(measurement):
+def vero_conditions(modes, subset, analysis):
+    """Reapply the upstream thresholds to one subset as a post-review diagnostic."""
+    criteria, ready = analysis["admission_summary"], analysis["readiness_gate"]
+    rows = [mode[name] for name in subset for mode in modes.values()]
+    mixed = {name: sum(m[name]["mixed_specification_groups"] for m in modes.values())
+             for name in subset}
+    covered = sum(any(m[name]["strict_successes"] for m in modes.values()) for name in subset)
+    rate = sum(r["strict_successes"] for r in rows) / sum(r["strict_trials"] for r in rows)
+    support = (covered >= criteria["minimum_repositories_with_nonzero_verified_coverage"]
+               and sum(mixed.values()) >= criteria["minimum_mixed_specification_groups"]
+               and criteria["minimum_pooled_strict_success"] <= rate <= criteria["maximum_pooled_strict_success"])
+    retained = all(sum(m[name]["mixed_specification_groups"] > 0 for name in subset)
+                   >= ready["minimum_repositories_with_mixed_groups_in_each_mode"]
+                   for m in modes.values())
+    remaining = sum(mixed.values()) - max(mixed.values())
+    passed = ((support or not ready["requires_admission_summary"]) and retained and
+              remaining >= ready["minimum_mixed_specification_groups_after_leaving_out_any_repository"])
+    return retained, support, passed
+
+
+def vero(measurement, analysis):
     keep = ["strict_successes", "strict_trials", "mixed_specification_groups", "specification_groups"]
     modes = {mode: {name: {k: row[k] for k in keep} for name, row in data["repositories"].items()}
              for mode, data in measurement["measurements_by_mode"].items()}
     names = sorted(modes["proof"])
     require(len(names) == 4 and sorted(modes["codeproof"]) == names, "repository mismatch")
     support = measurement["support"]
-    for label, field in zip(keep, ["pooled_strict_successes", "pooled_strict_trials",
-                                    "mixed_specification_groups"]):
-        require(sum(r[label] for m in modes.values() for r in m.values()) == support[field],
-                "Vero aggregate mismatch")
+    totals = {label: sum(r[label] for mode in modes.values() for r in mode.values()) for label in keep}
+    for key, field in (("strict_successes", "pooled_strict_successes"),
+                       ("strict_trials", "pooled_strict_trials"),
+                       ("mixed_specification_groups", "mixed_specification_groups")):
+        require(totals[key] == support[field], "Vero aggregate mismatch")
+    require(totals["specification_groups"] * analysis["attempts_per_group"] == totals["strict_trials"],
+            "Vero group denominator mismatch")
+    ready = measurement["readiness"]
     rows = []
     for k in range(1, 5):
-        subsets = list(combinations(names, k))
-        hits = sum(all(sum(mode[i]["mixed_specification_groups"] > 0 for i in subset) >= 2
-                       for mode in modes.values()) for subset in subsets)
-        rows.append({"k": k, "retained": hits, "n": len(subsets)})
+        checks = [vero_conditions(modes, s, analysis) for s in combinations(names, k)]
+        hits, support_count, ready_count = map(sum, zip(*checks))
+        rows.append({"k": k, "retained": hits, "n": len(checks),
+                     "posthoc_support": support_count, "posthoc_readiness": ready_count})
+    require(rows[-1]["posthoc_support"] == support["passes_support_gate"]
+            and rows[-1]["posthoc_readiness"] == ready["passes_readiness_gate"], "Vero gate drift")
     return {"attempts": measurement["attempts"], "decision": measurement["decision"],
+            "attempt_outcomes": measurement["attempt_outcomes"], "readiness": ready,
+            "stop_reasons": measurement["cost"]["stop_reasons"], "totals": totals,
             "support": support, "modes": modes, "rows": rows}
+
+
+def transfer_check(base, forecast, report):
+    """Keep the released four-scale stress test separate from a post hoc three-scale replay."""
+    folder = base / "results/independent_candidate"
+    refit = read(folder / "uniform_14b_forecast.json")
+    require(refit["uses_uniform_rl_or_heldout_outcomes"] is False and
+            refit["uncertainty"]["calibration_units"] == 16, "unexpected uniform freeze")
+    coords = read(folder / "audit.json")["prerl_features"]["UNIFORM"]
+    rho, h = coords["usable_advantage_mass_per_1m_generated_tokens"], coords["admitted_advantage_neff_fraction"]
+
+    def project(model):
+        return utilities(model, score(model, rho, h)).ravel()
+
+    released = [row["forecast_utility_pp"] for row in report["composition_transfer"]]
+    require(np.allclose(project(refit), released, atol=1e-6, rtol=0), "mixture forecast drift")
+    return {"source": refit["source_law"]["path"], "calibration_units": 16,
+            "rho": rho, "H": h, "posthoc_pre14b_forecast_pp": project(forecast).tolist()}
 
 
 def scenarios(q):
@@ -61,7 +107,8 @@ def scenarios(q):
 def run(root):
     report = verify(root)
     base = root / MATH
-    f, groups = load_forecast(base), load_groups(base)
+    f = load_forecast(base)
+    groups, split = load_groups(base)
     scores, replay = check_replay(f, groups, report)
     full = int(scores.argmax())
     obs = observed(base)
@@ -70,7 +117,7 @@ def run(root):
     h1, h2 = select(val, "lower"), select(val, "cert_lower")
     test = curve(f, groups, full, obs, test_seed)
     env = environments(scores, replay["tokens"], obs)
-    repositories = vero(read(root / MEASUREMENT))
+    repositories = vero(read(root / MEASUREMENT), read(root / ANALYSIS))
     baselines = {name: evaluate(choices, full, obs) for name, choices in
                  [("fixed_HL", np.array([CELLS.index("HL")])), ("random", np.arange(4)),
                   ("full", np.array([full]))]}
@@ -83,6 +130,7 @@ def run(root):
              "H4_environments": any(r["successes"]/r["n"] >= TARGET for r in env["rows"][:-1]),
              "H4_vero": any(r["retained"]/r["n"] >= TARGET for r in repositories["rows"][:-1])}
     result = {"seed": SEED, "panels_per_stream": TRIALS, "grid": GRID, "budget_tokens": BUDGETS,
+              "posthoc_split_checks": split, "mixture_check": transfer_check(base, f, report),
               "cells": CELLS, "replay": replay, "observed_pp": obs.tolist(), "gates": gates,
               "baselines": baselines, "environments": env, "vero": repositories,
               "wrong_certificates": 0, "sensitivity": [scenarios(q) for q in sorted({h1, h2}-{None})],

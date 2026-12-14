@@ -138,3 +138,28 @@ def test_release_replay_is_identical(tmp_path):
     assert data["gates"]["H1"]["q"] == 48 and data["gates"]["H2"]["q"] == 254
     assert data["baselines"]["full"] == data["baselines"]["fixed_HL"]
     assert CELLS[data["baselines"]["full"]["counts"].index(1)] == "HL"
+
+
+def test_scale_overlap_is_separate_from_evaluation_overlap():
+    split = RESULT["posthoc_split_checks"]
+    assert split["exact_overlap"] == 0 and split["evaluation_ids"] == 1000
+    assert split["8b_14b_shared"] == split["train_scales_14b_shared"] == 350
+    assert sum(split["reuse_by_14b_cell"].values()) == 350
+    assert split["near_duplicates"]["0.7"] == 14
+    assert split["restricted_14b_endpoint_best"] == "HL"
+
+
+def test_mixture_refit_is_distinct():
+    posthoc = RESULT["mixture_check"]["posthoc_pre14b_forecast_pp"]
+    frozen = [r["forecast_utility_pp"] for r in RESULT["release"]["composition_transfer"]]
+    assert len(posthoc) == len(frozen) == 3
+    assert all(a < b < 0 for a, b in zip(posthoc, frozen))
+
+
+def test_vero_support_and_readiness_are_separate():
+    vero = RESULT["vero"]
+    assert vero["totals"]["specification_groups"] == 694
+    assert vero["attempt_outcomes"] == {"integrity_failure": 1, "scored": 31}
+    assert vero["support"]["passes_support_gate"] and vero["readiness"]["passes_readiness_gate"]
+    assert [r["posthoc_support"] for r in vero["rows"]] == [0, 5, 4, 1]
+    assert [r["posthoc_readiness"] for r in vero["rows"]] == [0, 1, 2, 1]

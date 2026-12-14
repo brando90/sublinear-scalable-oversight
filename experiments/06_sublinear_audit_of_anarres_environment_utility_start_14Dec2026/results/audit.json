@@ -27,6 +27,42 @@
     16000000,
     24000000
   ],
+  "posthoc_split_checks": {
+    "unique_training_ids": 3553,
+    "training_slots": 4096,
+    "evaluation_ids": 1000,
+    "exact_overlap": 0,
+    "8b_14b_shared": 350,
+    "reuse_by_14b_cell": {
+      "HH": 75,
+      "HL": 79,
+      "LH": 102,
+      "LL": 94
+    },
+    "8b_14b_same_label": 237,
+    "train_scales_14b_shared": 350,
+    "near_duplicates": {
+      "0.5": 32,
+      "0.7": 14,
+      "0.8": 9,
+      "0.9": 3
+    },
+    "metric": "maximum word-5-gram Jaccard similarity from each held-out prompt to any unique training prompt",
+    "restricted_14b_policies": 49,
+    "max_abs_pass1_delta_pp": 0.6766734279918807,
+    "restricted_14b_endpoint_best": "HL"
+  },
+  "mixture_check": {
+    "source": "${ANALYSIS_ROOT}/environment_utility_law_post14b/four_scale_candidate_comparison.json",
+    "calibration_units": 16,
+    "rho": 13.599945045310886,
+    "H": 0.4177218228709394,
+    "posthoc_pre14b_forecast_pp": [
+      -2.8501550390617325,
+      -2.95716898864699,
+      -3.019554870853585
+    ]
+  },
   "cells": [
     "HH",
     "HL",
@@ -431,6 +467,39 @@
   "vero": {
     "attempts": 32,
     "decision": "ready",
+    "attempt_outcomes": {
+      "integrity_failure": 1,
+      "scored": 31
+    },
+    "readiness": {
+      "mixed_groups_after_leaving_out_repository": {
+        "arithmetic-v2": 81,
+        "piggybank-v2": 289,
+        "primepy": 289,
+        "verified-bitmasks": 208
+      },
+      "passes_readiness_gate": true,
+      "repositories_with_mixed_groups_by_mode": {
+        "codeproof": [
+          "arithmetic-v2",
+          "verified-bitmasks"
+        ],
+        "proof": [
+          "arithmetic-v2",
+          "verified-bitmasks"
+        ]
+      }
+    },
+    "stop_reasons": {
+      "max_turns": 16,
+      "stop": 16
+    },
+    "totals": {
+      "strict_successes": 1653,
+      "strict_trials": 2776,
+      "mixed_specification_groups": 289,
+      "specification_groups": 694
+    },
     "support": {
       "mixed_specification_groups": 289,
       "passes_support_gate": true,
@@ -497,22 +566,30 @@
       {
         "k": 1,
         "retained": 0,
-        "n": 4
+        "n": 4,
+        "posthoc_support": 0,
+        "posthoc_readiness": 0
       },
       {
         "k": 2,
         "retained": 1,
-        "n": 6
+        "n": 6,
+        "posthoc_support": 5,
+        "posthoc_readiness": 1
       },
       {
         "k": 3,
         "retained": 2,
-        "n": 4
+        "n": 4,
+        "posthoc_support": 4,
+        "posthoc_readiness": 2
       },
       {
         "k": 4,
         "retained": 1,
-        "n": 1
+        "n": 1,
+        "posthoc_support": 1,
+        "posthoc_readiness": 1
       }
     ]
   },

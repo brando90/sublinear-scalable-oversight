@@ -1,0 +1,33 @@
+%% title: Auditing the Anarres training choice
+%% result-date: 12-14-2026
+%% result-time: 13:21
+%% experiment: 06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026
+% Provenance: experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md and its linked receipts.
+%% headline: At 48 of 256 prompts per cell, 98.40\% of test draws met the regret limit. Certification first passed at 254.
+At 8, 16 and 24 million training tokens, the frozen Qwen3 Base 14B forecast and fixed HL (high variation, low admission) tied at 0.288 points of mean regret. Fixed HL skipped final probing.
+
+\textbf{Test draws from four environments.}
+Regret is best observed minus selected improvement on 1,000 evaluation prompts, averaged over the three budgets. Lower is better. Success requires at most one point of regret at every budget. Certificates guarantee the forecast winner under bounded completions.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule Groups per cell & Probe share & Successes & Mean regret & Certified\\ \midrule
+16 & 6.25\% & 8,496/10,000 & 0.625 & 0\\
+32 & 12.51\% & 9,470/10,000 & 0.379 & 0\\
+48 & 18.76\% & 9,840/10,000 & 0.312 & 0\\
+254 & 99.22\% & 10,000/10,000 & 0.288 & 10,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Independent validation draws selected 48 and 254 on the tested grid. At 48 the 95\% exact interval is 98.13--98.64\% over test draws from the same records. The 18.75\% expected share excludes earlier selection, training and evaluation.
+
+\textbf{Limits.}
+The two training seeds picked different winners at each budget. Of the 1,024 prompts at 14B, 350 also appeared at 8B. Evaluation had 14 lexical near-duplicates and no exact training IDs.
+The separate four-scale refit got all three uniform-mixture signs wrong. Vero passed support and readiness with no training-utility test. Lean verified a 75\% success ceiling for choosing within a uniform three-of-four subset when one cell qualifies.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/figures/allocation_audit.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/ea44eac}{\textcolor{blue}{Commit ea44eac}} \quad \href{https://docs.google.com/document/d/14Ooc_LUgfCCEI7-5wcdUufq7jIN4BpLk1o0qbC6VhSM/edit?usp=drivesdk}{\textcolor{blue}{Companion Google Doc}}

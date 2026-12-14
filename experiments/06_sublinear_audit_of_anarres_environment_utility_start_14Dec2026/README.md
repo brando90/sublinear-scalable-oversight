@@ -27,7 +27,7 @@ python3 "$HOME/agents-config/skills/proof-lean-numeric/scripts/lean_check.py" \
   --decl SublinearOversight.EnvUtilityAudit.witness_three_of_four
 ```
 
-The end-to-end test uses the default checkout when present. It replays both streams in a temporary folder and compares all three generated files byte for byte. The remaining numerical controls use the committed data.
+The end-to-end test uses the default checkout when present. It replays both streams in a temporary folder and compares all three generated files byte for byte. [Review](logs/light_qa_agy.txt) diagnostics added split, mixture and Vero checks after the first results commit. They leave the pre-registered curves unchanged. The remaining numerical controls use the committed data.
 
 * [release.py](scripts/release.py) checks the split, groups and frozen forecast. [groups.csv](results/groups.csv) gives seven times the leave-one-out mass and token count by cell and zero-based sorted prompt index.
 * [audit.py](scripts/audit.py) computes decisions, interval bounds, costs and regret. [run.py](scripts/run.py) joins the separate Vero and prior-judge scenarios.

@@ -1,0 +1,29 @@
+%% title: When does sampling find a defect?
+%% result-date: 12-14-2026
+%% result-time: 08:53
+%% experiment: 01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026
+% Provenance: experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md and its linked receipts.
+%% headline: With 91 draws from 10,000 items, one isolated defect went undetected in 4,947 of 5,000 trials.
+For a fixed fraction of defective specifications, a judge with a positive detection rate can find a violation after a number of independent draws that does not grow with the corpus. One isolated error breaks that argument.
+
+\subsection*{What changed when defects became sparse?}
+The simulator drew 91 items per trial from 10,000, with 5,000 trials per regime. A miss means zero detected defects. Smaller fractions are better. The intervals are 95\% Wilson intervals over trials.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Regime & Misses & Miss probability interval\\ \midrule
+10\% defective, 80\% sensitivity & 0/5,000 & $[0,0.0008]$\\
+50\% blind-spot class & 2,535/5,000 & $[0.4931,0.5208]$\\
+One defect, perfect detection on contact & 4,947/5,000 & $[0.9862,0.9919]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidence boundary}
+These are synthetic draws in Python with seed 20261214. The 12 checked Lean declarations in \texttt{Core.lean} include the positive-density upper bound and the single-defect lower bound. Neither the simulation nor the proofs establish real judge sensitivity.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/figures/sublinear_oversight_regimes.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/80785b1}{\textcolor{blue}{Commit 80785b1}}

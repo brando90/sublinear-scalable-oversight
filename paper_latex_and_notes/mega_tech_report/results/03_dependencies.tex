@@ -1,0 +1,28 @@
+%% title: What does one specification query cost?
+%% result-date: 12-14-2026
+%% result-time: 09:34
+%% experiment: 03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026
+% Provenance: experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md and its linked receipts.
+%% headline: On 4,532 reference statements, a query required an average of 3.996 local definitions.
+A theorem statement may depend on several definitions. The read cone counts local definitions reachable from the statement through direct and indirect references. Smaller cones cost less to inspect.
+
+\subsection*{Dependency census}
+The parser excluded proof bodies from 1,264 public VeriBench Lean files. The last column counts statements that need more than a tenth of the definitions in their own file.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Source & Files & Statements & Mean cone & Above 10\%\\ \midrule
+Reference & 896 & 4,532 & 3.996 & 4,071/4,532\\
+Agent-written & 368 & 524 & 2.874 & 517/524\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidence boundary}
+The fractions are exact for the extracted graph. All measured cones covered less than one percent of their respective corpus. Wall time and judge accuracy were not measured by parsing. The nine checked declarations in \texttt{LocalBall.lean} address when local exploration preserves savings and when a shared hub removes them.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/figures/exp03_spec_dependency_radius.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}

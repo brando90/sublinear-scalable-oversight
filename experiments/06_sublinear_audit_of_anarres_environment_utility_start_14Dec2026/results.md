@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md>
 
-**Status:** RUNNING (started 12-14-2026 13:11 PST)
-**Last updated:** 12-14-2026 13:18 PST
+**Status:** COMPLETE (started 12-14-2026 13:11 PST)
+**Last updated:** 12-14-2026 13:30 PST
 
 **Sampling preserved the training choice much sooner than it certified the forecast.** On four released math environments, reading 48 of 256 prompts per environment kept regret within one percentage point at all three budgets in **9,840/10,000** test draws (98.40%, 95% interval 98.13–98.64%). A conservative check against every possible completion of the unread records first cleared the target at **254/256**. Neither finding certifies improvement on a new training run.
 
@@ -11,7 +11,7 @@
 |---|---|
 | [Pre-registration](https://github.com/brando90/sublinear-scalable-oversight/commit/90a2d705bc3999e3b863820d883ae9c2d0034a68), replay, exact enumeration | DONE |
 | Lean build, numerical checks and tests | DONE |
-| Single Gemini review | PENDING |
+| [Single Gemini review](logs/light_qa_agy.txt) | DONE • four reporting gaps addressed, decision gates unchanged |
 
 [Protocol](PROTOCOL.md) · [All 38 curve rows](results/curves.csv) · [Decisions, baselines and sensitivities](results/audit.json) · [Input hashes](results/input_provenance.json) · [Google Doc](https://docs.google.com/document/d/14Ooc_LUgfCCEI7-5wcdUufq7jIN4BpLk1o0qbC6VhSM/edit?usp=drivesdk)
 
@@ -33,9 +33,11 @@ The judge here is a deterministic Python replay on a local processor. It samples
 
 Anarres developed the final predictor through 8B after a recorded 8B miss. It froze coefficients and standardizers before the 14B outcomes. We used no fitting, verified the 1,000 evaluation IDs against all 16 training cells and kept observations out of ranking. The new analysis is retrospective. Public outcomes were known when [the protocol](PROTOCOL.md) was written. Independent validation and test **permutations** hold out audit randomness only. They reuse the same released prompts, trajectories and outcomes.
 
+**Post-review split check.** The held-out unit for forecasting was model scale. Of 1,024 prompts in the 14B environments, **350 (34.2%) also appeared at 8B**, including 237 with the same quadrant label. There were 3,553 unique training IDs across 4,096 slots and zero exact matches to evaluation IDs. Anarres [flagged 14/1,000 evaluation prompts](https://github.com/anarres-organization/anarres/blob/67e10457d40edca9efaaf5673f31fb3a83523ce0/experiments/mathematics/environment-utility/results/sensitivity/sensitivity_summary.json) at word-five-gram Jaccard similarity ≥0.7 to training. Removing them changed single-attempt success by up to 0.677 pp across 49 released 14B policies. HL remained best at the restricted endpoint. The pre-registered budget curves below still use all 1,000 evaluation prompts. The endpoint check does not validate these curves on a fully novel prompt panel.
+
 ### How the decision changes
 
-Regret equals best observed improvement minus the chosen improvement, in percentage points (pp, 0–100, lower is better). A draw succeeds if its largest regret across the three budgets is ≤1 pp. Only HL satisfies this requirement, so success also equals exact agreement with the full decision. Higher is better for both rates. Each row uses 10,000 test draws. The intervals are two-sided 95% Clopper–Pearson intervals over draws. Standard deviation (SD) describes the per-draw mean across budgets. The census is deterministic. No intervals here measure training uncertainty.
+Regret equals best observed improvement minus the chosen improvement, in percentage points (pp, 0–100, lower is better). A draw succeeds if its largest regret across the three budgets is ≤1 pp. Only HL satisfies this requirement, so success also equals exact agreement with the full decision. Higher is better for both rates. Each row uses 10,000 test draws. The intervals are two-sided 95% Clopper–Pearson intervals over draws. Standard deviation (SD) describes the per-draw mean across budgets. The census is deterministic. Its table entry uses exact certainty, while the raw curve file retains the mechanical binomial calculation for all rows. No intervals here measure training uncertainty.
 
 | Groups per cell | Mean token share | Successes | Success interval | Mean regret ± SD (pp) | Mean worst regret (pp) | Certified |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -64,7 +66,7 @@ At 48 the test choices were HH 19, HL 9,840, LH 3 and LL 138. Zero-signal cells 
 
 ### What a certificate covers
 
-**Analytical and numerically checked.** The score differences share a positive budget factor. The ranking term decreases with log signal density and increases with effective coverage. For m unread groups, add between 0 and 32m to seven times the observed mass, between 0 and 1,024m to the sum of squared sevenfold masses and between 0 and 98,304m tokens. Divide lower numerators by upper denominators and vice versa, cap coverage at one and leave cells with no observed mass unconstrained. Accept only if the sampled winner's lower score exceeds every rival's upper score. Zero certificates disagreed with the full ranking across both streams. The calculation uses floating point with a 10⁻¹² ranking margin. This conservative sufficient condition concerns **forecast stability**. It says nothing about model misspecification or actual future gains.
+**Analytical and numerically checked.** The score differences share a positive budget factor. The ranking term decreases with log signal density and increases with effective coverage. For m unread groups, add between 0 and 32m to seven times the observed mass, between 0 and 1,024m to the sum of squared sevenfold masses and between 0 and 98,304m tokens. Divide lower numerators by upper denominators and vice versa, cap coverage at one and leave cells with no observed mass unconstrained. Accept only if the sampled winner's lower score exceeds every rival's upper score. Across both streams, every certificate identified the full forecast winner. The order of the remaining three cells is unchecked. The calculation uses floating point with a 10⁻¹² ranking margin. This conservative sufficient condition concerns **stability of the forecast winner**. It says nothing about model misspecification or actual future gains.
 
 **Lean-checked.** If b of n candidates fail the contract, a uniformly sampled k-subset contains only failing candidates with probability $\binom{b}{k}/\binom{n}{k}$ for $1\le k\le n$. A rule choosing one member of that subset must fail at least this often. [Lean 4.36.0](../../lean/SublinearOversight/EnvUtilityAudit.lean) proves the exact numerator, denominator and count inequality, plus a tight three-of-four example. All four declarations passed [axiom checks](results/lean_check.json). This theorem does not cover the interval routine, probe simulations, or rules allowed to select an uninspected candidate.
 
@@ -79,14 +81,23 @@ At 48 the test choices were HH 19, HL 9,840, LH 3 and LL 138. Zero-signal cells 
 
 ### Transfer limits and judge costs
 
-**Failed composition transfer.** On the separately frozen uniform mixture, predicted versus observed improvements at 8, 16 and 24 million tokens were −1.82 vs +1.36, −2.20 vs +3.66 and −2.42 vs +4.58 pp. All three signs were wrong on this one two-seed curve. We did not add it to the four-way selection or infer a statistically significant win over HL.
+**Failed composition transfer.** Anarres [refit on all four scales after 14B](https://github.com/anarres-organization/anarres/blob/67e10457d40edca9efaaf5673f31fb3a83523ce0/experiments/mathematics/environment-utility/results/independent_candidate/uniform_14b_forecast.json) and froze that model before uniform-mixture outcomes. For this separate forecast, predicted versus observed improvements at 8, 16 and 24 million tokens were −1.82 vs +1.36, −2.20 vs +3.66 and −2.42 vs +4.58 pp. All three signs were wrong on this one two-seed curve. As a post-review check, applying the original three-scale predictor to the released mixture coordinates also gave the wrong signs (−2.85, −2.96 and −3.02 pp). We did not add it to the four-way selection or infer a statistically significant win over HL.
 
-**Formal verification.** The [Vero development measurement](https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0/data/formal-verification/vero#repeated-measurement-result) reports 1,653 strict passes in 2,776 specification trials across 32 GPT-5.6 Sol attempts. Of 694 specification-mode groups, 289 had mixed outcomes, all from Arithmetic and Verified Bitmasks. One attempt was an integrity failure. The hosted policy has no training comparison here. This is a readiness check only.
+**Formal verification.** The [Vero development measurement](https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0/data/formal-verification/vero#repeated-measurement-result) reports 1,653 strict passes in 2,776 specification trials across 32 GPT-5.6 Sol attempts. Of 694 specification-mode groups, 289 had mixed outcomes, all from Arithmetic and Verified Bitmasks. The full release passed both upstream **support** and **readiness** gates. Removing one repository left at least 81 mixed groups, above the threshold of eight. The hosted policy has no training comparison here.
+
+| Development repository | Strict passes, proof mode | Mixed groups | Strict passes, code and proof | Mixed groups |
+|---|---:|---:|---:|---:|
+| Arithmetic | 224/764 | 112/191 | 553/764 | 96/191 |
+| Verified Bitmasks | 235/496 | 39/124 | 385/496 | 42/124 |
+| PiggyBank | 92/92 | 0/23 | 92/92 | 0/23 |
+| PrimePy | 36/36 | 0/9 | 36/36 | 0/9 |
+
+Each group covers four attempts. The upstream contract scored all 191 specifications in one Arithmetic attempt as zero for an integrity failure involving `native_decide`. That created 28 mixed groups. The release reports 123 instead of 151 mixed proof groups if that attempt is omitted, with both gates still passing. All 16 attempts stopped by the 100-turn cap came from the two repositories with mixed outcomes. In a post-review enumeration of [both upstream gates](https://github.com/anarres-organization/anarres/blob/67e10457d40edca9efaaf5673f31fb3a83523ce0/data/formal-verification/vero/measurement-analysis.codex-sol-v1.json), **4/4** three-repository subsets passed support and only **2/4** passed readiness. The original H4 calculation tests the mixed-repository requirement alone.
 
 **Sensitivity scenarios, not new Anarres measurements.** The measured replay needs no language model judge. The following calculations describe an additional specification audit if the earlier studies' rates carried over.
 
 * [Experiment 05](../05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md) measured mean residual correlation 0.775 across three judges on 175 files. With equal variances and independent groups the design effect is 2.55. Three ratings on one group yield 3/2.55 = 1.176 independent-equivalent ratings for a mean. Matching 192 independent ratings requires 164 triplets (492 calls), but those cover only 164 groups. Covering all 192 in triplicate takes **576 calls**. This variance calculation cannot rescale a nonlinear ranking guarantee.
-* The Parnas–Ron dependency cost is real here because one group's mass needs all eight responses. In a separate scenario, [Experiment 03](../03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md) measured 3.996 declarations per gold read cone on 4,532 statements. At 192 groups in triplicate that implies about 2,302 declaration reads without caching or 767 sharing context within each triplet. The units differ from generated tokens.
+* The Parnas–Ron dependency cost is real here because one group's mass needs all eight responses. In a separate scenario, [Experiment 03](../03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md) measured 3.996 local definitions per gold read cone on 4,532 statements. At 192 groups in triplicate that implies about 2,302 definition reads without caching or 767 sharing context within each triplet. The units differ from generated tokens.
 * For one decisive defect, inclusion is only 48/256. Even perfect detection needs at least 244/256 groups per cell for 95% detection under this design. With [Experiment 02](../02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md)'s Astra semantic-bug sensitivity of 3/37, the chance of finding the defect at 48 falls to 1.52%, reaching just 8.11% at census. A permanent blind spot gives zero. Astra also flagged 2/148 valid probes, so a single flag need not prove a defect. No sensitivity or correlation transfer has been established here.
 
 [Reproduction commands](README.md) · [Status and review](STATUS.md). Paid API spend $0.00. No RL rerun.

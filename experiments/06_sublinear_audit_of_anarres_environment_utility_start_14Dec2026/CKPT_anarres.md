@@ -5,18 +5,18 @@
 **TLDR:** Replay and formal bound verified.
 
 Created: 12-14-2026 13:13 PST
-Last updated: 12-14-2026 13:20 PST
+Last updated: 12-14-2026 13:32 PST
 
 ## Goal
 Check sublinear access to the Anarres allocation contract.
 ## What ran
-Two audit streams, whole-environment enumeration, Vero coverage, Lean and 24 tests.
+Two audit streams, whole-environment enumeration, Vero coverage, Lean and 27 tests.
 ## Results
 At 48 groups per cell 9,840/10,000 passed (95% exact interval 98.13–98.64%). Certification first passed at 254.
 ## Stuck / blocked
 Nothing.
 ## Next steps
-One agy review after results reach main. See [status](STATUS.md).
+Complete. [Status and reproduction](STATUS.md) include the review outcome.
 ## Brando to-do
 None.
 ## Log
@@ -26,3 +26,7 @@ None.
 12-14-2026 13:16 PST -- Lean checked four declarations.
 12-14-2026 13:17 PST -- All 24 tests passed.
 12-14-2026 13:20 PST -- Verified the linked Google Doc and viewer access.
+12-14-2026 13:21 PST -- Published initial results ea44eac and began the single Gemini review.
+12-14-2026 13:29 PST -- Received four findings from agy.
+12-14-2026 13:30 PST -- Corrected all four, verified identical curves and passed 27 tests.
+12-14-2026 13:32 PST -- Verified report inputs, pre-registration, final tests and Lean build.

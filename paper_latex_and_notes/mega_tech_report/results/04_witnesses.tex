@@ -1,0 +1,29 @@
+%% title: Finding omissions with explicit witnesses
+%% result-date: 12-14-2026
+%% result-time: 09:34
+%% experiment: 04_delegated_spec_witness_amplification_start_14Dec2026
+% Provenance: experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md and its linked receipts.
+%% headline: A cross-check found an omitted specification in 92.2\% of simulated trials at ten queries.
+If a requirement is missing from an agent's list, reading only entries on that list cannot directly reveal the omission. A second list linking requirements back to specifications gives an auditor a place to look.
+
+\subsection*{Two tests of the idea}
+On 50 multi-statement files, the ten-query simulation used 5,000 trials per point and seed 20261214. Detection is the share of trials that exposed one omission. Higher is better.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule Audit at ten queries & Detection\\ \midrule
+Read the emitted list alone & 0.0\%\\
+Check a bidirectional requirement table & 58.6\%\\
+Add four-way cross-checks & 92.2\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidence boundary}
+On 16 Python tasks, 100 of 160 behavioral mutants survived after dropping a clause. The full specification rejected all 160. These counts describe the chosen mutations, which share tasks. They do not give a worst-case amplification factor for another task or a guarantee about an untrusted witness.
+
+\medskip
+\includegraphics[width=\linewidth]{../../experiments/04_delegated_spec_witness_amplification_start_14Dec2026/figures/exp04_spec_witness_amplification.png}
+
+\medskip
+\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}

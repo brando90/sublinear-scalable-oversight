@@ -65,7 +65,7 @@ def plot():
     fig.text(.029, .092, "Regret = best observed improvement minus chosen improvement. "
              "Lower is better. Higher success and certification rates are better.", fontsize=10)
     fig.text(.029, .042, "Bars show 95% exact binomial intervals over random panels on one frozen release. "
-             "The certificate concerns forecast ranking only. Right panel zooms in near the census.", fontsize=10)
+             "Only the forecast winner is certified. Right panel zooms in near the census.", fontsize=10)
     fig.savefig(HERE / "figures/allocation_audit.png", dpi=160)
     plt.close(fig)
 

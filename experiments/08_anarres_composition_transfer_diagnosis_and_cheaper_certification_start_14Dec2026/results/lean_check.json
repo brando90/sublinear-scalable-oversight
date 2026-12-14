@@ -1,0 +1,33 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/PairedCertify.lean",
+  "declarations": [
+    "SublinearOversight.PairedCertify.anytime_union_bound",
+    "SublinearOversight.PairedCertify.sequential_false_certificates",
+    "SublinearOversight.PairedCertify.witness_two_looks"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/PairedCertify.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.PairedCertify.anytime_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SublinearOversight.PairedCertify.sequential_false_certificates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SublinearOversight.PairedCertify.witness_two_looks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.PairedCertify.anytime_union_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.PairedCertify.sequential_false_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.PairedCertify.witness_two_looks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

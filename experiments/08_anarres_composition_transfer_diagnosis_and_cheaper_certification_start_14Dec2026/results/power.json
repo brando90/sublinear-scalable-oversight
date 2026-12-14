@@ -1,0 +1,336 @@
+{
+  "budget_tokens": [
+    8000000,
+    16000000,
+    24000000
+  ],
+  "alpha_per_budget": 0.016666666666666666,
+  "marginal_power_target": 0.8,
+  "matched_t": {
+    "UNIFORM_minus_HL": {
+      "arms_per_block": 2,
+      "two_seed_sample_sd_pp": [
+        4.641216591168577,
+        3.1190568700825767,
+        4.466740516378622
+      ],
+      "cases": [
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 1,
+          "blocks": [
+            229,
+            105,
+            212
+          ],
+          "power": [
+            0.80122709,
+            0.80119107,
+            0.80053846
+          ],
+          "trajectories": 458,
+          "tokens": 10992000000
+        },
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 2,
+          "blocks": [
+            60,
+            29,
+            56
+          ],
+          "power": [
+            0.8057646,
+            0.81064709,
+            0.80754066
+          ],
+          "trajectories": 120,
+          "tokens": 2880000000
+        },
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 4,
+          "blocks": [
+            18,
+            10,
+            17
+          ],
+          "power": [
+            0.82847184,
+            0.83979731,
+            0.83161399
+          ],
+          "trajectories": 36,
+          "tokens": 864000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 1,
+          "blocks": [
+            45,
+            45,
+            45
+          ],
+          "power": [
+            0.80235816,
+            0.80235816,
+            0.80235816
+          ],
+          "trajectories": 90,
+          "tokens": 2160000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 2,
+          "blocks": [
+            14,
+            14,
+            14
+          ],
+          "power": [
+            0.82258083,
+            0.82258083,
+            0.82258083
+          ],
+          "trajectories": 28,
+          "tokens": 672000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 4,
+          "blocks": [
+            6,
+            6,
+            6
+          ],
+          "power": [
+            0.85016751,
+            0.85016751,
+            0.85016751
+          ],
+          "trajectories": 12,
+          "tokens": 288000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 1,
+          "blocks": [
+            171,
+            171,
+            171
+          ],
+          "power": [
+            0.80166556,
+            0.80166556,
+            0.80166556
+          ],
+          "trajectories": 342,
+          "tokens": 8208000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 2,
+          "blocks": [
+            45,
+            45,
+            45
+          ],
+          "power": [
+            0.80235816,
+            0.80235816,
+            0.80235816
+          ],
+          "trajectories": 90,
+          "tokens": 2160000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 4,
+          "blocks": [
+            14,
+            14,
+            14
+          ],
+          "power": [
+            0.82258083,
+            0.82258083,
+            0.82258083
+          ],
+          "trajectories": 28,
+          "tokens": 672000000
+        }
+      ]
+    },
+    "UNIFORM_minus_pure_average": {
+      "arms_per_block": 5,
+      "two_seed_sample_sd_pp": [
+        2.4800156454974513,
+        4.560293500852534,
+        1.0717773888712905
+      ],
+      "cases": [
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 1,
+          "blocks": [
+            68,
+            221,
+            15
+          ],
+          "power": [
+            0.80499919,
+            0.80084668,
+            0.80014519
+          ],
+          "trajectories": 1105,
+          "tokens": 26520000000
+        },
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 2,
+          "blocks": [
+            20,
+            58,
+            7
+          ],
+          "power": [
+            0.82528427,
+            0.8055451,
+            0.90242601
+          ],
+          "trajectories": 290,
+          "tokens": 6960000000
+        },
+        {
+          "sd_source": "two_seeds",
+          "effect_pp": 4,
+          "blocks": [
+            8,
+            17,
+            4
+          ],
+          "power": [
+            0.88266132,
+            0.81387698,
+            0.91127175
+          ],
+          "trajectories": 85,
+          "tokens": 2040000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 1,
+          "blocks": [
+            45,
+            45,
+            45
+          ],
+          "power": [
+            0.80235816,
+            0.80235816,
+            0.80235816
+          ],
+          "trajectories": 225,
+          "tokens": 5400000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 2,
+          "blocks": [
+            14,
+            14,
+            14
+          ],
+          "power": [
+            0.82258083,
+            0.82258083,
+            0.82258083
+          ],
+          "trajectories": 70,
+          "tokens": 1680000000
+        },
+        {
+          "sd_source": "fixed_2",
+          "effect_pp": 4,
+          "blocks": [
+            6,
+            6,
+            6
+          ],
+          "power": [
+            0.85016751,
+            0.85016751,
+            0.85016751
+          ],
+          "trajectories": 30,
+          "tokens": 720000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 1,
+          "blocks": [
+            171,
+            171,
+            171
+          ],
+          "power": [
+            0.80166556,
+            0.80166556,
+            0.80166556
+          ],
+          "trajectories": 855,
+          "tokens": 20520000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 2,
+          "blocks": [
+            45,
+            45,
+            45
+          ],
+          "power": [
+            0.80235816,
+            0.80235816,
+            0.80235816
+          ],
+          "trajectories": 225,
+          "tokens": 5400000000
+        },
+        {
+          "sd_source": "fixed_4",
+          "effect_pp": 4,
+          "blocks": [
+            14,
+            14,
+            14
+          ],
+          "power": [
+            0.82258083,
+            0.82258083,
+            0.82258083
+          ],
+          "trajectories": 70,
+          "tokens": 1680000000
+        }
+      ]
+    }
+  },
+  "ranking": {
+    "independent_pairs": 36,
+    "minimum_wins": 25,
+    "null_win_rate": 0.5,
+    "alternative_win_rate": 0.75,
+    "size": 0.014408359827939423,
+    "power": 0.8329340421225865,
+    "trajectories": 72,
+    "tokens": 1728000000
+  },
+  "assumptions": [
+    "Separate test families. Bonferroni across budgets within each family.",
+    "Blocks and power follow budget order. Costs run the largest required cohort through all checkpoints and exclude screening and evaluation.",
+    "Paired tests assume independent normal block differences. The two-seed SD has one degree of freedom and cannot establish variance across mixtures.",
+    "Ranking uses one run per arm in each independent new composition pair. Freeze the predictor first and count ties as losses. This targets realized pair wins, not latent mean rankings or five-way selection.",
+    "Power is marginal per budget. No joint power or success guarantee."
+  ]
+}

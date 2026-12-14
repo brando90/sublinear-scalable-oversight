@@ -1,0 +1,4 @@
+leanprover/lean4:v4.36.0
+Build completed successfully (14 jobs).
+✔ [2/3] Built SublinearOversight.PairedCertify (586ms)
+Build completed successfully (3 jobs).

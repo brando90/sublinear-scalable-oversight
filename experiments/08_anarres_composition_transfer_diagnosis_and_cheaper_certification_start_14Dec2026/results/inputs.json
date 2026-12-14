@@ -1,0 +1,99 @@
+{
+  "revision": "67e10457d40edca9efaaf5673f31fb3a83523ce0",
+  "manifest_sha256": "f60d490d6d715eb1117274d18b01ed4282eaf7619ca9dc31ff42d62649c7efad",
+  "files_verified": 130,
+  "experiment06": {
+    "audit.py": "3f43aaeb9af4f1caeebd4d2227d774a17d5fa61604c9210c8ea83f12e2c06439",
+    "release.py": "51e4c0d889c0160a09d2d861a3fa27e476e5054ac9d6b6b6f57a64673ef20f34"
+  },
+  "protocol_sha256": "d8b288f0642549c1d4ac975b126adc0096a8d037856f1b66f9dbec26b258590c",
+  "splits": {
+    "unique_training_ids": 3553,
+    "training_slots": 4096,
+    "evaluation_ids": 1000,
+    "exact_overlap": 0,
+    "8b_14b_shared": 350,
+    "reuse_by_14b_cell": {
+      "HH": 75,
+      "HL": 79,
+      "LH": 102,
+      "LL": 94
+    },
+    "8b_14b_same_label": 237,
+    "train_scales_14b_shared": 350,
+    "near_duplicates": {
+      "0.5": 32,
+      "0.7": 14,
+      "0.8": 9,
+      "0.9": 3
+    },
+    "metric": "maximum word-5-gram Jaccard similarity from each held-out prompt to any unique training prompt",
+    "restricted_14b_policies": 49,
+    "max_abs_pass1_delta_pp": 0.6766734279918807,
+    "restricted_14b_endpoint_best": "HL"
+  },
+  "uniform": {
+    "counts": {
+      "HH": 64,
+      "HL": 64,
+      "LH": 64,
+      "LL": 64
+    },
+    "rho": 13.599945045310886,
+    "coverage": 0.4177218228709394
+  },
+  "replay": {
+    "max_abs_delta": 3.552713678800501e-15,
+    "rho": [
+      29.127057127944088,
+      18.628576488811497,
+      5.24489261293428,
+      2.938401039690242
+    ],
+    "H": [
+      0.7433527851915547,
+      0.7759352296087745,
+      0.18310197910940076,
+      0.1489454094292804
+    ],
+    "tokens": [
+      17534016,
+      21388031,
+      15906631,
+      19057984
+    ],
+    "forecast_pp": [
+      [
+        -1.2469941967507856,
+        0.3835672592713175,
+        -2.8697884884896743,
+        -1.6343247975088453
+      ],
+      [
+        -0.5955467270728928,
+        1.8064394815321083,
+        -2.986091096782864,
+        -1.166124890659103
+      ],
+      [
+        -0.2157726390720479,
+        2.6359307693223766,
+        -3.053891984885944,
+        -0.893178565894254
+      ]
+    ]
+  },
+  "ranking": [
+    0.015008713404111723,
+    0.06059617479377788,
+    -0.03036159253853924,
+    0.004179671210160288
+  ],
+  "winner": "HL",
+  "seed": 20261214,
+  "panels_per_stream": 5000,
+  "python": "3.11.6",
+  "numpy": "2.2.6",
+  "scipy": "1.16.3",
+  "cpu": "arm64"
+}

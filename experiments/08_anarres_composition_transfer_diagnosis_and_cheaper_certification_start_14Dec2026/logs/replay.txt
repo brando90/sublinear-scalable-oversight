@@ -1,0 +1,7 @@
+Verified replay, composition and planning tables saved
+validation independent correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4528), ('sequence', 0, 240, 239.9952)]
+test independent correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4368), ('sequence', 0, 240, 239.9952)]
+validation paired correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4504), ('sequence', 0, 240, 239.9984)]
+test paired correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.428), ('sequence', 0, 240, 239.9984)]
+validation quartiles correct by half, first passing, mean q [('rectangle', 0, 256, 256.0), ('coupled', 0, 244, 243.4728), ('sequence', 0, 240, 240.0)]
+test quartiles correct by half, first passing, mean q [('rectangle', 0, 256, 256.0), ('coupled', 0, 244, 243.4776), ('sequence', 0, 240, 240.0008)]

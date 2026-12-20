@@ -1,0 +1,63 @@
+Core.lean 12
+TwoSided.lean 14
+LocalBall.lean 9
+Correlated.lean 7
+EnvUtilityAudit.lean 4
+Scaling.lean 4
+PairedCertify.lean 3
+'SublinearOversight.bernoulli_succ_pow' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_sub_inv_pow_le_half' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_sub_inv_pow_le_inv_pow2' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.sublinear_noisy_audit_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.bernoulli_sub_one_lb' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.single_bug_linear_lower_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.error_amplification_restores_sublinear' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.blind_spot_zero_detection' depends on axioms: [propext]
+'SublinearOversight.noisy_judge_strictly_higher_miss' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_sublinear_noisy_audit' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_single_bug_lb' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_error_amplification' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_strike_false_reject_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_const' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_add' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_mul_const' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_congr' depends on axioms: [propext]
+'SublinearOversight.binomSumInt_mono' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_var' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_chebyshev' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_false_reject_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_false_accept_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_uniform_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_one_strike_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_two_sided_false_reject' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_two_sided_false_accept' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.ballBound_deg_one' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.ballBound_geom_identity' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.parnas_ron_total_reads_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.hub_cone_linear_blowup' depends on axioms: [propext]
+'SublinearOversight.hierarchical_module_sublinear' does not depend on any axioms
+'SublinearOversight.witness_ballBound_d3_r2' does not depend on any axioms
+'SublinearOversight.witness_parnas_ron_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.witness_hub_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_hierarchical_module' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.correlated_variance_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.correlated_variance_strictly_above_iid' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.spread_calls_beats_correlated_ensemble' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.design_effect_factorization' depends on axioms: [propext]
+'SublinearOversight.witness_correlated_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_spread_beats_ensemble' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_design_effect' depends on axioms: [propext]
+'SublinearOversight.EnvUtilityAudit.sample_count' depends on axioms: [propext]
+'SublinearOversight.EnvUtilityAudit.all_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.EnvUtilityAudit.allocation_failure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.EnvUtilityAudit.witness_three_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.midpoint_budget_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.single_defect_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_midpoint_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_single_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.PairedCertify.anytime_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.PairedCertify.sequential_false_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SublinearOversight.PairedCertify.witness_two_looks' depends on axioms: [propext, Classical.choice, Quot.sound]
+53 declarations imported. All axiom sets match receipts and the allowed set.

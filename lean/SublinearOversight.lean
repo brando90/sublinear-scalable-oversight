@@ -3,3 +3,5 @@ import SublinearOversight.TwoSided
 import SublinearOversight.LocalBall
 import SublinearOversight.Correlated
 import SublinearOversight.EnvUtilityAudit
+import SublinearOversight.Scaling
+import SublinearOversight.PairedCertify

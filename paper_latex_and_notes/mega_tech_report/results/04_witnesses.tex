@@ -1,29 +1,30 @@
-%% title: Finding omissions with explicit witnesses
+%% title: How to sample a missing requirement
 %% result-date: 12-14-2026
 %% result-time: 09:34
 %% experiment: 04_delegated_spec_witness_amplification_start_14Dec2026
-% Provenance: experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md and its linked receipts.
-%% headline: A cross-check found an omitted specification in 92.2\% of simulated trials at ten queries.
-If a requirement is missing from an agent's list, reading only entries on that list cannot directly reveal the omission. A second list linking requirements back to specifications gives an auditor a place to look.
+%% headline: A trusted index exposed omissions on short lists. Its advantage shrank on longer lists.
+\textbf{A missing statement has no address in the emitted list.}
+An independent requirement index supplies one. Start at a random requirement, follow its link to the specification and check the return link. A four-way check also examines the next three entries cyclically. This prototype draws on the delegated checks in Rubinfeld's \href{https://www.cs.tau.ac.il/~ronit/COURSES/F14sublin/LECS/lec12scribe.pdf}{Tel Aviv University Lecture 12}.
 
-\subsection*{Two tests of the idea}
-On 50 multi-statement files, the ten-query simulation used 5,000 trials per point and seed 20261214. Detection is the share of trials that exposed one omission. Higher is better.
-
-\begin{center}
-\begin{tabular}{@{}lr@{}}
-\toprule Audit at ten queries & Detection\\ \midrule
-Read the emitted list alone & 0.0\%\\
-Check a bidirectional requirement table & 58.6\%\\
-Add four-way cross-checks & 92.2\%\\
+\subsection*{One planted omission on a short list}
+The local simulator selected a file uniformly from the first 50 eligible VeriBench reference files in sorted order, then dropped a random requirement. The files contained 6--89 statements. At ten independent starts with replacement, each row counts detections in 5,000 trials (seed 20261214). Higher is better. Intervals are 95\% Wilson intervals over trials.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Available evidence & Detected & Rate & Interval\\ \midrule
+Emitted entries alone & 0 & 0\% & 0--0.08\%\\
+One return link per start & 2,930 & 58.60\% & 57.23--59.96\%\\
+Four links per start & 4,611 & 92.22\% & 91.44--92.93\%\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+The first row is zero by construction. Every emitted entry passes its local check.
+The simulation assumes a trusted requirement list and fixed links. It does not test construction cost, authentication or resistance to forged links.
 
-\subsection*{Evidence boundary}
-On 16 Python tasks, 100 of 160 behavioral mutants survived after dropping a clause. The full specification rejected all 160. These counts describe the chosen mutations, which share tasks. They do not give a worst-case amplification factor for another task or a guarantee about an untrusted witness.
+\chart{omissions}{Figure 1. Detection with ten four-way starts, analytically $1-(1-4/K)^{10}$ for list length $K\ge4$. Dots are the 50 fixed files and the pooled reference list in \study{7}, with 10,000 simulated trials each. The line gives the model probability.}
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/04_delegated_spec_witness_amplification_start_14Dec2026/figures/exp04_spec_witness_amplification.png}
+\subsection*{What would restore constant cost?}
+In a separate deterministic test on 16 Python tasks, the full specifications rejected 160/160 behavioral mutants. Dropping a clause let 100/160 survive. These mutants share tasks. Their pooled fraction cannot ensure that every omission exposes a fixed share of checks.
 
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}
+\formal{Core}
+\thm{error_amplification_restores_sublinear} requires at least $1/E$ of the witness entries to expose the defect for fixed $E$, with sensitivity bounded away from zero and independent uniform draws. Four exposed starts out of $K$ fall short as $K$ grows.
+\sourcecommit{64a9694}

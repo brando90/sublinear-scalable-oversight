@@ -1,29 +1,36 @@
-%% title: When does sampling find a defect?
+%% title: Which defects can a sample reveal?
 %% result-date: 12-14-2026
 %% result-time: 08:53
 %% experiment: 01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026
-% Provenance: experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md and its linked receipts.
-%% headline: With 91 draws from 10,000 items, one isolated defect went undetected in 4,947 of 5,000 trials.
-For a fixed fraction of defective specifications, a judge with a positive detection rate can find a violation after a number of independent draws that does not grow with the corpus. One isolated error breaks that argument.
+%% headline: Uniform draws find widespread defects. A blind spot can persist across the entire audit.
+\textbf{A promise about prevalence buys a guarantee.}
+Let $N$ be the number of statements, $B$ the number that violate the intended contract and $s$ the chance of recognizing a violation on contact. With independent uniform draws with replacement, constant sensitivity and no false flags, the probability of missing every violation in $q$ draws is
+\[
+  \Pr(\text{miss})=(1-sB/N)^q.
+\]
+The same equation covers two very different auditing problems. If $B/N$ stays above a positive constant and $s$ does too, a fixed budget suffices for a fixed error target. If $B=1$, even perfect recognition leaves most of a large list unexamined.
 
-\subsection*{What changed when defects became sparse?}
-The simulator drew 91 items per trial from 10,000, with 5,000 trials per regime. A miss means zero detected defects. Smaller fractions are better. The intervals are 95\% Wilson intervals over trials.
-
-\begin{center}
-\begin{tabular}{@{}lrr@{}}
-\toprule Regime & Misses & Miss probability interval\\ \midrule
-10\% defective, 80\% sensitivity & 0/5,000 & $[0,0.0008]$\\
-50\% blind-spot class & 2,535/5,000 & $[0.4931,0.5208]$\\
-One defect, perfect detection on contact & 4,947/5,000 & $[0.9862,0.9919]$\\
+\subsection*{Changing one assumption at a time}
+In a local Python simulation with seed 20261214, each trial allowed 91 draws from 10,000 entries. Each row reports misses in 5,000 trials and a 95\% Wilson interval for the miss probability (0 to 1, lower is better). There is no fitted model or data split.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule Population and audit & Misses & Interval\\ \midrule
+10\% defective, perfect recognition & 0 & $[0,0.0008]$\\
+10\% defective, 80\% sensitivity & 4 & $[0.0003,0.0021]$\\
+Same, but blind on half the outputs & 2,535 & $[0.4931,0.5208]$\\
+10\% in a block, one contiguous window & 4,458 & $[0.8827,0.8999]$\\
+One hidden defect, perfect recognition & 4,947 & $[0.9862,0.9919]$\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+Blindness here lasts for a whole trial. A contiguous window covers nearby positions together, so it can miss a block even with perfect recognition. Neither design gives the independent chances assumed in the equation.
 
-\subsection*{Evidence boundary}
-These are synthetic draws in Python with seed 20261214. The 12 checked Lean declarations in \texttt{Core.lean} include the positive-density upper bound and the single-defect lower bound. Neither the simulation nor the proofs establish real judge sensitivity.
+\formal{Core}
+\thm{sublinear_noisy_audit_bound} proves the integer form of the bound.
+For positive $N$ and rational sensitivity, choose an integer $m\ge1$ with $msB\ge N$. Then $q=tm$ gives miss probability at most $2^{-t}$. At 80\% sensitivity and 10\% defects, \thm{witness_sublinear_noisy_audit} uses $7\times13=91$ draws for a bound of $1/128$.
+For one defect, \thm{single_bug_linear_lower_bound} gives at least a half chance of a miss whenever $2q\le N$.
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/figures/sublinear_oversight_regimes.png}
-
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/80785b1}{\textcolor{blue}{Commit 80785b1}}
+\subsection*{Which assumptions deserve a test?}
+The \href{\record/experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/sources/course_manifest.json}{course manifest} records text extraction for 42 of 42 files from Ronitt Rubinfeld's courses.
+The \href{\record/paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md}{ten-family map} connects random access, local computation and delegated checks. The next studies test the resulting assumptions against recorded judgments and actual code.
+\sourcecommit{80785b1}

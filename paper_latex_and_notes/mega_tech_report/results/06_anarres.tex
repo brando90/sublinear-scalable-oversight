@@ -1,33 +1,35 @@
-%% title: Auditing the Anarres training choice
+%% title: How much evidence buys a good allocation?
 %% result-date: 12-14-2026
 %% result-time: 13:21
 %% experiment: 06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026
-% Provenance: experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md and its linked receipts.
-%% headline: At 48 of 256 prompts per cell, 98.40\% of test draws met the regret limit. Certification first passed at 254.
-At 8, 16 and 24 million training tokens, the frozen Qwen3 Base 14B forecast and fixed HL (high variation, low admission) tied at 0.288 points of mean regret. Fixed HL skipped final probing.
+%% headline: A sample of 48/256 groups often gave low regret. The first certificate threshold was 254/256.
+The \program{} compares environments before spending a training budget.
+The \release{} lets us ask two distinct questions. Would sampling still choose an environment with low observed regret? Could any permitted values of the unread records change the forecast winner?
 
-\textbf{Test draws from four environments.}
-Regret is best observed minus selected improvement on 1,000 evaluation prompts, averaged over the three budgets. Lower is better. Success requires at most one point of regret at every budget. Certificates guarantee the forecast winner under bounded completions.
+\subsection*{The decision and the evidence}
+Four environments cross high (H) or low (L) reward variation with high or low admission to the training loss. HL means high variation and low admission. A predictor developed through the 8B scale ranks the environments by predicted gain for Qwen3 Base 14B, using signal density and coverage. The full forecast chooses HL at 8, 16 and 24 million generated training tokens.
 
-\begin{center}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule Groups per cell & Probe share & Successes & Mean regret & Certified\\ \midrule
-16 & 6.25\% & 8,496/10,000 & 0.625 & 0\\
-32 & 12.51\% & 9,470/10,000 & 0.379 & 0\\
-48 & 18.76\% & 9,840/10,000 & 0.312 & 0\\
-254 & 99.22\% & 10,000/10,000 & 0.288 & 10,000\\
+Utility is the improvement in single-attempt success on 1,000 OpenR1-Math prompts, averaged over two training seeds. Regret is best observed minus selected improvement (0--100 percentage points, lower is better). One choice must stay within one point at \emph{every} budget. The observed winners were HL, LL and HL. Only HL qualifies.
+
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule Groups per cell & Successes & 95\% interval & Mean regret $\pm$ SD & Certified\\ \midrule
+16 & 8,496 & 84.24--85.66\% & $0.625\pm0.997$ & 0\\
+32 & 9,470 & 94.24--95.13\% & $0.379\pm0.483$ & 0\\
+48 & 9,840 & 98.13--98.64\% & $0.312\pm0.232$ & 0\\
+64 & 9,958 & 99.43--99.70\% & $0.293\pm0.089$ & 0\\
+254 & 10,000 & 99.96--100\% & $0.288\pm0$ & 10,000\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+\note{Each test row uses 10,000 permutations of the same records. Higher success and certification counts are better. Two-sided Clopper--Pearson intervals cover success over permutations. The standard deviation (SD) describes each panel's mean regret across budgets.}
 
-Independent validation draws selected 48 and 254 on the tested grid. At 48 the 95\% exact interval is 98.13--98.64\% over test draws from the same records. The 18.75\% expected share excludes earlier selection, training and evaluation.
+The Python replay drew complete eight-response groups without replacement from 256 prompts per cell. The first tested sizes with one-sided 95\% lower bounds of at least 95\% on both validation and test were 48 for success and 254 for certification. At 48, expected final probe cost was 18.75\% of tokens (sample mean 18.76\%). Costs exclude earlier screening, training and evaluation.
 
-\textbf{Limits.}
-The two training seeds picked different winners at each budget. Of the 1,024 prompts at 14B, 350 also appeared at 8B. Evaluation had 14 lexical near-duplicates and no exact training IDs.
-The separate four-scale refit got all three uniform-mixture signs wrong. Vero passed support and readiness with no training-utility test. Lean verified a 75\% success ceiling for choosing within a uniform three-of-four subset when one cell qualifies.
+\negative{Quarter-budget certification failed.} Separate bounds on unread signal, squared signal and tokens left overlapping forecast intervals. Also, always choosing HL tied the full forecast at 0.288 mean regret without additional confirmation probes. The training seeds disagreed on the winner at every budget.
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/figures/allocation_audit.png}
+\formal{EnvUtilityAudit}
+\thm{allocation_failure_lower} counts uniformly sampled subsets containing only failing candidates. With just one acceptable environment, a rule restricted to three of four has success at most $3/4$. Exact enumeration attained that ceiling. \par\textbf{Separate empirical check.} Only two of four three-repository subsets of the Vero formal verification benchmark retained the required mixed outcomes in each mode. Vero training utility remains untested.
 
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/ea44eac}{\textcolor{blue}{Commit ea44eac}} \quad \href{https://docs.google.com/document/d/14Ooc_LUgfCCEI7-5wcdUufq7jIN4BpLk1o0qbC6VhSM/edit?usp=drivesdk}{\textcolor{blue}{Companion Google Doc}}
+\note{\href{https://docs.google.com/document/d/14Ooc_LUgfCCEI7-5wcdUufq7jIN4BpLk1o0qbC6VhSM/edit?usp=drivesdk}{Companion record for Study 06}}
+\sourcecommit{ea44eac}

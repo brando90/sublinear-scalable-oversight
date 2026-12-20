@@ -1,30 +1,31 @@
-%% title: How much does a second judge add?
+%% title: When do more judges help?
 %% result-date: 12-14-2026
 %% result-time: 09:34
 %% experiment: 05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026
-% Provenance: experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md and its linked receipts.
-%% headline: Three correlated ratings had the variance of about 1.18 independent ratings.
-Across 175 human-rated files, the three judges' mean pairwise correlation of score minus human mean was 0.775. With equal variance the resulting design effect is 2.55. Dividing three ratings by that factor gives 1.18 independent-equivalent ratings for a mean.
+%% headline: At equal cost, spreading calls beat a majority for Argon and Opus. Astra reversed the ordering.
+\textbf{Judges can run concurrently and still make similar errors.}
+On the 175 files in \study{2}, subtract the human mean from each judge's score. The three pairwise Pearson correlations of these residuals were 0.913 (Argon and Opus), 0.716 (Argon and Astra) and 0.696 (Opus and Astra). All exceed the protocol's 0.10 dependence threshold. These are descriptive associations on one shared panel.
 
-\subsection*{Equal budgets}
-At 90 calls, the measured balanced error is half the sum of false-rejection and false-acceptance rates. Lower is better. The held-out five-fold simulation compared clean batches with batches containing 30\% defective items, using 5,000 trials per point.
+\subsection*{Ninety calls, two ways to spend them}
+We repeated the five-fold midpoint simulation on the TTJ28 extremes (41 defective and 96 valid files). Each draw sampled a held-out score with replacement. A three-judge vote flags an item if at least two scores are at most 3. One judge alone uses the same cutoff.
 
-\begin{center}
-\begin{tabular}{@{}lr@{}}
-\toprule Allocation & Balanced error\\ \midrule
-Three-judge majority on 30 items & 0.141\\
-Gemini 4 Argon on 90 items & 0.101\\
-Claude Opus 5.5 on 90 items & 0.112\\
-GPT-6 Astra on 90 items & 0.157\\
+Each row compares 5,000 clean trials and 5,000 trials with 30\% defect probability. Balanced error is the mean of the two error rates, from 0 to 1, lower better. Counts are errors per condition. The last column is a point estimate, with no interval for differences across strategies.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Allocation & Draws & Reject clean & Accept defective & Balanced error\\ \midrule
+Majority of three & 30 & 22 & 1,390 & 0.1412\\
+Gemini 4 Argon & 90 & 0 & 1,014 & 0.1014\\
+Claude Opus 5.5 & 90 & 1 & 1,116 & 0.1117\\
+GPT-6 Astra & 90 & 390 & 1,177 & 0.1567\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+Argon and Opus each made fewer errors of both kinds than the majority. Astra accepted fewer defective batches than the majority but rejected more clean ones. A majority can be useful even when votes are correlated.
 
-\subsection*{Evidence boundary}
-Spreading calls helped two judges. For Astra the majority had lower error. The seven checked declarations in \texttt{Correlated.lean} describe variance, not the error rate of a particular decision rule. These point estimates share a fixed panel.
+\formal{Correlated}
+Under equal variance, mean correlation $\bar\rho=0.775$ gives a variance inflation factor of $1+2\bar\rho=2.55$. Three ratings on a file then convey about $3/2.55=1.18$ independent ratings' worth of precision for a mean.
+\thm{design_effect_factorization} and \thm{spread_calls_beats_correlated_ensemble} check the variance algebra for equal marginal variance and common covariance. Positive covariance favors spreading calls over independent items for this estimator. The majority decision is nonlinear, so its error ordering remains empirical.
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/figures/exp05_correlated_and_dist_shift.png}
-
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}
+\subsection*{A second warning about transfer}
+With 40 draws, a total variation test detected the shift between old and new Argon score distributions (75 and 100 files) in 5,000/5,000 trials. Comparing Fable 5.1 and Astra mechanical outcomes on 255 VeriBench tasks each, it detected only 1,203/5,000 (95\% Wilson interval 22.90--25.26\%). Each threshold used 5,000 null trials at a 5\% nominal false-alarm ceiling. Even at 90 draws the solver shift was detected in only 2,392/5,000 trials (95\% Wilson interval 46.46--49.23\%). Both simulations used Python and seed 20261214. Power depends on the distributions being compared.
+\sourcecommit{64a9694}

@@ -1,16 +1,29 @@
 \documentclass[11pt]{article}
 \input{mega_preamble}
 \input{mega_meta}
-\title{Sublinear audits of specifications\\and training decisions}
-\author{Brando Miranda}
-\date{\MegaBuilt}
 \begin{document}
-\maketitle
-\noindent How much of an agent's output must a judge inspect to make a reliable decision?
-These six studies separate two questions. How often does a sample recover a good decision on a fixed record? What guarantee survives if the unread entries change?
+\color{ink}
+{\sffamily\bfseries\fontsize{29}{32}\selectfont
+ Sublinear audits of specifications\\and training decisions\par}
+{\large\sffamily Brando Miranda\hfill\color{sea} Experiments 01--08\par}
+\medskip
 
-The first five studies examine errors in specifications and the cost of detecting them.
-The sixth asks whether a partial audit preserves an environment choice for reinforcement learning.
-Lean checks mathematical statements about the audit rules. A separate empirical check asks whether their assumptions hold.
+% Problem and approach
+A sorting routine can return an empty list and satisfy a requirement that the output be sorted.
+Lean checks a proof of the stated requirement. A reviewer still has to notice that the requirement
+to preserve the input elements is missing. How much of a large specification can the reviewer safely leave unread?
+
+% Main result and boundary
+\textbf{The answer depends on how many observations would reveal the error.}
+If a fixed fraction of statements is defective and clean and defective batches produce reliably different flag rates, a sample of fixed size can control both errors. A single hidden defect requires linear search under uniform sampling. Parallel judges shorten the schedule, but shared context and correlated errors limit the savings.
+
+% Application and counterevidence
+The \program{} asks how well measurements made before training predict gains from reinforcement learning. On the released records, always choosing high reward variation and low admission (HL) tied the full forecast at 0.288 points of mean regret without extra probes. The tested certificates required almost all the data. \negative{Composition transfer and half-cost certification both failed.} Generalization to new training runs remains unestablished.
+
+\medskip
+\AddToHook{env/longtable/begin}{\small\sffamily\renewcommand{\arraystretch}{1.16}}
+\AddToHook{env/longtable/after}{\medskip\kicker{How to read the evidence}
+The linked results give denominators and uncertainty for each study. Green labels mark conditional Lean guarantees. Empirical values come from fixed records or simulations. \hyperref[limits]{Limitations and next experiments} summarizes which assumptions remain open.}
 \input{mega_results}
+\input{limits}
 \end{document}

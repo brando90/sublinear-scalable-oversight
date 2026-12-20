@@ -1,0 +1,56 @@
+%% title: Can a forecast transfer to a new mixture?
+%% result-date: 12-14-2026
+%% result-time: 14:49
+%% experiment: 08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026
+%% headline: All five predictors missed the blend. At half cost, every eligible certificate rule abstained.
+\negative{Composition transfer\enspace NOT\_SUPPORTED.}
+The only blend combines 64 prompts from each of the four pure cells in \study{6}. Its 14B curve averages two seeds and shares trajectories across checkpoints.
+
+\subsection*{Two ways to hold out a curve}
+Both retrospective tests fit pure environments only. Withholding the blend allows all pure 14B outcomes in training. Withholding the scale excludes those too. We use the independent-candidate evaluation for all five choices, keeping the earlier four-cell decision record separate.
+
+\chart{blend}{Figure 3. Held-out blend forecasts at 24 million tokens versus the observed change in single-attempt success on 1,000 math prompts, in percentage points. Higher observed utility is better. Smaller absolute prediction error is better. These are point comparisons on one blend.}
+
+No candidate came within one percentage point of observed improvement at any of the three budgets under either holdout. That alone fails a necessary protocol condition. The candidates also missed the best of the five environments every time. At 24 million tokens all forecasts were negative. The observed gain was $+4.58$ points.
+
+\subsection*{Why did the earlier forecast miss?}
+The separate Anarres refit using all four pure scales predicted $-2.42$ points at that checkpoint. The $7.001$ point miss (observed minus forecast, before rounding) breaks down as follows.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule Contribution to underprediction & Points\\ \midrule
+Mean pure forecast minus forecast from pooled features & $+2.717$\\
+Observed pure mean minus mean pure forecast & $-0.162$\\
+Observed blend minus observed pure mean & $+4.446$\\
+\bottomrule
+\end{tabular*}
+\end{data}
+This identity cannot explain the effect causally. Pure rows have zero products of distinct mixture weights, so they cannot identify pairwise interactions. The blend minus HL contrast changed sign across seeds ($-2.12$ and $+4.19$ points). The upstream 95\% hierarchical interval over seeds and prompts spans $[-3.95,5.85]$ points. Its draw count is unavailable and two seeds provide little information about run variability.
+
+\clearpage
+\kicker{Study 08 \enspace / \enspace Certifying the four-way forecast}
+\section*{Agreement at half cost, no certificate}
+\negative{Half-cost certification\enspace NOT\_SUPPORTED.}
+Return to the four pure cells and the original predictor. At 128 of 256 prompt groups per cell, the sampled winner agreed with the full forecast on 5,000/5,000 test panels in each design. Every eligible rule abstained on every one of those panels. The error rate among issued certificates is undefined.
+
+\subsection*{Which evidence permits a decision?}
+The original rule bounds each missing quantity separately. Coupling the missing signal mass to its squared sum narrows the possible scores. The third rule uses confidence sequences, allowing up to 5\% probability of any wrong declaration over all looks within a design. All require strict separation of the winning score from its rivals.
+
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule First passing groups per cell & Independent & Matched & Quartiles & Mean token share\\ \midrule
+Separate bounds & 254 & 254 & 256 & 99.22\%\\
+Coupled worst case & 244 & 244 & 244 & 95.09\%\\
+Confidence sequences & 240 & 240 & 240 & 93.74\%\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{Lower is cheaper. Validation and test used 5,000 permutations each per design. Matching pairs ranks of different prompts by prior screening, optionally balancing quartiles. The quartile grid omits 254. The last column gives mean final probe tokens at stopping divided by full cost on independent test panels, including fallback to the census.}
+
+The first tested sizes agree across streams. Each requires one-sided 95\% Clopper--Pearson bounds of at least 95\% correct and at most 5\% wrong per panel. Each independent test row certified correctly on 5,000/5,000 panels by its listed size (two-sided 95\% exact interval 99.926--100\%). At half cost the interval for correct certificates was 0--0.074\%. At 240 groups the coupled rule certified just 704/5,000 independent panels, while the confidence sequence certified all 5,000. At 240 the quartile confidence sequence certified 4,999/5,000 test panels. A raw coordinate interval missed coverage on one independent validation panel and one independent test panel, with no wrong winner. A fixed-look approximation at 128 succeeded on 4,984/5,000 independent test panels but lacked guaranteed coverage and was ineligible.
+
+\subsection*{Why the worst-case rule cannot decide at half cost}
+For any 128 observed HL groups, keep all rival records fixed. Complete the unseen HL groups with eight untruncated 128-token responses each, half correct. HH then outranks HL. The released completion selects HL. This post hoc rational calculation rules out certifying HL for every bounded completion on these observations. It says nothing about how likely the alternative is.
+
+\formal{PairedCertify}
+\thm{sequential_false_certificates} assumes $J>0$ one-sided channels, each ever failing on at most $1/(20J)$ of equiprobable paths. If simultaneous coverage encloses scores and decisions require strict separation, at most $1/20$ of paths ever issue a wrong certificate. Dependence across channels is allowed. Concentration, numerical implementation and the counterexample above are outside this proof.
+\sourcecommit{526da3a}

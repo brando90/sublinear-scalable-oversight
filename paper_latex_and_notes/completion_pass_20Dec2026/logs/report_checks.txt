@@ -1,0 +1,6 @@
+119 source hashes match
+Studies 01–06 display counts, costs, intervals and decision checks passed
+Figure inputs, primary/margin counts, held-out predictions, decomposition and stopping thresholds checked
+Verified study headers, module attribution and 14 named Lean citations
+92 local Markdown links resolved
+48 unique PDF URLs matched repository objects, local targets or archived citations

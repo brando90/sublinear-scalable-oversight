@@ -1,0 +1,30 @@
+Latexmk, John Collins, 31 Jan. 2024. Version 4.83
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2024)
+python3 paper_latex_and_notes/mega_tech_report/plots.py
+latexmk -g -pdf -outdir=<local build directory> -interaction=nonstopmode -halt-on-error mega_tech_report.tex
+Output written on mega_tech_report.pdf (12 pages, 385023 bytes).
+Title:           Sublinear audits of specifications and training decisions
+Author:          Brando Miranda
+Pages:           12
+Page size:       612 x 792 pts (letter)
+File size:       385023 bytes
+PDF version:     1.5
+No warnings, missing glyphs, undefined references/citations, overfull or underfull boxes.
+pdftoppm -png -r 78 mega_tech_report.pdf page
+Visually inspected all twelve rendered pages, including the five revised after review.
+e1f2808c8e51ad86536d5f81b4143f8a1dbd6104269d19576a7feeb07fde54e6  paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf
+89421ba145bf06351f0eaf4adc41d9cb835296ac754762efe84bec6808487ecc  paper_latex_and_notes/mega_tech_report/charts/blend.pdf
+a69dcd726866ccd30e167eee3208f70c17f9e65c2eac67a0052fb14acf3376b7  paper_latex_and_notes/mega_tech_report/charts/omissions.pdf
+fd531fe6972e19606ee65dd1a78a9da02056ff5bbbd11b63d70898b36f2c5714  paper_latex_and_notes/mega_tech_report/charts/reads.pdf
+5b8c09874f55399cd8f9a1ae9abbd5dfc5a83a470f4073e3cda28406300c78ef  page-01.png
+24e79a4e398072b53254d661ffaf3ccbac2629baa810b04f0231d0cc50809e67  page-02.png
+13126ee0f7c3aa5731b701b4e80ef14f19d10c885af25823ed86f786050caa5d  page-03.png
+d385adb7ff16b04d3d5c7db1b7028cde8e9208a8835f2858025f761c687aed35  page-04.png
+799a8be83c92c0507d8c21c23b6291827364016a161873013caa7131fad13785  page-05.png
+c55993297f286c9a5472ecd0a5dd0548ac0ce6188cb60731df960d884c6a50f3  page-06.png
+243751a342f5e66bb231ab697c1383c5b6b479b0c71379d3661bd458482cf1b0  page-07.png
+e219a63200311818cfa75dfbf52b46af5b76c8c7f4d47e64c2c2a5bb108dd5bc  page-08.png
+fef285b10860a6dfc1cb8a343c278061238fbaf5b0824d825cbf8b8f1b8fd02c  page-09.png
+296846c5aea2561a6a5f4d1f912708be44cf3b1708457675d08d4c7f1214ef46  page-10.png
+aed294e1f3278774aaf138b0a0cd5f6aa30a8e4949dd7c71d2a812ec0e6e5139  page-11.png
+56fa47429fdaa2d7a8eb3128cf31c60416e37fef6384754218fb1af0682757f3  page-12.png

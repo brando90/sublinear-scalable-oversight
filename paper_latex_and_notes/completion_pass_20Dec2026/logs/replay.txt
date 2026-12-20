@@ -1,0 +1,229 @@
+Replaying 526da3a7e5e68f608b21afe81dbbaf23548604da with Anarres 67e10457d40edca9efaaf5673f31fb3a83523ce0
+3.11.6 arm64 2.2.6 1.16.3 3.10.7
+Judge inputs and Python task hashes verified
++ python3 -B experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/scripts/run_numeric_and_sim.py
+Matplotlib is building the font cache; this may take a moment.
+NUMERIC: {"check_type": "exact_fraction_verification", "requested": 1246, "executed": 1701, "failed": 0, "invalid": 0, "skipped": 97, "worst_upper_bound_ratio_lhs_over_rhs": 1.0, "counterexamples": [], "outcome": "passed"}
+SIM_Q91_N10000: [
+  {
+    "regime": "regime_a_ideal",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 0,
+    "empirical_miss_rate": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.000768
+    ],
+    "exact_analytical_miss_rate": 6.9e-05,
+    "abs_error_vs_exact": 6.9e-05
+  },
+  {
+    "regime": "regime_a_noisy_80",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 4,
+    "empirical_miss_rate": 0.0008,
+    "wilson_95_ci": [
+      0.000311,
+      0.002055
+    ],
+    "exact_analytical_miss_rate": 0.000507,
+    "abs_error_vs_exact": 0.000293
+  },
+  {
+    "regime": "regime_a_noisy_50",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 53,
+    "empirical_miss_rate": 0.0106,
+    "wilson_95_ci": [
+      0.008113,
+      0.013838
+    ],
+    "exact_analytical_miss_rate": 0.009394,
+    "abs_error_vs_exact": 0.001206
+  },
+  {
+    "regime": "regime_a_blindspot_50",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 2535,
+    "empirical_miss_rate": 0.507,
+    "wilson_95_ci": [
+      0.493142,
+      0.520847
+    ],
+    "exact_analytical_miss_rate": 0.500253,
+    "abs_error_vs_exact": 0.006747
+  },
+  {
+    "regime": "regime_a_clustered_contiguous",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 4458,
+    "empirical_miss_rate": 0.8916,
+    "wilson_95_ci": [
+      0.88268,
+      0.899918
+    ],
+    "exact_analytical_miss_rate": 0.891,
+    "abs_error_vs_exact": 0.0006
+  },
+  {
+    "regime": "regime_b_single_bug",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 4947,
+    "empirical_miss_rate": 0.9894,
+    "wilson_95_ci": [
+      0.986162,
+      0.991887
+    ],
+    "exact_analytical_miss_rate": 0.990941,
+    "abs_error_vs_exact": 0.001541
+  },
+  {
+    "regime": "regime_b_amplified",
+    "N": 10000,
+    "q": 91,
+    "n_trials": 5000,
+    "misses": 1,
+    "empirical_miss_rate": 0.0002,
+    "wilson_95_ci": [
+      3.5e-05,
+      0.001132
+    ],
+    "exact_analytical_miss_rate": 0.000507,
+    "abs_error_vs_exact": 0.000307
+  }
+]
++ python3 -B experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/scripts/run_empirical_dt.py
+=== CINT10 (flag <= 3) ===
+  gpt-6-astra: s_pooled=0.355 (min=0.081, max=1.000, A4=FALSIFIED), alpha=0.014 (1-strike FR@91=0.710, A5=FALSIFIED)
+  claude-opus-5-5: s_pooled=0.453 (min=0.147, max=1.000, A4=FALSIFIED), alpha=0.000 (1-strike FR@91=0.000, A5=NOT_FALSIFIED)
+=== TTJ28 Primary (def<=2.5, val>=4.5, flag<=3) ===
+  gemini-4-argon: s=0.659, alpha=0.010, gap=0.648, 1-strike FR@91=0.614
+  claude-opus-5-5: s=0.610, alpha=0.010, gap=0.599, 1-strike FR@91=0.614
+  gpt-6-astra: s=0.634, alpha=0.042, gap=0.592, 1-strike FR@91=0.979
+  majority_2of3: s=0.634, alpha=0.010, gap=0.624, 1-strike FR@91=0.614
+  any_of_3_or: s=0.683, alpha=0.042, gap=0.641, 1-strike FR@91=0.979
+=== TTJ28 Cross-family residual corr === {'argon_vs_opus': 0.913076, 'argon_vs_astra': 0.716499, 'opus_vs_astra': 0.695789}
+=== TTJ28 Backtest Majority-2/3 q=60,91 ===
+  q=20: 1-strike FR=0.098, 2-sided FR=0.005, 2-sided FA=0.328 (Cheb FA<=0.905)
+  q=60: 1-strike FR=0.176, 2-sided FR=0.001, 2-sided FA=0.224 (Cheb FA<=0.302)
+  q=91: 1-strike FR=0.193, 2-sided FR=0.000, 2-sided FA=0.206 (Cheb FA<=0.199)
+=== VB200 ===
+  claude_code: proved=0.443, refuted=0.0118, non_proved=0.557
+  codex: proved=0.486, refuted=0.0235, non_proved=0.514
+  t2_astra: proved=0.412, refuted=0.0078, non_proved=0.588
+  t2_fable51: proved=0.506, refuted=0.0196, non_proved=0.494
++ python3 -B experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/scripts/run_exp03_spec_dependency_dt.py
+GOLD: files=896, defs=8134, thms=4532, mean_cone=3.996, p95_depth=4.0, within_file>10%=0.898 (4071/4532), within_file>50%=0.211, corpus_p95=0.00079 (<1%=1.0000), proof_char_share=0.341, A1_file=FALSIFIED, A1_hier=SUPPORTED
+AGENT: files=368, defs=1732, thms=524, mean_cone=2.874, p95_depth=3.0, within_file>10%=0.987 (517/524), within_file>50%=0.622, corpus_p95=0.00266 (<1%=1.0000), proof_char_share=0.055, A1_file=FALSIFIED, A1_hier=SUPPORTED
++ python3 -B experiments/04_delegated_spec_witness_amplification_start_14Dec2026/scripts/run_exp04_spec_witness_amplification.py
+PROTO_A (50 Lean files, mean K=17.3):
+  q=1: raw_drop=0.000, raw_dup=0.000, tau_ptr=0.089, tau_amp4=0.367
+  q=3: raw_drop=0.000, raw_dup=0.060, tau_ptr=0.255, tau_amp4=0.679
+  q=5: raw_drop=0.000, raw_dup=0.141, tau_ptr=0.369, tau_amp4=0.798
+  q=10: raw_drop=0.000, raw_dup=0.366, tau_ptr=0.586, tau_amp4=0.922
+PROTO_B (16 real VeriBench Python tasks, 160 mutants): full_kill=1.000 (160/160), amp_1_over_E=0.625 (100/160), Lean_q99=14, gate=SUPPORTED
++ python3 -B experiments/05_correlated_judges_and_distribution_shift_lean_v4_start_14Dec2026/scripts/run_exp05_correlated_and_dist_shift.py
+PART_A: mean_rho=0.775, DEFF(M=3)=2.550, M_eff=1.176
+  C=30: {'ensemble_3x_majority': 0.225, 'spread_1x_argon': 0.1368, 'spread_1x_opus': 0.1422, 'spread_1x_astra': 0.2116}
+  C=90: {'ensemble_3x_majority': 0.1412, 'spread_1x_argon': 0.1014, 'spread_1x_opus': 0.1117, 'spread_1x_astra': 0.1567}
+  C=150: {'ensemble_3x_majority': 0.1172, 'spread_1x_argon': 0.1003, 'spread_1x_opus': 0.1083, 'spread_1x_astra': 0.1402}
+PART_B:
+  cint10_valid_vs_eps30_mix: TV=0.138, power@40=0.962, power@90=1.000
+  ttj28_argon_old_vs_new: TV=0.593, power@40=1.000, power@90=1.000
+  vb200_fable51_vs_astra: TV=0.106, power@40=0.241, power@90=0.478
++ python3 -B experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/scripts/run.py --root /Users/brandomiranda/anarres-readonly
+Python 3.11.6 arm64 NumPy 2.2.6 SciPy 1.16.3
+{
+  "H1": {
+    "q": 48,
+    "test_lower": 0.9817781458452209,
+    "supported": true
+  },
+  "H2": {
+    "q": 254,
+    "test_lower": 0.9997004716402234,
+    "supported": false
+  },
+  "H3": false,
+  "H4_environments": false,
+  "H4_vero": false
+}
++ python3 -B experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/scripts/plot.py
++ python3 -B experiments/07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026/scripts/run.py
+Started 2026-12-20T09:13:06.214976-08:00
+Verified 5056 statements and 50 files for pointer checks
+A SUPPORTED 0.0012234456417009598 [-0.001223445641701404, 0.003670336925103268] [36.0, 35.0, 36.0, 36.0, 36.0]
+B NOT_SUPPORTED 0.9989190212084575 [0.9952684873747708, 1.0028909066988947] [300.0, 2980.0, 30543.0, 297402.0, 2965873.0]
+pointer NOT_SUPPORTED 1.0023501443791498 [0.9984389768748078, 1.006316187286783] [74.0, 747.0, 7397.0, 74729.0, 760148.0]
+correlated SUPPORTED -2.220446049250313e-16 [-0.0037058040142046167, 0.0012589127308018089] [35.0, 35.0, 35.0, 35.0, 35.0]
+independent3 SUPPORTED -0.020023030576653778 [-0.023301113814287677, 0.010011515288326611] [34.0, 27.0, 27.0, 27.0, 27.0]
+local_reads SUPPORTED -0.003175903975154437 [-0.00562279525855669, -0.0007290126917520734] [189.0, 163.17, 174.90599999999998, 175.40532000000002, 175.74422399999997]
+uncached_reads SUPPORTED 0.4036558106796336 [0.4012089193962313, 0.40610270196303594] [189.0, 163.17, 246.90599999999998, 967.40532, 8095.744224]
+cached_reads SUPPORTED 0.07246241005421167 [0.07123896441251049, 0.07490930133761403] [189.0, 163.17, 176.90599999999998, 197.40532000000002, 395.744224]
+pointer_checks NOT_SUPPORTED 1.0023501443791498 [0.9984389768748076, 1.006316187286783] [296.0, 2988.0, 29588.0, 298916.0, 3040592.0]
+correlated_calls SUPPORTED -2.7755575615628914e-16 [-0.0037058040142047277, 0.0012589127308017534] [105.0, 105.0, 105.0, 105.0, 105.0]
+independent3_calls SUPPORTED -0.020023030576653778 [-0.023301113814287677, 0.010011515288326445] [102.0, 81.0, 81.0, 81.0, 81.0]
+Finished 2026-12-20T09:13:08.305832-08:00
++ python3 -B experiments/07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026/scripts/plot.py
++ python3 -B experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/scripts/run08.py --root /Users/brandomiranda/anarres-readonly
+Verified replay, composition and planning tables saved
+validation independent correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4528), ('sequence', 0, 240, 239.9952)]
+test independent correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4368), ('sequence', 0, 240, 239.9952)]
+validation paired correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.4504), ('sequence', 0, 240, 239.9984)]
+test paired correct by half, first passing, mean q [('rectangle', 0, 254, 254.0), ('coupled', 0, 244, 243.428), ('sequence', 0, 240, 239.9984)]
+validation quartiles correct by half, first passing, mean q [('rectangle', 0, 256, 256.0), ('coupled', 0, 244, 243.4728), ('sequence', 0, 240, 240.0)]
+test quartiles correct by half, first passing, mean q [('rectangle', 0, 256, 256.0), ('coupled', 0, 244, 243.4776), ('sequence', 0, 240, 240.0008)]
++ python3 -B experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/scripts/figures08.py
++ set +x
+match 586192b941c66280f99fa9e9dcbe371071773dfb0d3bccdafff706f1889598bc 01 sublinear_oversight_regimes.png
+match 2861331087d2d39f4333d7fa67f9fcd47c22fd3cb8eaefe7cab2b59098de5b6e 01 numeric_check_receipt.json
+match 2bf3b5ce8ee7e64ba4f39884ee790cfce4916df8a01d54433847fbf8fcfc3165 01 simulation_summary.json
+match 095e5ad09e182a2f5b0a13031185b646640055066a989106c09501e193b26b86 02 empirical_dt_and_lean_v2.png
+match 196d0b97e410035fe5018cff56d170e54476022586c4f095cad883e45cff2aff 02 empirical_dt_results.json
+match c89fa3d62efdcf68f144da9f209970d6d614c98dc6a276111a247e8805949162 02 input_provenance.json
+match 0a7a4b6cd294995b60078b470b72a93b2621584f07d74210d76ed5fd5bb56fb6 03 exp03_spec_dependency_radius.png
+match 051f4ccdf3727845820b98a752b13f878c50bc41d8ea7c5b2aac4edaccd87289 03 exp03_spec_dependency_results.json
+match 48d8918ffd1e4f07f3ef98884a885967e4364dc574c5f9ce8bc5cbdb28b06007 03 input_provenance.json
+match bd325170fc0287d7da155faf39a23a263a5b911937719f40279fcca01aed7d86 04 exp04_spec_witness_amplification.png
+match c2d1be25358470674df4da178f2974a7eb503166fa4914f43fc62450b889890a 04 exp04_spec_witness_results.json
+match aac9e62233d494417f391facc3227c15f620a6868d53c1b252da43d4125d4c80 05 exp05_correlated_and_dist_shift.png
+match e4582895817a1c4be2be1fb4630b06e17e11664a4f164e97f44eccd0e9f06d16 05 exp05_correlated_and_dist_results.json
+match 1eecca965c388ba078fb289db9309c710ed635cb2a2993408cbb001d62b6b310 06 allocation_audit.png
+match 67dd4c3db0e20d8b3d633cb4ef49a937b17e082696241f50f45da19f629930a1 06 audit.json
+match e6561f88f279e0e13cd0b04ab63e1fcc87f97c8819f8b9578cbcc2fa9cdb4b7c 06 curves.csv
+match 46645c2bfdfe030a624e2fb03336e1cd138db5962cc4daef39f497d471d2351a 06 groups.csv
+match d4b0e8663b92f1e798fcbf1a3efc50df5e2ccdedb0eeb41474557c4592c40616 07 scaling.png
+match 7601a0968c87e021118cf5e8e93cf3c3e885e3f15697451e14fb9e2afdff5376 07 budgets.csv
+match cf52560e0bc4e060273efc1149fdff3a566c68681ca8ae677eb82f3891a5ef3b 07 file_averages.json
+match 3ffd506c891939b608f8939d0f51334bdfdde178b5f00d1e0c22d29c134185d6 07 fits.json
+match 2a526b8ad276ca24046b96e2ae9c21641c603ca221db72a6dad35d0c59616ebc 07 fleets.json
+match 89c1f2af4934bf1ce003a2b35230239be3694b7788d5a74efa10030bca4a9a72 07 input_provenance.json
+match b04a6e724b543824733d81f3a0a9fcd854cd38162f7bf69591fc85d27f31744d 07 noisy_single.json
+match e58549b63a93206f860dd6f0c54dc585097ce30f26e6274e9ffb8f97e645f3bc 07 real_sizes.csv
+match 1f1e0da07bae647c6e72558d55f0fb2d19c566f6f96b111138c81f2de0803226 08 blend.png
+match 3fc4547baab3dc26c51197641fa6c143958b4ab2f6ce8f0988c3260542a6c483 08 certification.png
+match cd856cb2d2344b8c4ad13eb79f853dff32c293aae5cfbfb993f51eb58fc3b602 08 certification.csv
+match 68f410f7bf3c7f3ec228b881d65a65e0817cf1a0f3ca5ce0b40b244c5afc5c0a 08 diagnosis.csv
+match 778a3d6387916e2c0547d24e3cc8f733e36b2db2ed813868cd843db535062e00 08 gap_variation.csv
+match ddb256b70864fb2cc44895a463b4b58a3ef91a2365e26e537028a28dbc3a44c2 08 inputs.json
+match db1088fa275ea622da2433b0501b05cec3622a566add3dcf06f94357a18d68c7 08 metrics.csv
+match 93bbdcf0e0f22e0b93eabebdf3ab0105836025ee9fb0a1045df550b635c1ef48 08 obstruction.json
+match 0473637c05a8a811183aabf8772af50e1823b5e7645317f286dd805d1b834aec 08 panels.npz
+match 721025bd7cb6947097c865390646c914e2913ea979f139c3301815a5bfb81453 08 power.json
+match 5cf3eaf59cd5d32d3914f3389f3354fc4951dad331074f7aa1e1caf932ebd307 08 predictions.csv
+match 3d4f564ae538859e6d7fc57c2755c8989db6e70706c8916ec3bd7e29754d4700 08 sensitivity.csv
+match 50abc21331cfd5124b36e4163df86308816aa7003db195380045e60e1e92abde 08 stopping.csv
+match 031768e697cb522a344545dd9e6cf3396a01904ee713b0b345331059653d90ac 08 summary.csv
+39 regenerated files match the archived bytes.

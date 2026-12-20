@@ -1,23 +1,52 @@
-% Shared preamble of the mega tech report and of every standalone single-result build (Rule 93).
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,margin=1in,headheight=23pt,headsep=19pt,footskip=32pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs,longtable,array,tabularx,makecell}
-\usepackage{xcolor}
-\usepackage{graphicx}
-\usepackage{url}
-\usepackage[hidelinks]{hyperref}
-\usepackage{enumitem}
-\setlist{nosep}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=0.97]{sourcesanspro}
+\usepackage[scaled=.88]{inconsolata}
+\usepackage{microtype,booktabs,longtable,array,tabularx,graphicx,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{rust}{HTML}{A64423}
+\definecolor{muted}{HTML}{425C70}
+\definecolor{hair}{HTML}{BED1D2}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={Sublinear audits of specifications and training decisions},pdfauthor={Brando Miranda}]{hyperref}
+\newcommand{\repo}{https://github.com/brando90/sublinear-scalable-oversight}
+\newcommand{\record}{\repo/blob/526da3a7e5e68f608b21afe81dbbaf23548604da}
+\newcommand{\program}{\href{https://github.com/anarres-organization/anarres\#research-program}{Anarres research program}}
+\newcommand{\release}{\href{https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0/experiments/mathematics/environment-utility}{released math experiment}}
+\newcommand{\audit}{\href{\repo/blob/main/paper_latex_and_notes/completion_pass_20Dec2026/number_audit.md}{Evidence ledger}}
+\newcommand{\thm}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\formal}[1]{\textbf{\textcolor{sea}{Lean-checked}}\enspace\href{\repo/blob/d1cf4119e6caa3bd52a154092b74f4bd1e8f0d61/lean/SublinearOversight/#1.lean}{\textsf{#1}}\par}
+\newcommand{\negative}[1]{\textbf{\textcolor{rust}{#1}}}
+\newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\color{sea}\small\MakeUppercase{#1}\par}}
+\newcommand{\ResultMeta}[4]{\label{study:#2}\vspace{-3pt}
+  {\sffamily\small\color{muted}Study 0#2\quad / \quad #3 Pacific\hfill
+  \href{\record/experiments/#4/results.md}{Results}\quad
+  \href{\record/experiments/#4/PROTOCOL.md}{Protocol}\quad
+  \href{\repo/tree/526da3a7e5e68f608b21afe81dbbaf23548604da/experiments/#4/results}{Data}\par}
+  \smallskip{\color{hair}\hrule}\medskip}
+\newcommand{\study}[1]{\hyperref[study:#1]{Study 0#1}}
+\newcommand{\sourcecommit}[1]{\vfill{\small\sffamily\color{muted}First result on main\enspace
+  \href{\repo/commit/#1}{\texttt{#1}}\hfill \audit\par}}
+\newenvironment{data}{\par\smallskip\begingroup\small\sffamily\renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}}{\par\endgroup\smallskip}
+\newcommand{\chart}[2]{\par\smallskip\includegraphics[width=\linewidth]{charts/#1.pdf}\par
+  \vspace{-3pt}\note{#2}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{21}{23}\selectfont}
+ {\textcolor{sea}{\thesection}}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{ink}\large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\renewcommand{\arraystretch}{1.1}
-% \ResultMeta{position}{experiment number}{result date [time]}{experiment folder}
-\newcommand{\ResultMeta}[4]{{\small\color{gray}Result #1 of \MegaCount\quad$\cdot$\quad experiment #2\quad$\cdot$\quad result date #3\\ folder \texttt{\path{#4}}}\par\medskip}
-% The proper scores come first in every metric table; correlations are secondary columns.
-\newcommand{\RPS}{RPS}\newcommand{\CE}{CE}\newcommand{\TVD}{TVD}
-% Circled formulation number, e.g. \F{3}, for results that name formulations 2, 3, 4.
-\newcommand{\F}[1]{\textcircled{\scriptsize #1}}
-% Shrink a table to the text width only when it is wider: \FitWidth{\begin{tabular}...\end{tabular}}
-\newcommand{\FitWidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}SUBLINEAR OVERSIGHT}
+\fancyhead[R]{\small\sffamily\color{muted}Research report\quad / \quad \MegaBuilt}
+\fancyfoot[L]{\small\sffamily\color{muted}Brando Miranda\qquad Specifications and training decisions}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\raggedbottom

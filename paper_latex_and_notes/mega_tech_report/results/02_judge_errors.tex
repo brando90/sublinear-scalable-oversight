@@ -1,28 +1,38 @@
-%% title: Where specification judges miss errors
+%% title: The kind of defect changes the verdict
 %% result-date: 12-14-2026
 %% result-time: 09:04
 %% experiment: 02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026
-% Provenance: experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md and its linked receipts.
-%% headline: The same judge flagged 3 of 37 semantic bugs and all 38 vacuous statements.
-A uniform sensitivity assumption can hide a sharp dependence on the kind of error. A blind spot matters most when the decision depends on one specific error.
+%% headline: Astra flagged 3 of 37 semantic bugs and all 38 vacuous statements in frozen probes.
+\textbf{Differential testing compares a premise of the proof with a measurement.}
+Here the premises are uniform sensitivity and zero false positives. A flag means a recorded score of at most 3 on a 0--5 scale. These are Python counts of archived judgments, with no new inference.
 
-\subsection*{Frozen probe results}
-A flag means a score of at most three. Higher detection is better on defective probes, and lower false-flag rates are better on valid ones. Each denominator is the number of available probes in that class.
-
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule Judge & Semantic bugs & Vacuous statements & Valid probes flagged\\ \midrule
+\subsection*{A judge can recognize vacuity and miss a semantic change}
+The specification probe set (CINT10) contains 603 GPT-6 Astra and 585 Claude Opus 5.5 records. These selected categories show flagged probes over available probes. Higher fractions are better for defective probes, lower for valid ones.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Judge & Semantic bugs & Vacuous claims & Valid controls\\ \midrule
 GPT-6 Astra & 3/37 & 38/38 & 2/148\\
 Claude Opus 5.5 & 5/34 & 36/36 & 0/140\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+Both bug rates fall below the protocol's 20\% sensitivity threshold for classes with at least ten examples. Astra exceeds the 1\% false-flag threshold. These are descriptive counts on a fixed set. Zero observed errors on one class cannot establish perfect reliability.
 
-\subsection*{Evidence boundary}
-These class counts describe one frozen specification-probe record. They are not independent training replicates. A judge that sometimes flags valid work can reject a clean batch more often as the audit grows. The 14 checked declarations in \texttt{TwoSided.lean} include a two-sided threshold argument under a positive separation between the flag rates. That separation can vary across defect classes.
+\subsection*{What changes if rejection requires several flags?}
+The theorem-judge panel (TTJ28) contains 445 human ratings of 175 files.
+Mean ratings identified 41 defective files ($\le2.5$) and 96 valid ones ($\ge4.5$), excluding 38 in between. Gemini 4 Argon flagged 27/41 and 1/96 respectively. We return to those rates in \study{7}.
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/figures/empirical_dt_and_lean_v2.png}
+For a majority of Argon, Opus and Astra, the replay fit a flag-rate threshold on four folds and sampled the fifth with replacement, rotating through five folds. Each rule saw 91 draws per trial with either zero or 30\% defect probability. Counts are errors out of 5,000 trials per condition (seed 20261214). Brackets give 95\% Wilson intervals in percent over trials, conditional on the panel. Lower is better.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule Rejection rule & Reject clean & Accept defective\\ \midrule
+Any majority flag & 966 \quad [18.25, 20.44] & 116 \quad [1.94, 2.78]\\
+Above fitted midpoint & 1 \quad [0.004, 0.113] & 1,029 \quad [19.48, 21.72]\\
+\bottomrule
+\end{tabular*}
+\end{data}
+The midpoint removed nearly all false rejections at the price of many more false acceptances. The observed false-acceptance rate of 0.206 exceeded the pooled Chebyshev reference of 0.199. The pooled calculation assumes a common pair of rates. The replay does not isolate the reason for the difference.
 
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/a92b74d}{\textcolor{blue}{Commit a92b74d}}
+\formal{TwoSided}
+\thm{two_sided_threshold_uniform_bound} bounds each error by $1/[q(p_1-p_0)^2]$ for independent Bernoulli flags with fixed rational rates $p_0<p_1$ and rejection strictly above their midpoint. Estimated rates can change across folds. The theorem gives no such guarantee for a transferred threshold.
+\sourcecommit{a92b74d}

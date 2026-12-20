@@ -1,0 +1,51 @@
+%% title: When does the query budget stay flat?
+%% result-date: 12-14-2026
+%% result-time: 14:48
+%% experiment: 07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026
+%% headline: At 30\% defects the model minimum was 36 draws. One hidden defect still required linear search.
+\textbf{A fixed error rate and a fixed number of errors lead to different costs.}
+The local simulation resampled 5,056 VeriBench statement identities into lists of $10^2,10^3,10^4,10^5,10^6$ slots. Synthetic masks determined defects independently of content. These are repeated identities with measured cone sizes, never a million independently labeled statements.
+
+For 30\% defects we transferred Argon's sensitivity $27/41$ and false-positive rate $1/96$ from \study{2}. Independent uniform draws with replacement produce clean and defective flag rates $p_0$ and $p_1$. We reject above their midpoint. For the rare case there is a single hidden defect and perfect recognition. A pointer start checks four entries.
+
+\subsection*{Population minima and validation choices}
+The numerical minimum is the smallest budget with at least 95\% detection and at most 5\% false alarms under the stipulated probabilities. The table gives the two endpoint minima. Test passes count sizes where the separately selected validation budget met both empirical targets.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Rule & $N=100$ & $N=10^6$ & Validation $\beta$ [95\% interval] & Test passes\\ \midrule
+One judge, dense & 36 & 36 & $0.001\ [-0.001,0.004]$ & 4/5\\
+Correlated triplet & 35 & 35 & $0.000\ [-0.004,0.001]$ & 4/5\\
+Independent triplet & 27 & 27 & $-0.020\ [-0.023,0.010]$ & 5/5\\
+One defect & 299 & 2,995,731 & $0.999\ [0.995,1.003]$ & 3/5\\
+One omission, four links & 74 & 748,932 & $1.002\ [0.998,1.006]$ & 3/5\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{Lower budgets are cheaper. Each triplet vote costs three calls. Each size and rule used 10,000 trials per condition per split, seed 20261214. We fit $\log q=\log c+\beta\log N$ to validation minima. Intervals use 2,000 percentile bootstrap replicates of trials within size and condition.}
+
+\negative{Single-defect sublinearity was not supported.} Both rare-event slopes exceed the protocol's 0.5 cutoff throughout their intervals. All three dense rules cleared that finite-range criterion. The single-judge numerical minimum was 36 at every size. The correlated triplet required 105 calls versus 81 for independent votes. We modeled the score correlation of 0.775 as the chance that all three judges copy one draw. That choice is an assumption about binary flags.
+
+Only 19/25 validation budgets passed on independent test draws and 18/25 met the model targets. At $N=1{,}000$, the single judge selected 35 and detected 9,475/10,000 (95\% Wilson interval 94.30--95.17\%). Validation held out randomness alone. Selecting at 96\% detection and 4\% false alarms gave 25/25 test passes at the original targets. These are point estimates, without simultaneous coverage.
+
+\formal{Scaling}
+\thm{midpoint_budget_95} gives a sufficient condition $q(p_1-p_0)^2\ge20$ for both errors to be at most 5\%. \thm{witness_midpoint_95} uses 530 draws. The smaller numerical minimum comes from binomial tails.
+\thm{single_defect_95} gives a necessary condition $20q\ge19N$ when $((N-1)/N)^q\le1/20$.
+
+\clearpage
+\kicker{Study 07 \enspace / \enspace Cost of evidence}
+\section*{A flat query count can hide growing work}
+A four-entry witness reduces the number of starts, yet 748,932 starts at one million slots require 2,995,728 individual link checks. The number of exposed starts stays at four while the fraction that exposes an omission shrinks as $4/N$.
+
+The short-file result in \study{4} also depends on the unit of sampling. With ten starts on each of the same 50 files, the equal-file replay detected 455,736/500,000 omissions (91.15\%, 95\% normal interval 91.08--91.21\% using within-file trial variances). This estimate lies outside the earlier random-file interval. On one list of all 4,532 reference statements the result fell to 89/10,000 (0.89\%, 95\% Wilson interval 0.72--1.09\%). All omissions were planted.
+
+\subsection*{The local dependency test failed}
+For each single-judge validation budget $q$, let $d$ be the sampled list's mean number of reachable definitions. A synthetic shared dependency adds $h=\lfloor N/4{,}532\rfloor$ definitions. Without caching we charge $q(1+d+h)$ reads. Caching the shared part costs $q(1+d)+h$.
+
+\chart{reads}{Figure 2. Expected reads for the 30\% defect model at the five validation sizes, with the same trials and bootstrap design as the preceding table. Lower is cheaper. Both axes use log scales. Lines connect the computed expectations.}
+
+The global slope for uncached reads was 0.404 [0.401, 0.406], below 0.5. But the fit overpredicted cost at 10,000 by a factor of 2.30. The local slope from 10,000 to 100,000 was 0.593 [0.581, 0.605], then 0.923 [0.910, 0.935] to one million. Each interval is pointwise. A global fit concealed a local failure.
+
+At one million, expected reads rounded to 8,096 uncached, 396 with caching and 176 with only local definitions. Even one copy of this imposed dependency eventually costs linear work. The simulation measures access counts. It establishes neither growth of real dependencies nor elapsed time.
+\subsection*{One defect with noisy flags}
+At a million slots and a million draws with replacement, the single-judge midpoint rule detected 5,114/10,000 defective test batches (95\% Wilson interval 50.16--52.12\%) and rejected 4,996/10,000 clean ones (48.98--50.94\%). Counting flags alone gave little separation.
+\sourcecommit{5901ad4}

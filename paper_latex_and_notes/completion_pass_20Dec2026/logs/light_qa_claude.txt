@@ -1,0 +1,47 @@
+Publication copy of one review. References to the concurrent study are omitted. See STATUS.md for the disposition of findings.
+
+I edited nothing. I found no nonexistent Lean theorem names and no wrong numbers in the report PDF or the README table. Most problems are in the source `results.md` files that the audit says it corrected, plus omissions and unpushed link targets.
+
+## Wrong or inconsistent numbers
+1. **Study 04 `results.md` still says files have "range 6–50" statements.** The report, the Study 07 results and the audit all give 6–89. The audit lists this as corrected, but the source file and its checksum entry still carry the old text.
+2. **Study 04 `results.md` has "`1/E = 0.625`, `E = 2`".** 1/E for E=2 is 0.5. The 0.625 is the pooled survival fraction (100/160).
+3. **Study 04 `results.md` guarantees "≥99.2% detection in q=14, independent of N".** The Lean theorem `error_amplification_restores_sublinear` needs `N' ≤ E·B'` for each specification. A fraction pooled over 16 tasks does not supply that. The report and audit say so, but `results.md` and `paper_latex_and_notes/sublinear_spec_oversight_report.md` (the older five-study synthesis) still make the claim.
+4. **Study 02 `results.md` reports the midpoint false-reject rate as "0.000".** The count is 1/5,000, and the report shows it correctly as 1 [0.004, 0.113]%. The audit notes the issue, but the source is unfixed.
+5. **Study 02 `results.md` calls the 0.206 false-accept rate "real fold-to-fold heterogeneity".** That rate exceeds the 0.199 bound, and the explanation was never tested. The README's Study 02 row omits that the bound was exceeded.
+6. **Study 07 `results.md` says 13,576 single-position draws at K=4,532.** I recomputed 3,393 starts × 4 = 13,572.
+7. **`Correlated.lean` `witness_design_effect` is documented as "DEFF = 2.56".** The measured design effect is 2.550242 everywhere else. The witness uses c=78, which rounds 77.5 up.
+8. **Study 01 `numeric_check_receipt.json` has requested 1,246, executed 1,701 and skipped 97.** Executed exceeds requested, and no document explains why.
+
+## Overclaims
+9. **Study 02 `results.md` marks A5 "FALSIFIED" for Argon and Opus.** That rests on one false flag in 96 files (1.04% against a 1% threshold). [Outside-scope material omitted.]
+10. **Study 03 `results.md` marks the hierarchical corpus assumption "SUPPORTED … scales cleanly".** The measurement is one statement's read cone against a fixed corpus, with no growth in N. The Lean theorems `hierarchical_module_sublinear` and `hub_cone_linear_blowup` are one-line multiplications. The report admits it cannot show growth with library size, but `results.md` does not.
+11. **The report abstract says "small samples often recovered a good allocation".** It does not say that always choosing HL (high reward variation, low admission) gets the same 0.288 regret with zero probes (Study 06's hypothesis H3, `NOT_SUPPORTED`).
+12. **The README's opening "Yes" is unqualified.** It omits the 19/25 test passes in Study 07 and the held-out-fold failures in [Outside-scope material omitted.]
+
+## Missing negative results
+13. [Outside-scope study omitted.]
+14. [Outside-scope module omitted.]
+15. **The README's Studies 01, 02, 04 and 05 rows omit their negative results.** Missing are Study 01's blind-spot (2,535/5,000) and contiguous-block (4,458/5,000) misses, and Study 02's falsified A4, A5 and A6. For Study 04 the 0/5,000 baseline is zero by construction, and detection falls to 0.89% on the 4,532-statement list. For Study 05 the distribution-shift test on VeriBench solver outcomes (VB200) had only 0.241 and 0.478 power at 40 and 90 draws.
+16. **The report and README present Study 08's 240/240/240 row as a clean pass.** Study 08's `results.md` records that one raw coordinate sequence missed coverage on one validation panel and one test panel. It also records that the quartile design certified 4,999/5,000 at 240 groups.
+
+## Broken references and publication state
+17. **Many link targets are untracked, so they do not exist on `origin/main`.**
+    - Audit files: `number_audit.md`, `STATUS.md`, `check_report.py`, `replay.sh`, `logs/replay.txt`, `logs/order.txt` and `logs/light_qa_claude.txt`.
+    - Report sources: `limits.tex`, `plots.py`, `charts/`, `results/07_scaling.tex` and `results/08_transfer.tex`.
+    - The committed README at HEAD is still the old six-study version, and the committed PDF is the old 1.3 MB one.
+    - The report's `\audit` macro points at `blob/main/.../number_audit.md`, which does not exist there yet.
+18. **`check_report.py` was not in my first directory listing but is there now.** Another agent is writing to this tree while I review it.
+19. **The report pins its Lean links to commit `526da3a`.** Its "53 named theorems and witnesses across seven modules" is true only at `d1cf411`, when the root import changed. At the pinned commit the root imports five modules.
+
+## What checked out
+- Every theorem name cited in the report, README and audit exists.
+- The per-module counts (12, 14, 9, 7, 4, 4 and 3, totalling 53) match `lean_axioms.txt`.
+- `sha256sum -c` passes for all 119 entries.
+- The cited commits exist, and their Pacific times match the audit.
+- The 39 replay matches are real.
+- The number-audit values I recomputed match: 18/25 vs 19/25, the Figure 2 read counts, the Study 08 decomposition sum of 7.001, the 36-pair binomial test (size 0.0144, power 0.8329) and the model minima 299, 2,995,731 and 748,932.
+- The README's scribe-note links without `~` return 200.
+
+The `~/agents-config` pull failed (not fast-forwardable). I read the local copy of the rules.
+
+[Closing summary with outside-scope material omitted.]

@@ -1,28 +1,36 @@
-%% title: What does one specification query cost?
+%% title: How much context does a query need?
 %% result-date: 12-14-2026
 %% result-time: 09:34
 %% experiment: 03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026
-% Provenance: experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md and its linked receipts.
-%% headline: On 4,532 reference statements, a query required an average of 3.996 local definitions.
-A theorem statement may depend on several definitions. The read cone counts local definitions reachable from the statement through direct and indirect references. Smaller cones cost less to inspect.
+%% headline: Most statements referenced more than a tenth of their file’s definitions.
+\textbf{A sampled statement can require several more reads.}
+A theorem about a function may refer to a helper that itself refers to other definitions. Count each reachable local definition once per statement. This set is its \emph{read cone}. The Parnas--Ron approach in Rubinfeld's \href{https://people.csail.mit.edu/~ronitt/COURSE/F26/Handouts/scribe5.pdf}{MIT 6.5240, Lecture 5} motivates charging for the whole neighborhood.
 
-\subsection*{Dependency census}
-The parser excluded proof bodies from 1,264 public VeriBench Lean files. The last column counts statements that need more than a tenth of the definitions in their own file.
-
-\begin{center}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule Source & Files & Statements & Mean cone & Above 10\%\\ \midrule
-Reference & 896 & 4,532 & 3.996 & 4,071/4,532\\
-Agent-written & 368 & 524 & 2.874 & 517/524\\
+\subsection*{Two denominators for the same query}
+The Python parser stripped proof bodies from 1,264 public VeriBench Lean files. The table describes the entire extracted graph. Mean cost counts definitions per statement. The last column counts statements reaching more than 10\% of their file's definitions. Smaller values mean cheaper access.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Source & Files & Definitions & Statements & Mean cost & Above 10\%\\ \midrule
+Reference & 896 & 8,134 & 4,532 & 3.996 & 4,071/4,532\\
+Agent & 368 & 1,732 & 524 & 2.874 & 517/524\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\end{data}
+The within-file assumption fails if at least 20\% of statements exceed that cutoff.
+Both corpora fail. Yet every statement plus its cone takes less than 1\% of the statements and definitions in its \emph{corpus}. The 95th percentiles are 0.079\% for the reference and 0.266\% for the agent corpus, both below the protocol's 1\% threshold.
 
-\subsection*{Evidence boundary}
-The fractions are exact for the extracted graph. All measured cones covered less than one percent of their respective corpus. Wall time and judge accuracy were not measured by parsing. The nine checked declarations in \texttt{LocalBall.lean} address when local exploration preserves savings and when a shared hub removes them.
+These are exact summaries of the parser output. No sampling interval applies. The parser follows local names, leaving imported context and semantic dependencies unresolved. The census tells us how the measured cost compares with two denominators. It cannot tell us how the cost grows with library size.
 
-\medskip
-\includegraphics[width=\linewidth]{../../experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/figures/exp03_spec_dependency_radius.png}
+\subsection*{Parallel depth and total work}
+With $P$ available judges and $q$ preselected queries of equal duration, the ideal schedule takes $\lceil q/P\rceil$ rounds. This scheduling calculation ignores communication and context retrieval. An adaptive search must wait for answers before it can choose the next queries. A nonadaptive search can still encounter large neighborhoods. No speedup was timed.
 
-\medskip
-\href{https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results.md}{\textcolor{blue}{Results and methods}} \quad \href{https://github.com/brando90/sublinear-scalable-oversight/commit/64a9694}{\textcolor{blue}{Commit 64a9694}}
+\formal{LocalBall}
+For branching bound $\Delta\ge2$, depth $r$ and $q>0$,
+\thm{parnas_ron_total_reads_sublinear} proves
+\[
+ q\Delta^{r+1}\le(\Delta-1)N
+ \quad\Longrightarrow\quad q\sum_{i=0}^{r}\Delta^i<N.
+\]
+This is a finite comparison. If every query needs at least $B_{\min}$ reads and $N\le cB_{\min}$ for fixed $c>0$, \thm{hub_cone_linear_blowup} gives $qN\le c(qB_{\min})$.
+\study{7} tests how repeated and cached reads differ under an imposed growth rule.
+\sourcecommit{64a9694}

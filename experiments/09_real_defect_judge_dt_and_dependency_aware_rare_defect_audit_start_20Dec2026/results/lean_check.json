@@ -1,0 +1,56 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/RealDefectAudit.lean",
+  "declarations": [
+    "SublinearOversight.RealDefectAudit.flags",
+    "SublinearOversight.RealDefectAudit.covered_detected",
+    "SublinearOversight.RealDefectAudit.single_owner",
+    "SublinearOversight.RealDefectAudit.partition_read_floor",
+    "SublinearOversight.RealDefectAudit.witness_group",
+    "SublinearOversight.RealDefectAudit.witness_floor",
+    "SublinearOversight.RealDefectAudit.passReads",
+    "SublinearOversight.RealDefectAudit.scan_iff",
+    "SublinearOversight.RealDefectAudit.index_cost",
+    "SublinearOversight.RealDefectAudit.index_budget",
+    "SublinearOversight.RealDefectAudit.witness_index"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/RealDefectAudit.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.RealDefectAudit.flags' does not depend on any axioms\n'SublinearOversight.RealDefectAudit.covered_detected' does not depend on any axioms\n'SublinearOversight.RealDefectAudit.single_owner' does not depend on any axioms\n'SublinearOversight.RealDefectAudit.partition_read_floor' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.RealDefectAudit.witness_group' does not depend on any axioms\n'SublinearOversight.RealDefectAudit.witness_floor' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.RealDefectAudit.passReads' does not depend on any axioms\n'SublinearOversight.RealDefectAudit.scan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SublinearOversight.RealDefectAudit.index_cost' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.RealDefectAudit.index_budget' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.RealDefectAudit.witness_index' depends on axioms: [propext, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.RealDefectAudit.flags": [],
+    "SublinearOversight.RealDefectAudit.covered_detected": [],
+    "SublinearOversight.RealDefectAudit.single_owner": [],
+    "SublinearOversight.RealDefectAudit.partition_read_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.RealDefectAudit.witness_group": [],
+    "SublinearOversight.RealDefectAudit.witness_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.RealDefectAudit.passReads": [],
+    "SublinearOversight.RealDefectAudit.scan_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.RealDefectAudit.index_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.RealDefectAudit.index_budget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.RealDefectAudit.witness_index": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+_ ERROR collecting experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py _
+ImportError while importing test module '/Users/brandomiranda/sublinear-scalable-oversight/experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py:19: in <module>
+    import judges as j
+experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/scripts/judges.py:8: in <module>
+    from audit import blocks, divide, estimate
+E   ImportError: cannot import name 'blocks' from 'audit' (/Users/brandomiranda/sublinear-scalable-oversight/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/scripts/audit.py)
+=========================== short test summary info ============================
+ERROR experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.88s

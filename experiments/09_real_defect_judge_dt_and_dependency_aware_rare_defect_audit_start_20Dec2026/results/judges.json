@@ -1,0 +1,811 @@
+{
+  "argon": {
+    "diagnostic": {
+      "tp_fn_fp_tn": [
+        27,
+        14,
+        1,
+        95
+      ],
+      "sensitivity": {
+        "point": 0.6585365853658537,
+        "ci": [
+          0.41304347826086957,
+          0.8529411764705882
+        ],
+        "valid": 2000
+      },
+      "fpr": {
+        "point": 0.010416666666666666,
+        "ci": [
+          0.0,
+          0.034482758620689655
+        ],
+        "valid": 2000
+      },
+      "precision": {
+        "point": 0.9642857142857143,
+        "ci": [
+          0.8665909090909091,
+          1.0
+        ],
+        "valid": 2000
+      },
+      "accuracy": {
+        "point": 0.8905109489051095,
+        "ci": [
+          0.8027936486845603,
+          0.9558823529411765
+        ],
+        "valid": 2000
+      },
+      "kappa": {
+        "point": 0.7128685203297472,
+        "ci": [
+          0.48255957746236733,
+          0.8768943165397832
+        ],
+        "valid": 2000
+      },
+      "pearson_spearman_kendall_binary": {
+        "point": 0.7360217514080335,
+        "ci": [
+          0.5449723717636515,
+          0.8821034922169587
+        ],
+        "valid": 2000
+      },
+      "family_miss": {
+        "counts": [
+          [
+            14,
+            38
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "difference": {
+          "point": 0.3684210526315789,
+          "ci": [
+            0.1608709677419355,
+            0.6375454545454547
+          ],
+          "valid": 1908
+        }
+      },
+      "family_false_alarm": {
+        "counts": [
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            81
+          ]
+        ],
+        "difference": {
+          "point": 0.06666666666666667,
+          "ci": [
+            0.0,
+            0.2222222222222222
+          ],
+          "valid": 1990
+        }
+      },
+      "large_miss": {
+        "counts": [
+          [
+            10,
+            29
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "difference": {
+          "point": -0.09961685823754785,
+          "ci": [
+            -0.5833641215106733,
+            0.4
+          ],
+          "valid": 1998
+        }
+      },
+      "large_false_alarm": {
+        "counts": [
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "difference": {
+          "point": -0.16666666666666666,
+          "ci": [
+            -0.5,
+            0.0
+          ],
+          "valid": 1901
+        }
+      }
+    },
+    "transfer": {
+      "cells": [
+        {
+          "fold": 0,
+          "train_n": 110,
+          "train_tasks": 37,
+          "n": 27,
+          "tasks": 9,
+          "d": 11,
+          "train_low": 30,
+          "train_flags": [
+            1,
+            19
+          ],
+          "flags": [
+            0,
+            8
+          ],
+          "min_flags": 4,
+          "tau": "169/1600",
+          "alarm": 0.0,
+          "detect_actual": 0.9978810560422223,
+          "detect_30": 0.9694624778029305,
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "train_n": 104,
+          "train_tasks": 36,
+          "n": 33,
+          "tasks": 10,
+          "d": 4,
+          "train_low": 37,
+          "train_flags": [
+            0,
+            27
+          ],
+          "flags": [
+            1,
+            0
+          ],
+          "min_flags": 4,
+          "tau": "81/740",
+          "alarm": 0.034630635787840466,
+          "detect_actual": 0.02295487400716479,
+          "detect_30": 0.01080415598759017,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "train_n": 108,
+          "train_tasks": 37,
+          "n": 29,
+          "tasks": 9,
+          "d": 7,
+          "train_low": 34,
+          "train_flags": [
+            1,
+            21
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 4,
+          "tau": "131/1258",
+          "alarm": 0.0,
+          "detect_actual": 0.9572243666602981,
+          "detect_30": 0.9913271972361295,
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "train_n": 114,
+          "train_tasks": 36,
+          "n": 23,
+          "tasks": 10,
+          "d": 9,
+          "train_low": 32,
+          "train_flags": [
+            1,
+            21
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 4,
+          "tau": "571/5248",
+          "alarm": 0.0,
+          "detect_actual": 0.9923689371301612,
+          "detect_30": 0.9477727952705969,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "train_n": 112,
+          "train_tasks": 38,
+          "n": 25,
+          "tasks": 8,
+          "d": 10,
+          "train_low": 31,
+          "train_flags": [
+            1,
+            20
+          ],
+          "flags": [
+            0,
+            7
+          ],
+          "min_flags": 4,
+          "tau": "5387/50220",
+          "alarm": 0.0,
+          "detect_actual": 0.9961237273755772,
+          "detect_30": 0.9609610504359992,
+          "status": "SUPPORTED"
+        }
+      ],
+      "status": "NOT_SUPPORTED"
+    },
+    "descriptive": {
+      "q36": {
+        "train_n": 137,
+        "train_tasks": 46,
+        "n": 137,
+        "tasks": 46,
+        "d": 41,
+        "train_low": 41,
+        "train_flags": [
+          1,
+          27
+        ],
+        "flags": [
+          1,
+          27
+        ],
+        "min_flags": 4,
+        "tau": "8473/78720",
+        "alarm": 0.0005313924465649972,
+        "detect_actual": 0.9539655829042554,
+        "detect_30": 0.9545942575667477,
+        "status": "SUPPORTED"
+      },
+      "qN": {
+        "n": 97,
+        "min_flags": 2,
+        "tau": "10505/763584",
+        "alarm": 0.2680899145867158,
+        "reject_single": 0.4832512307352286,
+        "true_flag_contact": 0.41752867987141434,
+        "targets": 41,
+        "rejection_if_unflagged": 0.2642378255488073,
+        "rejection_if_flagged": 0.5968137371281879
+      }
+    }
+  },
+  "opus": {
+    "diagnostic": {
+      "tp_fn_fp_tn": [
+        25,
+        16,
+        1,
+        95
+      ],
+      "sensitivity": {
+        "point": 0.6097560975609756,
+        "ci": [
+          0.38095238095238093,
+          0.7959356624005534
+        ],
+        "valid": 2000
+      },
+      "fpr": {
+        "point": 0.010416666666666666,
+        "ci": [
+          0.0,
+          0.034482758620689655
+        ],
+        "valid": 2000
+      },
+      "precision": {
+        "point": 0.9615384615384616,
+        "ci": [
+          0.8571428571428571,
+          1.0
+        ],
+        "valid": 2000
+      },
+      "accuracy": {
+        "point": 0.8759124087591241,
+        "ci": [
+          0.7883101083831011,
+          0.9426797088262057
+        ],
+        "valid": 2000
+      },
+      "kappa": {
+        "point": 0.6695047537959417,
+        "ci": [
+          0.4485508093480444,
+          0.8320272298965559
+        ],
+        "valid": 2000
+      },
+      "pearson_spearman_kendall_binary": {
+        "point": 0.6999261711090338,
+        "ci": [
+          0.5169766341281694,
+          0.8438256949571578
+        ],
+        "valid": 2000
+      },
+      "family_miss": {
+        "counts": [
+          [
+            16,
+            38
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "difference": {
+          "point": 0.42105263157894735,
+          "ci": [
+            0.21951219512195122,
+            0.6744186046511628
+          ],
+          "valid": 1908
+        }
+      },
+      "family_false_alarm": {
+        "counts": [
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            81
+          ]
+        ],
+        "difference": {
+          "point": 0.06666666666666667,
+          "ci": [
+            0.0,
+            0.2222222222222222
+          ],
+          "valid": 1990
+        }
+      },
+      "large_miss": {
+        "counts": [
+          [
+            10,
+            29
+          ],
+          [
+            6,
+            9
+          ]
+        ],
+        "difference": {
+          "point": -0.32183908045977005,
+          "ci": [
+            -0.6944663742690058,
+            0.07521915584415594
+          ],
+          "valid": 1998
+        }
+      },
+      "large_false_alarm": {
+        "counts": [
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "difference": {
+          "point": -0.16666666666666666,
+          "ci": [
+            -0.5,
+            0.0
+          ],
+          "valid": 1901
+        }
+      }
+    },
+    "transfer": {
+      "cells": [
+        {
+          "fold": 0,
+          "train_n": 110,
+          "train_tasks": 37,
+          "n": 27,
+          "tasks": 9,
+          "d": 11,
+          "train_low": 30,
+          "train_flags": [
+            1,
+            17
+          ],
+          "flags": [
+            0,
+            8
+          ],
+          "min_flags": 4,
+          "tau": "153/1600",
+          "alarm": 0.0,
+          "detect_actual": 0.9978810560422223,
+          "detect_30": 0.9694624778029305,
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "train_n": 104,
+          "train_tasks": 36,
+          "n": 33,
+          "tasks": 10,
+          "d": 4,
+          "train_low": 37,
+          "train_flags": [
+            0,
+            25
+          ],
+          "flags": [
+            1,
+            0
+          ],
+          "min_flags": 4,
+          "tau": "15/148",
+          "alarm": 0.034630635787840466,
+          "detect_actual": 0.02295487400716479,
+          "detect_30": 0.01080415598759017,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "train_n": 108,
+          "train_tasks": 37,
+          "n": 29,
+          "tasks": 9,
+          "d": 7,
+          "train_low": 34,
+          "train_flags": [
+            1,
+            19
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 4,
+          "tau": "1199/12580",
+          "alarm": 0.0,
+          "detect_actual": 0.9572243666602981,
+          "detect_30": 0.9913271972361295,
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "train_n": 114,
+          "train_tasks": 36,
+          "n": 23,
+          "tasks": 10,
+          "d": 9,
+          "train_low": 32,
+          "train_flags": [
+            1,
+            19
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 4,
+          "tau": "2609/26240",
+          "alarm": 0.0,
+          "detect_actual": 0.9923689371301612,
+          "detect_30": 0.9477727952705969,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "train_n": 112,
+          "train_tasks": 38,
+          "n": 25,
+          "tasks": 8,
+          "d": 10,
+          "train_low": 31,
+          "train_flags": [
+            1,
+            20
+          ],
+          "flags": [
+            0,
+            5
+          ],
+          "min_flags": 4,
+          "tau": "5387/50220",
+          "alarm": 0.0,
+          "detect_actual": 0.9477727952705969,
+          "detect_30": 0.8094486852976945,
+          "status": "NOT_SUPPORTED"
+        }
+      ],
+      "status": "NOT_SUPPORTED"
+    }
+  },
+  "astra": {
+    "diagnostic": {
+      "tp_fn_fp_tn": [
+        26,
+        15,
+        4,
+        92
+      ],
+      "sensitivity": {
+        "point": 0.6341463414634146,
+        "ci": [
+          0.4117647058823529,
+          0.8269230769230769
+        ],
+        "valid": 2000
+      },
+      "fpr": {
+        "point": 0.041666666666666664,
+        "ci": [
+          0.0,
+          0.10227272727272728
+        ],
+        "valid": 2000
+      },
+      "precision": {
+        "point": 0.8666666666666667,
+        "ci": [
+          0.6799642857142858,
+          1.0
+        ],
+        "valid": 2000
+      },
+      "accuracy": {
+        "point": 0.8613138686131386,
+        "ci": [
+          0.7686567164179104,
+          0.9352633607399793
+        ],
+        "valid": 2000
+      },
+      "kappa": {
+        "point": 0.6418054217696435,
+        "ci": [
+          0.40677589821441484,
+          0.8135929273091848
+        ],
+        "valid": 2000
+      },
+      "pearson_spearman_kendall_binary": {
+        "point": 0.6560674405027699,
+        "ci": [
+          0.4373314358256258,
+          0.8219357952707309
+        ],
+        "valid": 2000
+      },
+      "family_miss": {
+        "counts": [
+          [
+            15,
+            38
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "difference": {
+          "point": 0.39473684210526316,
+          "ci": [
+            0.1875,
+            0.6538461538461539
+          ],
+          "valid": 1908
+        }
+      },
+      "family_false_alarm": {
+        "counts": [
+          [
+            3,
+            15
+          ],
+          [
+            1,
+            81
+          ]
+        ],
+        "difference": {
+          "point": 0.18765432098765433,
+          "ci": [
+            -0.02163535389341841,
+            0.5
+          ],
+          "valid": 1990
+        }
+      },
+      "large_miss": {
+        "counts": [
+          [
+            10,
+            29
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "difference": {
+          "point": -0.210727969348659,
+          "ci": [
+            -0.5887992709045341,
+            0.23919565217391303
+          ],
+          "valid": 1998
+        }
+      },
+      "large_false_alarm": {
+        "counts": [
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "difference": {
+          "point": 0.05555555555555555,
+          "ci": [
+            -0.22474747474747475,
+            0.5
+          ],
+          "valid": 1901
+        }
+      }
+    },
+    "transfer": {
+      "cells": [
+        {
+          "fold": 0,
+          "train_n": 110,
+          "train_tasks": 37,
+          "n": 27,
+          "tasks": 9,
+          "d": 11,
+          "train_low": 30,
+          "train_flags": [
+            4,
+            19
+          ],
+          "flags": [
+            0,
+            7
+          ],
+          "min_flags": 5,
+          "tau": "11/80",
+          "alarm": 0.0,
+          "detect_actual": 0.9739695824890702,
+          "detect_30": 0.8435611764926968,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "train_n": 104,
+          "train_tasks": 36,
+          "n": 33,
+          "tasks": 10,
+          "d": 4,
+          "train_low": 37,
+          "train_flags": [
+            1,
+            26
+          ],
+          "flags": [
+            3,
+            0
+          ],
+          "min_flags": 5,
+          "tau": "1171/9916",
+          "alarm": 0.3142433058546681,
+          "detect_actual": 0.22586784492681705,
+          "detect_30": 0.11596072864091295,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "train_n": 108,
+          "train_tasks": 37,
+          "n": 29,
+          "tasks": 9,
+          "d": 7,
+          "train_low": 34,
+          "train_flags": [
+            4,
+            20
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 5,
+          "tau": "422/3145",
+          "alarm": 0.0,
+          "detect_actual": 0.8924027303183202,
+          "detect_30": 0.9722804974483996,
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "train_n": 114,
+          "train_tasks": 36,
+          "n": 23,
+          "tasks": 10,
+          "d": 9,
+          "train_low": 32,
+          "train_flags": [
+            3,
+            19
+          ],
+          "flags": [
+            1,
+            7
+          ],
+          "min_flags": 5,
+          "tau": "3153/26240",
+          "alarm": 0.11104725650465658,
+          "detect_actual": 0.9987447505125001,
+          "detect_30": 0.9876651562492118,
+          "status": "NOT_SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "train_n": 112,
+          "train_tasks": 38,
+          "n": 25,
+          "tasks": 8,
+          "d": 10,
+          "train_low": 31,
+          "train_flags": [
+            4,
+            20
+          ],
+          "flags": [
+            0,
+            6
+          ],
+          "min_flags": 5,
+          "tau": "1742/12555",
+          "alarm": 0.0,
+          "detect_actual": 0.9546432723855501,
+          "detect_30": 0.801425552845204,
+          "status": "NOT_SUPPORTED"
+        }
+      ],
+      "status": "NOT_SUPPORTED"
+    }
+  }
+}

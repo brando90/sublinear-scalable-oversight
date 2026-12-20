@@ -1,0 +1,170 @@
+{
+  "train_only": {
+    "argon": [
+      {
+        "fold": 0,
+        "q": 37,
+        "cutoff": 4,
+        "detection": 0.9742649263304595,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 1,
+        "q": 27,
+        "cutoff": 3,
+        "detection": 0.026705471414139495,
+        "alarm": 0.0648175046965165,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 2,
+        "q": 38,
+        "cutoff": 4,
+        "detection": 0.9944286587560772,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 3,
+        "q": 36,
+        "cutoff": 4,
+        "detection": 0.9477727952705969,
+        "alarm": 0.0,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 4,
+        "q": 36,
+        "cutoff": 4,
+        "detection": 0.9609610504359992,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      }
+    ],
+    "opus": [
+      {
+        "fold": 0,
+        "q": 41,
+        "cutoff": 4,
+        "detection": 0.9872394610260038,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 1,
+        "q": 29,
+        "cutoff": 3,
+        "detection": 0.03220174925608883,
+        "alarm": 0.0770270347566023,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 2,
+        "q": 50,
+        "cutoff": 5,
+        "detection": 0.9984962662715915,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 3,
+        "q": 40,
+        "cutoff": 4,
+        "detection": 0.9715379055402554,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 4,
+        "q": 36,
+        "cutoff": 4,
+        "detection": 0.8094486852976945,
+        "alarm": 0.0,
+        "status": "NOT_SUPPORTED"
+      }
+    ],
+    "astra": [
+      {
+        "fold": 0,
+        "q": 50,
+        "cutoff": 7,
+        "detection": 0.8657988691308314,
+        "alarm": 0.0,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 1,
+        "q": 33,
+        "cutoff": 4,
+        "detection": 0.21412723870850459,
+        "alarm": 0.449522036533027,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 2,
+        "q": 59,
+        "cutoff": 8,
+        "detection": 0.9924164519092548,
+        "alarm": 0.0,
+        "status": "SUPPORTED"
+      },
+      {
+        "fold": 3,
+        "q": 49,
+        "cutoff": 6,
+        "detection": 0.9979705816165002,
+        "alarm": 0.1348878188603397,
+        "status": "NOT_SUPPORTED"
+      },
+      {
+        "fold": 4,
+        "q": 49,
+        "cutoff": 7,
+        "detection": 0.8030792927712519,
+        "alarm": 0.0,
+        "status": "NOT_SUPPORTED"
+      }
+    ]
+  },
+  "stratified": {
+    "ttj": {
+      "pairs": 160,
+      "both": 32,
+      "expected_both": 24.074749755813635,
+      "task_excess": 0.04953281402616479,
+      "expected_window": 0.4834858754457849
+    },
+    "participants": {
+      "pairs": 20,
+      "both": 13,
+      "expected_both": 13.0,
+      "task_excess": 0.0,
+      "expected_window": 0.7931034482758621
+    }
+  },
+  "exact_family_only": {
+    "pairs": 17,
+    "both": 10,
+    "expected_both": 10.0,
+    "task_excess": 0.0,
+    "expected_window": 0.76
+  },
+  "full_pass": {
+    "ttj": {
+      "n": 137,
+      "matched": 53,
+      "reads": 438
+    },
+    "participants": {
+      "n": 29,
+      "matched": 29,
+      "reads": 276
+    },
+    "names": {
+      "n": 2582,
+      "matched": 2582,
+      "reads": 17821
+    }
+  }
+}

@@ -1,0 +1,28 @@
+ttj 41 low of 137 extremes
+participants 20 low of 29 extremes
+names 2582 low of 2582 extremes
+ttj dense [9, 9, 9, 9, 9, 9] SUPPORTED
+ttj dense4 [6, 6, 6, 6, 6, 6] SUPPORTED
+ttj single [409, 820, 1641, 3282, 6566, 13132] NOT_SUPPORTED
+ttj single4 [102, 204, 409, 820, 1641, 3282] NOT_SUPPORTED
+ttj_graph dense [3, 3, 3, 3, 3, 3] SUPPORTED
+ttj_graph dense4 [2, 2, 2, 2, 2, 2] SUPPORTED
+ttj_graph single [158, 317, 634, 1269, 2539, 5080] NOT_SUPPORTED
+ttj_graph single4 [39, 78, 158, 317, 634, 1269] NOT_SUPPORTED
+ttj_graph fan [187, 376, 752, 1506, 3013, 6026] NOT_SUPPORTED
+ttj_graph fan_shuffle [183, 367, 735, 1471, 2943, 5887] NOT_SUPPORTED
+participants dense [3, 3, 3, 3, 3, 3] SUPPORTED
+participants dense4 [2, 2, 2, 2, 2, 2] SUPPORTED
+participants single [86, 173, 347, 694, 1389, 2779] NOT_SUPPORTED
+participants single4 [21, 42, 86, 173, 347, 694] NOT_SUPPORTED
+participants_graph dense [3, 3, 3, 3, 3, 3] SUPPORTED
+participants_graph dense4 [2, 2, 2, 2, 2, 2] SUPPORTED
+participants_graph single [86, 173, 347, 694, 1389, 2779] NOT_SUPPORTED
+participants_graph single4 [21, 42, 86, 173, 347, 694] NOT_SUPPORTED
+participants_graph fan [103, 208, 417, 834, 1669, 3339] NOT_SUPPORTED
+participants_graph fan_shuffle [102, 205, 411, 822, 1646, 3292] NOT_SUPPORTED
+names dense [1, 1, 1, 1, 1, 1] SUPPORTED
+names dense4 [1, 1, 1, 1, 1, 1] SUPPORTED
+names single [7734, 15469, 30939, 61879, 123759, 247518] NOT_SUPPORTED
+names single4 [1933, 3866, 7734, 15469, 30939, 61879] NOT_SUPPORTED
+names group [1847, 3696, 7392, 14786, 29573, 59147] NOT_SUPPORTED

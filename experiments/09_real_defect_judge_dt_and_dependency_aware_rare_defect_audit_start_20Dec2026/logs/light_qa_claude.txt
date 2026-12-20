@@ -1,0 +1,84 @@
+I've finished the review and have no edits to make. I changed nothing except throwaway reads. Here are the problems, most serious first.
+
+## Overclaims and verdict logic
+
+1. **A SUPPORTED verdict that is true by construction.** `results.md:11` marks "Flat budget" SUPPORTED, with "slope 0 [0, 0]".
+   - Every copy count uses the same constant (`audit.py:170`, `repeat(budget(d/n))`), so the slope is exactly 0 before any data is read.
+   - The 2,000-draw bootstrap only varies the base panel's prevalence. It cannot test flatness.
+   - The 9 draws are a single geometric formula, 0.701^q ≤ 0.05.
+2. **The linear-search verdict is also an identity.** `results.md:14` marks "Linear search" SUPPORTED.
+   - q = ⌈ln 0.05 / ln(1−1/N)⌉ ≈ 3N, so the slope is 1 plus ceiling noise.
+   - The tight interval [1.00072, 1.00096] measures rounding. It does not measure uncertainty in the data.
+   - The same applies to every `NOT_SUPPORTED` slope in section C.
+3. **The sampling rules are dominated by a trivial baseline.** None of them is compared with a deterministic full pass.
+   - At N=137, uniform sampling needs 409 draws. At N=53 it needs 158. Both are about 3N, which is more than reading everything.
+   - For name gaps, one full pass costs 9,912 reads. The grouped rule costs 29,672, which is exactly 3 times that, and the ungrouped rule costs 53,380.
+   - So "groups cut reads" compares one wasteful sampler to another. A full pass is cheaper than all of them and detects with certainty.
+   - `results.md:5` and `results.md:90-96` need this baseline.
+4. **The "local structure" verdict is much broader than the test.** `results.md:15` says NOT_SUPPORTED for "sublinear queries and reads using local structure".
+   - The weight rule is fan-in, which has no relation to human defect labels. It does worse than uniform: 187 vs 158 draws.
+   - The group rule must read all members of a sampled group.
+   - A one-target search needs Ω(N) queries whatever the structure, so these tests could not have come out SUPPORTED.
+5. **The headline "pooled replay passed" is not about all three judges.** `results.md:5` and `judges.py:78-97` compute the pooled q=36 replay for Argon only.
+   - It is in-sample. The cutoff comes from Argon's own pooled rates, 27/41 and 1/96, so it passes by construction (as `results.md:75` partly admits).
+   - Opus and Astra have no pooled replay, yet the headline reads as if all judges were covered.
+
+## Leakage and "held-out" wording
+
+6. **q=36, ε=0.30, the 0.15 cutoff coefficient, the ≤3 flag threshold and Argon as the primary judge all come from Experiment 07.**
+   - Experiment 07 derived them from pooled rates over the same 137 files (`07/results.md:25`, `07/PROTOCOL.md:13,18`). Those files include every test fold.
+   - Only the cutoff's a and s are truly fit on training folds (`judges.py:25-31`).
+   - "Held-out" and "transfer" in `results.md:5,12,63` therefore overstate how unseen the folds were. The PROTOCOL's disclaimer only covers judge development.
+   - The bias favors passing. The failures survive it, but the SUPPORTED folds are optimistic.
+7. **Argon's budget is applied to the other two judges.** One q=36 was derived from Argon's rates and used for Opus and Astra.
+   - Astra's false-positive rate is 4/96, which gives 31% clean rejection in fold 1 and 11% in fold 3.
+   - Those failures mix budget mismatch with judge failure. The verdict table treats them as judge failures.
+8. **Held-out fleets are not sublinear at the tested size.** Folds have 23–33 eligible files, but 36 draws are taken with replacement. That is more than reading the whole fold, and the "rare midpoint" check uses q=N=97.
+
+## Statistics
+
+9. **The old-versus-new contrast has an interval that looks like evidence it isn't.** `results.md:61` reports +36.8 pp [16.1, 63.8], from 14/38 vs 0/3.
+   - Bootstrapping a 3-file cell cannot add uncertainty: a zero cell stays zero.
+   - Draws with no new low file are dropped (1,908 valid of 2,000). That selection narrows the interval.
+   - This is a 3-item cell. Source, rater pool, and generator are fully confounded, since all 38 matched lows are old.
+10. **"Low files clustered" (`results.md:32`) has no uncertainty and an inflated baseline.**
+    - The family excess is between-group heterogeneity. Old and new have prevalences of 38/53 and 3/84, so any positive excess is guaranteed.
+    - The participant "family" includes an `unresolved` bucket of unrelated tasks. That inflates the pair count (`density.json`).
+    - There are only 20 task pairs for participants.
+11. **The two human panels are not independent.** All 75 participant IDs equal TTJ28's old set (`inputs.json`, `intersecting_panel_ids`=75). The protocol says "independently repeat", but it is largely the same files and probably overlapping ratings.
+12. **The window test depends on how the list is ordered.** The 40.1% vs 76.3% comparison sorts old files (dense in lows) next to new files (sparse). It reads as a placement effect when it is mostly an artifact of that ordering.
+
+## Name-gap analysis
+
+13. **The label is degenerate.** All 2,582 gold names miss, because gold names end in `_thm` and candidates use free-form names. I confirmed zero name overlap by re-parsing.
+    - Every slot is "bad", so dense q=1 and clustering excess is 0.
+    - The "counterfactual: one missing at a time" is a hypothetical about a label that is true everywhere.
+    - Section C's name results therefore say nothing about real omission density. Part of this is disclosed, but `results.md:90` still reports reads and slopes as findings.
+14. **The index uses the gold graph, not the candidate's.** `inputs.py:107-115` builds groups from the gold cone and its fan-in. The protocol says "each candidate's requirement index".
+15. **Four-way windows are not simulated across copy boundaries.** The protocol says copies are disjoint with local edges only. `audit.py:171` reuses the base list's wrap-around fraction `p4` for every copy count. Windows spanning copies are never modeled, so the dense four-way numbers hold only if each copy wraps within itself.
+
+## Lean (`RealDefectAudit.lean`)
+
+16. **The detection results are tautological.** `flags` is defined as the conclusion (`∃ x, owner x = h ∧ bad x`), so `covered_detected` and `single_owner` are definition unfolding.
+    - Nothing connects them to the parser, ratings, groups or judges.
+    - `witness_group` uses a constant owner on `Bool`.
+17. **`partition_read_floor` is the existing `single_defect_95` times `2N ≤ R`.**
+    - G, N, R are free `Nat`s with no link to `owner`, the slot set or a cost model.
+    - "Expected reads qR/G" is never defined in Lean.
+    - R ≥ 2N is assumed, which rules out cheaper summary-level indexes. The `README`'s "coverage cost obstruction" is the charging rule restated.
+    - It covers uniform group draws only.
+18. **The new module is not in the Lean root** (`SublinearOversight.lean`) and the file is untracked. A plain `lake build` does not compile it, unlike Scaling and PairedCertify in `d1cf411`. Only the explicit build in `lean.sh` covers it.
+
+## Tests and process
+
+19. **Several tests check saved outputs and verdict labels instead of independent values.**
+    - `test_receipt_consistency` hard-codes dense → SUPPORTED and everything else → NOT_SUPPORTED.
+    - It also asserts `reads/q` is constant, which is true by construction, so "query and read exponents coincide" has no independent evidence.
+    - `test_frozen_folds_and_replay` recomputes tails from the saved flag counts. It never recounts those flags from the raw verdict files.
+    - `cluster`, `diagnostic`, the old/new and large/small contrasts, and `graphs()` pairing and family assignment have no direct tests.
+20. **The required Claude light review is missing.** `logs/light_qa_claude.txt` is 0 bytes. PROTOCOL requires one, and `STATUS.md:7` says "Resume with one Claude light pass". `results.md` does not mention that it is absent.
+21. **`STATUS.md` is internally stale.** Line 3 says "No measurement or review yet" while lines 5–7 report finished runs.
+22. **Results are not on `main` yet.** `scripts/`, `tests/`, `results/`, `figures/`, `logs/` and the Lean file are untracked. Links in `results.md` and `README.md` to those paths and to `RealDefectAudit.lean` are dead on GitHub until they are committed.
+23. **There was a post-measurement fix.** `STATUS.md:7` records a floating-point ceiling bug found after the run. Outputs were unchanged byte for byte, but the protocol does not describe the fix.
+
+**TLDR-end:** [sublinear-scalable-oversight: Experiment 09 review] The main weaknesses are tautological SUPPORTED/NOT_SUPPORTED verdicts, sampling rules that cost more than a full pass, partly in-sample "held-out" judge folds, a degenerate name-gap label, and a Lean module that restates its assumptions.

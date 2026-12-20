@@ -1,0 +1,18 @@
+........................................................................ [ 88%]
+F........                                                                [100%]
+=================================== FAILURES ===================================
+___________________ test_geometric_minimality_and_lean_floor ___________________
+
+    def test_geometric_minimality_and_lean_floor():
+        assert np.isnan(au.budget(0))
+        for n in range(1, 60):
+            for k in range(1, n+1):
+                q = int(au.budget(k/n))
+                assert 20*(n-k)**q <= n**q
+>               assert 20*(n-k)**(q-1) > n**(q-1)
+E               assert (20 * ((20 - 19) ** (2 - 1))) > (20 ** (2 - 1))
+
+experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/tests/test_exp09.py::test_geometric_minimality_and_lean_floor
+1 failed, 80 passed in 3.18s

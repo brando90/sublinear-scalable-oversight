@@ -1,0 +1,217 @@
+{
+  "ttj": {
+    "n": 175,
+    "tasks": 50,
+    "extreme": 137,
+    "low": 41,
+    "low_all": {
+      "point": 0.2342857142857143,
+      "ci": [
+        0.14042982235892287,
+        0.34104046242774566
+      ],
+      "valid": 2000
+    },
+    "low_extreme": {
+      "point": 0.29927007299270075,
+      "ci": [
+        0.18180171277997365,
+        0.4361034628825584
+      ],
+      "valid": 2000
+    },
+    "clustering": {
+      "item": {
+        "groups": 137,
+        "both": 0,
+        "pairs": 0,
+        "excess": null
+      },
+      "task": {
+        "groups": 46,
+        "both": 32,
+        "pairs": 160,
+        "excess": 0.1119793902962645
+      },
+      "family": {
+        "groups": 2,
+        "both": 706,
+        "pairs": 4864,
+        "excess": 0.05712741661205395
+      }
+    },
+    "families": {
+      "new": [
+        3,
+        81,
+        16
+      ],
+      "old": [
+        38,
+        15,
+        22
+      ]
+    },
+    "ratings": 445,
+    "within_file_votes": {
+      "n": 445,
+      "low": 107,
+      "groups": 175,
+      "both": 71,
+      "pairs": 367,
+      "excess": 0.13605589485637246
+    }
+  },
+  "participants": {
+    "n": 75,
+    "tasks": 25,
+    "extreme": 29,
+    "low": 20,
+    "low_all": {
+      "point": 0.26666666666666666,
+      "ci": [
+        0.13333333333333333,
+        0.41366666666666485
+      ],
+      "valid": 2000
+    },
+    "low_extreme": {
+      "point": 0.6896551724137931,
+      "ci": [
+        0.40625,
+        0.9545948616600788
+      ],
+      "valid": 2000
+    },
+    "clustering": {
+      "item": {
+        "groups": 29,
+        "both": 0,
+        "pairs": 0,
+        "excess": null
+      },
+      "task": {
+        "groups": 14,
+        "both": 13,
+        "pairs": 20,
+        "excess": 0.18201970443349758
+      },
+      "family": {
+        "groups": 5,
+        "both": 61,
+        "pairs": 97,
+        "excess": 0.16088568381494084
+      }
+    },
+    "families": {
+      "cs_set": [
+        1,
+        0,
+        14
+      ],
+      "easy_set": [
+        10,
+        0,
+        5
+      ],
+      "humaneval_set": [
+        5,
+        0,
+        10
+      ],
+      "realcode_set": [
+        0,
+        0,
+        3
+      ],
+      "security_set": [
+        0,
+        9,
+        6
+      ],
+      "unresolved": [
+        4,
+        0,
+        8
+      ]
+    },
+    "ratings": 342,
+    "within_file_votes": {
+      "n": 342,
+      "low": 131,
+      "groups": 75,
+      "both": 141,
+      "pairs": 621,
+      "excess": 0.08102580391648082
+    }
+  },
+  "names": {
+    "n": 2582,
+    "tasks": 119,
+    "extreme": 2582,
+    "low": 2582,
+    "low_all": {
+      "point": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "valid": 2000
+    },
+    "low_extreme": {
+      "point": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "valid": 2000
+    },
+    "clustering": {
+      "item": {
+        "groups": 356,
+        "both": 22740,
+        "pairs": 22740,
+        "excess": 0.0
+      },
+      "task": {
+        "groups": 119,
+        "both": 70786,
+        "pairs": 70786,
+        "excess": 0.0
+      },
+      "family": {
+        "groups": 5,
+        "both": 1162684,
+        "pairs": 1162684,
+        "excess": 0.0
+      }
+    },
+    "families": {
+      "cs_set": [
+        462,
+        0,
+        0
+      ],
+      "easy_set": [
+        521,
+        0,
+        0
+      ],
+      "humaneval_set": [
+        1335,
+        0,
+        0
+      ],
+      "realcode_set": [
+        18,
+        0,
+        0
+      ],
+      "security_set": [
+        246,
+        0,
+        0
+      ]
+    }
+  }
+}

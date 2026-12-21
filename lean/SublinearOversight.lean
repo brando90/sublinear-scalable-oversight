@@ -5,3 +5,4 @@ import SublinearOversight.Correlated
 import SublinearOversight.EnvUtilityAudit
 import SublinearOversight.Scaling
 import SublinearOversight.PairedCertify
+import SublinearOversight.RealDefectAudit

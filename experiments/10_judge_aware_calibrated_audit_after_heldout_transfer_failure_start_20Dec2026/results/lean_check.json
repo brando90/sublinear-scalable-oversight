@@ -1,0 +1,53 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/JudgeAwareAudit.lean",
+  "declarations": [
+    "SublinearOversight.JudgeAwareAudit.rate_mono",
+    "SublinearOversight.JudgeAwareAudit.upper",
+    "SublinearOversight.JudgeAwareAudit.signal_reversal",
+    "SublinearOversight.JudgeAwareAudit.impossible_95",
+    "SublinearOversight.JudgeAwareAudit.witness_reversal",
+    "SublinearOversight.JudgeAwareAudit.decision_cover",
+    "SublinearOversight.JudgeAwareAudit.selective_sound",
+    "SublinearOversight.JudgeAwareAudit.witness_selective"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/JudgeAwareAudit.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'SublinearOversight.JudgeAwareAudit.rate_mono' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.upper' does not depend on any axioms\n'SublinearOversight.JudgeAwareAudit.signal_reversal' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.impossible_95' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.witness_reversal' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.decision_cover' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.selective_sound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.JudgeAwareAudit.witness_selective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.JudgeAwareAudit.rate_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.upper": [],
+    "SublinearOversight.JudgeAwareAudit.signal_reversal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.impossible_95": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.witness_reversal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.decision_cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.selective_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.JudgeAwareAudit.witness_selective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

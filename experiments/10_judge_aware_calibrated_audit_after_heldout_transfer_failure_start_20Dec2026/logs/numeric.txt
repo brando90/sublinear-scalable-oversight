@@ -1,0 +1,1 @@
+{"abs_tol": 0, "counterexamples": [], "executed": 1000, "failed": 0, "invalid": 0, "invalid_examples": [], "outcome": "passed", "rel_tol": 0.0, "relation": "le", "requested": 1000, "seed": 20261220, "skipped": 0, "worst_excess": 0.0}

@@ -1,0 +1,8 @@
+macro_intervals 45
+cells 90
+equal_cost 202
+assumptions 70
+residuals 30
+agreement 60
+summary 18
+Selective targeting {'caught': [], 'missed': [1], 'deferred_positive': [2, 3, 4], 'decided_positive': [0], 'verdict': 'NOT_SUPPORTED'}

@@ -1,0 +1,453 @@
+{
+  "0": {
+    "historical_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "169/1600"
+    },
+    "historical_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "153/1600"
+    },
+    "historical_astra": {
+      "judge": "astra",
+      "t": 3,
+      "q": 36,
+      "k": 5,
+      "boundary": "11/80"
+    },
+    "fit_argon": {
+      "judge": "argon",
+      "t": 4,
+      "q": 20,
+      "k": 4,
+      "feasible": true,
+      "worst": 0.04991965303500381,
+      "boundary": "3/20"
+    },
+    "fit_opus": {
+      "judge": "opus",
+      "t": 4,
+      "q": 18,
+      "k": 3,
+      "feasible": true,
+      "worst": 0.04487280194013257,
+      "boundary": "1/9"
+    },
+    "fit_astra": {
+      "judge": "astra",
+      "t": 4,
+      "q": 30,
+      "k": 8,
+      "feasible": true,
+      "worst": 0.047449067232513145,
+      "boundary": "7/30"
+    },
+    "majority": {
+      "judge": "majority",
+      "t": 4,
+      "q": 21,
+      "k": 4,
+      "feasible": true,
+      "worst": 0.04468244511439658,
+      "boundary": "1/7"
+    },
+    "winner": {
+      "judge": "opus",
+      "t": 4,
+      "q": 18,
+      "k": 3,
+      "feasible": true,
+      "worst": 0.04487280194013257,
+      "boundary": "1/9"
+    },
+    "selective": {
+      "judge": "opus",
+      "t": 4,
+      "q": 18,
+      "k": 3,
+      "feasible": true,
+      "worst": 0.04487280194013257,
+      "boundary": "1/9",
+      "reasons": [],
+      "group_gaps": {
+        "1": 0.7155172413793104,
+        "2": 1.0,
+        "3": 0.9285714285714286,
+        "4": 0.9333333333333333
+      },
+      "train_interval": [
+        0.8379635763051676,
+        0.989247311827957,
+        2000
+      ]
+    }
+  },
+  "1": {
+    "historical_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "81/740"
+    },
+    "historical_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "15/148"
+    },
+    "historical_astra": {
+      "judge": "astra",
+      "t": 3,
+      "q": 36,
+      "k": 5,
+      "boundary": "1171/9916"
+    },
+    "fit_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 13,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.040276297765309325,
+      "boundary": "0"
+    },
+    "fit_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 14,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.041945375514527206,
+      "boundary": "0"
+    },
+    "fit_astra": {
+      "judge": "astra",
+      "t": 2,
+      "q": 16,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.04312705003518153,
+      "boundary": "0"
+    },
+    "majority": {
+      "judge": "majority",
+      "t": 3,
+      "q": 13,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.046063258435566,
+      "boundary": "0"
+    },
+    "winner": {
+      "judge": "argon",
+      "t": 3,
+      "q": 13,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.040276297765309325,
+      "boundary": "0"
+    },
+    "selective": {
+      "judge": "argon",
+      "t": 3,
+      "q": 13,
+      "k": 1,
+      "feasible": true,
+      "worst": 0.040276297765309325,
+      "boundary": "0",
+      "reasons": [],
+      "group_gaps": {
+        "0": 0.7272727272727273,
+        "2": 0.8571428571428571,
+        "3": 0.6666666666666666,
+        "4": 0.7
+      },
+      "train_interval": [
+        0.5161290322580645,
+        0.9166666666666666,
+        2000
+      ]
+    }
+  },
+  "2": {
+    "historical_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "131/1258"
+    },
+    "historical_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "1199/12580"
+    },
+    "historical_astra": {
+      "judge": "astra",
+      "t": 3,
+      "q": 36,
+      "k": 5,
+      "boundary": "422/3145"
+    },
+    "fit_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 23,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.045023998697347745,
+      "boundary": "1/23"
+    },
+    "fit_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 25,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.04880364555089041,
+      "boundary": "1/25"
+    },
+    "fit_astra": {
+      "judge": "astra",
+      "t": 4,
+      "q": 28,
+      "k": 7,
+      "feasible": true,
+      "worst": 0.0463000209297354,
+      "boundary": "3/14"
+    },
+    "majority": {
+      "judge": "majority",
+      "t": 3,
+      "q": 24,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.04651110468570349,
+      "boundary": "1/24"
+    },
+    "winner": {
+      "judge": "argon",
+      "t": 3,
+      "q": 23,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.045023998697347745,
+      "boundary": "1/23"
+    },
+    "selective": {
+      "judge": "argon",
+      "t": 3,
+      "q": 23,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.045023998697347745,
+      "boundary": "1/23",
+      "reasons": [
+        "group1"
+      ],
+      "group_gaps": {
+        "0": 0.7272727272727273,
+        "1": -0.034482758620689655,
+        "3": 0.6666666666666666,
+        "4": 0.7
+      },
+      "train_interval": [
+        0.3657982261640798,
+        0.8387945670628179,
+        2000
+      ]
+    }
+  },
+  "3": {
+    "historical_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "571/5248"
+    },
+    "historical_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "2609/26240"
+    },
+    "historical_astra": {
+      "judge": "astra",
+      "t": 3,
+      "q": 36,
+      "k": 5,
+      "boundary": "3153/26240"
+    },
+    "fit_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.042499047574204404,
+      "boundary": "1/22"
+    },
+    "fit_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 24,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.045704525712929905,
+      "boundary": "1/24"
+    },
+    "fit_astra": {
+      "judge": "astra",
+      "t": 4,
+      "q": 28,
+      "k": 7,
+      "feasible": true,
+      "worst": 0.04688299006369702,
+      "boundary": "3/14"
+    },
+    "majority": {
+      "judge": "majority",
+      "t": 3,
+      "q": 23,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.043704097842610104,
+      "boundary": "1/23"
+    },
+    "winner": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.042499047574204404,
+      "boundary": "1/22"
+    },
+    "selective": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.042499047574204404,
+      "boundary": "1/22",
+      "reasons": [
+        "group1"
+      ],
+      "group_gaps": {
+        "0": 0.7272727272727273,
+        "1": -0.034482758620689655,
+        "2": 0.8571428571428571,
+        "4": 0.7
+      },
+      "train_interval": [
+        0.3749278846153846,
+        0.8800202020202019,
+        2000
+      ]
+    }
+  },
+  "4": {
+    "historical_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "5387/50220"
+    },
+    "historical_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 36,
+      "k": 4,
+      "boundary": "5387/50220"
+    },
+    "historical_astra": {
+      "judge": "astra",
+      "t": 3,
+      "q": 36,
+      "k": 5,
+      "boundary": "1742/12555"
+    },
+    "fit_argon": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.0456786155890942,
+      "boundary": "1/22"
+    },
+    "fit_opus": {
+      "judge": "opus",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.0456786155890942,
+      "boundary": "1/22"
+    },
+    "fit_astra": {
+      "judge": "astra",
+      "t": 4,
+      "q": 24,
+      "k": 5,
+      "feasible": true,
+      "worst": 0.0405437998892009,
+      "boundary": "1/6"
+    },
+    "majority": {
+      "judge": "majority",
+      "t": 4,
+      "q": 21,
+      "k": 4,
+      "feasible": true,
+      "worst": 0.03796840867421566,
+      "boundary": "1/7"
+    },
+    "winner": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.0456786155890942,
+      "boundary": "1/22"
+    },
+    "selective": {
+      "judge": "argon",
+      "t": 3,
+      "q": 22,
+      "k": 2,
+      "feasible": true,
+      "worst": 0.0456786155890942,
+      "boundary": "1/22",
+      "reasons": [
+        "group1"
+      ],
+      "group_gaps": {
+        "0": 0.7272727272727273,
+        "1": -0.034482758620689655,
+        "2": 0.8571428571428571,
+        "3": 0.6666666666666666
+      },
+      "train_interval": [
+        0.36899423774423773,
+        0.8545481699939503,
+        2000
+      ]
+    }
+  }
+}

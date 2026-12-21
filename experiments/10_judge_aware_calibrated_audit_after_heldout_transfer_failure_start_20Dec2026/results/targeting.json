@@ -1,0 +1,15 @@
+{
+  "caught": [],
+  "missed": [
+    1
+  ],
+  "deferred_positive": [
+    2,
+    3,
+    4
+  ],
+  "decided_positive": [
+    0
+  ],
+  "verdict": "NOT_SUPPORTED"
+}

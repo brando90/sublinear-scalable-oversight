@@ -1,0 +1,50 @@
+{
+  "seed": 20261220,
+  "paid_api_usd": 0,
+  "cpu": "arm64",
+  "python": "3.11.6",
+  "scipy": "1.16.3",
+  "numpy": "2.2.6",
+  "matplotlib": "3.10.7",
+  "protocol": "2bbc8bd1ad87183f29bedc4faaf19f6b57d21791e822d6a108da533898a171af",
+  "receipt09": "a2771aaf72d9fa8c8cdbbb92a47301395bb10bd6878eb4b504ded115ecb54441",
+  "manifest02": "c89fa3d62efdcf68f144da9f209970d6d614c98dc6a276111a247e8805949162",
+  "parser09": "54099abec0df404c27f9d561370a77f2d85d0e842fe2f10b23619eb10018a7aa",
+  "files": {
+    "scores_astra_codex.csv": "cedaa9c2c1095511f4b87912b7b16d0552ee89a60cc101435022e7b937d0a953",
+    "scores_opus55_claude.csv": "7f895d0fe96c9b8af9b54d6e326e71df0426118be6ac487a42b17a1d54ad9dda",
+    "human_ratings_old_11-26-2026.csv": "35f2e60e9d893b32adcb28c3370114c85fc7f70437c76be769368b0cc6f0638e",
+    "human_ratings_new_11-26-2026.csv": "c3831fbd224380416caea8f6417294213ae8be8bba8c89e5cc611e38430c72fe",
+    "judge_scores_h2_11-26-2026.csv": "1cb28d7fa293625a5c720d9566bd84c795206b89a396926a908b68e1faee02b3",
+    "h4_agy_argon_11-26-2026.jsonl": "3d7a096c4aeaa09ee6208cb25086ee0db8192f1641313cb9318521b6bae9dd49",
+    "h4_agy_opus_11-26-2026.jsonl": "9bdaa6471befdcafb46fc09fe3c9685a8cf071a11f9efa52e742a2beb6b497d3",
+    "h4_codex_astra_11-26-2026.jsonl": "90a9a79074e142ff07d29005ec92e798291ab0900a740a7cac20c5c7f47c7fa8",
+    "paired.csv": "504d666872bd94d3e4747f3271d55ceae955a80bbadb78adfecdfb04ab252e5f",
+    "participant1_data_correct_prompt.tsv": "10216e1b954a98b22dd9eba286b34c85ed00805c698735d54604f3706aee676c",
+    "participant2_data_pass_1.tsv": "8a1cde5ee0a84b77cd5f085167663a54a3dec8fb87e284abeb1aca4cc9ed030d",
+    "participant3_data_pass_1.tsv": "4ce7469ccb17ac5ca5321c340b41c8461441297f4cb3aec2e7632e37ec41238e",
+    "participant4_data_pass_1.tsv": "e2a778ec7f9bc36bb153baaaca59296e1d356fd9b23b2762bcf0a61f9b8a333e",
+    "participant5_data_pass_1.tsv": "412fdfefd0d88502386f3a893dfac3181226f8e737f71842ec2df51d8609885e"
+  },
+  "participant_parse": {
+    "gold_prefix_mismatch": 60,
+    "rows": 375,
+    "space_separator": 2,
+    "unmatched": 3,
+    "missing": 30
+  },
+  "ttj": {
+    "files": 175,
+    "ratings": 445,
+    "eligible": 137,
+    "tasks": 46,
+    "low": 41
+  },
+  "participants": {
+    "files": 75,
+    "ratings": 342,
+    "eligible": 29,
+    "tasks": 14,
+    "low": 20
+  }
+}

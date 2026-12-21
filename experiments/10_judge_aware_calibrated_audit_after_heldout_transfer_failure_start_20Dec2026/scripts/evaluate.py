@@ -107,6 +107,11 @@ def summary(rows):
                abstained=len(rows)-len(active), decisions=len(active), evaluated=len(tested),
                passed=sum(c['joint_pass'] for c in tested), draws=sum(c['draws'] for c in rows),
                judge_reads=sum(c['judge_reads'] for c in rows))
+    paired = [r for r in active if r['accuracy30'] is not None and r['accuracy_obs'] is not None]
+    out.update(accuracy30_pass=sum(r['accuracy30'] for r in paired),
+               accuracy_obs_pass=sum(r['accuracy_obs'] for r in paired),
+               accuracy_both_pass=sum(r['accuracy30'] and r['accuracy_obs'] for r in paired),
+               cost_pass=sum(r['cost_pass'] for r in paired))
     for key in ('alarm', 'detect30', 'wrong30', 'detect_obs', 'wrong_obs'):
         values = [c[key] for c in active if c[key] is not None]
         out[key+'_n'] = len(values)
@@ -116,6 +121,8 @@ def summary(rows):
     for kind in ('mixed', 'clean'):
         available = [r for r in rows if r[kind+'_full']]
         out[kind+'_folds'] = len(available)
+        out[kind+'_human'] = sum(r[kind+'_full'] for r in available if r['abstain'])
+        out[kind+'_judge'] = sum(r['judge_reads'] for r in available)
         for tag in ('total', 'full', 'same_full'):
             key = kind+'_'+tag
             out[key] = sum(r[key] for r in available)

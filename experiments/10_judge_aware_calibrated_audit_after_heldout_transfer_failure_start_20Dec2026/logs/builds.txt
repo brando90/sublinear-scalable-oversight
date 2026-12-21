@@ -3,3 +3,9 @@ ba72577724ee62a8acd7d7b51560941a69dfc62810fbea901f58efa1523cc026  SublinearOvers
 Build completed successfully (20 jobs).
 ✔ [6/7] Built SublinearOversight.JudgeAwareAudit (385ms)
 Build completed successfully (7 jobs).
+
+Post-review verification on 12-20-2026 (cached)
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ba72577724ee62a8acd7d7b51560941a69dfc62810fbea901f58efa1523cc026  SublinearOversight/JudgeAwareAudit.lean
+Build completed successfully (20 jobs).
+Build completed successfully (7 jobs).

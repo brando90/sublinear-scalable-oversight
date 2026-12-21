@@ -161,6 +161,45 @@ def test_costs_gates_and_missing_cells():
     abstain = summary([blank]*5)
     assert abstain['verdict'] == 'NOT_ESTABLISHED' and abstain['wrong30'] is None
     good = dict(blank, abstain=0, joint_pass=1, mixed_total=3, clean_total=3, draws=3, judge_reads=3,
-                alarm=.01, detect30=.97, detect_obs=.99, wrong30=.02, wrong_obs=.01)
+                accuracy30=1, accuracy_obs=1, cost_pass=1, alarm=.01, detect30=.97, detect_obs=.99, wrong30=.02, wrong_obs=.01)
     assert summary([blank, good])['verdict'] == 'SUPPORTED'
-    assert summary([blank, dict(good, joint_pass=0)])['verdict'] == 'NOT_SUPPORTED'
+    assert summary([blank, dict(good, joint_pass=0, cost_pass=0, clean_total=7)])['verdict'] == 'NOT_SUPPORTED'
+
+
+def test_historical_replay_matches_09():
+    prev, = HERE.parent.glob('09_*/results/judges.json')
+    old = json.loads(prev.read_text())
+    rows = [c for c in result('cells.csv') if c['panel'] == 'ttj' and c['rule'].startswith('historical')]
+    assert len(rows) == 15
+    for c in rows:
+        ref, = [r for r in old[c['judge']]['transfer']['cells'] if r['fold'] == int(c['fold'])]
+        assert PLANS[c['fold']][c['rule']]['boundary'] == ref['tau']
+        assert int(c['k']) == ref['min_flags']
+        for new, key in [('alarm', 'alarm'), ('detect30', 'detect_30'), ('detect_obs', 'detect_actual')]:
+            assert abs(float(c[new])-ref[key]) <= 1e-12
+        assert int(c['accuracy30']) == (ref['status'] == 'SUPPORTED')
+
+
+def test_summary_and_report():
+    cells = result('cells.csv')
+    table = [line for line in (HERE/'results.md').read_text().splitlines()
+             if line.startswith(('| Historical ', '| Calibrated ', '| Training winner |', '| Selective winner |'))]
+    ttj = [r for r in result('summary.csv') if r['panel'] == 'ttj']
+    assert len(ttj) == len(table) == 9
+    for line, r in zip(table, ttj):
+        active = [c for c in cells if c['panel'] == 'ttj' and c['rule'] == r['rule'] and not int(c['abstain'])]
+        def accuracy(c, mixture):
+            return (float(c['detect'+mixture]) >= .95 and float(c['alarm']) <= .05 and
+                    float(c['wrong'+mixture]) <= .05)
+        both = sum(accuracy(c, '30') and accuracy(c, '_obs') for c in active)
+        assert int(r['accuracy_both_pass']) == both
+        assert int(r['passed']) == sum(accuracy(c, '30') and accuracy(c, '_obs') and
+                                       int(c['judge_reads']) < int(c['high']) for c in active)
+        for kind in ('mixed', 'clean'):
+            assert int(r[kind+'_total']) == int(r[kind+'_human']) + int(r[kind+'_judge'])
+        def percent(key):
+            return f"{100*sum(float(c[key]) for c in active)/len(active):.2f}"
+        fields = [f'{both}/{len(active)}', percent('detect30')+' / '+percent('detect_obs'),
+                  percent('alarm'), percent('wrong30')+' / '+percent('wrong_obs'), r['draws'],
+                  r['mixed_total']+' / '+r['clean_total']]
+        assert [s.strip() for s in line.split('|')[2:-1]] == fields

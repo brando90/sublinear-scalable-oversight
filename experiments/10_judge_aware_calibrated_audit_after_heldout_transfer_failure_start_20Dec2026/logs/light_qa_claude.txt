@@ -1,0 +1,54 @@
+I found nine concrete problems, ordered by severity. I edited nothing. The 8 Experiment 10 tests pass and the committed numbers match `cells.csv`, `summary.csv` and `plans.json` where I spot-checked them. The PROTOCOL.md hash matches commit `c95d083`, and train/test task and item disjointness is enforced in `run.py:22`.
+
+1. **"Deferred three accurate folds" is misleading.**
+   - The headline, the TLDR-end and the row-2 evidence say the selective rule deferred the folds where the unguarded winner met accuracy. Those are folds 2, 3 and 4.
+   - All three fail the registered cost gate. In `cells.csv` the winner has `cost_pass=0` and `joint_pass=0` on each: 23, 22 and 22 draws against clean-list census costs of 22, 14 and 15 reads.
+   - No calibrated policy passes cost on any fold where it passes accuracy. The only fold with `cost_pass=1` is fold 1, where accuracy fails.
+   - So deferral lost nothing under the preregistered gate, and "useful decisions" in `results.md` overstates it.
+
+2. **Calibration has no estimation-error margin, so failure is close to built in.**
+   - `calibrate.py:fit_rule` picks the smallest q whose plug-in error is at most 5%. That is the least conservative rule that just clears the bar on training rates.
+   - Fold 0's winner is Opus over Argon (q=18 vs 20) on a plug-in false-positive rate of 3/80. Its test rate was 4/16.
+   - The accuracy "passes" are point estimates with zero-width intervals. Folds 2–4 have 0/22, 0/14 and 0/15 flagged highs, and the alarm interval is [0, 0].
+   - The gates in `evaluate.py:94` use point values, so 0/14 would pass. The rule-of-three 95% upper bound for 0/14 is about 0.19.
+   - "Met both accuracy targets" and "calibration missed" therefore say more than 4–11 low files per fold can support.
+
+3. **The abstention design was built after fold 1 was known, and the "held-out" findings partly depend on it.**
+   - PROTOCOL.md admits fold 1 is known. The group-gap veto and the 0.20 margin respond to it.
+   - Fold 1 sits in training for folds 0, 2, 3 and 4, so `group1` fires on folds 2–4 by construction (`plans.json`).
+   - Targeting rests on one bad fold. Fold 1 is 0/4 lows against 1/29 highs, and `targeting.json` says `caught=[]`.
+   - The headline interval 49.1% [28.0, 53.4] comes from `macro_intervals`, which STATUS.md says was added after measurement. It averages two dependent folds, and its point estimate sits near the upper end.
+   - The unguarded winner's choices and the 4–11-low test folds are treated as held-out evidence. Neither is prospective.
+
+4. **Aggregate cost mixes units.**
+   - Selective cost 108/82 adds 31 LLM-judge reads to 77 or 51 human full-review reads. It is compared with a judge census of 137/96.
+   - The text says "saved reads in aggregate", and the `summary()` verdict gate uses the same sum.
+   - The Cost-scope paragraph admits human cost is unmodeled, but the claim and the gate still use equal weights.
+   - `figures/transfer.png` shows only the mixed-list cost, where selective looks cheap. It omits the clean-list overrun on fold 0.
+
+5. **The Lean results are weaker than the text suggests.**
+   - `selective_sound` is a union-bound counting identity. δ and ε are hypotheses, so nothing about calibration is proved.
+   - The experiment violates the ε premise: fold 0 has a positive gap and W=43%.
+   - `test_selective_soundness_by_enumeration` plugs the realized fractions in as δ and ε, so it checks an identity rather than anything independent.
+   - `witness_selective` (5 decisions, 20/4/5) does not match the run's 2 decisions.
+   - `signal_reversal` and `impossible_95` are sound, but they apply to fold 1 only through plug-in rates (0/4 vs 1/29).
+
+6. **The "Accuracy passes / decisions" column has no generator.**
+   - No script or CSV produces it. `summary.csv` `passed` is the joint accuracy-and-cost count and is 0 for every rule, while the table shows 3/5, 2/5 and so on.
+   - I reproduced the table's counts only by an ad hoc pass over `cells.csv`.
+
+7. **The promised cross-family Claude review is missing.**
+   - PROTOCOL.md promises one review. `logs/light_qa_claude.txt` is 0 bytes and untracked, and STATUS.md says the review is "next".
+   - `logs/isolated-index-ff6bbc9c…` (42 KB) looks like an index artifact and should not be staged.
+
+8. **Several diagnostics are selective or vacuous.**
+   - A4: no fold has more than 11 lows, so two strata of at least 10 lows each is impossible. NOT_ESTABLISHED is guaranteed, and the fold 1 and fold 3 stratum counts are anecdotes.
+   - "Outside training interval in folds 0, 1, 2" counts fold 2 as instability. Its test gap, 0.857, is above the training upper bound of 0.839, so it is better than predicted.
+   - A6 cites the one cell favouring dependence (fold 1 highs, 3.45% vs 0.81%). Folds 2 and 3 lows go the other way: 0.857 vs 0.945 and 0.667 vs 0.790.
+
+9. **The historical rows may not match Experiment 09's.**
+   - `calibrate.py:54-57` refits the historical boundary per judge and fold, while the text calls the budget inherited from pooled Argon data.
+   - Astra scores 0/5 here against 1/5 in Experiment 09's `results.md`. I did not verify the cause.
+   - The a+0.15(s−a) boundary is called a "midpoint", but it is the midpoint between the clean rate and the 30% mixture rate.
+
+**TLDR-end:** [sublinear-scalable-oversight: review of Experiment 10] The deferral spin, the zero-margin selection and the cost units are the main fixes to make.

@@ -62,11 +62,12 @@ def test_selective_soundness_by_enumeration():
         good = sum(gap for gap, _ in selected)
         missed = sum(gap and not ok for gap, ok in selected)
         correct = sum(ok for _, ok in selected)
-        # Exact common denominator for both conditional rates.
-        d = n * max(1, good)
-        delta = (n-good) * d // n
-        epsilon = missed * d // max(1, good)
-        assert max(0, d-delta-epsilon) * n <= d * correct
+        # Fix candidate budgets independently of observed counts. Check the
+        # implication for every pair satisfying the two error hypotheses.
+        d = 10
+        for delta, epsilon in itertools.product(range(d+1), repeat=2):
+            if d*(n-good) <= delta*n and d*missed <= epsilon*good:
+                assert max(0, d-delta-epsilon)*n <= d*correct
 
 
 def test_all_declarations_checked_on_this_source():

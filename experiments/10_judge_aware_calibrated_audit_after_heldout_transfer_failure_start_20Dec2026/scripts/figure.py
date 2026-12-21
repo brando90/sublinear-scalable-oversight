@@ -17,7 +17,7 @@ def main():
                          'ytick.color': navy, 'font.size': 11, 'axes.spines.top': False,
                          'axes.spines.right': False, 'axes.spines.left': False,
                          'axes.edgecolor': '#B6C8CE', 'grid.color': '#DFE6E8'})
-    fig, (gap, cost) = plt.subplots(1, 2, figsize=(11.6, 5.8), width_ratios=[1.22, 1])
+    fig, (gap, cost) = plt.subplots(1, 2, figsize=(12.4, 6.1), width_ratios=[1.1, 1])
     fig.subplots_adjust(left=.18, right=.975, bottom=.235, top=.745, wspace=.23)
     fig.text(.032, .921, 'The training rule proceeded on the one fold with a reversed signal',
              fontsize=17, weight='bold')
@@ -38,16 +38,21 @@ def main():
                     edgecolors='white', s=70, label=label, zorder=3)
     gap.legend(frameon=False, loc='lower left', bbox_to_anchor=(0, 1.005), ncol=2, borderaxespad=0)
     gap.set(xlim=(-.23, 1.05), xlabel='Low minus high flag rate')
-    cost.set_yticklabels(['']*len(y))
+    cost.set_yticklabels(['Human' if int(r['abstain']) else 'Judge' for r in rows])
     for i, r in enumerate(rows):
-        total = int(r['mixed_total'])
-        fallback = int(r['abstain'])
-        cost.barh(i, total, height=.43, color='#CAD7DD' if fallback else navy)
-        cost.plot([int(r['mixed_full'])]*2, [i-.27, i+.27], color=brick, lw=2.8)
-        cost.text(1, i, ('Full review' if fallback else 'Decide')+f'   {total}',
-                  color=navy if fallback else 'white', va='center', fontsize=10)
-    cost.set(xlim=(0,35), xlabel='Whole-file reads on the mixed list')
-    cost.set_title('Red marker = one complete pass', fontsize=11, pad=11, loc='left', color=brick)
+        for key, shift, color in [('mixed', -.18, navy), ('clean', .18, blue)]:
+            total = int(r[key+'_total'])
+            full = int(r[key+'_full'])
+            cost.barh(i+shift, total, height=.30, color=color,
+                      label=('Mixed' if key == 'mixed' else 'High only') if i == 0 else None)
+            cost.plot([full]*2, [i+shift-.15, i+shift+.15], color=brick, lw=2.9,
+                      label='Full pass' if i == 0 and key == 'mixed' else None)
+            cost.text(1, i+shift, str(total), color='white', va='center', fontsize=9)
+    cost.set(xlim=(0,35), xlabel='Whole-file reads, including fallback')
+    handles, labels = cost.get_legend_handles_labels()
+    order = [labels.index(k) for k in ['Mixed', 'High only', 'Full pass']]
+    cost.legend([handles[i] for i in order], [labels[i] for i in order], frameon=False,
+                loc='lower left', bbox_to_anchor=(0, 1.005), ncol=3, borderaxespad=0, columnspacing=1)
     fig.text(.032, .083, 'Rows show low / high test files. Lines show pointwise 95% intervals from 2,000 task resamples per split.', fontsize=10)
     fig.text(.032, .04, 'Larger gaps and fewer reads are better. A full human review is charged on abstention. Frozen scores, local Python replay.', fontsize=10)
     fig.savefig(HOME/'figures/transfer.png', dpi=160)

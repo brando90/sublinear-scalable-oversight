@@ -9,19 +9,38 @@ The \href{\record/experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilo
 \begin{data}
 \begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}
 \toprule Premise & Evidence and consequence\\ \midrule
-A1. Atomic access & Charge for definitions. Small corpus fractions can coexist with expensive within-file queries.\\
-A2. Defect density & Across four solvers on 255 VeriBench tasks each, refutations ranged from 2 to 6 and non-proved outcomes from 126 to 150 per solver. These are outcome labels. They cannot identify semantic defect prevalence.\\
-A3. Independent sampling & The synthetic window test broke the uniform-draw prediction. Real sampling behavior remains unvalidated.\\
-A4--A5. Judge reliability & Separate sensitivity by defect class and account for false flags. A two-sided threshold still needs a stable gap.\\
-A6. Independent judgments & Measure error dependence. The variance result needs explicit covariance assumptions. It cannot predict a majority vote's accuracy.\\
+A1. Atomic access & A query can require many local definitions.
+Grouping saved reads for one missing name but still charged every member and assumed a trusted index.\\
+A2. Defect density & Solver outcomes cannot identify semantic defects.
+In \study{9}, 41/175 files had low coverage ratings.
+All 2,582 literal name checks failed, so that proxy could not distinguish semantic omissions.\\
+A3. Independent sampling & Adjacent reads depended on file order.
+In \study{9}, shuffling within sources reduced the gap on TTJ28.
+Actual access patterns remain unknown.\\
+A4--A5. Judge reliability & The midpoint rule needs a positive gap between low- and high-rated files.
+All three judges missed the four low-rated files in fold 1 and flagged some high-rated files.\\
+A6. Independent judgments & Repeated visits reuse the same flag.
+Parallel calls can save time, but shared errors limit the benefit of a vote.
+A variance bound alone cannot predict majority accuracy.\\
 \bottomrule
 \end{tabularx}
 \end{data}
 
 \subsection*{What would change the conclusion?}
-\textbf{Specification coverage.} Test recorded judgments against natural defects by task and defect class. Compare uniform and dependency-aware search at the same detection and false-alarm targets, charging for index construction, context and repeated reads. Measure elapsed time separately from calls.
+\textbf{Specification coverage.}
+\negative{Real judge scaling\enspace NOT\_ESTABLISHED.}
+Freeze each judge's budget and cutoff before collecting independent task panels at several sizes.
+Measure errors by defect class and compare against a full scan.
+Charge for building and authenticating the index, context and repeated reads.
+Measure elapsed time separately.
 
 \textbf{Training decisions.} Freeze a predictor before collecting independent blends. Compare with fixed HL under matched training seeds and reserve new prompts. In the released panel, 350 of 1,024 prompts at 14B also appeared at 8B. No evaluation IDs matched training IDs exactly, but 14/1,000 evaluation prompts reached word five-gram Jaccard similarity of at least 0.7. \negative{New-run generalization\enspace NOT\_ESTABLISHED.}
 
 \subsection*{Reproduction and proof scope}
-The local Python replays use archived observations, with seed 20261214 for simulations. They require no new model calls or training. The \href{\repo/blob/d1cf4119e6caa3bd52a154092b74f4bd1e8f0d61/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports all seven modules for these studies, with 53 checked theorems and witnesses. All other estimates, fits, schedules and diagnostics are empirical or analytical. See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide} for source files, commands and the scope of each check.
+The Python replays use archived observations with no new inference or training.
+\study{9} uses seed 20261220 for task resampling, following the earlier simulations with seed 20261214.
+The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports eight modules.
+The 64 checks cover 62 theorems and witnesses plus two definitions in RealDefectAudit.
+They establish conditional statements.
+The labels, parser, sampling assumptions and numerical fits remain outside the proofs.
+See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.

@@ -1,0 +1,157 @@
+Core.lean 12 declarations
+TwoSided.lean 14 declarations
+LocalBall.lean 9 declarations
+Correlated.lean 7 declarations
+EnvUtilityAudit.lean 4 declarations
+Scaling.lean 4 declarations
+PairedCertify.lean 3 declarations
+RealDefectAudit.lean 11 declarations
+01_sampling.tex (Core): SublinearOversight.sublinear_noisy_audit_bound
+01_sampling.tex (Core): SublinearOversight.witness_sublinear_noisy_audit
+01_sampling.tex (Core): SublinearOversight.single_bug_linear_lower_bound
+02_judge_errors.tex (TwoSided): SublinearOversight.two_sided_threshold_uniform_bound
+03_dependencies.tex (LocalBall): SublinearOversight.parnas_ron_total_reads_sublinear
+03_dependencies.tex (LocalBall): SublinearOversight.hub_cone_linear_blowup
+04_witnesses.tex (Core): SublinearOversight.error_amplification_restores_sublinear
+05_correlation.tex (Correlated): SublinearOversight.design_effect_factorization
+05_correlation.tex (Correlated): SublinearOversight.spread_calls_beats_correlated_ensemble
+06_anarres.tex (EnvUtilityAudit): SublinearOversight.EnvUtilityAudit.allocation_failure_lower
+07_scaling.tex (Scaling): SublinearOversight.midpoint_budget_95
+07_scaling.tex (Scaling): SublinearOversight.witness_midpoint_95
+07_scaling.tex (Scaling): SublinearOversight.single_defect_95
+08_transfer.tex (PairedCertify): SublinearOversight.PairedCertify.sequential_false_certificates
+09_real_defects.tex (RealDefectAudit): SublinearOversight.RealDefectAudit.scan_iff
+09_real_defects.tex (RealDefectAudit): SublinearOversight.RealDefectAudit.index_cost
+09_real_defects.tex (RealDefectAudit): SublinearOversight.RealDefectAudit.index_budget
+SublinearOversight.EnvUtilityAudit.allocation_failure_lower {α : Type} (xs : List α) (bad : α → Bool) (k : Nat)
+  (pick : List α → α) (inside : ∀ (s : List α), s ∈ SublinearOversight.EnvUtilityAudit.samples xs k → pick s ∈ s) :
+  (SublinearOversight.EnvUtilityAudit.samples xs k).length =
+      SublinearOversight.EnvUtilityAudit.chooseCount xs.length k ∧
+    SublinearOversight.EnvUtilityAudit.chooseCount (List.countP bad xs) k ≤
+      List.countP (fun s => bad (pick s)) (SublinearOversight.EnvUtilityAudit.samples xs k)
+SublinearOversight.PairedCertify.sequential_false_certificates {Path Look Cell Score : Type} [DecidableEq Cell]
+  [LE Score] [LT Score] [Std.IsPreorder Score] [Std.LawfulOrderLT Score] (paths : List Path) (looks : List Look)
+  (channels : List (Path → Look → Bool)) (score : Cell → Score) (winner : Cell) (lo hi : Path → Look → Cell → Score)
+  (pick : Path → Look → Option Cell) (positive : 0 < channels.length) (best : ∀ (c : Cell), score c ≤ score winner)
+  (cap :
+    ∀ (e : Path → Look → Bool),
+      e ∈ channels → List.countP (fun p => looks.any (e p)) paths * (20 * channels.length) ≤ paths.length)
+  (cover :
+    ∀ (p : Path),
+      p ∈ paths →
+        ∀ (t : Look),
+          t ∈ looks →
+            (∀ (e : Path → Look → Bool), e ∈ channels → e p t = false) →
+              ∀ (c : Cell), lo p t c ≤ score c ∧ score c ≤ hi p t c)
+  (separate :
+    ∀ (p : Path),
+      p ∈ paths →
+        ∀ (t : Look), t ∈ looks → ∀ (c : Cell), pick p t = some c → ∀ (r : Cell), r ≠ c → hi p t r < lo p t c) :
+  List.countP (fun p => looks.any fun t => Option.any (fun c => decide (c ≠ winner)) (pick p t)) paths * 20 ≤
+    paths.length
+SublinearOversight.RealDefectAudit.index_budget (groups : List (List Nat × Nat)) (q : Nat)
+  (positive : 0 < groups.length) (miss : 20 * (groups.length - 1) ^ q ≤ groups.length ^ q) :
+  19 * groups.length * (2 * (List.map Prod.fst groups).flatten.length + groups.length) ≤
+    20 * q * SublinearOversight.RealDefectAudit.passReads groups
+SublinearOversight.RealDefectAudit.index_cost (groups : List (List Nat × Nat)) :
+  2 * (List.map Prod.fst groups).flatten.length + groups.length ≤ SublinearOversight.RealDefectAudit.passReads groups
+SublinearOversight.RealDefectAudit.scan_iff (groups : List (List Nat × Nat)) (lost : Nat) :
+  (groups.any fun g => g.fst.contains lost) = true ↔ lost ∈ (List.map Prod.fst groups).flatten
+SublinearOversight.design_effect_factorization (M v c : Nat) : SublinearOversight.sumVar M v c = M * (v + (M - 1) * c)
+SublinearOversight.error_amplification_restores_sublinear (N' B' E D s m t : Nat) (hB' : B' ≤ N') (hsD : s ≤ D)
+  (hm : 1 ≤ m) (hamp : N' ≤ E * B') (hscale : D * E ≤ m * s) : (D * N' - s * B') ^ (t * m) * 2 ^ t ≤ (D * N') ^ (t * m)
+SublinearOversight.hub_cone_linear_blowup (q B_min c N : Nat) (hhub : N ≤ c * B_min) : q * N ≤ c * (q * B_min)
+SublinearOversight.midpoint_budget_95 (a₀ a₁ D : Int) (q : Nat) (ha₀ : 0 ≤ a₀) (hgap : a₀ < a₁) (ha₁D : a₁ ≤ D)
+  (hq : 0 < q) (budget : 20 * D * D ≤ ↑q * (a₁ - a₀) * (a₁ - a₀)) :
+  (20 * SublinearOversight.binomSumInt a₀ D q fun k => if 2 * D * k > ↑q * (a₀ + a₁) then 1 else 0) ≤ D ^ q ∧
+    (20 * SublinearOversight.binomSumInt a₁ D q fun k => if 2 * D * k ≤ ↑q * (a₀ + a₁) then 1 else 0) ≤ D ^ q
+SublinearOversight.parnas_ron_total_reads_sublinear (q Δ r N : Nat) (hΔ : 2 ≤ Δ) (hq : 0 < q)
+  (hN : q * Δ ^ (r + 1) ≤ (Δ - 1) * N) : q * SublinearOversight.ballBound Δ r < N
+SublinearOversight.single_bug_linear_lower_bound (N q : Nat) (hN : 0 < N) (hq : 2 * q ≤ N) : N ^ q ≤ 2 * (N - 1) ^ q
+SublinearOversight.single_defect_95 (N q : Nat) (hN : 0 < N) (miss : 20 * (N - 1) ^ q ≤ N ^ q) : 19 * N ≤ 20 * q
+SublinearOversight.spread_calls_beats_correlated_ensemble (k M v c : Nat) (hk : 1 ≤ k) (hM : 2 ≤ M) (hc : 0 < c) :
+  k * (M * v) < k * SublinearOversight.sumVar M v c
+SublinearOversight.sublinear_noisy_audit_bound (N B D s m t : Nat) (hB : B ≤ N) (hsD : s ≤ D) (hm : 1 ≤ m)
+  (hcov : D * N ≤ m * (s * B)) : (D * N - s * B) ^ (t * m) * 2 ^ t ≤ (D * N) ^ (t * m)
+SublinearOversight.two_sided_threshold_uniform_bound (a₀ a₁ D : Int) (q : Nat) (ha₀ : 0 ≤ a₀) (hgap : a₀ < a₁)
+  (ha₁D : a₁ ≤ D) (hq : 0 < q) :
+  (↑q * (a₁ - a₀) * (a₁ - a₀) *
+        SublinearOversight.binomSumInt a₀ D q fun k => if 2 * D * k > ↑q * (a₀ + a₁) then 1 else 0) ≤
+      D * D * D ^ q ∧
+    (↑q * (a₁ - a₀) * (a₁ - a₀) *
+        SublinearOversight.binomSumInt a₁ D q fun k => if 2 * D * k ≤ ↑q * (a₀ + a₁) then 1 else 0) ≤
+      D * D * D ^ q
+SublinearOversight.witness_midpoint_95 :
+  (20 * SublinearOversight.binomSumInt 410 39360 530 fun k => if 2 * 39360 * k > 530 * (410 + 8063) then 1 else 0) ≤
+      39360 ^ 530 ∧
+    (20 * SublinearOversight.binomSumInt 8063 39360 530 fun k => if 2 * 39360 * k ≤ 530 * (410 + 8063) then 1 else 0) ≤
+      39360 ^ 530
+SublinearOversight.witness_sublinear_noisy_audit : (10 * 10000 - 8 * 1000) ^ (7 * 13) * 2 ^ 7 ≤ (10 * 10000) ^ (7 * 13)
+'SublinearOversight.bernoulli_succ_pow' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_sub_inv_pow_le_half' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_sub_inv_pow_le_inv_pow2' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.sublinear_noisy_audit_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.bernoulli_sub_one_lb' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.single_bug_linear_lower_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.error_amplification_restores_sublinear' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.blind_spot_zero_detection' depends on axioms: [propext]
+'SublinearOversight.noisy_judge_strictly_higher_miss' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_sublinear_noisy_audit' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_single_bug_lb' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_error_amplification' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.one_strike_false_reject_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_const' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_add' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_mul_const' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_congr' depends on axioms: [propext]
+'SublinearOversight.binomSumInt_mono' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_var' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.binomSumInt_chebyshev' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_false_reject_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_false_accept_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.two_sided_threshold_uniform_bound' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_one_strike_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_two_sided_false_reject' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_two_sided_false_accept' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.ballBound_deg_one' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.ballBound_geom_identity' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.parnas_ron_total_reads_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.hub_cone_linear_blowup' depends on axioms: [propext]
+'SublinearOversight.hierarchical_module_sublinear' does not depend on any axioms
+'SublinearOversight.witness_ballBound_d3_r2' does not depend on any axioms
+'SublinearOversight.witness_parnas_ron_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.witness_hub_blowup' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_hierarchical_module' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.correlated_variance_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.correlated_variance_strictly_above_iid' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.spread_calls_beats_correlated_ensemble' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.design_effect_factorization' depends on axioms: [propext]
+'SublinearOversight.witness_correlated_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_spread_beats_ensemble' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_design_effect' depends on axioms: [propext]
+'SublinearOversight.EnvUtilityAudit.sample_count' depends on axioms: [propext]
+'SublinearOversight.EnvUtilityAudit.all_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.EnvUtilityAudit.allocation_failure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.EnvUtilityAudit.witness_three_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.midpoint_budget_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.single_defect_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_midpoint_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.witness_single_95' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.PairedCertify.anytime_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.PairedCertify.sequential_false_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SublinearOversight.PairedCertify.witness_two_looks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.RealDefectAudit.flags' does not depend on any axioms
+'SublinearOversight.RealDefectAudit.covered_detected' does not depend on any axioms
+'SublinearOversight.RealDefectAudit.single_owner' does not depend on any axioms
+'SublinearOversight.RealDefectAudit.partition_read_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.RealDefectAudit.witness_group' does not depend on any axioms
+'SublinearOversight.RealDefectAudit.witness_floor' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.RealDefectAudit.passReads' does not depend on any axioms
+'SublinearOversight.RealDefectAudit.scan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SublinearOversight.RealDefectAudit.index_cost' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.RealDefectAudit.index_budget' depends on axioms: [propext, Quot.sound]
+'SublinearOversight.RealDefectAudit.witness_index' depends on axioms: [propext, Quot.sound]
+Checked 17 distinct named citations across nine studies.
+All 64 declarations resolve through the root and match approved axiom sets.

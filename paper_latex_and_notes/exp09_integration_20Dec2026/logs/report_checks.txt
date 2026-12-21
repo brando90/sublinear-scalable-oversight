@@ -1,0 +1,9 @@
+143 distinct file hashes match both the manifest and a6226a547f747ec91238b8416f2b7a191eb95417
+Studies 01–06 display counts, costs, intervals and decision checks passed
+Figure inputs, primary/margin counts, held-out predictions, decomposition and stopping thresholds checked
+Studies 01–08 only: Verified study headers, module attribution and 14 named Lean citations
+Study 09 adds 3 citations, 17 total. Run check_theorems.py for live Lean checks.
+09 pooled Argon, judge intervals, 30 binomial tails, fold passes [3, 2, 1] and control [3, 3, 1]
+09 panel overlap, order controls, graph and pointer tables, Figure 4 series and full passes checked
+109 local Markdown links resolved
+54 unique PDF URLs matched repository objects, local targets or archived citations

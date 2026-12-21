@@ -1,0 +1,151 @@
+%% title: Does the 36-draw rule transfer across tasks?
+%% result-date: 12-20-2026
+%% result-time: 09:31
+%% experiment: 09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026
+%% headline: No judge passed all folds. A grouped scan used fewer reads than sampling with replacement.
+\negative{Transfer at 36 draws\enspace NOT\_SUPPORTED.}
+Every judge missed at least one of the five required task folds.
+In fold 1, adding draws from four low-rated files made the audit \emph{less} likely to reject.
+
+\subsection*{What the pooled calculation assumes}
+We replayed one score per judge per file on the TTJ28 panel from \study{2}.
+Of 175 files, 41 had mean human coverage scores at most 2.5 out of 5 and 96 scored at least 4.5.
+Those 137 files span 46 tasks.
+A judge score of 3 or less flags a file.
+Sensitivity counts flags among low-rated files and false positives count flags among high-rated files.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Judge & Sensitivity [95\%] & False positives [95\%] & Folds passing\\ \midrule
+Gemini 4 Argon & 27/41 [41.3, 85.3] & 1/96 [0.0, 3.4] & 3/5\\
+Claude Opus 5.5 & 25/41 [38.1, 79.6] & 1/96 [0.0, 3.4] & 2/5\\
+GPT-6 Astra & 26/41 [41.2, 82.7] & 4/96 [0.0, 10.2] & 1/5\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{Brackets give pointwise 95\% percentile intervals in percent from 2,000 whole-task bootstrap samples.
+They measure sensitivity to the observed task mix.
+Higher sensitivity and fewer false positives are better.}
+
+\study{7} chose 36 draws using Argon's pooled rates on these same files.
+Rejecting at four or more flags reproduced 95.46\% rejection at 30\% low files and 0.053\% on high files alone, in sample.
+Only Argon had this pooled replay.
+
+\subsection*{Why rejection fell in fold 1}
+We held out tasks from the cutoff fit, reusing the pooled budget for every judge.
+From the other four folds we estimated the high and low flag rates $a$ and $s$ and rejected above a flag fraction of $a+0.15(s-a)$.
+Each cell gives the exact binomial rejection percentage for \textbf{30\% low / all high}.
+The targets were at least 95\% on the left and at most 5\% on the right.
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Fold & Tasks & Low / eligible & Argon & Opus & Astra\\ \midrule
+0 & 9 & 11/27 & 96.95 / 0.00 & 96.95 / 0.00 & 84.36 / 0.00\\
+\color{rust}\bfseries 1 & 10 & 4/33 & 1.08 / 3.46 & 1.08 / 3.46 & 11.60 / 31.42\\
+2 & 9 & 7/29 & 99.13 / 0.00 & 99.13 / 0.00 & 97.23 / 0.00\\
+3 & 10 & 9/23 & 94.78 / 0.00 & 94.78 / 0.00 & 98.77 / 11.10\\
+4 & 8 & 10/25 & 96.10 / 0.00 & 80.94 / 0.00 & 80.14 / 0.00\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{Draws are independent with replacement, uniform within each class.
+Revisiting a file returns its original flag.
+These conditional probabilities have no trial noise.
+The 36 draws exceed each fold's 23--33 eligible files.}
+
+All three judges missed all four low files in fold 1.
+Argon and Opus each flagged 1/29 high files and Astra flagged 3/29.
+This reversal describes those 33 files alone.
+
+A post hoc control chose each judge's first passing budget from 1 to 512 draws on the other four folds.
+Argon, Opus and Astra passed 3/5, 3/5 and 1/5 folds respectively.
+All still failed fold 1.
+\negative{Real judge scaling\enspace NOT\_ESTABLISHED.}
+One panel cannot establish performance on independent collections of increasing size.
+
+\clearpage
+\kicker{Study 09 \enspace / \enspace Placement and recognition}
+\section*{Finding a file and recognizing it are separate tests}
+A uniform draw selects a low file with probability $41/137$ on TTJ28.
+For adjacent reads, we sorted by source or family, task and file, then drew one uniform start with wraparound.
+
+\chart{real_defects}{Figure 4. No judge passed all five folds.
+A compares one ordered window with two shuffle expectations.
+In B, filled markers meet both targets at 36 draws and open markers fail at least one.
+Astra in fold 3 exceeded the dashed 95\% detection line but rejected 11.10\% of clean batches (limit 5\%).
+C shows reads for one hypothetical missing name on log scales.
+Sampling with replacement targets 95\% detection and a full scan guarantees it.
+Local Python replay on fixed lists.
+\href{\record/experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/figures/audit.png}{Original figure}.}
+
+\subsection*{How much does source order explain?}
+Among eligible TTJ28 files, 38/53 from the old source and 3/84 from the new source were low.
+The ordered window succeeded at 55/137 starts (40.1\%).
+Shuffling all files gave 76.3\% in expectation.
+Shuffling only within sources reduced that expectation to 48.3\%.
+On the VeriBench participant panel, the observed and within-family rates both reached 79.3\%.
+All 75 participant file IDs also occur in TTJ28, so the two panels are dependent.
+Of 29 eligible participant files across 14 tasks, 20 were low.
+
+\subsection*{What copying the panel can tell us}
+With perfect recognition and no false alarms, $q$ independent uniform draws miss all $D$ low files with probability $(1-D/N)^q$.
+Repeating TTJ28 unchanged holds $D/N$ fixed, giving nine draws for 95\% detection and a zero slope by construction.
+Keeping just one low slot instead raises the budget from 409 to 13,132 draws as the list grows from 137 to 4,384 slots.
+A full pass on the original list needs only 137 checks.
+
+\clearpage
+\kicker{Study 09 \enspace / \enspace Cost of one missing requirement}
+\section*{A grouped scan beats sampling with replacement}
+\negative{Sublinear search with the tested dependency rules\enspace NOT\_SUPPORTED.}
+Only 53 eligible TTJ28 files matched a local dependency graph.
+Giving files more weight when many statements use the same definition increased expected reads for a single target on both panels.
+
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Panel & Tasks & Low / files & Uniform / weighted reads & Full pass\\ \midrule
+TTJ28 matched & 21 & 38/53 & 1,305.74 / 2,025.14 & 438\\
+VeriBench participants & 14 & 20/29 & 818.48 / 1,360.68 & 276\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{One low location at a time, averaged over the observed low positions.
+Weight is one plus maximum local definition fan-in.
+Each draw pays for a lookup, statements and their local definitions.
+With perfect recognition, random draws with replacement target 95\% mean detection, a full pass 100\%.}
+
+\subsection*{The literal name test found no matches}
+Of 368 generated files, 356 matched a unique reference task by name.
+Across 119 tasks, all 2,582 required name occurrences lacked an exact match.
+A renamed theorem or a combined contract can produce this result.
+\negative{Semantic omission density\enspace NOT\_ESTABLISHED.}
+
+Now suppose exactly one name is missing from an otherwise complete index.
+Using the reference graph for each candidate, we assigned each requirement to its most widely shared reachable definition or to a singleton if isolated.
+The largest of 617 groups had 76 members.
+
+\begin{data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Random search & Starts & Expected reads & Read slope [95\% interval]\\ \midrule
+One pointer & 7,734 & 53,380 & 1.00003 [1.00002, 1.00005]\\
+Four adjacent pointers & 1,933 & 53,366 & 1.00012 [1.00008, 1.00020]\\
+One group & 1,847 & 29,672 & 1.00018 [1.00009, 1.00020]\\
+\bottomrule
+\end{tabular*}
+\end{data}
+\note{Base costs at 95\% detection with uniform independent starts, replacement and no early stopping.
+We fit log expected reads against log slots for 1, 2, 4, 8, 16 and 32 copies.
+Each of 2,000 task bootstraps repeats one resampled panel at all sizes.
+Pointwise 95\% percentile intervals reflect panel composition and integer rounding.
+The protocol requires the whole interval inside $[0.90,1.10]$ for linear growth and an upper endpoint below 0.5 for sublinear growth.}
+
+A group costs one lookup, a pointer and statement per member and one read per distinct local definition.
+A deterministic pass costs \textbf{9,912 grouped reads} or 17,821 ungrouped and finds the missing name with certainty.
+Replication fixes the cost per start and makes the slopes near one by construction.
+We assumed a trusted prebuilt index and perfect pointer checks.
+We excluded construction, authentication and global dependencies.
+
+\formal{RealDefectAudit}
+For $G>0$ groups with $N$ total member entries, \thm{scan_iff} relates the scan to membership and \thm{index_cost} gives a pass cost $R\ge 2N+G$.
+If $20(G-1)^q\le G^q$, \thm{index_budget} gives $20qR\ge19G(2N+G)$.
+Interpreting $qR/G$ as expected reads assumes a partition, one exposing group, uniform independent draws with replacement and full reads on every draw.
+Thus the expected cost is at least $1.9N$ reads under these assumptions.
+Lean checks the integer implication.
+\sourcecommit{da71a09}

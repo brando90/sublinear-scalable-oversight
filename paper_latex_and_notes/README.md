@@ -2,19 +2,20 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-20-2026, [Sublinear audits of specifications and training decisions](mega_tech_report/mega_tech_report.pdf) covers Experiments 01–08. The [LaTeX source](mega_tech_report/mega_tech_report.tex) links each study to its protocol, results, receipts and Lean statements. [Number audit](completion_pass_20Dec2026/number_audit.md) · [Run status and review](completion_pass_20Dec2026/STATUS.md) · [Source checksums](mega_tech_report/source_sha256.txt).
+As of 12-20-2026, [Sublinear audits of specifications and training decisions](mega_tech_report/mega_tech_report.pdf) covers Experiments 01–09. The [LaTeX source](mega_tech_report/mega_tech_report.tex) links each study to its protocol, results, receipts and Lean statements. [Number audit](exp09_integration_20Dec2026/number_audit.md) · [Run status and review](exp09_integration_20Dec2026/STATUS.md) · [Source checksums](mega_tech_report/source_sha256.txt).
+
+The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 
 Uniform search stayed linear for one hidden defect. In the [Anarres allocation study](../experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md), low observed regret was easier to achieve than a certificate. The [scaling study](../experiments/07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026/results.md) separates query counts from dependency reads. The [mixture study](../experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/results.md) found no successful transfer or half-cost certificate. Generalization to new training runs remains unestablished.
 
 ## Reproduction
 
-Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean), which now includes Scaling and PairedCertify. The last pytest command includes any newer 0-prefixed studies.
+Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean), including RealDefectAudit. The [Lean checker](exp09_integration_20Dec2026/check_theorems.py) resolves each cited name through the root and compares all 64 archived axiom sets across eight modules.
 
 ```bash
-C=paper_latex_and_notes/completion_pass_20Dec2026
-python3 -m pytest -q experiments/0[1-8]*/tests
+I=paper_latex_and_notes/exp09_integration_20Dec2026
 (cd lean && lake build)
-python3 "$C/check_lean.py"
+python3 "$I/check_theorems.py"
 python3 -m pytest -q experiments/0*/tests
 cmp -s AGENTS.md CLAUDE.md
 git diff --check
@@ -22,7 +23,7 @@ git diff --check
 
 ### Full numerical replay
 
-The [replay script](completion_pass_20Dec2026/replay.sh) contains the exact commands for each study. It reads commit [526da3a](https://github.com/brando90/sublinear-scalable-oversight/commit/526da3a) into a new directory under the completion logs, verifies the inputs, runs the eight local studies in order and checks both regeneration and byte equality. It leaves the live experiment directories untouched. The archived course manifest records the original retrieval. The replay uses local data and skips the network fetch, live grading and training.
+For Experiments 01–08 the [replay script](completion_pass_20Dec2026/replay.sh) contains the exact commands for each study. It reads commit [526da3a](https://github.com/brando90/sublinear-scalable-oversight/commit/526da3a) into a new directory under the completion logs, verifies the inputs, runs the eight local studies in order and checks both regeneration and byte equality. It leaves the live experiment directories untouched. The archived course manifest records the original retrieval. The replay uses local data and skips the network fetch, live grading and training.
 
 * Studies 02 and 05 need the nine frozen files identified in [judge provenance](../experiments/02_empirical_dt_real_judges_and_lean_v2_start_14Dec2026/results/input_provenance.json). Studies 03, 04 and 07 need the [VeriBench trees](../experiments/03_parnas_ron_spec_dependency_radius_dt_and_lean_v3_start_14Dec2026/results/input_provenance.json) and [Python task files](../experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results/exp04_spec_witness_results.json). The historical runners use absolute paths under `/Users/brandomiranda`. Exact replay requires that layout and the original file contents.
 * Studies 06 and 08 require a read-only [Anarres checkout](https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0). Set `ANARRES_ROOT` if it is outside `$HOME/anarres-readonly`. Study 06 also uses earlier local receipts. Study 07 checks the frozen statement trees. The [replay output](completion_pass_20Dec2026/logs/replay.txt) records the commands and individual file comparisons.
@@ -31,21 +32,30 @@ The [replay script](completion_pass_20Dec2026/replay.sh) contains the exact comm
 bash paper_latex_and_notes/completion_pass_20Dec2026/replay.sh
 ```
 
+For Experiment 09 the [isolated replay](exp09_integration_20Dec2026/replay09.sh) needs those nine Study 02 sources and the frozen VeriBench trees, including the five participant files in `human_labels`. Set `VERIBENCH_DATASET` if the dataset is outside `$HOME/veribench/veribench_dataset`. It runs the archived scripts in a fresh local directory, then compares [six data files and the original figure](exp09_integration_20Dec2026/logs/replay_verified.txt) byte for byte with [a6226a5](https://github.com/brando90/sublinear-scalable-oversight/tree/a6226a5).
+
+```bash
+bash paper_latex_and_notes/exp09_integration_20Dec2026/replay09.sh
+```
+
 ### Rebuild the report from committed tables
 
-TeX Live 2024 with latexmk and pdfLaTeX, plus Poppler for rendering, suffices with the Python dependencies above. The three figures also ship as vector PDFs. The [offline checker](completion_pass_20Dec2026/check_report.py) verifies input hashes, chart data, decision thresholds, Lean citations and links against local records. The generated study list is committed. If changing fragment headers, regenerate it first with the [project builder](https://github.com/brando90/agents-config/blob/main/skills/mega-tech-report/scripts/build_mega_report.py) using `--check`, then `--date 12-20-2026 --no-compile` for this edition.
+TeX Live 2024 with latexmk and pdfLaTeX, plus Poppler for rendering, suffices with the Python dependencies above. The four figures also ship as vector PDFs. The [offline checker](exp09_integration_20Dec2026/check_report.py) verifies input hashes, chart data, decision thresholds, study metadata and links against local records. The generated study list is committed. If changing fragment headers, regenerate it first with the [project builder](https://github.com/brando90/agents-config/blob/main/skills/mega-tech-report/scripts/build_mega_report.py) using `--check`, then `--date 12-20-2026 --no-compile` for this edition.
 
 ```bash
 M=paper_latex_and_notes/mega_tech_report
+I=paper_latex_and_notes/exp09_integration_20Dec2026
 shasum -a 256 -c "$M/source_sha256.txt"
 python3 "$M/plots.py"
-(cd "$M" && latexmk -pdf -interaction=nonstopmode -halt-on-error mega_tech_report.tex)
-pdftoppm -png -r 78 "$M/mega_tech_report.pdf" "$M/page"
-python3 paper_latex_and_notes/completion_pass_20Dec2026/check_report.py
+bash "$I/build.sh"
+python3 "$I/check_report.py"
 ```
+
+The [build script](exp09_integration_20Dec2026/build.sh) runs latexmk with pdfLaTeX, checks the final log and renders every page with pdftoppm under `exp09_integration_20Dec2026/logs/.cache/`. Figure 4 redraws [Experiment 09’s figure](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/figures/audit.png) with a within-source shuffle and the grouped full-pass cost.
 
 ## Earlier records
 
+- [Eight-study report and sources at 092edec](https://github.com/brando90/sublinear-scalable-oversight/tree/092edec/paper_latex_and_notes/mega_tech_report) and [01–08 evidence ledger](completion_pass_20Dec2026/number_audit.md) preserve the earlier 12-20-2026 edition.
 - [Six-study report and sources at b3fecef](https://github.com/brando90/sublinear-scalable-oversight/tree/b3fecef/paper_latex_and_notes/mega_tech_report) preserve the 12-14-2026 edition. Use the current audit for corrections.
 - [Five-study synthesis](sublinear_spec_oversight_report.md) records the initial 42 Lean checks and draft outline as of 12-14-2026.
 - [Rubinfeld course map](rubinfeld_sublinear_oversight_map.md) links ten algorithm families to sampling, dependency costs and assumption failures.

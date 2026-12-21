@@ -13,12 +13,13 @@
 \usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
  pdftitle={Sublinear audits of specifications and training decisions},pdfauthor={Brando Miranda}]{hyperref}
 \newcommand{\repo}{https://github.com/brando90/sublinear-scalable-oversight}
-\newcommand{\record}{\repo/blob/526da3a7e5e68f608b21afe81dbbaf23548604da}
+\newcommand{\snapshot}{a6226a547f747ec91238b8416f2b7a191eb95417}
+\newcommand{\record}{\repo/blob/\snapshot}
 \newcommand{\program}{\href{https://github.com/anarres-organization/anarres\#research-program}{Anarres research program}}
 \newcommand{\release}{\href{https://github.com/anarres-organization/anarres/tree/67e10457d40edca9efaaf5673f31fb3a83523ce0/experiments/mathematics/environment-utility}{released math experiment}}
-\newcommand{\audit}{\href{\repo/blob/main/paper_latex_and_notes/completion_pass_20Dec2026/number_audit.md}{Evidence ledger}}
+\newcommand{\audit}{\href{\repo/blob/main/paper_latex_and_notes/exp09_integration_20Dec2026/number_audit.md}{Evidence ledger}}
 \newcommand{\thm}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\formal}[1]{\textbf{\textcolor{sea}{Lean-checked}}\enspace\href{\repo/blob/d1cf4119e6caa3bd52a154092b74f4bd1e8f0d61/lean/SublinearOversight/#1.lean}{\textsf{#1}}\par}
+\newcommand{\formal}[1]{\textbf{\textcolor{sea}{Lean-checked}}\enspace\href{\record/lean/SublinearOversight/#1.lean}{\textsf{#1}}\par}
 \newcommand{\negative}[1]{\textbf{\textcolor{rust}{#1}}}
 \newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\color{sea}\small\MakeUppercase{#1}\par}}
@@ -26,7 +27,7 @@
   {\sffamily\small\color{muted}Study 0#2\quad / \quad #3 Pacific\hfill
   \href{\record/experiments/#4/results.md}{Results}\quad
   \href{\record/experiments/#4/PROTOCOL.md}{Protocol}\quad
-  \href{\repo/tree/526da3a7e5e68f608b21afe81dbbaf23548604da/experiments/#4/results}{Data}\par}
+  \href{\repo/tree/\snapshot/experiments/#4/results}{Data}\par}
   \smallskip{\color{hair}\hrule}\medskip}
 \newcommand{\study}[1]{\hyperref[study:#1]{Study 0#1}}
 \newcommand{\sourcecommit}[1]{\vfill{\small\sffamily\color{muted}First result on main\enspace

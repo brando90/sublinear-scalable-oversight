@@ -1,0 +1,32 @@
+I found no wrong Experiment 09 numbers and no nonexistent Lean theorem names. The problems are a Figure 4B presentation gap, one source conflict, omitted negatives and stale or unlanded files. I edited nothing; the only files I wrote were scratch files in `/tmp`.
+
+**What checked out**
+- Every Experiment 09 number in `README.md`, the report fragment and `number_audit.md` matched `results/*.json` and `results.md`. That covers fold passes of 3/5, 2/5 and 1/5 (3/5, 3/5, 1/5 under the post hoc control), the 30 tail probabilities, the 9,912/17,821/29,672/53,380 read costs, slopes, the 617 groups and the 2,582 name counts.
+- I recomputed three fold-1 binomial tails and one fold-3 tail with scipy, and they matched.
+- All 17 cited Lean theorem names resolve. `check_theorems.py` passed, confirming 64 declarations with approved axioms.
+- `check_report.py` passed. The module counts (12, 14, 9, 7, 4, 4, 3, 11) sum to 64, which is 62 theorems and witnesses plus two definitions.
+- The Experiment 09 protocol is byte-identical to the commit before measurement, and the commit times match the report's 09:31 Pacific.
+- The README rows for Studies 01–08 matched their `results.md` files.
+- The PDF is newer than every `.tex` file, with no `??` references.
+
+**Problems**
+1. **Figure 4B can mislead.** The caption at `paper_latex_and_notes/mega_tech_report/results/09_real_defects.tex:70` mentions only fold 1. Panel B plots detection at 30% low files against the 95% line, and omits the clean-rejection gate (5% or less).
+   - Astra's fold 3 plots above the line at 98.77%, but it fails the gate with 11.10% rejection on clean draws.
+   - Opus fold 4 (80.94%) and Astra folds 0 and 4 (84.36% and 80.14%) fall below the line, but the caption doesn't say so.
+   - A reader cannot recover the 3/2/1 fold counts from the panel.
+2. **Source conflict on statements per file.** `experiments/04_delegated_spec_witness_amplification_start_14Dec2026/results.md:10` still says "range 6–50". The report (`results/04_witnesses.tex`) says 6–89, as does Experiment 07's `results.md:71`. The primary Experiment 04 record was never corrected.
+3. **README row 09 omits three negatives that `results.md` and the report state** (`README.md:25`):
+   - Weighted sampling cost more than uniform on both panels (2,025 vs 1,306 and 1,361 vs 818 reads), so sublinear search is NOT_SUPPORTED for those rules.
+   - All 2,582 literal name checks failed, so semantic omission density is NOT_ESTABLISHED.
+   - The 36 draws exceed each fold's 23–33 distinct files, so no savings were shown. The participant panel is also dependent on TTJ28: all 75 file IDs recur.
+4. **Fold 1 is stated more strongly than its sample supports.** `results/09_real_defects.tex:56` says "Adding low files diluted the only source of flags", and `limits.tex:21` says the gap was "reversing". Fold 1 has only 4 low files (0 of 4 flagged) and no interval. The README says "adding low-rated files reduced rejection" without noting n=4.
+5. **"Full pass cheaper" depends on the baseline.** Random search is costed at 95% detection with replacement and no early stopping, so a without-replacement scan would cost about the same as the full pass. The report says "repeated random sampling wastes reads", but the headline in `mega_results.tex` doesn't carry that qualifier. Separately, `index_cost` is definitional for `passReads`, so the "Lean-checked" badge on the cost floor adds little.
+6. **Stale or unlanded items.**
+   - `CLAUDE.md:28` and `AGENTS.md:28` still say "Experiments 01 and 02 plus 26/26 Lean-checked declarations".
+   - `check_report.py` prints "14 named Lean citations" because it reuses the 01–08 checker. The report cites 17, and the three `RealDefectAudit` citations are covered only by `check_theorems.py`.
+   - `README.md`, the report's `\audit` macro and `number_audit.md` link to untracked files. These are the whole `exp09_integration_20Dec2026/` folder, `results/09_real_defects.tex` and `charts/real_defects.pdf`, so those links break on `main` until committed.
+   - `exp09_integration_20Dec2026/logs/light_qa_claude.txt` is 0 bytes and `STATUS.md` says the review is still pending, while the README calls Experiments 01–09 complete and links "Checks and review".
+
+I did not read `INDEX_RULES.md` or `agent-sync`. The session hook warned that `agents-config` has 3 unpushed commits, which blocks the auto-refresh.
+
+**TLDR-end:** [sublinear-scalable-oversight: review of the Experiment 09 report, README and number audit] Numbers and Lean names are sound. One caption gap, one source conflict and three README omissions need fixing.

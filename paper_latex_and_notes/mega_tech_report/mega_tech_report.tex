@@ -5,25 +5,34 @@
 \color{ink}
 {\sffamily\bfseries\fontsize{29}{32}\selectfont
  Sublinear audits of specifications\\and training decisions\par}
-{\large\sffamily Brando Miranda\hfill\color{sea} Experiments 01--08\par}
+{\large\sffamily Brando Miranda\hfill\color{sea} Experiments 01--09\par}
 \medskip
 
-% Problem and approach
-A sorting routine can return an empty list and satisfy a requirement that the output be sorted.
-Lean checks a proof of the stated requirement. A reviewer still has to notice that the requirement
-to preserve the input elements is missing. How much of a large specification can the reviewer safely leave unread?
+% Problem
+A sorting routine can return an empty list and satisfy a requirement that its output be sorted.
+Lean checks a proof of that requirement.
+Can a reviewer who samples specifications notice that the requirement to preserve the input elements is missing?
 
-% Main result and boundary
-\textbf{The answer depends on how many observations would reveal the error.}
-If a fixed fraction of statements is defective and clean and defective batches produce reliably different flag rates, a sample of fixed size can control both errors. A single hidden defect requires linear search under uniform sampling. Parallel judges shorten the schedule, but shared context and correlated errors limit the savings.
+% Assumption and approach
+A fixed sample can detect widespread defects if independent draws reliably separate clean and defective batches by their flag rates.
+% Concrete test and counterevidence
+\negative{The 36-draw rule failed at least one task fold for each judge.}
+It passed on the pooled Argon data used to select the budget.
+In one fold, all three judges missed all four low-rated files, so adding those files reduced rejection.
+For one hypothetical missing name, grouping cut reads under sampling with replacement, but a full pass was cheaper.
+The cost still grew linearly as we replicated the index.
 
-% Application and counterevidence
-The \program{} asks how well measurements made before training predict gains from reinforcement learning. On the released records, always choosing high reward variation and low admission (HL) tied the full forecast at 0.288 points of mean regret without extra probes. The tested certificates required almost all the data. \negative{Composition transfer and half-cost certification both failed.} Generalization to new training runs remains unestablished.
+% Application and implications
+The \program{} asks whether measurements before training predict gains from reinforcement learning.
+Always choosing high reward variation and low admission (HL) tied the full forecast at 0.288 points of mean regret on the released records.
+\negative{Composition transfer and half-cost certification both failed.}
+Generalization to new training runs remains unestablished.
 
 \medskip
-\AddToHook{env/longtable/begin}{\small\sffamily\renewcommand{\arraystretch}{1.16}}
-\AddToHook{env/longtable/after}{\medskip\kicker{How to read the evidence}
-The linked results give denominators and uncertainty for each study. Green labels mark conditional Lean guarantees. Empirical values come from fixed records or simulations. \hyperref[limits]{Limitations and next experiments} summarizes which assumptions remain open.}
+\AddToHook{env/longtable/begin}{\small\sffamily\renewcommand{\arraystretch}{1.11}}
+\AddToHook{env/longtable/after}{\smallskip\note{Green Lean labels identify conditional guarantees.
+The linked records give denominators and uncertainty.
+See \hyperref[limits]{Limitations and next experiments} for the assumptions that remain open.}}
 \input{mega_results}
 \input{limits}
 \end{document}

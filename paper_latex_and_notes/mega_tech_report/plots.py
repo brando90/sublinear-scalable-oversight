@@ -1,4 +1,4 @@
-"""Draw the three report figures using the frozen tables from 07 and 08."""
+"""Draw the four report figures using the frozen tables from 07–09."""
 import csv
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ import numpy as np
 here = Path(__file__).resolve().parent
 charts = here / "charts"
 charts.mkdir(exist_ok=True)
-study = {n: next((here.parents[1] / "experiments").glob(f"0{n}_*")) / "results" for n in (7, 8)}
+study = {n: next((here.parents[1] / "experiments").glob(f"0{n}_*")) / "results" for n in (7, 8, 9)}
 teal, rust, blue, ink = "#006F68", "#A64423", "#406293", "#172F43"
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.spines.left": False, "axes.spines.bottom": False,
@@ -91,7 +91,68 @@ def blend():
     save(fig, "blend")
 
 
+def real_defects():
+    """Study 09's three panels with its stratified shuffle and full-pass controls."""
+    scaling = json.loads((study[9] / "scaling.json").read_text())
+    controls = json.loads((study[9] / "controls.json").read_text())
+    judges = json.loads((study[9] / "judges.json").read_text())
+    fig = plt.figure(figsize=(6.5, 3.95), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=[1.13, 1])
+    a, b, c = [fig.add_subplot(pos) for pos in (grid[0, 0], grid[0, 1], grid[1, :])]
+    for ax in (a, b, c):
+        ax.grid(True)
+        ax.grid(linewidth=.55, color="#D4DFE3")
+        ax.tick_params(which="both", length=0, labelsize=8)
+    for ax, title in zip((a, b, c), ("A   Four adjacent files", "B   Rejection at 30% low",
+                                     "C   Reads for one missing name")):
+        ax.set_title(title, loc="left", color=ink, weight="bold", fontsize=10)
+    for ax in (a, b):
+        ax.set(ylim=(-.045, 1.08))
+        ax.set_yticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
+
+    panels = ["ttj", "participants"]
+    positions = np.arange(len(panels))
+    for offset, label, color, values in [
+        (-1, "Ordered", teal, [scaling[p]["one_start"]["four"] for p in panels]),
+        (0, "Within source", blue, [controls["stratified"][p]["expected_window"] for p in panels]),
+        (1, "All", "#99ACBA", [scaling[p]["one_start"]["four_shuffled"] for p in panels]),
+    ]:
+        a.bar(positions + offset*.25, values, width=.235, label=label, color=color)
+    a.set_xticks(positions, ["TTJ28 (41/137)", "Participants (20/29)"])
+    b.axhline(.95, color=ink, lw=.9, ls="--")
+    for i, (key, color, marker) in enumerate([("argon", teal, "o"), ("opus", blue, "s"), ("astra", rust, "^")]):
+        cells = judges[key]["transfer"]["cells"]
+        passed = [row["detect_30"] >= .95 and row["alarm"] <= .05 for row in cells]
+        assert passed == [row["status"] == "SUPPORTED" for row in cells]
+        b.scatter([row["fold"]+(i-1)*.21 for row in cells], [row["detect_30"] for row in cells],
+                  facecolors=[color if ok else "white" for ok in passed], edgecolors=color,
+                  marker=marker, s=23, lw=1.25, zorder=3)
+        b.plot([], [], marker=marker, ls="none", ms=5, color=color, label=f"{key.title()} {sum(passed)}/5")
+    b.set_xticks(range(5), [f"Fold {n}" for n in range(5)])
+    for ax in (a, b):
+        ax.legend(loc="upper center", bbox_to_anchor=(.5, -.16), ncols=3, frameon=False,
+                  fontsize=7.6, handlelength=.9, columnspacing=.65, handletextpad=.28)
+
+    names = scaling["names"]
+    copies = np.array(names["sizes"]) / names["n"]
+    c.set(xscale="log", yscale="log", ylim=(7500, 2400000))
+    c.minorticks_off()
+    c.set_xticks(copies, [f"{n:g}×" for n in copies])
+    ticks = [10000, 100000, 1000000]
+    c.set_yticks(ticks, [f"{n:,}" for n in ticks])
+    for series, color, style, label in [
+        (names["rules"]["single"]["reads"], blue, "o-", "One pointer"),
+        (names["rules"]["group"]["reads"], teal, "s--", "One group"),
+        (copies * names["group_cost_sum"], rust, "^-", "Grouped full pass"),
+    ]:
+        c.plot(copies, series, style, color=color, lw=1.55, ms=4, label=label)
+    c.legend(loc="upper left", fontsize=7.8, frameon=False, labelcolor="linecolor", borderaxespad=.15)
+    c.set_xlabel("Copies of the 2,582-slot reference index", fontsize=8.5)
+    save(fig, "real_defects")
+
+
 if __name__ == "__main__":
     omissions()
     reads()
     blend()
+    real_defects()

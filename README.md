@@ -2,13 +2,13 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/README.md>
 
-**Can a reviewer check only a small part of an agent’s output?** A fixed sample can detect widespread defects when flag rates stay separated and draws are independent. Only 19/25 selected budgets met both test targets in the scaling simulation. A single hidden defect requires linear work under uniform search. A proof checker establishes that the stated theorem follows. The audit asks whether the statements and requirements capture human intent.
+**Can a reviewer check only a small part of an agent’s output?** A fixed sample can detect widespread defects when flag rates stay separated and draws are independent. In a replay on human-rated files, **the 36-draw rule failed at least one task fold for every judge**. It passed on the pooled Argon data used to choose the budget. A single hidden defect requires linear work under uniform search. A proof checker establishes that the stated theorem follows. The audit asks whether the statements and requirements capture human intent.
 
-**As of 12-20-2026**, Experiments 01–08 are complete. The [technical report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) brings together the [Rubinfeld course map](paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md), tests of the mathematical assumptions and the [Anarres research program](https://github.com/anarres-organization/anarres#research-program) on predicting reinforcement learning gains. The [Lean root](lean/SublinearOversight.lean) imports all seven modules for these studies. [53 theorem and witness checks](paper_latex_and_notes/completion_pass_20Dec2026/logs/lean_axioms.txt) matched the archived axiom sets under Lean 4.36.0.
+**As of 12-20-2026**, Experiments 01–09 are complete. The [technical report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) brings together the [Rubinfeld course map](paper_latex_and_notes/rubinfeld_sublinear_oversight_map.md), tests of the mathematical assumptions and the [Anarres research program](https://github.com/anarres-organization/anarres#research-program) on predicting reinforcement learning gains. The [Lean root](lean/SublinearOversight.lean) imports all eight modules through Experiment 09. [All 64 checks](paper_latex_and_notes/exp09_integration_20Dec2026/logs/lean_axioms.txt) matched the archived axiom sets under Lean 4.36.0, covering 62 theorems and witnesses and two definitions.
 
-[Report source](paper_latex_and_notes/mega_tech_report/mega_tech_report.tex) · [Number and citation audit](paper_latex_and_notes/completion_pass_20Dec2026/number_audit.md) · [Reproduction guide](paper_latex_and_notes/README.md#reproduction) · [Checks and review](paper_latex_and_notes/completion_pass_20Dec2026/STATUS.md)
+[Report source](paper_latex_and_notes/mega_tech_report/mega_tech_report.tex) · [Number and citation audit](paper_latex_and_notes/exp09_integration_20Dec2026/number_audit.md) · [Reproduction guide](paper_latex_and_notes/README.md#reproduction) · [Checks and review](paper_latex_and_notes/exp09_integration_20Dec2026/STATUS.md)
 
-## Results for Experiments 01–08
+## Results for Experiments 01–09
 
 Each link gives the study design, denominators, uncertainty and limitations. Simulation intervals describe audit randomness on fixed inputs. The Anarres replays use released training outcomes.
 
@@ -22,6 +22,7 @@ Each link gives the study design, denominators, uncertainty and limitations. Sim
 | [06 · Anarres allocation](experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md) | At 48/256 groups per environment, 9,840/10,000 test panels stayed within one percentage point of the observed best at every budget. Fixed HL (high reward variation, low admission) tied full probing. The original certificate first passed at 254/256. |
 | [07 · Scaling](experiments/07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026/results.md) | At 30% defects the numerical minimum was 36 draws at every tested size from 100 to one million. Only 19/25 primary validation choices passed both test targets. One hidden defect stayed linear. Uncached reads failed the local slope criterion starting in the 10,000–100,000 interval under imposed hub growth. |
 | [08 · Transfer and certification](experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/results.md) | **Composition transfer and half-cost certification were NOT_SUPPORTED.** Five predictors missed the sole blend. At 128/256 groups every eligible rule abstained. Independent sampling first passed at 244/256 for coupled worst-case bounds, or 240/256 with a 5% sequential error allowance. A raw interval missed coverage on one independent test panel without a wrong certificate. **New-run generalization remains NOT_ESTABLISHED.** |
+| [09 · Human ratings and dependency groups](experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) | **Transfer NOT_SUPPORTED.** At 36 draws Argon passed 3/5 task folds, Opus 2/5 and Astra 1/5. In fold 1 all three judges missed the four low-rated files. Adding them reduced rejection. The cutoff fit held out the tasks, but the budget used pooled Argon rates. The 36 draws exceeded the 23–33 distinct files in each fold. **Real judge scaling NOT_ESTABLISHED** on one panel of 137 eligible files. All 75 participant file IDs overlap that rating panel. Weighting by dependencies increased reads on both panels. All 2,582 literal name checks failed, leaving semantic omission density **NOT_ESTABLISHED**. For one hypothetical missing name, grouping cut expected reads at 95% detection with replacement from 53,380 to 29,672. Growth stayed linear on replicated indexes. **Sublinear search was NOT_SUPPORTED for either dependency rule.** A full grouped pass guaranteed detection in 9,912 reads given a trusted index and perfect checks. |
 
 **Author:** Brando Miranda
 
@@ -51,12 +52,13 @@ From Brando's handwritten research prompt (verbatim, lightly formatted):
 From the repository root, run the study tests and build the default Lean library.
 
 ```bash
-python3 -m pytest -q experiments/0[1-8]*/tests
+python3 -m pytest -q experiments/0*/tests
 (cd lean && lake build)
-python3 paper_latex_and_notes/completion_pass_20Dec2026/check_lean.py
+python3 paper_latex_and_notes/exp09_integration_20Dec2026/check_theorems.py
+python3 paper_latex_and_notes/exp09_integration_20Dec2026/check_report.py
 ```
 
-The [reproduction guide](paper_latex_and_notes/README.md#reproduction) lists dependencies and the isolated replay commands. The [eight replays](paper_latex_and_notes/completion_pass_20Dec2026/logs/replay.txt) matched 39 regenerated files byte for byte. Earlier study notes about explicitly importing Scaling and PairedCertify describe the old root.
+The [reproduction guide](paper_latex_and_notes/README.md#reproduction) lists dependencies and the isolated replay commands. The [first eight replays](paper_latex_and_notes/completion_pass_20Dec2026/logs/replay.txt) matched 39 regenerated files byte for byte. The [Experiment 09 replay](paper_latex_and_notes/exp09_integration_20Dec2026/logs/replay_verified.txt) matched six data files and the original figure. Earlier standalone build instructions describe the root before the imports were added.
 
 ## Repository layout
 
@@ -69,7 +71,7 @@ sublinear-scalable-oversight/
 │   └── ideas/                # unstarted proposals
 ├── paper_latex_and_notes/    # papers, notes, course-note summaries, blog
 ├── src/                      # shared code (audit simulators, samplers, testers)
-├── lean/                     # Lean 4 formalization (`SublinearOversight/{Core,TwoSided,LocalBall,Correlated,EnvUtilityAudit,Scaling,PairedCertify}.lean`)
+├── lean/                     # Lean 4 formalization (`SublinearOversight/{Core,TwoSided,LocalBall,Correlated,EnvUtilityAudit,Scaling,PairedCertify,RealDefectAudit}.lean`)
 ├── README.md  AGENTS.md  CLAUDE.md  LICENSE  .cursor/rules/
 ```
 

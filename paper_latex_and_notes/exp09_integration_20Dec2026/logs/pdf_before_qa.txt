@@ -1,0 +1,22 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.6.4)  20 DEC 2026 18:28
+Output written on /Users/brandomiranda/sublinear-scalable-oversight/paper_latex
+No unresolved references, citations, missing glyphs, package warnings or box warnings.
+Pages:           15
+Page size:       612 x 792 pts (letter)
+PDF version:     1.5
+4c538a789f16141a662ed1f431e4121671f035c404e30c744692ae1b792fd063  paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf
+58efffb5dcec36446b48bed0af8f7fc49a9d1b0cccbf7455d8751c492744a011  page-01.png
+1f19f4e74b566b8cbbb13367b4511ba47753b3f7436433ea9995ed979b1af088  page-02.png
+4a476ff90ca4cfcda01c9c69018f09e4edae2fe6577748fd7981b0669b08d56c  page-03.png
+90fb9474248ede8d684fb72cf606a0935d3e2417c2d6ec365f698fe5264dff54  page-04.png
+d455f8631e614b69a204bf331bff8840eeed826e91310bc6448b64e423596273  page-05.png
+c3e94a26c0f94f16c8eb89694d3d04a0e70895288ab228345b43a9e38f1f84af  page-06.png
+543ce95aa1acb2a26dd172d37f8ec8d294ddba6fb469ef9f7b96e06dc322ff84  page-07.png
+be7dbd3a1a9d839a4c0d60147c4b0b31f65c92d21e489c7d071c9bfa0cdcea40  page-08.png
+d29e954dfa2ab8475d97023a614ef9292d7435dc8429129f39fbbe4a2df91561  page-09.png
+1d3dbade06b75ea1481ee113c950b1bad0b7c707d619780c3a1e5ea4451c1a58  page-10.png
+7efd96c7b6ead14f9373b0a1979bb908df66e512275bb69855c48ded622dcaaa  page-11.png
+e139515bd2f0cdf1297a2e0ecf7ab672d2bae0b9c50c84f35bbfebd69d3b77b3  page-12.png
+ac726df02c3bc63d33152cd2bff158a1048af64446938aab655498265e6464d1  page-13.png
+7846d2ceaa8d0ca2bdd50bfe1e99ce8c8e1e58c196f2e6a8c4ec91e44bb9d9d7  page-14.png
+7dbda226695c1d946198e1564505c228571b361cf5af2b6bde817e43213e96dc  page-15.png

@@ -6,3 +6,5 @@ import SublinearOversight.EnvUtilityAudit
 import SublinearOversight.Scaling
 import SublinearOversight.PairedCertify
 import SublinearOversight.RealDefectAudit
+import SublinearOversight.JudgeAwareAudit
+import SublinearOversight.ChernoffAndWitness

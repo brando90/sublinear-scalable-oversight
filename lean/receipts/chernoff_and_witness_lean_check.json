@@ -1,0 +1,102 @@
+{
+  "project": "/Users/brandomiranda/sublinear-scalable-oversight/lean",
+  "file": "SublinearOversight/ChernoffAndWitness.lean",
+  "declarations": [
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_mgf",
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_mgf_rev",
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_chernoff_upper",
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_chernoff_lower",
+    "SublinearOversight.ChernoffAndWitness.majority_block_amplification",
+    "SublinearOversight.ChernoffAndWitness.hypergeometric_le_with_replacement",
+    "SublinearOversight.ChernoffAndWitness.hypergeometric_certain_detection",
+    "SublinearOversight.ChernoffAndWitness.witness_zero_fp_exact",
+    "SublinearOversight.ChernoffAndWitness.witness_zero_fp_sublinear",
+    "SublinearOversight.ChernoffAndWitness.witness_cost_crossover",
+    "SublinearOversight.ChernoffAndWitness.margin_transfer_sound",
+    "SublinearOversight.ChernoffAndWitness.witness_chernoff_mgf",
+    "SublinearOversight.ChernoffAndWitness.witness_majority_amp",
+    "SublinearOversight.ChernoffAndWitness.witness_hypergeometric",
+    "SublinearOversight.ChernoffAndWitness.witness_witness_zero_fp",
+    "SublinearOversight.ChernoffAndWitness.witness_crossover_example",
+    "SublinearOversight.ChernoffAndWitness.witness_margin_transfer"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SublinearOversight/ChernoffAndWitness.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "ndWitness.binomSumInt_chernoff_lower' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.majority_block_amplification' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.hypergeometric_le_with_replacement' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.hypergeometric_certain_detection' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_zero_fp_exact' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_zero_fp_sublinear' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_cost_crossover' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SublinearOversight.ChernoffAndWitness.margin_transfer_sound' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_chernoff_mgf' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_majority_amp' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_hypergeometric' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_witness_zero_fp' depends on axioms: [propext, Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_crossover_example' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SublinearOversight.ChernoffAndWitness.witness_margin_transfer' depends on axioms: [propext, Quot.sound]",
+  "axioms": {
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_mgf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_mgf_rev": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_chernoff_upper": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.binomSumInt_chernoff_lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.majority_block_amplification": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.hypergeometric_le_with_replacement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.hypergeometric_certain_detection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_zero_fp_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_zero_fp_sublinear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_cost_crossover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.margin_transfer_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_chernoff_mgf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_majority_amp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_hypergeometric": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_witness_zero_fp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_crossover_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.ChernoffAndWitness.witness_margin_transfer": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

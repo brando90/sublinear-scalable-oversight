@@ -1,0 +1,11 @@
+\section{Experiment 14: Exact \texttt{Lean.Environment} Interconnected Library Scaling vs.\ Modular VeriBench}
+\label{sec:exp14}
+
+Experiment 14 (\texttt{14\_lean\_env\_interconnected\_library\_scaling\_start\_25Dec2026}) addresses two limitations of Experiment 12: (i) evaluating Assumption A1 on a genuinely interconnected production Lean 4 library using Lean's actual kernel environment (`Lean.Environment` + `Expr.getUsedConstants`, zero regex parsing) rather than self-contained files, and (ii) eliminating all lexical-parser truncations and duplicate-name collisions on VeriBench.
+
+Loading Lean 4.36.0's built-in \texttt{Init} + \texttt{Std} libraries (`117,002` raw kernel constants $\to$ `64,250` retained user declarations: `47,840` theorems and `16,410` definitions across `996` active modules) and sampling 50 import-closed module subgraphs at every scale $M \in \{16, 32, 64, 128, 256, 996\}$ reveals a sharp structural contrast:
+\begin{itemize}
+\item \textbf{Unbounded transitive closure ($r = \infty$) exhibits hub growth:} mean read cones reach `78.43` declarations per query (`16.6$\times$` larger than modular VeriBench's `4.73`), flattening per-query log-log decay from `-0.9971` to `-0.3099` (`-0.0550` excluding `Init.Prelude`/`Init.Core`). Because shared hubs are cached across queries, a cached $q=30$ audit still reads only `701.8` unique declarations (`1.09\%`, `91.6$\times$` below census).
+\item \textbf{Bounded Parnas--Ron local balls restore steep sublinear scaling:} direct dependencies ($r=1$: `11.64` decls, slope `-0.7825`, cached $q=30$ = `215.7`, `297.9$\times$` below census) and radius-2 balls ($r=2$: `22.57` decls, slope `-0.6978`, cached $q=30$ = `382.1`, `168.2$\times$` below census) empirically validate \texttt{LocalBall.parnas\_ron\_total\_reads\_sublinear}.
+\item \textbf{Fixed zero-truncation VeriBench parser:} preserving `30` gold + `18` agent depth-0 \texttt{let}/\texttt{have} clauses, stripping `17` gold + `15` agent equation-style proofs, and qualifying namespaces confirms `-0.9971` modular scaling (`4.73` decls/query, `140.2` cached $q=30$ reads vs.\ `14,363` census = `102.4$\times$`).
+\end{itemize}

@@ -1,12 +1,12 @@
 \section{Complete Lean 4.36.0 Formalization Inventory}
 \label{app:lean}
 
-All 10 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 24 jobs, zero warnings, zero placeholders).
-Our automated Lean verification script checks all 89 tracked declarations (86 public theorems---comprising 60 general theorems and 26 concrete numeric satisfiability witnesses---plus 3 tracked definitions; 7 additional helper definitions are also compiled and axiom-free) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+All 11 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 26 jobs, zero warnings, zero placeholders).
+Our automated Lean verification script checks all 103 tracked declarations (100 public theorems---comprising 71 general theorems and 29 concrete numeric satisfiability witnesses---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{table*}[t]
 \centering
-\caption{Complete 10-module Lean 4.36.0 declaration inventory (89 checked declarations: 60 general theorems, 26 satisfiability witnesses, 3 tracked definitions).}
+\caption{Complete 11-module Lean 4.36.0 declaration inventory (103 checked declarations: 71 general theorems, 29 satisfiability witnesses, 3 tracked definitions).}
 \label{tab:app_lean}
 \vspace{2pt}
 \scriptsize
@@ -25,6 +25,7 @@ Module & Decls & Key Proved Declarations \\
 \texttt{RealDefectAudit} & 11 & \texttt{covered\_detected}, \texttt{single\_owner}, \texttt{partition\_read\_floor}, \texttt{scan\_iff}, \texttt{index\_cost}, \texttt{index\_budget}, 2 defs, 3 witnesses \\
 \texttt{JudgeAwareAudit} & 8 & \texttt{rate\_mono}, \texttt{signal\_reversal}, \texttt{impossible\_95}, \texttt{decision\_cover}, \texttt{selective\_sound}, 1 def, 2 witnesses \\
 \texttt{ChernoffAndWitness} & 17 & \texttt{binomSumInt\_mgf}, \texttt{binomSumInt\_mgf\_rev}, \texttt{binomSumInt\_chernoff\_upper}, \texttt{binomSumInt\_chernoff\_lower}, \texttt{majority\_block\_amplification}, \texttt{hypergeometric\_le\_\allowbreak with\_replacement}, \texttt{hypergeometric\_\allowbreak certain\_detection}, \texttt{witness\_zero\_fp\_exact}, \texttt{witness\_zero\_fp\_sublinear}, \texttt{witness\_cost\_crossover}, \texttt{margin\_transfer\_sound}, 6 witnesses \\
+\texttt{InformationLowerBound} & 14 & \texttt{sumBits\_pmf}, \texttt{pmf\_mul\_compPmf}, \texttt{le\_cam\_two\_point}, \texttt{weighted\_titu\_sumBits}, \texttt{weighted\_titu\_l1\_chi2}, \texttt{chi2\_tensorization\_exact}, \texttt{tv\_chi2\_bound}, \texttt{bernoulli\_upper\_int}, \texttt{noisy\_two\_sided\_it\_lower\_bound\_95}, \texttt{noisy\_fleet\_it\_lower\_bound\_95}, \texttt{unconditional\_witness\_separation\_95}, 3 witnesses \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -98,8 +99,48 @@ By contrast, formally certifying the winning environment required 254/256 groups
 At half cost (128/256), every eligible certification rule abstained, and all five predictors missed the sole held-out composition blend.
 In the released panel, 350/1,024 prompts at 14B also appeared at 8B, and 14/1,000 evaluation prompts reached word five-gram Jaccard similarity $\ge 0.7$ with training prompts; new-run generalization remains \texttt{NOT\_ESTABLISHED}.
 
+\section{Experiment 13 Extended Results: Modern Statistical Baselines Under Shift}
+\label{app:exp13}
+
+Figure~\ref{fig:app_exp13} visualizes the head-to-head comparison of Plug-in, Item-level Clopper--Pearson, Task-Clustered Conformal Risk Control (CRC) + Bonferroni ($\delta' = 0.05/9$, Hoeffding--KL bounds over task-cluster means), Clean-Centered Prediction-Powered Inference (PPI), and Sequential Anytime-Valid Betting Martingales (E-Values, stopping at $E_t \ge 20$, $q_{\max} = 512$) across 90 in-distribution folds and 90 ordered cross-class shifts ($\varepsilon = 0.30$, seed 20261225, 2,000 Monte Carlo fleet draws).
+Task-clustered CRC and sequential e-values eliminate every in-distribution failure (56/56 = 100\%, 0 FP fails, mean $F = 0.00\%$), with e-values cutting mean stopping time 3.75$\times$ (58.3 vs.\ 218.6).
+Yet under cross-class shift, every black-box statistical baseline still fails 24.1\%--61.8\% of decided transfers (CRC 12/48, E-Values 13/54, PPI 47/76), and all three finite-sample methods honestly abstain 15/15 on \texttt{P0} human ratings.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp13_modern_baselines.pdf}
+\caption{Experiment 13: Modern statistical baselines (Task-Clustered CRC + Bonferroni, Clean-Centered PPI, Sequential E-Values) achieve up to 100\% in-distribution validity (56/56) with 3.75$\times$ sequential stopping savings, yet all fail 24.1\%--61.8\% of decided cross-class shifts.}
+\label{fig:app_exp13}
+\end{figure*}
+
+\section{Experiment 14 Extended Results: Exact \texttt{Lean.Environment} Interconnected Library Scaling}
+\label{app:exp14}
+
+Using Lean 4.36.0's actual kernel environment (\texttt{Lean.importModules} on \texttt{Init}+\texttt{Std}, zero regex parsing, strictly statement-only \texttt{cinfo.type.getUsedConstants} for theorems), we extracted 117,002 raw constants yielding 64,250 retained user declarations (47,840 theorems, 16,410 definitions across 996 active modules).
+Figure~\ref{fig:app_exp14} contrasts import-closed \texttt{Init}+\texttt{Std} subgraphs against our zero-truncation namespace-aware \specbench{} audit (896 gold + 368 agent files; 30 gold + 18 agent depth-0 \texttt{let}/\texttt{have} clauses preserved, 32 equation-style proofs stripped): unbounded transitive closure ($r = \infty$) exhibits hub growth (78.43 decls/query, slope $-0.3099$, $-0.0550$ non-prelude), whereas caching shared hubs holds $q=30$ reads to 701.8 (1.09\%, 91.6$\times$ below census) and bounded Parnas--Ron balls restore steep sublinear scaling ($r=1$: 11.64 decls, slope $-0.7825$, 297.9$\times$; $r=2$: 22.57 decls, slope $-0.6978$, 168.2$\times$).
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp14_interconnected_vs_modular.pdf}
+\caption{Experiment 14: Exact \texttt{Lean.Environment} scaling on interconnected \texttt{Init}+\texttt{Std} (64,250 user decls, 996 modules) vs.\ zero-truncation modular \specbench{} (896 files, slope $-0.9971$).}
+\label{fig:app_exp14}
+\end{figure*}
+
+\section{Experiment 15 Extended Results: Live Prospective Audit (\texttt{P12}) and Measured Wall-Clock Costs}
+\label{app:exp15}
+
+Figure~\ref{fig:app_exp15} reports measured end-to-end wall-clock witness-to-scalar overhead $\hat{w}_{\mathrm{wall}} = (\bar{t}_{\mathrm{LLM,wit}} + \bar{t}_{\mathrm{Lean}})/\bar{t}_{\mathrm{LLM,scalar}}$ across all 6 paired model--panel logs in \texttt{P9}/\texttt{P10} (range 1.093$\times$--1.417$\times$, median 1.183$\times$; Lean verification 0.138s on \texttt{P9}, 1.240s on \texttt{P10}) and on our live unseen \texttt{P12} (\texttt{Prospective-30}) benchmark (0.982$\times$ on Gemini 4 Neon Medium; 1.117$\times$ on GPT-6 Astra; 0/10 clean FP and 20/20 Lean-4.36.0-verified sensitivity on both families).
+At $N = 10{,}000, \varepsilon = 1\%$, replacing conservative $w = 5\times$ (1,525 units, 6.4$\times$) with measured $\hat{w}_{\mathrm{wall}} \in \{1.183\times, 1.117\times\}$ cuts total witness cost to 361.0--340.7 units (27.1$\times$--28.7$\times$ cheaper than noisy scalar 9,776).
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp15_live_prospective_and_costs.pdf}
+\caption{Experiment 15: Measured end-to-end witness overhead $\hat{w}_{\mathrm{wall}} \in [0.98\times, 1.42\times]$ (far below Exp 12's conservative $w=5\times$) and resulting 27.1$\times$--28.7$\times$ cost speedup at $N=10{,}000, \varepsilon=1\%$.}
+\label{fig:app_exp15}
+\end{figure*}
+
 \section{Reproducibility Checklist}
 \label{app:repro}
 
-All 12 experiments are pre-registered with frozen protocols, deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}), \$0.00 paid API spend, full SHA-256 input provenance manifests, and automated test suites.
-The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 89 checked declarations pass automated axiom verification.
+All 15 experiments are pre-registered with frozen protocols, deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}), \$0.00 paid API spend, full SHA-256 input provenance manifests, and automated test suites.
+The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 103 checked declarations across 11 modules pass automated axiom verification.

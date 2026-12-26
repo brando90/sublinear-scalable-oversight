@@ -1,12 +1,12 @@
 \section{Complete Lean 4.36.0 Formalization Inventory}
 \label{app:lean}
 
-All 11 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 26 jobs, zero warnings, zero placeholders).
-Our automated Lean verification script checks all 105 tracked declarations (70 general theorems, 32 numeric/conditional theorem instances---29 unconditional satisfiability witnesses and 3 conditional lower-bound/separation instances---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+All 12 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 28 jobs, zero warnings, zero placeholders).
+Our automated Lean verification script checks all 120 tracked declarations (81 general theorems, 36 numeric/conditional theorem instances---32 unconditional satisfiability witnesses and 4 conditional lower-bound/separation instances---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{table*}[t]
 \centering
-\caption{Complete 11-module Lean 4.36.0 declaration inventory (105 checked declarations: 70 general theorems, 32 numeric/conditional instances, 3 tracked definitions).}
+\caption{Complete 12-module Lean 4.36.0 declaration inventory (120 checked declarations: 81 general theorems, 36 numeric/conditional instances, 3 tracked definitions).}
 \label{tab:app_lean}
 \vspace{2pt}
 \scriptsize
@@ -26,6 +26,7 @@ Module & Decls & Key Proved Declarations \\
 \texttt{JudgeAwareAudit} & 8 & \texttt{rate\_mono}, \texttt{signal\_reversal}, \texttt{impossible\_95}, \texttt{decision\_cover}, \texttt{selective\_sound}, 1 def, 2 witnesses \\
 \texttt{ChernoffAndWitness} & 17 & \texttt{binomSumInt\_mgf}, \texttt{binomSumInt\_mgf\_rev}, \texttt{binomSumInt\_chernoff\_upper}, \texttt{binomSumInt\_chernoff\_lower}, \texttt{majority\_block\_amplification}, \texttt{hypergeometric\_le\_\allowbreak with\_replacement}, \texttt{hypergeometric\_\allowbreak certain\_detection}, \texttt{witness\_zero\_fp\_exact}, \texttt{witness\_zero\_fp\_sublinear}, \texttt{witness\_cost\_crossover}, \texttt{margin\_transfer\_sound}, 6 witnesses \\
 \texttt{InformationLowerBound} & 16 & \texttt{sumBits\_pmf}, \texttt{pmf\_mul\_compPmf}, \texttt{le\_cam\_two\_point}, \texttt{weighted\_titu\_sumBits}, \texttt{weighted\_titu\_l1\_chi2}, \texttt{chi2\_tensorization\_exact}, \texttt{tv\_chi2\_bound}, \texttt{bernoulli\_upper\_int}, \texttt{noisy\_two\_sided\_it\_lower\_bound\_95}, \texttt{noisy\_fleet\_it\_lower\_bound\_95}, \texttt{unconditional\_witness\_separation\_95}, \texttt{unconditional\_\allowbreak witness\_\allowbreak separation\_\allowbreak certified\_\allowbreak 95}, 4 instances \\
+\texttt{VilleAndAdaptive} & 15 & \texttt{stoppedRejectMass\_nonneg}, \texttt{stoppedRejectMass\_eq\_sumBits}, \texttt{ville\_maximal\_supermartingale}, \texttt{ville\_anytime\_crossing\_bound}, \texttt{betting\_wealth\_supermartingale}, \texttt{betting\_evalue\_anytime\_40}, \texttt{shift\_breaks\_supermartingale\_drift}, \texttt{multiprobe\_witness\_zero\_fp}, \texttt{multiprobe\_miss\_contraction}, \texttt{multiprobe\_unverified\_fp\_blowup}, \texttt{identity\_aware\_repeat\_vs\_witness\_crossover}, 4 instances \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -38,9 +39,9 @@ Across the 21 panel--judge pairs in Experiment 11, residual Pearson correlation 
 This directly explains why correlated multi-judge voting fails to eliminate systematic errors on hard specifications, matching \texttt{Correlated.correlated\_variance\_floor}.
 
 \paragraph{Wild \texttt{P11} Artifact \#94 forensic receipt.}
-Among the 20 \texttt{high\_5} (mean human rating 5.0/5.0) wild \specbench{} files in \texttt{P11}, Claude Opus 5.5 flagged 0/20, while Gemini 4 Neon High and Gemini 4 Carbon High each flagged 1/20 (Artifact \#94, prime Fibonacci search task).
-Inspection of the receipt shows \texttt{status = PY\_DISAGREE\_VERIFIED}, \texttt{symbol\_match = true}, reference output \texttt{2971215073}, and mutant output \texttt{0}.
-Because the wild executable sandbox checks source--mutant disagreement without formally proving in Lean that the mutant satisfies the candidate specification, this receipt establishes an executable disagreement rather than a formal proof of a human-missed specification defect.
+Among the 20 unanimous 5.0-rated clean wild \specbench{} files in \texttt{P11}, Claude Opus 5.5 flagged 0/20, while Gemini 4 Neon High and Gemini 4 Carbon High each flagged 1/20 (Artifact \#94, prime Fibonacci search task).
+Inspection of the receipt shows verified executable disagreement (\texttt{symbol\_match = true}, reference output \texttt{2971215073}, mutant output \texttt{0}) on input $n=11$, which lies outside the candidate Lean specification's explicit fuel-bounded precondition \texttt{Pre} ($n \le 10$).
+Because the prior wild executable sandbox checked source--mutant disagreement without checking Lean's \texttt{Pre}, this receipt recorded an out-of-domain disagreement rather than a formal specification defect; Experiment 16's Lean-grounded verifier mechanically rejects it (0/20 clean FP).
 
 \section{Experiment 12 Extended Non-Replicated Scaling and Valid Pareto Tables}
 \label{app:exp12}
@@ -131,7 +132,7 @@ Figure~\ref{fig:app_exp14} contrasts 50 strictly monotone, 100\% import-closed K
 
 Figure~\ref{fig:app_exp15} reports per-unique-item measured wall-clock AND output-character overhead ratios across frozen \texttt{P9}/\texttt{P10} (summing retries per logical item, never borrowing \texttt{P8}'s 0.138s Lean time into \texttt{P9}) and blinded live \texttt{P12} (\texttt{Prospective-30}: isolated empty directory, equalized minimal-JSON prompts, hardened Lean 4.36.0 axiom verification, full replayable receipts).
 Both Gemini 4 Neon Medium (1.038$\times$ wall-clock, 2.42$\times$ chars) and GPT-6 Astra (1.061$\times$ wall-clock, 2.40$\times$ chars) achieved 0/10 clean FP and 20/20 (100\%, 10/10 tasks) verified sensitivity (tying plain scalar, which lacks structural $\alpha_{\mathrm{cert}}=0$ and leaves CP95 $\hat{\alpha}^{\mathrm{hi}}=25.9\%$).
-At $N = 10{,}000, \varepsilon = 1\%$, witness auditing beats noisy scalar (9,776) by 25.7$\times$ at \texttt{P10} median wall-clock (380.9), 26.9$\times$ (362.9, \texttt{P12} item CP95 $q=342$) or 23.2$\times$ (421.2, task CP95 $q=397$) at live \texttt{P12} wall-clock, and 4.44$\times$ (2,202.1) even under worst-case 7.22$\times$ output-character/token inflation.
+At $N = 10{,}000, \varepsilon = 1\%$, witness auditing beats noisy scalar (9,776) by 25.7$\times$ at \texttt{P10} median wall-clock (380.9), 26.9$\times$ (362.9, \texttt{P12} item CP95 $q=342$) or 23.2$\times$ (421.2, task CP95 $q=397$) at live \texttt{P12} wall-clock, and 4.38$\times$--4.44$\times$ (2,231.0 at \texttt{P10}'s own $q=309$; 2,202.1 at \texttt{P9}'s $q=305$) even under worst-case 7.22$\times$ output-character/token inflation.
 
 \begin{figure*}[ht]
 \centering
@@ -140,8 +141,22 @@ At $N = 10{,}000, \varepsilon = 1\%$, witness auditing beats noisy scalar (9,776
 \label{fig:app_exp15}
 \end{figure*}
 
+\section{Experiment 16 Extended Results: Lean-Grounded Multi-Probe Wild Multi-Theorem Audit}
+\label{app:exp16}
+
+Experiment 16 evaluates a hardened Lean-grounded wild witness verifier (4 sound channels: deterministic statement hygiene AST, missing-entrypoint AST, Lean \texttt{Pre}-domain fuel guard, and standalone Lean 4.36.0 kernel dual-witness check; 18/18 adversarial Lean bypass payloads rejected) with blinded $K=3$ multi-probe synthesis across Gemini 4 Neon Medium and GPT-6 Astra on all 40 untruncated wild multi-theorem files ($1{,}137$ theorems; 21 tasks; full 100-file census has $2{,}731$ theorems, of which all 3 severe $\le 2.0$ and all 8 moderate $2.0\text{--}3.5$ files reside in the 40-file slice).
+Both frontier families achieve \textbf{0/20 (0.0\%, CP95 13.9\%) clean FP} on unanimous 5.0-rated controls and \textbf{4/20 (20.0\%)} certified low-stratum recall (Gemini 4 task-boot 95\% CI [5.0\%, 40.9\%]; GPT-6 Astra [4.8\%, 38.9\%]): \textbf{3/3 (100\%)} severe ($\le 2.0$), 1/8 (12.5\%) moderate ($2.0\text{--}3.5$, vacuous \texttt{: True} caught at $k=0$ with zero LLM calls), and 0/9 (0.0\%) borderline ($3.5\text{--}4.5$), cutting wild finite-fleet queries at $N=10{,}000, \varepsilon=1\%$ from 1,967 to \textbf{1,390} (7.03$\times$ below noisy scalar).
+Probes $k=2,3$ add 0/20 new verified flags while multiplying clean wall-clock time by 3.39$\times$ (17.9s $\to$ 60.7s, Gemini 4) and 5.30$\times$ (12.6s $\to$ 66.9s, GPT-6 Astra), confirming that remaining partial-coverage wild gaps require full Mathlib-kernel witness synthesis (Figure~\ref{fig:app_exp16}).
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp16_wild_multiprobe.pdf}
+\caption{Experiment 16: (A) Multi-probe certified recall and clean 5.0 FPR across $k=0\text{--}3$; (B) Severity-stratified capture (100\% severe, 0\% clean FP); (C) Wild finite-fleet query budget at $N=10{,}000, \varepsilon=1\%$.}
+\label{fig:app_exp16}
+\end{figure*}
+
 \section{Reproducibility Checklist}
 \label{app:repro}
 
-All 15 experiments are pre-registered with protocols (and explicit amendments recorded in \texttt{results.md} where refined during QA), deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}), \$0.00 paid API spend, full raw/Lean receipts for live runs, and automated test suites.
-The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 105 checked declarations across 11 modules pass automated axiom verification.
+All 16 experiments are pre-registered with protocols (and explicit amendments recorded in \texttt{results.md} where refined during QA), deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}, \texttt{20261226}), \$0.00 paid API spend, full raw/Lean receipts for live runs, and automated test suites.
+The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 120 checked declarations across 12 modules pass automated axiom verification.

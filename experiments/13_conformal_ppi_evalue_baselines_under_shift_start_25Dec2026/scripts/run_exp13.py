@@ -429,23 +429,26 @@ def make_figure(id_sum: dict, cc_sum: dict, p0_sum: dict) -> None:
 
     # Panel B: Mean Effective Budget (q_eff) vs Mean Clean False Alarm (ID & Shift)
     ax2 = axes[1]
-    id_q = [id_sum[m]["mean_q_eff"] or 0.0 for m in methods]
-    id_f = [100.0 * (id_sum[m]["mean_F"] or 0.0) for m in methods]
-    cc_f = [100.0 * (cc_sum[m]["mean_F"] or 0.0) for m in methods]
+    id_q = [id_sum[m]["mean_q_eff"] if id_sum[m]["mean_q_eff"] is not None else np.nan for m in methods]
+    id_f = [100.0 * id_sum[m]["mean_F"] if id_sum[m]["mean_F"] is not None else np.nan for m in methods]
+    cc_f = [100.0 * cc_sum[m]["mean_F"] if cc_sum[m]["mean_F"] is not None else np.nan for m in methods]
 
-    b1 = ax2.bar(x - 0.18, id_q, width=0.35, color="#4c78a8", alpha=0.85, label="Mean ID Budget $q$ / $\\mathbb{E}[\\tau]$")
+    b1 = ax2.bar(x - 0.18, np.nan_to_num(id_q, nan=0.0), width=0.35, color="#4c78a8", alpha=0.85, label="Mean ID Budget $q$ / $\\mathbb{E}[\\tau]$")
+    for idx, val in enumerate(id_q):
+        if np.isnan(val):
+            ax2.text(x[idx], 8.0, "Abst.\n(90/90)", ha="center", va="bottom", fontsize=7.2, color="#b25900", fontweight="bold")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=8.5)
     ax2.set_ylabel("Mean Queries / Stopping Time ($q$)")
     ax2.set_title("(B) ID Query Budget vs. Cross-Class Clean FPR")
-    ax2.grid(True, axis="y", alpha=0.35)
+    ax2.grid(True, alpha=0.35)
 
     ax2b = ax2.twinx()
     ax2b.plot(x, id_f, "o-", color="#2ca02c", linewidth=2, label="ID Mean Clean $F$ (%)")
     ax2b.plot(x, cc_f, "s--", color="#d62728", linewidth=2, label="Cross-Class Mean Clean $F$ (%)")
     ax2b.axhline(5.0, color="black", linestyle=":", linewidth=1.2, label="5% Target Gate")
     ax2b.set_ylabel("Mean Clean False Alarm $F$ (%)")
-    ax2b.set_ylim(0, max(30.0, max(cc_f) + 5.0))
+    ax2b.set_ylim(0, max(30.0, float(np.nanmax(cc_f)) + 5.0))
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2b.get_legend_handles_labels()

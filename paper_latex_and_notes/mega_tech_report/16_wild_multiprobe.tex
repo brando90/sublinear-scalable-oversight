@@ -1,0 +1,10 @@
+\section{Experiment 16: Lean-Grounded Multi-Probe Wild Multi-Theorem Audit}
+\label{sec:exp16}
+
+Experiment 16 (\texttt{16\_wild\_multitheorem\_multiprobe\_and\_spec\_consistent\_audit\_start\_26Dec2026}) addresses the wild multi-theorem recall and soundness boundary on 40 untruncated \texttt{VeriBench} agent files (1,137 theorems across 21 tasks; 20 low-rated $\le 4.5$ and 20 unanimous 5.0-rated clean controls; \$0.00 paid API spend).
+
+\begin{itemize}
+\item \textbf{Lean-grounded verifier (4 channels, 18/18 Lean attacks blocked):} Combines deterministic statement-hygiene AST (Channel A, 0 LLM calls), missing-entrypoint theorem AST + isolated Python disagreement (Channel B), Lean \texttt{Pre}-domain fuel guard (Channel C), and standalone Lean 4.36.0 kernel dual-witness checks (Channel D).
+\item \textbf{Soundness restored on 5.0-rated clean controls:} Both blinded frontier families (\texttt{gemini4\_neon\_med} and \texttt{gpt6\_astra}) and all 3 re-verified frozen \texttt{TTJ86} models achieve \textbf{0/20 (0.0\%, CP95 13.9\%) clean FP}, mechanically rejecting Artifact \#94's out-of-\texttt{Pre} input.
+\item \textbf{Severity-stratified capture and multi-probe negative result:} Certified low-stratum recall rises from 3/20 (15.0\%) to \textbf{4/20 (20.0\%)} on both families (3/3 severe $\le 2.0$, 1/8 moderate 2.0--3.5 caught at $k=0$ via vacuous \texttt{: True}, 0/9 borderline 3.5--4.5), cutting wild finite-fleet queries at $N=10{,}000, \varepsilon=1\%$ from 1,967 to \textbf{1,390} (7.03$\times$ below noisy scalar). Probes $k=2,3$ add 0/20 flags while inflating clean wall-clock time 3.39$\times$--5.30$\times$, demarcating the remaining Mathlib-kernel wild synthesis frontier.
+\end{itemize}

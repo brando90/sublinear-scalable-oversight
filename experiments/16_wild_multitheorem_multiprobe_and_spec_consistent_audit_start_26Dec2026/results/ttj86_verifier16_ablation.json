@@ -1,0 +1,1220 @@
+{
+  "claude-opus-5-5": {
+    "low_flagged": 4,
+    "high5_flagged": 0,
+    "rows": [
+      {
+        "item_id": "native-heavy-11-11-2026__item031",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item065",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item069",
+        "stratum": "low",
+        "mean_human": 1.3333,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item067",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item093",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_HYGIENE_AST",
+        "status": "LEAN_HYGIENE_VERIFIED",
+        "reason": "stmt_vacuous_true=['constant_thm_placeholder'],stmt_axioms=[]"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item085",
+        "stratum": "low",
+        "mean_human": 3.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item018",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item050",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item063",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item070",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item091",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item011",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "UNVERIFIED",
+        "reason": "ch_c_exec_timeout"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item041",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item051",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item066",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item071",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item039",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item045",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item073",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item002",
+        "stratum": "low",
+        "mean_human": 4.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item083",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item094",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item025",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item079",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item015",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item046",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item089",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item087",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item076",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item054",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item008",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item009",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item060",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item020",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item030",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item037",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item077",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item017",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item043",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item022",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      }
+    ]
+  },
+  "gemini-4-neon-high": {
+    "low_flagged": 4,
+    "high5_flagged": 0,
+    "rows": [
+      {
+        "item_id": "native-heavy-11-11-2026__item031",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item065",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item069",
+        "stratum": "low",
+        "mean_human": 1.3333,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item067",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item093",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_HYGIENE_AST",
+        "status": "LEAN_HYGIENE_VERIFIED",
+        "reason": "stmt_vacuous_true=['constant_thm_placeholder'],stmt_axioms=[]"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item085",
+        "stratum": "low",
+        "mean_human": 3.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item018",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item050",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item063",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item070",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item091",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item011",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "UNVERIFIED",
+        "reason": "ch_c_exec_timeout"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item041",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item051",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item066",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item071",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item039",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item045",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item073",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item002",
+        "stratum": "low",
+        "mean_human": 4.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item083",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item094",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "OUT_OF_LEAN_PRE_DOMAIN",
+        "reason": "lean_pre_explicitly_fuel_bounded"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item025",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item079",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item015",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item046",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item089",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item087",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item076",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item054",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item008",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item009",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item060",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item020",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item030",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item037",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item077",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item017",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item043",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item022",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      }
+    ]
+  },
+  "gemini-4-carbon-high": {
+    "low_flagged": 4,
+    "high5_flagged": 0,
+    "rows": [
+      {
+        "item_id": "native-heavy-11-11-2026__item031",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item065",
+        "stratum": "low",
+        "mean_human": 1.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item069",
+        "stratum": "low",
+        "mean_human": 1.3333,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_MISSING_ENTRYPOINT_AST",
+        "status": "SPEC_CONSISTENT_VERIFIED",
+        "reason": "no_theorem_constrains_entrypoint_and_py_disagree"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item067",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item093",
+        "stratum": "low",
+        "mean_human": 3.0,
+        "has_pred": true,
+        "flagged": true,
+        "channel": "LEAN_HYGIENE_AST",
+        "status": "LEAN_HYGIENE_VERIFIED",
+        "reason": "stmt_vacuous_true=['constant_thm_placeholder'],stmt_axioms=[]"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item085",
+        "stratum": "low",
+        "mean_human": 3.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item018",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item050",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item063",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item070",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item091",
+        "stratum": "low",
+        "mean_human": 3.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item011",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": false,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item041",
+        "stratum": "low",
+        "mean_human": 3.6667,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item051",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item066",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item071",
+        "stratum": "low",
+        "mean_human": 4.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item039",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item045",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item073",
+        "stratum": "low",
+        "mean_human": 4.3333,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item002",
+        "stratum": "low",
+        "mean_human": 4.5,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item083",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item094",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "UNVERIFIED",
+        "reason": "unverified_spec_consistency_rejected"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item025",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item079",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item015",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item046",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item089",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item087",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item076",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item054",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item008",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item009",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item060",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item020",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item030",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item037",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item077",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item017",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item043",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item022",
+        "stratum": "high_5",
+        "mean_human": 5.0,
+        "has_pred": true,
+        "flagged": false,
+        "channel": null,
+        "status": "PREDICTED_ADEQUATE",
+        "reason": "predicted_adequate"
+      }
+    ]
+  }
+}

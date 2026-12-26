@@ -67,6 +67,13 @@ def check_receipt_numbers() -> None:
     assert str(q_noisy_10) in full, f"Missing exact q_noisy_10={q_noisy_10}"
     assert str(q_wit81_1) in full and str(q_wit81_10) in full
     assert str(q_wild_10) in full, f"Missing exact q_wild_10={q_wild_10}"
+    # Verify P8 exact CSV cells (33 / 30 and 342 / 312) and Figure 2 107.4x consistency
+    p8_10_lo, p8_10_pt = int(by_eps[0.10]["q_ttj80_cp95_lo"]), int(by_eps[0.10]["q_ttj80_pt"])
+    p8_1_lo, p8_1_pt = int(by_eps[0.01]["q_ttj80_cp95_lo"]), int(by_eps[0.01]["q_ttj80_pt"])
+    assert f"{p8_10_lo} / {p8_10_pt}" in body, f"Missing exact P8 eps=10% cell {p8_10_lo} / {p8_10_pt}"
+    assert f"{p8_1_lo} / {p8_1_pt}" in body, f"Missing exact P8 eps=1% cell {p8_1_lo} / {p8_1_pt}"
+    assert "107.5" not in full, "Stale 107.5x ratio found in manuscript!"
+    assert r"\usepackage[preprint]{icml2027}" in (PAPER_DIR / "main_arxiv.tex").read_text(), "main_arxiv.tex must use [preprint]!"
     # Ensure stale buggy binary-search numbers never reappear
     for stale in ("9,884", "9,920", "162"):
         assert stale not in full, f"Stale non-exact number found in manuscript: {stale}"
@@ -76,7 +83,7 @@ def check_receipt_numbers() -> None:
     assert f"{s11['id_cv_plugin_passed_folds']}/{s11['id_cv_plugin_decided_folds']}" in full
     assert "0/94" in full and "0/282" in full
     assert str(s12["part_a"]["gold_files"]) in full
-    assert f"{s12['part_a']['per_query_frac_loglog_slope']:.4f}".lstrip("-") in full
+    assert f"{s12['part_a']['per_query_frac_loglog_slope']:.4f}" in full, "Exact negative slope missing!"
     assert "89" in full
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
     print("Receipt number & exact-consistency checks: PASS")

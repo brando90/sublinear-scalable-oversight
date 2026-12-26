@@ -8,26 +8,26 @@ As of 12-25-2026 · [Pre-registered protocol (596cd4c)](https://github.com/brand
 
 | Registered Gate | Verdict | Decisive Evidence |
 |---|---|---|
-| **12A · Non-replicated corpus read fraction $O(1/M)$** | **SUPPORTED** | Log-log slope **`-0.9937`** (`≤ -0.90`) from `1.75%` (`M = 16`) to `0.0321%` (`M = 896`); cached `q = 30` audit beats census at every scale from `M = 16` (`99.7` vs. `257.2`) through `M = 896` (`141.0` vs. `14,373.0`). |
-| **12A · One-shot indexed audit with build cost $C_{\text{idx}}$** | **NOT_SUPPORTED (one-shot)** | Charging $C_{\text{idx}} = N$ yields `14,514` reads vs. `14,373` full census at $M = 896$; index construction only pays off when amortized over multiple audits or emitted as an agent-supplied witness. |
+| **12A · Non-replicated corpus read fraction $O(1/M)$** | **SUPPORTED** | Log-log slope **`-0.9935`** (`≤ -0.90`) from `1.75%` (`M = 16`) to `0.032%` (`M = 896`); cached `q = 30` audit beats census at every scale from `M = 16` (`99.7` vs. `257.2`) through `M = 896` (`140.1` vs. `14,373.0`). |
+| **12A · One-shot indexed audit with build cost $C_{\text{idx}}$** | **NOT_SUPPORTED (one-shot)** | Charging $C_{\text{idx}} = N$ yields `14,513.1` reads vs. `14,373.0` full census at $M = 896$; index construction only pays off when amortized over multiple audits or emitted as an agent-supplied witness. |
 | **12B · Finite-fleet hypergeometric dominance** | **SUPPORTED** | Exact without-replacement sampling never exceeds $N$ and cuts queries vs. replacement (e.g., `26` vs. `30` at $N=100, \varepsilon=10\%$; `268` vs. `310` at $N=1{,}000, \varepsilon=1\%$), matching Lean theorem `hypergeometric_le_with_replacement`. |
-| **12B · Asymmetric cost Pareto ($w = 5\times, h = 100\times$)** | **SUPPORTED** | At $N = 10{,}000, \varepsilon = 1\%$, witness-certified (`w=5`) costs `1,525` scalar-judge units vs. `9,920` for noisy scalar (`6.5x` cheaper) and `163,933` for selective scalar + human fallback (`h=100`, `107.5x` cheaper). |
+| **12B · Asymmetric cost Pareto ($w = 5\times, h = 100\times$)** | **SUPPORTED** | At $N = 10{,}000, \varepsilon = 1\%$, witness-certified (`w=5`) costs `1,525` scalar-judge units vs. `9,776` for noisy scalar (`6.4x` cheaper) and `163,811` under an illustrative selective scalar + human fallback scenario (`h=100`, `107.4x` cheaper). |
 
 ![Non-replicated VeriBench corpus scaling, finite-fleet hypergeometric savings, and asymmetric cost Pareto frontier](figures/exp12_nonreplicated_and_pareto.png)
 
 ## Part A · Non-Replicated Multi-Scale Real Lean 4 Corpus (`A1`)
 
-All `896` gold VeriBench Lean 4 files (`14,373` declarations, `6,199` theorem/lemma statements, SHA-256 `324248fb...`, parse time `743.5 ms`) and `368` real generated agent files (`2,360` declarations, `524` statements, mean cone `3.75` declarations, parse time `156.7 ms`) were parsed with proof bodies stripped after `:=`. Each row below averages `50` random module subsets without replacement (exact census at `M = 896`), seed `20261225` ([nonreplicated_scaling.csv](results/nonreplicated_scaling.csv)):
+All `896` gold VeriBench Lean 4 files (`14,373` declarations, `6,199` theorem/lemma declarations, SHA-256 `324248fb...`, parse time `4,381.2 ms`) and `368` real generated agent files (`2,360` declarations, `524` statements, mean cone `3.76` declarations, parse time `600.6 ms`) were parsed with depth-tracked comment stripping and top-level `:=` splitting. Each row below averages `50` random draws at every scale including `M = 896`, seed `20261225` ([nonreplicated_scaling.csv](results/nonreplicated_scaling.csv)):
 
 | Distinct Files $M$ | Mean Decls $N$ | Mean Stmts $S$ | Mean Cone (decls / tokens) | Per-Query Frac `[95% CI]` | Cached `q=30` | Module `q=30` | Indexed (incl. $C_{\text{idx}}$) | Full Census |
 |---:|---:|---:|---|---:|---:|---:|---:|---:|
-| 16 | 257.2 | 110.3 | 4.47 / 190.0 | 1.749% `[1.416, 1.964]` | 99.7 | 257.2 | 356.8 | 257.2 |
-| 32 | 518.5 | 225.9 | 4.53 / 191.4 | 0.876% `[0.761, 1.008]` | 113.2 | 487.9 | 631.8 | 518.5 |
-| 64 | 1,032.3 | 442.2 | 4.69 / 193.0 | 0.455% `[0.407, 0.502]` | 120.8 | 473.9 | 1,153.1 | 1,032.3 |
-| 128 | 2,023.0 | 871.4 | 4.52 / 190.5 | 0.224% `[0.207, 0.242]` | 126.4 | 472.5 | 2,149.4 | 2,023.0 |
-| 256 | 4,118.7 | 1,779.4 | 4.59 / 190.6 | 0.112% `[0.105, 0.117]` | 133.2 | 485.5 | 4,251.9 | 4,118.7 |
-| 512 | 8,226.5 | 3,540.8 | 4.63 / 192.9 | 0.056% `[0.054, 0.058]` | 135.7 | 489.3 | 8,362.3 | 8,226.5 |
-| 896 | 14,373.0 | 6,199.0 | 4.61 / 191.6 | 0.032% `[0.032, 0.032]` | **141.0** | **468.0** | 14,514.0 | 14,373.0 |
+| 16 | 257.2 | 110.3 | 4.48 / 190.8 | 1.752% `[1.417, 1.978]` | 99.7 | 257.2 | 356.8 | 257.2 |
+| 32 | 518.5 | 225.9 | 4.55 / 192.4 | 0.879% `[0.762, 1.014]` | 113.4 | 487.9 | 631.9 | 518.5 |
+| 64 | 1,032.3 | 442.2 | 4.71 / 194.2 | 0.456% `[0.408, 0.508]` | 121.0 | 473.9 | 1,153.3 | 1,032.3 |
+| 128 | 2,023.0 | 871.4 | 4.53 / 191.4 | 0.224% `[0.207, 0.243]` | 127.0 | 472.5 | 2,150.0 | 2,023.0 |
+| 256 | 4,118.7 | 1,779.4 | 4.61 / 191.6 | 0.112% `[0.106, 0.117]` | 133.4 | 485.5 | 4,252.2 | 4,118.7 |
+| 512 | 8,226.5 | 3,540.8 | 4.65 / 193.9 | 0.057% `[0.054, 0.058]` | 136.1 | 489.3 | 8,362.6 | 8,226.5 |
+| 896 | 14,373.0 | 6,199.0 | 4.62 / 192.6 | 0.032% `[0.032, 0.032]` | **140.1** | **479.4** | 14,513.1 | 14,373.0 |
 
 **Note on corpus structure:** VeriBench modules are self-contained per-task files with file-local definitions (no cross-file import graph across tasks). In tightly coupled monolithic libraries (e.g., Mathlib with global hub definitions), cross-file transitive cones can grow larger; our measurement establishes true non-replicated sublinear scaling for modular specification suites and explicitly separates local-cone reads from index-build costs.
 
@@ -45,8 +45,8 @@ Exact without-replacement hypergeometric budgets ([hypergeometric_finite_fleet.c
 | 100,000 | 1% | **310** (vs. 310) | Valid ($q=9{,}776$) | **1,550** | 9,776 | 500,000 | 10,000,000 | **Witness sublinear (`6.3x`)** |
 
 **Key phase boundaries:**
-1. **Small fleets ($N \le 100$ at $\varepsilon = 10\%$, or $N \le 1{,}000$ at $\varepsilon = 1\%$):** Deterministic full census by a scalar judge (or human when $h$ is low) is competitive or cheaper than high-overhead witness generation ($w = 5$), though witness auditing still uniquely guarantees shift-invariant $\alpha_{\text{cert}} = 0$.
-2. **Large fleets ($N \ge 1{,}000$ at $\varepsilon = 10\%$, or $N \ge 5{,}000$ at $\varepsilon = 1\%$):** Witness-certified 1-strike auditing strictly dominates BOTH noisy scalar auditing (by `6.5x` even at $w = 5\times$) and selective human fallback (by `107.5x–1,009x` at $h = 100\times$) while preserving exact $\alpha_{\text{cert}} = 0$.
-3. **Wild recall caveat (`TTJ86`, $s = 15\%$):** At $N = 10{,}000, \varepsilon = 1\%$, wild executable-oracle auditing needs `1,967` draws (still `5.0x` fewer queries than noisy scalar's `9,920`, breaking even on cost for $w < 5.0\times$).
+1. **Small and medium fleets ($N = 100$ at $\varepsilon = 10\%$, or $N \le 5{,}000$ at $\varepsilon = 1\%$):** Exact 1-pass noisy scalar scans **fail the 95% detection gate** ($D = 89.85\%$ at $N=100, \varepsilon=10\%$; $D = 23.36\%$ at $N=1{,}000, \varepsilon=1\%$; $D = 75.83\%$ at $N=5{,}000, \varepsilon=1\%$), making witness-certified hypergeometric auditing the **only valid sublinear 95%/5% auditor**---strictly cheaper than both deterministic witness census ($wN$) and human census ($hN$).
+2. **Large fleets ($N \ge 10{,}000$ at $\varepsilon = 1\%$):** Witness-certified 1-strike auditing strictly dominates BOTH noisy scalar auditing (`1,525` vs. `9,776`, `6.4x` cheaper even at $w = 5\times$) and an illustrative selective human fallback scenario (`163,811` at $h = 100\times, p_{\text{abs}} = 14/90$, `107.4x` cheaper) while preserving exact $\alpha_{\text{cert}} = 0$.
+3. **Wild recall caveat (`TTJ86`, $s = 15\%$):** At $N = 10{,}000, \varepsilon = 1\%$, wild executable-oracle auditing needs `1,967` draws (breaking even with noisy scalar `9,776` for $w < 4.97\times$), while on fleets $N \le 1{,}000$ at $\varepsilon = 1\%$ even a full wild pass cannot reach 95% detection (`Infeasible`).
 
-**TLDR-end:** [sublinear-scalable-oversight: Experiment 12] Non-replicated VeriBench scaling confirms $O(1/M)$ read fraction (slope `-0.9937`, `141` vs. `14,373` reads at $M=896$); one-shot index build exceeds census; hypergeometric witness auditing dominates asymmetric cost Pareto frontiers for $N \ge 5{,}000$ at $\varepsilon = 1\%$.
+**TLDR-end:** [sublinear-scalable-oversight: Experiment 12] Non-replicated VeriBench scaling confirms $O(1/M)$ read fraction (slope `-0.9935`, `140.1` vs. `14,373` reads at $M=896$); one-shot index build exceeds census; exact 1-pass noisy scalar scans fail small/medium fleets, leaving hypergeometric witness auditing the sole valid sublinear 95%/5% auditor and `6.4x` cheaper at $N = 10{,}000, \varepsilon = 1\%, w = 5\times$.

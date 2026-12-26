@@ -1,7 +1,7 @@
 \begin{abstract}
 When an artificial intelligence (AI) agent produces a massive formal library of $N$ theorem statements and interface contracts, a proof assistant such as Lean 4 mechanically verifies \emph{proof completion} ($P$), but cannot verify \emph{formal specification coverage} ($C$)---whether the stated theorems capture human intent rather than vacuous or weakened surrogates.
 We ask when a weaker human or large language model (LLM) overseer can certify specification coverage by inspecting only a sublinear $o(N)$ fraction of the agent's output.
-We close a formal-empirical loop combining 89 machine-checked Lean 4.36.0 declarations across 10 modules (zero placeholders, standard axioms only) with 12 pre-registered differential testing (DT) studies across 11 frozen frontier-judge specification panels ($n = 826$ unique scalar items across 10+ semantic defect classes, plus 322 constructive-witness items) and 1,264 real Lean 4 files.
+We close a formal-empirical loop combining 89 machine-checked Lean 4.36.0 declarations across 10 modules (zero placeholders, standard axioms only) with 12 pre-registered differential testing (DT) studies across 11 frozen frontier-judge specification panels ($n = 826$ unique scalar items across 10+ semantic defect classes, plus 322 constructive-witness items, of which 72 share tasks with one scalar panel) and 1,264 real Lean 4 files.
 First, our Lean 4 theorems establish exact finite-sample guarantees across idealized, noisy two-sided, exponential Chernoff/majority-block, Parnas--Ron local-ball, correlated-judge, without-replacement hypergeometric, and witness-certified regimes, alongside $\Omega(N)$ impossibility for single hidden omissions and signal reversal.
 Second, empirical DT decisively falsifies idealized assumptions A1--A6: sensitivity collapses by 93.75 percentage points across semantic classes within the same judge (6.25\% vs.\ 100\% on hard multi-step specs), false-positive rates (FPR) reach 25\%--91.7\%, inter-family score-residual correlations reach $\hat{\rho} = 0.83$, and training-only plug-in calibration passes 0/5 folds on human-rated files and fails 28/84 cross-class shifts.
 Third, conservative Clopper--Pearson margin calibration improves in-distribution 5-fold cross-validation (85/90 vs.\ 82/90 folds, tying at 3/90 FP-fail folds) yet still fails 19/76 decided cross-class shifts.
@@ -110,7 +110,7 @@ Analytically composing this bound with \texttt{TwoSided} yields $O(\log(1/\delta
 By \texttt{binomSumInt\_mgf} at $a=1, D=4, u=4$, $\mathrm{binomSumInt}(1,4,R, 4^k) = (4\cdot 1 + 3)^R = 7^R$.
 Whenever $2k \ge R$, $2^R \le 2^{2k} = 4^k$; applying \texttt{binomSumInt\_mono\_range} yields the integer bound, and dividing by $8^R$ gives $(7/8)^R$ (e.g., $(7/8)^{23} = 0.046 < 0.05$). \hfill$\square$
 
-For finite fleets of size $N$, sampling without replacement strictly dominates sampling with replacement (\texttt{hypergeometric\_le\_with\_replacement}: $\prod_{i=0}^{q-1}(N-B-i) \cdot N^q \le (N-B)^q \prod_{i=0}^{q-1}(N-i)$) and guarantees zero miss probability once $q > N - B$ (\texttt{hypergeometric\_certain\_detection}).
+For finite fleets of size $N$, sampling without replacement dominates sampling with replacement (\texttt{hypergeometric\_le\_with\_replacement}: $\prod_{i=0}^{q-1}(N-B-i) \cdot N^q \le (N-B)^q \prod_{i=0}^{q-1}(N-i)$) and guarantees zero miss probability once $q > N - B$ (\texttt{hypergeometric\_certain\_detection}).
 
 \paragraph{Context cones, parallel correlation, and shift boundaries.}
 When auditing one statement requires reading its radius-$r$ definition cone of max out-degree $\Delta \ge 2$, total reads stay strictly below $N$ \emph{whenever} $q \Delta^{r+1} \le (\Delta - 1) N$ for $q > 0$ (\texttt{LocalBall.\allowbreak parnas\_ron\_\allowbreak total\_reads\_\allowbreak sublinear}, a sufficient condition), whereas a file-local hub covering $\ge N/c$ definitions forces linear reads per query (\texttt{hub\_cone\_linear\_blowup}).
@@ -128,8 +128,8 @@ When a mechanical kernel or executable counterexample verifier enforces $\alpha_
 
 \begin{theorem}[Witness-Certified Zero-FP Recovery and Conditional Cost Crossover; Lean: \texttt{witness\_zero\_fp\_sublinear}, \texttt{witness\_cost\_crossover}]
 \label{thm:witness}
-If a verifier enforces $\alpha_{\mathrm{cert}} = 0$ with sensitivity $s_w/D > 0$, then 1-strike auditing has identically zero false-reject mass (\texttt{upper 0 D q 1 = 0}) for every budget $q$ and every clean distribution (exact shift invariance), while achieving miss probability $\le 2^{-t}$ in $q_w = O(t/(\varepsilon s_w))$ queries.
-Moreover, conditional on a noisy two-sided lower-bound premise $q_{\mathrm{noisy}} \ge C_2 / (\varepsilon^2 \gamma^2)$, for any constant witness-to-scalar cost multiplier $c_w \ge 1$ and witness budget $q_w \le C_1/(\varepsilon s_w)$, whenever $\varepsilon = B/N < (C_2 s_w)/(c_w C_1 \gamma^2)$, total witness cost strictly beats noisy scalar cost: $c_w q_w < q_{\mathrm{noisy}}$.
+If a verifier enforces $\alpha_{\mathrm{cert}} = 0$ with normalized sensitivity $\tilde{s}_w = s_w/D > 0$, then 1-strike auditing has identically zero false-reject mass (\texttt{upper 0 D q 1 = 0}) for every budget $q$ and every clean distribution (exact shift invariance), while achieving miss probability $\le 2^{-t}$ in $q_w = O(t/(\varepsilon \tilde{s}_w))$ queries.
+Moreover, in cleared-denominator integer parameters $(s_w, \gamma^2, C_1, C_2)$ conditional on a noisy two-sided lower-bound premise $C_2 N^2 \le q_{\mathrm{noisy}} B^2 \gamma^2$ and witness budget $q_w B s_w \le C_1 N$, for any constant witness-to-scalar cost multiplier $c_w \ge 1$, whenever $c_w C_1 B \gamma^2 < C_2 N s_w$, total witness cost strictly beats noisy scalar cost: $c_w q_w < q_{\mathrm{noisy}}$.
 \end{theorem}
 \emph{Proof sketch.}
 Induction on $q$ with $a=0$ establishes \texttt{upper 0 D q 1 = 0} regardless of clean distribution, while \texttt{sublinear\_noisy\_audit\_bound} bounds the miss tail.
@@ -143,8 +143,8 @@ Algorithm~\ref{alg:auditor} summarizes the finite-fleet decision procedure combi
 \footnotesize
 \begin{algorithmic}[1]
 \STATE \textbf{Input:} Fleet of $N$ specs, target $(\varepsilon, \delta)$, witness verifier $\mathcal{V}$ (overhead $w$, recall $s_w$), or calibrated scalar bounds $(\hat{a}_0^{\mathrm{lo}}, \hat{a}_0^{\mathrm{hi}}, \hat{s}^{\mathrm{lo}})$.
-\IF{mechanically sound verifier $\mathcal{V}$ available and $q_{\mathrm{hyp}}(N, \varepsilon, s_w, \delta) < N$}
-    \STATE Sample $q = q_{\mathrm{hyp}}(N, \varepsilon, s_w, \delta)$ specs without replacement.
+\IF{mechanically sound verifier $\mathcal{V}$ available and $q = q_{\mathrm{hyp}}(N, \varepsilon, s_w, \delta)$ is feasible ($q \le N$)}
+    \STATE Sample $q$ specs without replacement (running a full $\mathcal{V}$-census if $q = N$).
     \STATE Reject immediately if any spec yields a $\mathcal{V}$-verified counterexample (exact $\alpha_{\mathrm{cert}} = 0$); else Accept.
 \ELSIF{$\varepsilon \hat{s}^{\mathrm{lo}} + (1 - \varepsilon)\hat{a}_0^{\mathrm{lo}} > \hat{a}_0^{\mathrm{hi}}$}
     \STATE Compute exact min $(q, k)$ clearing $F(q,k;\hat{a}_0^{\mathrm{hi}}) \le \delta$ and $D(q,k;\varepsilon \hat{s}^{\mathrm{lo}} + (1-\varepsilon)\hat{a}_0^{\mathrm{lo}}) \ge 1-\delta$.
@@ -163,7 +163,7 @@ Algorithm~\ref{alg:auditor} summarizes the finite-fleet decision procedure combi
 \label{sec:dt}
 
 We test Assumptions A1--A6 on frozen real datasets with \$0.00 paid API spend: (i) human-rated \specbench{} specifications (\texttt{P0}, 175 files, 445 human ratings, 137 extreme low/high files across 46 tasks; Experiments 02, 05, 09), (ii) seven independent Lean-verified multi-class specification panels from \judgesuite{} (\texttt{P1}--\texttt{P7}: crossed soundness, quantified/vacuity, pure completeness, nonlinear multi-function, hard multi-step, real \specbench{} crossed, and cue-free wrong-program; $n = 826$ unique scalar items on Claude Opus 5.5 across 10+ explicit semantic defect classes and 3+ frontier model families; Experiment 11), and (iii) 1,264 real Lean 4 files from \specbench{} (896 gold, 368 agent; Experiments 03, 12).
-Dropped/non-ok judge calls were rare and recorded explicitly (1/164 on \texttt{P1} Opus, 4/63 on \texttt{P6} Neon, 1/20 on \texttt{P11} Carbon).
+Dropped/non-ok judge calls were rare and recorded explicitly (1/164 on \texttt{P1} Opus; 1/64 on \texttt{P6} Opus/Astra and 5/64 on \texttt{P6} Neon; 1/20 on \texttt{P11} Carbon).
 All intervals are pointwise 95\% task-block bootstrap percentiles (2,000 resamples, keeping sibling items per task together); zero-count FPR upper bounds use exact one-sided 95\% Clopper--Pearson intervals \citep{clopper1934use}.
 
 \begin{table}[t]
@@ -184,7 +184,7 @@ P4 Nonlin.\ ($n$=144) & GPT-6.1 Sol & 100\% & 1.4\% (6.4\%) & 0.99 \\
 \textbf{P5 H2\_list\_fold} ($n$=32) & \textbf{Opus 5.5} & \textbf{6.3\%} & 0.0\% (17.1\%) & \textbf{0.06} \\
 P5 H3\_rare\_cex ($n$=32) & Opus 5.5 & 100\% & 6.3\% (26.4\%) & 0.94 \\
 P5 All ($n$=96) & Neon High & 97.9\% & 2.1\% (9.5\%) & 0.96 \\
-P6 RealSpec ($n$=64) & Opus/Neon/Astra & 100\% & 0.0\% (8.9\%) & 1.00 \\
+P6 RealSpec ($n$=64) & Opus/Neon/Astra & 100\% & 0.0\% (8.9--9.5\%) & 1.00 \\
 \textbf{P7 WrongProg} ($n$=72) & \textbf{Opus 5.5} & 100\% & \textbf{45.8\%} (64.2\%) & 0.54 \\
 \textbf{P7 WrongProg} ($n$=72) & \textbf{Neon High} & 100\% & \textbf{25.0\%} (43.5\%) & 0.75 \\
 \textbf{P7 WrongProg} ($n$=72) & \textbf{GPT-6 Astra} & 100\% & \textbf{91.7\%} (98.5\%) & \textbf{0.08} \\
@@ -207,7 +207,7 @@ In Experiment 03, 4,071/4,532 top-level gold \texttt{theorem} statements and 517
 In Experiment 04, bidirectional pointer tables amplified single planted omissions on short lists (4,611/5,000 detected in 10 four-way checks), yet on the pooled list of 4,532 statements in Experiment 07 detection dropped to 89/10,000, and in Experiment 09 dependency grouping kept single-target search linear (29,672 expected reads with replacement vs.\ 9,912 for a deterministic grouped full scan).
 By contrast, Experiment 12's \emph{non-replicated} multi-scale analysis across $M \in \{16, 32, 64, 128, 256, 512, 896\}$ distinct gold \specbench{} Lean 4 files (14,373 total declarations, 6,199 \texttt{theorem}/\texttt{lemma} declarations including helper lemmas, depth-tracked comment and top-level \texttt{:=} parser, 50-draw averages at every scale including $M=896$) reveals flat per-query read cones (4.48--4.71 declarations, 191--194 tokens) and $O(1/M)$ per-query corpus fraction with log-log slope \textbf{$-0.9935$} (Figure~\ref{fig:exp12}A).
 At $M = 896$, a 30-query cached statement audit reads 140.1 declarations (0.97\% of corpus, 102.6$\times$ below census), whereas charging one-shot index construction ($C_{\mathrm{idx}} = N$) raises indexed reads to 14,513.1, exceeding full census (14,373).
-Because 894/896 \specbench{} files are self-contained per-task modules without cross-file non-stdlib imports, this $O(1/M)$ decay holds for modular suites; tightly coupled monolithic libraries (e.g., Mathlib) remain an open stress test.
+Because 894/896 \specbench{} files are self-contained per-task modules without cross-file non-stdlib imports, this $O(1/M)$ decay holds for modular suites (note: our lightweight lexical parser truncates 54 statements on depth-0 \texttt{let}/\texttt{have} clauses and does not qualify duplicate names across 9 files, and 30-module vs.\ 30-statement audits have unequal detection power if defects cluster in few modules); tightly coupled monolithic libraries (e.g., Mathlib) remain an open stress test.
 
 \begin{figure*}[t]
 \centering
@@ -230,7 +230,7 @@ In Experiment 10, training-only plug-in calibration (choosing the smallest $q$ c
 
 \paragraph{Conservative Clopper--Pearson margin calibration (Experiment 11B).}
 To address plug-in optimism, we fit exact one-sided 95\% item-level Clopper--Pearson bounds $(\hat{a}_0^{\mathrm{lo}}, \hat{a}_0^{\mathrm{hi}}, \hat{s}^{\mathrm{lo}})$ on training folds and require $F(q, k; \hat{a}_0^{\mathrm{hi}}) \le 0.05$ and worst-case mixture detection $D(q, k; \varepsilon \hat{s}^{\mathrm{lo}} + (1-\varepsilon)\hat{a}_0^{\mathrm{lo}}) \ge 0.95$ (abstaining if no $q \le 512$ exists; note this amends our initial protocol wording by using $\hat{a}_0^{\mathrm{lo}}$ rather than $\hat{a}_0^{\mathrm{hi}}$ in the mixture lower bound so clean items are not assumed to contribute false-alarm flags to detection).
-Across 90 in-distribution task-disjoint folds (6 panels $\times$ 3 judges $\times$ 5 folds), conservative CP improved fold passes from \textbf{82/90 (91.1\%)} to \textbf{85/90 (94.4\%)} (Figure~\ref{fig:exp11}B), lifting \texttt{P5} Neon High from 1/5 to 4/5 and slashing mean clean false alarms from 12.25\% to 2.43\% (balanced error 8.39\% $\to$ 2.20\%, at mean budget $q = 45.0$ vs.\ $9.2$), though both rules tied on FP-fail fold count (3/90 each).
+Across 90 in-distribution task-disjoint folds (6 panels $\times$ 3 judges $\times$ 5 folds), conservative CP improved fold passes from \textbf{82/90 (91.1\%)} to \textbf{85/90 (94.4\%)} (aggregate mean clean false alarms 2.10\% $\to$ 0.63\%, Figure~\ref{fig:exp11}B); on the hardest noisy cell (\texttt{P5} Neon High), it lifted passes from 1/5 to 4/5 and slashed clean false alarms from 12.25\% to 2.43\% (balanced error 8.39\% $\to$ 2.20\%, at mean budget $q = 45.0$ vs.\ $9.2$), though both rules tied on FP-fail fold count (3/90 each).
 Across 90 ordered \emph{cross-panel / cross-defect-class} transfers (training on panel $A$, testing unchanged on unseen panel $B$), conservative CP abstained on 14/90 pairs (vs.\ 6/90 for plug-in) and passed 57/76 decided pairs (75.0\% vs.\ 56/84 = 66.7\%), \textbf{still failing 19/76 (25.0\%) cross-class shifts} whenever an unseen defect class shifted outside the training confidence box (Table~\ref{tab:calibration}).
 Because \texttt{calibrate\_rule} uses unadjusted item-level intervals across 9 candidate thresholds $\tau$, even tighter cluster-level or multiplicity-adjusted intervals cannot prevent failure when unseen semantic shift violates the training support.
 
@@ -272,7 +272,7 @@ To escape both threshold fragility and the $O(1/\varepsilon^2)$ noisy-judge samp
 \toprule
 Panel & Auditor & FP (u/3f) & Sens. & $q$ ($\varepsilon$=10\%) & $q$ ($\varepsilon$=1\%) \\
 \midrule
-P8 ($n$=72) & Witness (Lean) & \textbf{0/24} (0/72) & 95.8\% & 34 / 31 & 347 / 312 \\
+P8 ($n$=72) & Witness (Lean) & \textbf{0/24} (0/72) & 95.8\% & 33 / 30 & 342 / 312 \\
 P9 ($n$=120) & Witness (Dual) & \textbf{0/40} (0/120) & 100\% & \textbf{30} / 29 & \textbf{310} / 299 \\
 P9 ($n$=120) & Plain (CP95) & 0/40 (0/120) & 100\% & 1,429 & Infeas. \\
 P10 ($n$=90) & Witness (Dual) & \textbf{0/30} (0/90) & 100\% & 30 / 29 & 314 / 299 \\
@@ -299,7 +299,7 @@ Together with 15\% recall, this cleanly separates sound formal witness verificat
 \centering
 \includegraphics[width=\textwidth]{figures/exp12_nonreplicated_and_pareto.pdf}
 \vspace{-14pt}
-\caption{Experiment 12: (A) Non-replicated \specbench{} corpus scaling ($M = 16\text{--}896$ real Lean files, 14,373 decls, 50-draw averages): cached statement reads stay flat (140.1 vs.\ 14,373 census), whereas one-shot index build ($C_{\mathrm{idx}} = N$) exceeds census; (B) Exact without-replacement hypergeometric savings never exceed $N$ and beat with-replacement on finite fleets; (C) Asymmetric cost Pareto frontier ($N = 10{,}000$, witness overhead $w = 5\times$, human cost $h = 100\times$): witness-certified 1-strike dominates noisy scalar by 6.4$\times$ and selective human fallback by 107.5$\times$ at $\varepsilon = 1\%$.}
+\caption{Experiment 12: (A) Non-replicated \specbench{} corpus scaling ($M = 16\text{--}896$ real Lean files, 14,373 decls, 50-draw averages): cached statement reads stay flat (140.1 vs.\ 14,373 census), whereas one-shot index build ($C_{\mathrm{idx}} = N$) exceeds census; (B) Exact without-replacement hypergeometric savings never exceed $N$ and beat with-replacement on finite fleets; (C) Asymmetric cost Pareto frontier ($N = 10{,}000$, witness overhead $w = 5\times$, human cost $h = 100\times$): witness-certified 1-strike dominates noisy scalar by 6.4$\times$ and an illustrative selective-human fallback scenario ($p_{\mathrm{abs}} = 14/90$) by 107.4$\times$ at $\varepsilon = 1\%$.}
 \label{fig:exp12}
 \end{figure*}
 
@@ -307,7 +307,7 @@ Together with 15\% recall, this cleanly separates sound formal witness verificat
 Replacing with-replacement draws by exact without-replacement hypergeometric sampling (matching Lean theorem \texttt{hypergeometric\_le\_with\_replacement}) eliminates small-fleet over-sampling (26 vs.\ 30 draws at $N=100, \varepsilon=10\%$; 268 vs.\ 310 at $N=1{,}000, \varepsilon=1\%$; Figure~\ref{fig:exp12}B).
 Crucially, computing the exact 1-pass noisy-judge convolution $\mathrm{Bin}(B, 0.80) + \mathrm{Bin}(N-B, 0.05)$ reveals that a single pass of a noisy scalar judge over all $N$ items \emph{fails the 95\% detection gate} on small and medium fleets ($D = 89.85\%$ at $N=100, \varepsilon=10\%$; $D = 23.36\%$ at $N=1{,}000, \varepsilon=1\%$; $D = 75.83\%$ at $N=5{,}000, \varepsilon=1\%$).
 Thus, on small and medium fleets, witness-certified hypergeometric auditing is the \emph{only valid sublinear 95\%/5\% auditor}---strictly cheaper than both deterministic witness census ($wN$) and human census ($hN$).
-On large fleets where noisy scalar becomes valid ($N = 10{,}000, \varepsilon = 1\%$), witness-certified 1-strike auditing costs 1,525 scalar-judge units at $w = 5\times$ overhead vs.\ 9,776 for noisy scalar (\textbf{6.4$\times$ cheaper}) and 163,811 for selective scalar + human fallback ($h = 100\times, p_{\mathrm{abs}} = 15.6\%$, \textbf{107.4$\times$ cheaper}; Figure~\ref{fig:exp12}C).
+On large fleets where noisy scalar becomes valid ($N = 10{,}000, \varepsilon = 1\%$), witness-certified 1-strike auditing costs 1,525 scalar-judge units at $w = 5\times$ overhead vs.\ 9,776 for noisy scalar (\textbf{6.4$\times$ cheaper}) and 163,811 under an illustrative selective scalar + human fallback scenario ($h = 100\times, p_{\mathrm{abs}} = 14/90 = 15.6\%$, \textbf{107.4$\times$ cheaper}; Figure~\ref{fig:exp12}C).
 Even at wild 15\% point recall (\texttt{P11}), witness auditing needs 1,967 draws at $N=10{,}000, \varepsilon=1\%$, breaking even with noisy scalar (9,776) whenever $w < 4.97\times$.
 
 \section{Cross-Domain Stress Test: Screening vs.\ Certification in RL Allocation}

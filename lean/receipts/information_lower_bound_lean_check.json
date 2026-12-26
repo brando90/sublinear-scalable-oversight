@@ -1,0 +1,85 @@
+{
+  "file": "SublinearOversight/InformationLowerBound.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.InformationLowerBound.sumBits_pmf",
+    "SublinearOversight.InformationLowerBound.pmf_mul_compPmf",
+    "SublinearOversight.InformationLowerBound.le_cam_two_point",
+    "SublinearOversight.InformationLowerBound.weighted_titu_sumBits",
+    "SublinearOversight.InformationLowerBound.weighted_titu_l1_chi2",
+    "SublinearOversight.InformationLowerBound.chi2_tensorization_exact",
+    "SublinearOversight.InformationLowerBound.tv_chi2_bound",
+    "SublinearOversight.InformationLowerBound.bernoulli_upper_int",
+    "SublinearOversight.InformationLowerBound.noisy_two_sided_it_lower_bound_95",
+    "SublinearOversight.InformationLowerBound.noisy_fleet_it_lower_bound_95",
+    "SublinearOversight.InformationLowerBound.unconditional_witness_separation_95",
+    "SublinearOversight.InformationLowerBound.witness_le_cam_lower_95",
+    "SublinearOversight.InformationLowerBound.witness_chi2_tensor_example",
+    "SublinearOversight.InformationLowerBound.witness_unconditional_separation"
+  ],
+  "axioms": {
+    "SublinearOversight.InformationLowerBound.sumBits_pmf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.pmf_mul_compPmf": [
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.le_cam_two_point": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.weighted_titu_sumBits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.weighted_titu_l1_chi2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.chi2_tensorization_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.tv_chi2_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.bernoulli_upper_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.noisy_two_sided_it_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.noisy_fleet_it_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.unconditional_witness_separation_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.witness_le_cam_lower_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.witness_chi2_tensor_example": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.witness_unconditional_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

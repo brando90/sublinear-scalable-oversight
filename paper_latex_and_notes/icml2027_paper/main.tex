@@ -1,7 +1,13 @@
 \documentclass{article}
+\newif\ifanon
+\anontrue
+\newcommand{\specbench}{\ifanon SpecBench\else VeriBench\fi}
+\newcommand{\judgesuite}{\ifanon JudgeSuite\else Trustworthy Theorem Judges (TTJ)\fi}
+\newcommand{\rlbench}{\ifanon RLAllocBench\else Anarres\fi}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}

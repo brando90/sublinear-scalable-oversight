@@ -37,6 +37,11 @@ def test_part_b_hypergeometric_and_pareto():
     assert len(target) == 1
     assert target[0]["cheapest_auditor"] == "witness_sublinear"
     assert float(target[0]["cost_witness_sublinear"]) < float(target[0]["cost_noisy_scalar"])
+    # Verify 1-pass noisy scalar infeasibility at N=1000, eps=0.01
+    n1k = [r for r in hrows if int(r["N"]) == 1000 and float(r["eps"]) == 0.01][0]
+    assert n1k["noisy_1pass_feasible"] == "False"
+    assert float(n1k["noisy_1pass_D"]) < 0.25
+    assert int(n1k["q_noisy_binom"]) == 9776
 
 
 def test_figure_files_exist():

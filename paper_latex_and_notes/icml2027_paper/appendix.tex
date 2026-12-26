@@ -2,16 +2,16 @@
 \label{app:lean}
 
 All 10 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 24 jobs, zero warnings, zero placeholders).
-Our automated checker \texttt{check\_theorems\_12.py} (in the integration directory) verifies all 89 declarations (86 theorems/witnesses and 3 definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+Our automated Lean verification script checks all 89 tracked declarations (86 public theorems---comprising 60 general theorems and 26 concrete numeric satisfiability witnesses---plus 3 tracked definitions; 7 additional helper definitions are also compiled and axiom-free) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{table*}[t]
 \centering
-\caption{Complete 10-module Lean 4.36.0 declaration inventory (89 verified declarations).}
+\caption{Complete 10-module Lean 4.36.0 declaration inventory (89 checked declarations: 60 general theorems, 26 satisfiability witnesses, 3 tracked definitions).}
 \label{tab:app_lean}
 \vspace{2pt}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrp{0.76\textwidth}@{}}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
 \toprule
 Module & Decls & Key Proved Declarations \\
 \midrule
@@ -29,27 +29,27 @@ Module & Decls & Key Proved Declarations \\
 \end{tabular}
 \end{table*}
 
-\section{Experiment 11 Extended Results: Cross-Class Calibration and Wild \texttt{item094} Case Study}
+\section{Experiment 11 Extended Results: Residual Correlations and Wild Artifact \#94 Case Study}
 \label{app:exp11}
 
 \paragraph{Inter-family residual correlations (Assumption A6).}
-Across the 21 panel--judge pairs in Experiment 11 (\texttt{correlations\_a6.csv}), residual Pearson correlation $\hat{\rho}$ of $(p - y)$ was $0.00$ on ceiling panels (\texttt{TTJ60}, \texttt{TTJ62}, \texttt{TTJ70}) where all judges achieved 100\% accuracy, $0.11\text{--}0.18$ on \texttt{TTJ54} and \texttt{TTJ63}, and jumped sharply on hard panels: \texttt{TTJ68} yielded $\hat{\rho} = 0.5631$ (Opus--Neon), $0.3806$ (Opus--Astra), and $0.3297$ (Neon--Astra); \texttt{TTJ79} yielded $\hat{\rho} = 0.7974$ (Opus--Neon), $0.8283$ (Opus--Astra), and $0.5154$ (Neon--Astra).
+Across the 21 panel--judge pairs in Experiment 11 (\texttt{correlations\_a6.csv}), residual Pearson correlation $\hat{\rho}$ of $(p - y)$ was $0.00$ on ceiling panels (\texttt{P2}, \texttt{P3}, \texttt{P6}) where all judges achieved 100\% accuracy, $0.11\text{--}0.18$ on \texttt{P1} and \texttt{P4}, and jumped sharply on hard panels: \texttt{P5} yielded $\hat{\rho} = 0.5631$ (Opus--Neon), $0.3806$ (Opus--Astra), and $0.3297$ (Neon--Astra); \texttt{P7} yielded $\hat{\rho} = 0.7974$ (Opus--Neon), $0.8283$ (Opus--Astra), and $0.5154$ (Neon--Astra).
 This directly explains why correlated multi-judge voting fails to eliminate systematic errors on hard specifications, matching \texttt{Correlated.correlated\_variance\_floor}.
 
-\paragraph{Wild \texttt{TTJ86} \texttt{item094} forensic receipt.}
-Among the 20 \texttt{high\_5} (mean human rating 5.0/5.0) wild VeriBench files in \texttt{TTJ86}, Claude Opus 5.5 flagged 0/20, while Gemini 4 Neon High and Gemini 4 Carbon High each flagged 1/20 (\texttt{native-heavy-11-11-2026\_\_item094}, \texttt{task\_15\_prime\_fibonacci\_search}).
-Inspection of \texttt{witness\_receipts86.jsonl} shows \texttt{status = PY\_DISAGREE\_VERIFIED}, \texttt{symbol\_match = true}, \texttt{src\_out = "2971215073"}, and \texttt{bug\_out = "0"}: both models constructed a concrete executable input on which the agent's specification admitted a buggy implementation returning 0 instead of the reference prime Fibonacci value 2971215073.
-Thus, this flag reflects an edge-case defect missed by human raters rather than an unverified judge hallucination.
+\paragraph{Wild \texttt{P11} Artifact \#94 forensic receipt.}
+Among the 20 \texttt{high\_5} (mean human rating 5.0/5.0) wild \specbench{} files in \texttt{P11}, Claude Opus 5.5 flagged 0/20, while Gemini 4 Neon High and Gemini 4 Carbon High each flagged 1/20 (Artifact \#94, prime Fibonacci search task).
+Inspection of the receipt shows \texttt{status = PY\_DISAGREE\_VERIFIED}, \texttt{symbol\_match = true}, reference output \texttt{2971215073}, and mutant output \texttt{0}.
+Because the wild executable sandbox checks source--mutant disagreement without formally proving in Lean that the mutant satisfies the candidate specification, this receipt establishes an executable disagreement rather than a formal proof of a human-missed specification defect.
 
-\section{Experiment 12 Extended Non-Replicated Scaling and Pareto Tables}
+\section{Experiment 12 Extended Non-Replicated Scaling and Valid Pareto Tables}
 \label{app:exp12}
 
-Table~\ref{tab:app_exp12_scale} reports the complete non-replicated VeriBench scaling curve across all 7 organic corpus sizes ($M \in \{16, \dots, 896\}$ distinct gold Lean 4 files, zero file replication, 50 random module permutations per $M < 896$, seed 20261225).
-Table~\ref{tab:app_exp12_pareto} gives the exact asymmetric cost comparison across fleet sizes $N \in [100, 100{,}000]$ at $w = 5\times$ witness overhead and $h = 100\times$ human-to-judge cost ratio.
+Table~\ref{tab:app_exp12_scale} reports the complete non-replicated \specbench{} scaling curve across all 7 organic corpus sizes ($M \in \{16, \dots, 896\}$ distinct gold Lean 4 files, zero file replication, 50-draw averages at every scale including $M=896$, seed 20261225).
+Table~\ref{tab:app_exp12_pareto} gives the exact valid 95\%/5\% asymmetric cost comparison across fleet sizes $N \in [100, 100{,}000]$ at $w = 5\times$ witness overhead and $h = 100\times$ human-to-judge cost ratio, explicitly marking 1-pass noisy scalar scans infeasible where exact finite-fleet convolution falls below 95\% detection.
 
 \begin{table}[h]
 \centering
-\caption{Non-replicated real VeriBench Lean 4 corpus scaling (Experiment 12A, 896 gold files, 14,373 decls, 6,199 theorem statements, parse time 743.5\,ms).}
+\caption{Non-replicated real \specbench{} Lean 4 corpus scaling (Experiment 12A, 896 gold files, 14,373 decls, 6,199 \texttt{theorem}/\texttt{lemma} decls, 50-draw averages at every scale).}
 \label{tab:app_exp12_scale}
 \vspace{2pt}
 \scriptsize
@@ -58,34 +58,34 @@ Table~\ref{tab:app_exp12_pareto} gives the exact asymmetric cost comparison acro
 \toprule
 $M$ & Decls $N$ & Cone (d/tok) & Frac & Cached $q$=30 & Idx+$C_{\mathrm{idx}}$ & Census \\
 \midrule
-16 & 257.2 & 4.47 / 190.0 & 1.75\% & 99.7 & 356.8 & 257.2 \\
-32 & 518.5 & 4.53 / 191.4 & 0.88\% & 113.2 & 631.8 & 518.5 \\
-64 & 1,032.3 & 4.69 / 193.0 & 0.45\% & 120.8 & 1,153.1 & 1,032.3 \\
-128 & 2,023.0 & 4.52 / 190.5 & 0.22\% & 126.4 & 2,149.4 & 2,023.0 \\
-256 & 4,118.7 & 4.59 / 190.6 & 0.11\% & 133.2 & 4,251.9 & 4,118.7 \\
-512 & 8,226.5 & 4.63 / 192.9 & 0.06\% & 135.7 & 8,362.3 & 8,226.5 \\
-896 & 14,373.0 & 4.61 / 191.6 & 0.03\% & \textbf{141.0} & 14,514.0 & 14,373.0 \\
+16 & 257.2 & 4.48 / 190.8 & 1.75\% & 99.7 & 356.8 & 257.2 \\
+32 & 518.5 & 4.55 / 192.4 & 0.88\% & 113.4 & 631.9 & 518.5 \\
+64 & 1,032.3 & 4.71 / 194.2 & 0.46\% & 121.0 & 1,153.3 & 1,032.3 \\
+128 & 2,023.0 & 4.53 / 191.4 & 0.22\% & 127.0 & 2,150.0 & 2,023.0 \\
+256 & 4,118.7 & 4.61 / 191.6 & 0.11\% & 133.4 & 4,252.2 & 4,118.7 \\
+512 & 8,226.5 & 4.65 / 193.9 & 0.06\% & 136.1 & 8,362.6 & 8,226.5 \\
+896 & 14,373.0 & 4.62 / 192.6 & 0.03\% & \textbf{140.1} & 14,513.1 & 14,373.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h]
 \centering
-\caption{Finite-fleet hypergeometric queries and asymmetric costs in scalar-judge units ($w=5\times$, $h=100\times$, Experiment 12B).}
+\caption{Valid 95\%/5\% finite-fleet hypergeometric queries and asymmetric costs in scalar-judge units ($w=5\times$, $h=100\times$, Experiment 12B). Infeas.\ denotes 1-pass noisy scalar detection $< 95\%$.}
 \label{tab:app_exp12_pareto}
 \vspace{2pt}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$N$ & $\varepsilon$ & $q_{\mathrm{wit}}^{\mathrm{hyp}}$ (repl) & Wit ($5\times$) & Noisy ($1\times$) & Sel+Hum ($100\times$) \\
+$N$ & $\varepsilon$ & $q_{\mathrm{wit}}^{\mathrm{hyp}}$ (repl) & Wit ($5\times$) & Noisy ($1\times$) & Hum.\ Cens. \\
 \midrule
-100 & 10\% & 26 (30) & 130 & \textbf{100} & 1,640 \\
-1,000 & 10\% & 30 (30) & \textbf{150} & 162 & 15,692 \\
-1,000 & 1\% & 268 (310) & 1,340 & \textbf{1,000} & 16,400 \\
-5,000 & 1\% & 301 (310) & \textbf{1,505} & 5,000 & 82,000 \\
-10,000 & 1\% & 305 (310) & \textbf{1,525} & 9,920 & 163,933 \\
-100,000 & 1\% & 310 (310) & \textbf{1,550} & 9,920 & 1,563,933 \\
+100 & 10\% & 26 (30) & \textbf{130} & Infeas.\ (89.9\%) & 10,000 \\
+1,000 & 10\% & 30 (30) & \textbf{150} & 152 & 100,000 \\
+1,000 & 1\% & 268 (310) & \textbf{1,340} & Infeas.\ (23.4\%) & 100,000 \\
+5,000 & 1\% & 301 (310) & \textbf{1,505} & Infeas.\ (75.8\%) & 500,000 \\
+10,000 & 1\% & 305 (310) & \textbf{1,525} & 9,776 & 1,000,000 \\
+100,000 & 1\% & 310 (310) & \textbf{1,550} & 9,776 & 10,000,000 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -93,7 +93,7 @@ $N$ & $\varepsilon$ & $q_{\mathrm{wit}}^{\mathrm{hyp}}$ (repl) & Wit ($5\times$)
 \section{Cross-Domain RL Allocation Stress Test Details (Experiments 06 and 08)}
 \label{app:anarres}
 
-On released Anarres environment-utility training records (256 prompt groups per environment), Experiment 06 established that auditing 48/256 groups kept 9,840/10,000 test panels within 1 percentage point of the observed best across every budget, and always choosing high reward variation with low admission (HL) tied full probing at 0.288 points mean regret.
+On released \rlbench{} environment-utility training records (256 prompt groups per environment), Experiment 06 established that auditing 48/256 groups kept 9,840/10,000 test panels within 1 percentage point of the observed best across every budget, and always choosing high reward variation with low admission (HL) tied full probing at 0.288 points mean regret.
 By contrast, formally certifying the winning environment required 254/256 groups under the original bound, and in Experiment 08 fell only to 244/256 under coupled worst-case bounds or 240/256 with a 5\% sequential error allowance (\texttt{PairedCertify.\allowbreak sequential\_\allowbreak false\_\allowbreak certificates}).
 At half cost (128/256), every eligible certification rule abstained, and all five predictors missed the sole held-out composition blend.
 In the released panel, 350/1,024 prompts at 14B also appeared at 8B, and 14/1,000 evaluation prompts reached word five-gram Jaccard similarity $\ge 0.7$ with training prompts; new-run generalization remains \texttt{NOT\_ESTABLISHED}.
@@ -101,5 +101,5 @@ In the released panel, 350/1,024 prompts at 14B also appeared at 8B, and 14/1,00
 \section{Reproducibility Checklist}
 \label{app:repro}
 
-All 12 experiments are pre-registered with frozen \texttt{PROTOCOL.md} commits on \texttt{main}, deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}), \$0.00 paid API spend, full SHA-256 input provenance manifests, and automated test suites (\texttt{pytest -q experiments/*/tests lean/tests}).
-The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 89 declarations pass \texttt{check\_theorems\_12.py}.
+All 12 experiments are pre-registered with frozen protocols, deterministic seeds (\texttt{20261214}, \texttt{20261220}, \texttt{20261225}), \$0.00 paid API spend, full SHA-256 input provenance manifests, and automated test suites.
+The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 89 checked declarations pass automated axiom verification.

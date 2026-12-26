@@ -16,6 +16,8 @@ from typing import Any
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 import numpy as np
 from scipy.stats import beta as beta_dist
 from scipy.stats import binom
@@ -76,35 +78,34 @@ def _check_q(q: int, a0: float, p_mix: float, target_d: float, target_f: float) 
     return None
 
 
-def fit_min_q(a0: float, s: float, eps: float = 0.30, max_q: int = 512,
+def fit_min_q(a0: float, s: float, eps: float = 0.30, max_q: int = 50000,
               target_d: float = 0.95, target_f: float = 0.05,
               a0_mix: float | None = None) -> tuple[int, int] | None:
-    """Smallest integer q in [1, max_q] and cutoff k achieving D(eps)>=target_d and F<=target_f.
+    """Exact smallest integer q in [1, max_q] and cutoff k achieving D(eps)>=target_d and F<=target_f.
 
-    When a0_mix is provided (e.g. conservative lower bound a_lo on clean FPR),
-    clean false alarms are bounded at a0 (upper bound a_hi) while mixture detection
-    is bounded at worst-case p_mix = eps * s + (1 - eps) * a0_mix.
+    Handles discrete binomial sawtooth non-monotonicity by computing a safe normal-approx
+    lower bound and scanning strictly upward to guarantee the true exact global minimum q.
     """
     a_for_mix = a0 if a0_mix is None else a0_mix
     p_mix = eps * s + (1.0 - eps) * a_for_mix
     if p_mix <= a0 + 1e-12:
         return None
-    if _check_q(max_q, a0, p_mix, target_d, target_f) is None:
+    if a0 <= 1e-12:
+        # Exact 1-strike closed form when a0 == 0
+        q_exact = math.ceil(math.log(1.0 - target_d) / math.log(1.0 - p_mix))
+        return (q_exact, 1) if q_exact <= max_q else None
+    # Normal-approx estimate for q (z_0.95 = 1.64485)
+    z = 1.6448536269514722
+    gap = p_mix - a0
+    q_norm = ((z * math.sqrt(a0 * (1.0 - a0)) + z * math.sqrt(p_mix * (1.0 - p_mix))) / gap) ** 2
+    start_q = max(1, int(0.75 * q_norm) - 25)
+    if start_q > max_q:
         return None
-    lo, hi = 1, max_q
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if _check_q(mid, a0, p_mix, target_d, target_f) is not None:
-            hi = mid
-        else:
-            lo = mid + 1
-    best_q, best_k = lo, _check_q(lo, a0, p_mix, target_d, target_f)
-    assert best_k is not None
-    for q in range(max(1, best_q - 40), best_q):
+    for q in range(start_q, max_q + 1):
         k = _check_q(q, a0, p_mix, target_d, target_f)
         if k is not None:
             return q, k
-    return best_q, best_k
+    return None
 
 
 def task_bootstrap_rates(rows: list[dict[str, Any]], tau: float, rng: np.random.Generator) -> dict[str, Any]:
@@ -382,9 +383,9 @@ def run_witness_analysis(provenance: dict[str, str], rng: np.random.Generator) -
         by_m80[r["model"]].append(r)
     for m, rs in sorted(by_m80.items()):
         n_val = sum(1 for r in rs if int(r["y"]) == 1)
-        fp = sum(1 for r in rs if int(r["y"]) == 1 and r.get("channel") in ("unsound", "incomplete"))
+        fp = sum(1 for r in rs if int(r["y"]) == 1 and r.get("channel") in ("unsound", "incomplete") and bool(r.get("verified", False)))
         n_def = sum(1 for r in rs if int(r["y"]) == 0)
-        tp = sum(1 for r in rs if int(r["y"]) == 0 and r.get("channel") in ("unsound", "incomplete"))
+        tp = sum(1 for r in rs if int(r["y"]) == 0 and r.get("channel") in ("unsound", "incomplete") and bool(r.get("verified", False)))
         summary_rows.append({
             "panel": "TTJ80_dual_witness_lean", "model": m, "auditor": "witness_certified",
             "n_val": n_val, "fp": fp, "fpr": fp / n_val, "fpr_cp95_upper": cp_upper(fp, n_val),
@@ -496,21 +497,27 @@ def run_witness_analysis(provenance: dict[str, str], rng: np.random.Generator) -
             "n_def": n_def, "tp": tp, "sens": tp / n_def, "sens_cp95_lower": cp_lower(tp, n_def),
         })
 
-    # Query scaling comparison across eps in [0.01, 0.02, 0.05, 0.10, 0.20, 0.30]
-    # Compare 1-strike witness-certified (alpha_cert = 0 enforced by kernel/oracle, s_cert from TTJ81/85)
-    # vs plain scalar conservative-CP two-sided (TTJ81/85 plain scalar) and plain scalar with realistic FPR (TTJ68/TTJ79)
+    # Query scaling comparison across ALL witness panels (consistent point AND CP95 lower-bound)
+    # plus plain scalar CP95 and noisy scalar reference (alpha=0.05, s=0.80)
     eps_grid = [0.01, 0.02, 0.05, 0.10, 0.20, 0.30]
-    # Representative measured profiles:
-    # - witness_structured: TTJ81 Opus (s=1.0, alpha_cert=0; also conservative s_lo = cp_lower(80,80)=0.9632)
-    # - plain_ttj81_cp: TTJ81 Opus plain (use actual measured fp/pv, tp/pd with CP95 bounds)
+    ttj80_opus = [r for r in summary_rows if r["panel"] == "TTJ80_dual_witness_lean" and r["model"] == "claude-opus-5-5"][0]
     ttj81_opus_plain = [r for r in summary_rows if r["panel"] == "TTJ81_vb256_40multidomain" and r["model"] == "claude-opus-5-5" and r["auditor"] == "plain_scalar_tau0.5"][0]
     ttj81_opus_wit = [r for r in summary_rows if r["panel"] == "TTJ81_vb256_40multidomain" and r["model"] == "claude-opus-5-5" and r["auditor"] == "witness_certified"][0]
+    ttj85_opus_wit = [r for r in summary_rows if r["panel"] == "TTJ85_hard_algorithmic" and r["model"] == "claude-opus-5-5" and r["auditor"] == "witness_certified"][0]
+    ttj86_opus = [r for r in summary_rows if r["panel"] == "TTJ86_wild_veribench" and r["model"] == "claude-opus-5-5"][0]
+
+    def q1(eps_v: float, s_v: float) -> int:
+        return math.ceil(math.log(0.05) / math.log(1.0 - eps_v * s_v))
+
     for eps in eps_grid:
-        s_wit_pt = ttj81_opus_wit["sens"]
-        s_wit_lo = ttj81_opus_wit["sens_cp95_lower"]
-        q_wit_pt = math.ceil(math.log(0.05) / math.log(1.0 - eps * s_wit_pt))
-        q_wit_lo = math.ceil(math.log(0.05) / math.log(1.0 - eps * s_wit_lo))
-        # Plain scalar with conservative CP bounds (since plain judge has no mechanical alpha=0 guarantee)
+        q_wit80_pt = q1(eps, ttj80_opus["sens"])
+        q_wit80_lo = q1(eps, ttj80_opus["sens_cp95_lower"])
+        q_wit81_pt = q1(eps, ttj81_opus_wit["sens"])
+        q_wit81_lo = q1(eps, ttj81_opus_wit["sens_cp95_lower"])
+        q_wit85_pt = q1(eps, ttj85_opus_wit["sens"])
+        q_wit85_lo = q1(eps, ttj85_opus_wit["sens_cp95_lower"])
+        q_wild86_pt = q1(eps, ttj86_opus["sens"])
+        q_wild86_lo = q1(eps, ttj86_opus["sens_cp95_lower"])
         fit_plain_cp = fit_min_q(
             ttj81_opus_plain["fpr_cp95_upper"],
             ttj81_opus_plain["sens_cp95_lower"],
@@ -518,21 +525,25 @@ def run_witness_analysis(provenance: dict[str, str], rng: np.random.Generator) -
             a0_mix=cp_lower(ttj81_opus_plain["fp"], ttj81_opus_plain["n_val"], 0.05),
         )
         q_plain_cp = fit_plain_cp[0] if fit_plain_cp else None
-        # Plain scalar plug-in (if fpr > 0 else 1-strike)
         fit_plain_pt = fit_min_q(ttj81_opus_plain["fpr"], ttj81_opus_plain["sens"], eps=eps, max_q=25000)
         q_plain_pt = fit_plain_pt[0] if fit_plain_pt else None
-        # Realistic noisy scalar (e.g. alpha=0.05, s=0.80 — representative of harder panels like TTJ63/TTJ68)
         fit_noisy = fit_min_q(0.05, 0.80, eps=eps, max_q=50000)
         q_noisy = fit_noisy[0] if fit_noisy else None
         scaling_rows.append({
             "eps": eps,
-            "q_witness_pt": q_wit_pt,
-            "q_witness_cp95_lo": q_wit_lo,
+            "q_witness_pt": q_wit81_pt,
+            "q_witness_cp95_lo": q_wit81_lo,
+            "q_ttj80_pt": q_wit80_pt,
+            "q_ttj80_cp95_lo": q_wit80_lo,
+            "q_ttj85_pt": q_wit85_pt,
+            "q_ttj85_cp95_lo": q_wit85_lo,
+            "q_wild86_pt": q_wild86_pt,
+            "q_wild86_cp95_lo": q_wild86_lo,
             "q_plain_ttj81_pt": q_plain_pt,
             "q_plain_ttj81_cp95": q_plain_cp,
             "q_noisy_a005_s080": q_noisy,
-            "ratio_plain_cp_over_wit_lo": round(q_plain_cp / q_wit_lo, 2) if q_plain_cp else None,
-            "ratio_noisy_over_wit_lo": round(q_noisy / q_wit_lo, 2) if q_noisy else None,
+            "ratio_plain_cp_over_wit_lo": round(q_plain_cp / q_wit81_lo, 2) if q_plain_cp else None,
+            "ratio_noisy_over_wit_lo": round(q_noisy / q_wit81_lo, 2) if q_noisy else None,
         })
 
     return summary_rows, scaling_rows
@@ -543,7 +554,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         return
     keys = list(rows[0].keys())
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=keys)
+        w = csv.DictWriter(f, fieldnames=keys, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -713,13 +724,13 @@ def main() -> None:
     # Panel A: Multi-class sensitivity vs FPR across 7 panels (Claude Opus 5.5 & GPT-6 Astra)
     ax = axes[0]
     p_short = {
-        "TTJ54_soundness": "TTJ54\nSound",
-        "TTJ60_quant_vacuity": "TTJ60\nQuant/Vac",
-        "TTJ62_completeness": "TTJ62\nComp",
-        "TTJ63_nonlinear": "TTJ63\nNonlin",
-        "TTJ68_hard_multistep": "TTJ68\nHardMS",
-        "TTJ70_real_veribench": "TTJ70\nRealVB",
-        "TTJ79_wrong_program": "TTJ79\nWrongP",
+        "TTJ54_soundness": "P1\nSound",
+        "TTJ60_quant_vacuity": "P2\nQuant/Vac",
+        "TTJ62_completeness": "P3\nComp",
+        "TTJ63_nonlinear": "P4\nNonlin",
+        "TTJ68_hard_multistep": "P5\nHardMS",
+        "TTJ70_real_veribench": "P6\nRealSpec",
+        "TTJ79_wrong_program": "P7\nWrongP",
     }
     xs = np.arange(len(all_panel_names))
     w = 0.35
@@ -766,8 +777,11 @@ def main() -> None:
     q_pl_cp = [r["q_plain_ttj81_cp95"] for r in wit_scaling]
     q_noisy = [r["q_noisy_a005_s080"] for r in wit_scaling]
     ax.loglog(eps_arr, q_wit, "o-", color="#2f855a", linewidth=2.0, label="Witness-certified 1-strike (α=0)")
-    ax.loglog(eps_arr, q_pl_cp, "s--", color="#2b6cb0", linewidth=1.8, label="Plain scalar TTJ81 (CP95)")
+    ax.loglog(eps_arr, q_pl_cp, "s--", color="#2b6cb0", linewidth=1.8, label="Plain scalar P9 (CP95)")
     ax.loglog(eps_arr, q_noisy, "^:", color="#c53030", linewidth=1.8, label="Noisy scalar (α=0.05, s=0.80)")
+    ax.annotate("Plain CP95 infeasible\nfor ε ≤ 5% (α_hi=7.2%)", xy=(10.0, 1429), xytext=(1.3, 450),
+                fontsize=6.8, color="#2b6cb0",
+                arrowprops=dict(arrowstyle="->", color="#2b6cb0", lw=0.9))
     ax.set_xlabel("Defect prevalence ε (%)")
     ax.set_ylabel("Required queries q (95%/5%)")
     ax.set_title("(C) O(1/ε) vs. O(1/ε²) Query Scaling")

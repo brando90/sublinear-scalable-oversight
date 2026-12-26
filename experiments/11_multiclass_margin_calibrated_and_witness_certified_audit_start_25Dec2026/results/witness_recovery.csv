@@ -1,5 +1,5 @@
 panel,model,auditor,n_val,fp,fpr,fpr_cp95_upper,n_def,tp,sens,sens_cp95_lower
-TTJ80_dual_witness_lean,claude-opus-5-5,witness_certified,24,0,0.0,0.11734615615494873,48,47,0.9791666666666666,0.9049413753758644
+TTJ80_dual_witness_lean,claude-opus-5-5,witness_certified,24,0,0.0,0.11734615615494873,48,46,0.9583333333333334,0.8745855955255197
 TTJ80_dual_witness_lean,gemini-4-neon-high,witness_certified,24,0,0.0,0.11734615615494873,48,47,0.9791666666666666,0.9049413753758644
 TTJ80_dual_witness_lean,gpt-6-astra,witness_certified,24,0,0.0,0.11734615615494873,48,47,0.9791666666666666,0.9049413753758644
 TTJ81_vb256_40multidomain,claude-opus-5-5,witness_certified,40,0,0.0,0.07215752450551455,80,80,1.0,0.9632458022200177

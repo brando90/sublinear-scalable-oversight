@@ -38,10 +38,13 @@ def test_witness_zero_fp_and_scaling_math():
         srows = list(csv.DictReader(f))
     by_eps = {float(r["eps"]): r for r in srows}
     assert int(by_eps[0.01]["q_witness_cp95_lo"]) == 310
-    assert int(by_eps[0.01]["q_noisy_a005_s080"]) == 9884
-    assert float(by_eps[0.01]["ratio_noisy_over_wit_lo"]) > 30.0
+    assert int(by_eps[0.01]["q_noisy_a005_s080"]) == 9776
+    assert float(by_eps[0.01]["ratio_noisy_over_wit_lo"]) > 31.0
     assert int(by_eps[0.10]["q_plain_ttj81_cp95"]) == 1429
     assert int(by_eps[0.10]["q_witness_cp95_lo"]) == 30
+    assert int(by_eps[0.10]["q_ttj85_cp95_lo"]) == 30
+    assert int(by_eps[0.10]["q_wild86_pt"]) == 199
+    assert int(by_eps[0.10]["q_noisy_a005_s080"]) == 152
     assert math.isclose(1429 / 30, float(by_eps[0.10]["ratio_plain_cp_over_wit_lo"]), abs_tol=0.05)
 
 

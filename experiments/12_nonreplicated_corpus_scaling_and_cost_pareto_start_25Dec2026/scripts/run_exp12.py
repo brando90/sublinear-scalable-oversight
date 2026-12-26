@@ -18,6 +18,8 @@ from typing import Any
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 import numpy as np
 from scipy.stats import binom, hypergeom
 
@@ -39,9 +41,40 @@ IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*\b")
 
 
 def strip_lean_comments(text: str) -> str:
-    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
-    text = re.sub(r"--[^\n]*", "", text)
-    return text
+    """Depth-tracking Lean 4 comment stripper handling nested /- ... -/ and -- line comments."""
+    out: list[str] = []
+    i, n, depth = 0, len(text), 0
+    while i < n:
+        if depth == 0 and text[i:i + 2] == "--":
+            while i < n and text[i] != "\n":
+                i += 1
+        elif text[i:i + 2] == "/-":
+            depth += 1
+            i += 2
+        elif depth > 0 and text[i:i + 2] == "-/":
+            depth -= 1
+            i += 2
+        else:
+            if depth == 0:
+                out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def split_top_level_assign(body: str) -> str:
+    """Split theorem/lemma body at first top-level ':=' outside (), [], {} binders."""
+    depth = 0
+    i, n = 0, len(body)
+    while i < n:
+        c = body[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and body[i:i + 2] == ":=":
+            return body[:i]
+        i += 1
+    return body
 
 
 def parse_lean_file_specs(path: Path) -> dict[str, Any]:
@@ -56,9 +89,9 @@ def parse_lean_file_specs(path: Path) -> dict[str, Any]:
         start = m.start()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(clean)
         body = clean[start:end]
-        # Strip proof body after ':=' for theorem/lemma so only the spec statement is audited
+        # Strip proof body after top-level ':=' for theorem/lemma so only the spec statement is audited
         if kind in ("theorem", "lemma"):
-            stmt = body.split(":=", 1)[0]
+            stmt = split_top_level_assign(body)
         else:
             stmt = body
         lines = max(1, stmt.count("\n") + 1)
@@ -146,7 +179,7 @@ def run_part_a(rng: np.random.Generator) -> tuple[list[dict], dict[str, Any]]:
         n_decls_l, n_stmts_l, mean_b_l, mean_lines_l, mean_toks_l = [], [], [], [], []
         frac_read_l, uncached_l, cached_l, mod_audit_l, idx_audit_l, census_l = [], [], [], [], [], []
         max_deg_l = []
-        n_rep = 1 if M == len(gold_parsed) else n_perms
+        n_rep = n_perms  # Always average 50 audit draws even at M = 896 (fixes single-draw noise)
         for _ in range(n_rep):
             if M == len(gold_parsed):
                 sub = gold_parsed
@@ -235,18 +268,10 @@ def run_part_a(rng: np.random.Generator) -> tuple[list[dict], dict[str, Any]]:
     return scale_rows, meta
 
 
-def q_1strike_hypergeom(N: int, eps: float, s: float, target_d: float = 0.95) -> int:
-    """Exact minimum without-replacement draws q <= N for 1-strike detection >= target_d.
-
-    For defective items B = max(1, floor(eps * N)), each defective item is caught independently
-    with probability s; expected detectable defects B_eff = max(1, floor(eps * s * N)) gives a
-    conservative finite-fleet hypergeometric bound (and exact for s = 1).
-    """
+def q_1strike_hypergeom(N: int, eps: float, s: float, target_d: float = 0.95) -> int | None:
+    """Exact minimum without-replacement draws q <= N for 1-strike detection >= target_d, else None if infeasible."""
     B = max(1, int(math.floor(eps * N)))
-    # Exact probability of missing all defects when drawing q without replacement and detecting each with prob s:
-    # P(miss) = sum_{j=0}^{min(q, B)} P(Hypergeom(N, B, q) = j) * (1 - s)^j
     if s >= 1.0 - 1e-12:
-        # Closed-form hypergeometric miss at j=0
         lo, hi = 1, N
         while lo < hi:
             mid = (lo + hi) // 2
@@ -256,11 +281,10 @@ def q_1strike_hypergeom(N: int, eps: float, s: float, target_d: float = 0.95) ->
             else:
                 lo = mid + 1
         return lo
-    # Binary search on q in [1, N] using exact hypergeom pmf
-    lo, hi = 1, N
-    # Check if even q=N reaches target_d
+    # Check if even full census q=N reaches target_d; return None (infeasible) if not!
     if 1.0 - ((1.0 - s) ** B) < target_d:
-        return N  # even full census cannot hit target_d with single-pass imperfect recall
+        return None
+    lo, hi = 1, N
     while lo < hi:
         mid = (lo + hi) // 2
         j_max = min(mid, B)
@@ -278,21 +302,39 @@ def q_1strike_binom(eps: float, s: float, target_d: float = 0.95) -> int:
     return math.ceil(math.log(1.0 - target_d) / math.log(1.0 - eps * s))
 
 
+def noisy_1pass_detection(N: int, eps: float, s: float, a0: float, target_f: float = 0.05) -> tuple[bool, float, float]:
+    """Exact 1-pass noisy scalar scan over all N items: Bin(B, s) + Bin(N-B, a0)."""
+    B = max(1, int(math.floor(eps * N)))
+    C = N - B
+    k = int(binom.isf(target_f, N, a0)) + 1
+    while k > 1 and float(binom.sf(k - 1, N, a0)) <= target_f:
+        k -= 1
+    while k <= N + 1 and float(binom.sf(k - 1, N, a0)) > target_f:
+        k += 1
+    F = float(binom.sf(k - 1, N, a0))
+    # Exact discrete convolution of Bin(B, s) and Bin(C, a0)
+    pb = binom.pmf(np.arange(0, B + 1), B, s)
+    # Only need tail j_c >= k - j_b for each j_b in 0..B
+    D = float(sum(pb[jb] * float(binom.sf(max(0, k - jb) - 1, C, a0)) if k - jb > 0 else pb[jb] for jb in range(B + 1)))
+    return (D >= 0.95 and F <= target_f), D, F
+
+
 def q_twosided_binom(a0: float, s: float, eps: float, target_d: float = 0.95, target_f: float = 0.05) -> int:
+    """Exact global minimum q clearing D>=target_d and F<=target_f (handles binomial sawtooth)."""
     p_mix = eps * s + (1.0 - eps) * a0
-    lo, hi = 1, 50000
-    while lo < hi:
-        mid = (lo + hi) // 2
-        k = int(binom.isf(target_f, mid, a0)) + 1
-        while k > 1 and float(binom.sf(k - 1, mid, a0)) <= target_f:
+    z = 1.6448536269514722
+    gap = p_mix - a0
+    q_norm = ((z * math.sqrt(a0 * (1.0 - a0)) + z * math.sqrt(p_mix * (1.0 - p_mix))) / gap) ** 2
+    start_q = max(1, int(0.75 * q_norm) - 25)
+    for q in range(start_q, 50001):
+        k = int(binom.isf(target_f, q, a0)) + 1
+        while k > 1 and float(binom.sf(k - 1, q, a0)) <= target_f:
             k -= 1
-        while k <= mid + 1 and float(binom.sf(k - 1, mid, a0)) > target_f:
+        while k <= q + 1 and float(binom.sf(k - 1, q, a0)) > target_f:
             k += 1
-        if k <= mid and float(binom.sf(k - 1, mid, p_mix)) >= target_d:
-            hi = mid
-        else:
-            lo = mid + 1
-    return lo
+        if k <= q and float(binom.sf(k - 1, q, p_mix)) >= target_d:
+            return q
+    return 50000
 
 
 def run_part_b() -> tuple[list[dict], list[dict]]:
@@ -316,56 +358,58 @@ def run_part_b() -> tuple[list[dict], list[dict]]:
         for N in Ns:
             q_w_hyp = q_1strike_hypergeom(N, eps, s_wit)
             q_wild_hyp = q_1strike_hypergeom(N, eps, s_wild)
-            q_n_cap = min(N, q_n_bin)
+            feas_1pass, d_1pass, f_1pass = noisy_1pass_detection(N, eps, s_noisy, a_noisy)
+            noisy_valid_q = q_n_bin if q_n_bin <= N else (N if feas_1pass else None)
             hyper_rows.append({
                 "N": N, "eps": eps,
                 "q_wit_hypergeom": q_w_hyp,
                 "q_wit_with_repl": q_w_bin,
-                "wit_savings_vs_census": round(1.0 - q_w_hyp / N, 4),
+                "wit_savings_vs_census": round(1.0 - q_w_hyp / N, 4) if q_w_hyp is not None else None,
                 "q_wild_hypergeom": q_wild_hyp,
                 "q_wild_with_repl": q_wild_bin,
                 "q_noisy_binom": q_n_bin,
-                "q_noisy_capped_N": q_n_cap,
+                "noisy_1pass_D": round(d_1pass, 4),
+                "noisy_1pass_feasible": feas_1pass,
+                "q_noisy_valid": noisy_valid_q,
             })
 
-    # Asymmetric cost Pareto frontier over (N, eps, w, h)
-    # Costs in units of 1 scalar LLM judge call:
-    #   - full_human_census = h * N
-    #   - full_witness_census = w * N
-    #   - sublinear_witness_struct = w * q_w_hyp
-    #   - sublinear_noisy_scalar = q_n_cap (valid only if q_n_bin < N, else census)
-    #   - selective_scalar_plus_human = (1 - p_abs) * q_n_cap + p_abs * (h * N)
+    # Asymmetric cost Pareto frontier over (N, eps, w, h) — ONLY valid 95%/5% auditors compete!
     pareto_rows: list[dict[str, Any]] = []
     for eps in eps_list:
         q_n_bin = q_twosided_binom(a_noisy, s_noisy, eps)
         for N in Ns:
             q_w_hyp = q_1strike_hypergeom(N, eps, s_wit)
-            q_n_cap = min(N, q_n_bin)
+            feas_1pass, d_1pass, _ = noisy_1pass_detection(N, eps, s_noisy, a_noisy)
+            noisy_valid_q = q_n_bin if q_n_bin <= N else (N if feas_1pass else None)
             for w in [1, 2, 5, 10]:
                 for h in [1, 10, 100, 1000]:
-                    c_wit = w * q_w_hyp
-                    c_noisy = q_n_cap
-                    c_sel = (1.0 - p_abs) * q_n_cap + p_abs * (h * N)
-                    c_hum_census = h * N
-                    c_wit_census = w * N
-                    cands = {
-                        "witness_sublinear": c_wit,
-                        "noisy_scalar": c_noisy,
-                        "selective_human_fallback": c_sel,
-                        "human_census": c_hum_census,
-                    }
-                    # Note: witness_sublinear ALSO has exact alpha=0 shift invariance
+                    c_wit = float(w * q_w_hyp) if q_w_hyp is not None else None
+                    c_noisy = float(noisy_valid_q) if noisy_valid_q is not None else None
+                    c_sel = (1.0 - p_abs) * c_noisy + p_abs * (h * N) if c_noisy is not None else None
+                    c_hum_census = float(h * N)
+                    c_wit_census = float(w * N) if q_w_hyp is not None else None
+                    cands: dict[str, float] = {"human_census": c_hum_census}
+                    if c_wit is not None:
+                        cands["witness_sublinear"] = c_wit
+                    if c_wit_census is not None:
+                        cands["witness_census"] = c_wit_census
+                    if c_noisy is not None:
+                        cands["noisy_scalar"] = c_noisy
+                    if c_sel is not None:
+                        cands["selective_human_fallback"] = c_sel
                     winner_cost = min(cands, key=cands.get)
                     pareto_rows.append({
                         "N": N, "eps": eps, "w_ratio": w, "h_ratio": h,
-                        "cost_witness_sublinear": round(c_wit, 1),
-                        "cost_noisy_scalar": round(c_noisy, 1),
-                        "cost_selective_fallback": round(c_sel, 1),
+                        "cost_witness_sublinear": round(c_wit, 1) if c_wit is not None else None,
+                        "cost_noisy_scalar": round(c_noisy, 1) if c_noisy is not None else None,
+                        "cost_selective_fallback": round(c_sel, 1) if c_sel is not None else None,
                         "cost_human_census": round(c_hum_census, 1),
-                        "cost_witness_census": round(c_wit_census, 1),
+                        "cost_witness_census": round(c_wit_census, 1) if c_wit_census is not None else None,
+                        "noisy_1pass_feasible": feas_1pass,
+                        "noisy_1pass_D": round(d_1pass, 4),
                         "cheapest_auditor": winner_cost,
-                        "witness_beats_noisy": c_wit < c_noisy,
-                        "witness_beats_human_census": c_wit < c_hum_census,
+                        "witness_beats_noisy": (c_wit is not None) and ((c_noisy is None) or (c_wit < c_noisy)),
+                        "witness_beats_human_census": (c_wit is not None) and (c_wit < c_hum_census),
                     })
 
     return hyper_rows, pareto_rows
@@ -375,7 +419,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -420,7 +464,7 @@ def main() -> None:
     ax.loglog(Ms, [r["reads_indexed_with_build"] for r in scale_rows], "s:", color="#805ad5", linewidth=1.6, label="Indexed (incl. build C_idx)")
     ax.loglog(Ms, [r["reads_module_q30"] for r in scale_rows], "^-", color="#dd6b20", linewidth=1.8, label="Module audit (q=30)")
     ax.loglog(Ms, [r["reads_cached_q30"] for r in scale_rows], "o-", color="#2f855a", linewidth=2.0, label="Cached stmt audit (q=30)")
-    ax.set_xlabel("Distinct real VeriBench Lean files M")
+    ax.set_xlabel("Distinct real Lean 4 files M")
     ax.set_ylabel("Total declarations read")
     ax.set_title("(A) Non-Replicated Corpus Scaling")
     ax.grid(True, which="both", alpha=0.35)
@@ -431,7 +475,9 @@ def main() -> None:
     sub_b = [r for r in hyper_rows if r["eps"] == 0.10]
     Ns_b = [r["N"] for r in sub_b]
     ax.loglog(Ns_b, Ns_b, "k--", linewidth=1.5, label="Full census (N)")
-    ax.loglog(Ns_b, [r["q_noisy_capped_N"] for r in sub_b], "^:", color="#c53030", linewidth=1.8, label="Noisy scalar (α=0.05, s=0.80)")
+    noisy_pts = [(r["N"], r["q_noisy_valid"]) for r in sub_b if r["q_noisy_valid"] is not None]
+    if noisy_pts:
+        ax.loglog([p[0] for p in noisy_pts], [p[1] for p in noisy_pts], "^:", color="#c53030", linewidth=1.8, label="Noisy scalar (valid 95%/5%)")
     ax.loglog(Ns_b, [r["q_wit_with_repl"] for r in sub_b], "s--", color="#2b6cb0", linewidth=1.6, label="Witness (with replacement)")
     ax.loglog(Ns_b, [r["q_wit_hypergeom"] for r in sub_b], "o-", color="#2f855a", linewidth=2.0, label="Witness (hypergeom, w/o repl.)")
     ax.set_xlabel("Fleet size N (specifications)")

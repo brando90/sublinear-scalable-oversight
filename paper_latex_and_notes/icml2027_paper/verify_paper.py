@@ -1,6 +1,7 @@
-"""Automated verifier for the 8-page ICML 2027 manuscript and Lean/receipt consistency."""
+"""Automated verifier for the 8-page ICML 2027 manuscript, anonymity, and receipt consistency."""
 from __future__ import annotations
 
+import csv
 import json
 import re
 import subprocess
@@ -16,12 +17,22 @@ def check_pdf_pages(pdf: Path, label: str) -> None:
     assert m, f"Could not read page count for {pdf}"
     n_pages = int(m.group(1))
     print(f"{label}: {n_pages} total pages")
-    # Check Page 8 contains Impact Statement and Page 9 starts with References
     p8 = subprocess.check_output(["pdftotext", "-f", "8", "-l", "8", str(pdf), "-"], text=True)
     p9 = subprocess.check_output(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"], text=True)
     assert "Impact Statement" in p8, f"{label}: Impact Statement not found on Page 8!"
+    assert "AI Disclosure Statement" in p8, f"{label}: AI Disclosure Statement not found on Page 8!"
     assert "References" in p9, f"{label}: References not found on Page 9!"
-    print(f"{label}: PASS — Impact Statement on Page 8, References on Page 9.")
+    fonts = subprocess.check_output(["pdffonts", str(pdf)], text=True)
+    assert "Type 3" not in fonts, f"{label}: Embedded Type 3 font detected!"
+    print(f"{label}: PASS — Impact + AI Disclosure on Page 8, References on Page 9, 0 Type 3 fonts.")
+
+
+def check_anonymity(pdf: Path) -> None:
+    txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+    pat = r"\b(Brando|Miranda|brando90|Stanford|skampere|TTJ\d*|Trustworthy Theorem|VeriBench|VB256|Anarres|native-heavy|check_theorems_12)\b|PROTOCOL\.md"
+    leaks = re.findall(pat, txt, flags=re.I)
+    assert not leaks, f"{pdf.name}: double-blind anonymity leak(s): {sorted(set(leaks))}"
+    print(f"{pdf.name}: PASS — 0 double-blind anonymity leaks (strict regex).")
 
 
 def check_log_clean(log_path: Path, label: str) -> None:
@@ -43,23 +54,32 @@ def check_receipt_numbers() -> None:
 
     s11 = json.loads((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/summary.json").read_text())
     s12 = json.loads((ROOT / "experiments/12_nonreplicated_corpus_scaling_and_cost_pareto_start_25Dec2026/results/summary.json").read_text())
+    wrows = list(csv.DictReader((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/witness_scaling.csv").open()))
+    by_eps = {float(r["eps"]): r for r in wrows}
+
+    q_noisy_1 = int(by_eps[0.01]["q_noisy_a005_s080"])
+    q_noisy_10 = int(by_eps[0.10]["q_noisy_a005_s080"])
+    q_wit81_1 = int(by_eps[0.01]["q_witness_cp95_lo"])
+    q_wit81_10 = int(by_eps[0.10]["q_witness_cp95_lo"])
+    q_wild_10 = int(by_eps[0.10]["q_wild86_pt"])
+
+    assert f"{q_noisy_1:,}" in full, f"Missing exact q_noisy_1={q_noisy_1:,}"
+    assert str(q_noisy_10) in full, f"Missing exact q_noisy_10={q_noisy_10}"
+    assert str(q_wit81_1) in full and str(q_wit81_10) in full
+    assert str(q_wild_10) in full, f"Missing exact q_wild_10={q_wild_10}"
+    # Ensure stale buggy binary-search numbers never reappear
+    for stale in ("9,884", "9,920", "162"):
+        assert stale not in full, f"Stale non-exact number found in manuscript: {stale}"
 
     assert str(s11["n_unique_scalar_items_opus"]) in full
     assert f"{s11['id_cv_cp_passed_folds']}/{s11['id_cv_cp_decided_folds']}" in full
     assert f"{s11['id_cv_plugin_passed_folds']}/{s11['id_cv_plugin_decided_folds']}" in full
-    assert "0/282" in full
+    assert "0/94" in full and "0/282" in full
     assert str(s12["part_a"]["gold_files"]) in full
     assert f"{s12['part_a']['per_query_frac_loglog_slope']:.4f}".lstrip("-") in full
     assert "89" in full
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print("Receipt number checks: PASS")
-
-
-def check_anonymity(pdf: Path) -> None:
-    txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
-    leaks = re.findall(r"\b(Brando|Miranda|brando90|Stanford|skampere)\b", txt, flags=re.I)
-    assert not leaks, f"{pdf.name}: double-blind anonymity leak(s): {sorted(set(leaks))}"
-    print(f"{pdf.name}: PASS — 0 double-blind anonymity leaks.")
+    print("Receipt number & exact-consistency checks: PASS")
 
 
 def main() -> None:

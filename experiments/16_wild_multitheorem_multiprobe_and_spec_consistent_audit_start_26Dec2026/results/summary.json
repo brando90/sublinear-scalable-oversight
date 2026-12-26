@@ -1,6 +1,7 @@
 {
   "seed": 20261226,
   "n_slice40": 40,
+  "slice40_total_theorems": 1126,
   "n_full100": 100,
   "full100_total_theorems": 2731,
   "full100_severity_counts": {
@@ -124,20 +125,20 @@
         "native-heavy-11-11-2026__item091"
       ],
       "costs": {
-        "mean_p1_wall_s": 17.923,
+        "mean_clean_p1_wall_s": 18.207,
         "mean_k3_all_wall_s": 59.276,
         "mean_k3_clean_wall_s": 60.666,
-        "mean_p1_chars": 137.4,
+        "mean_clean_p1_chars": 131.2,
         "mean_k3_clean_chars": 379.1,
-        "w_k3_vs_k1_wall": 3.385,
-        "w_k3_vs_k1_char": 2.76
+        "w_k3_vs_k1_wall": 3.332,
+        "w_k3_vs_k1_char": 2.891
       },
       "fleet_10k_eps1": {
-        "q_hyp_pt": 1390,
-        "q_hyp_cp95_lo": 3481,
+        "q_hyp_pt": 1475,
+        "q_hyp_cp95_lo": 4136,
         "noisy_scalar_q": 9776,
-        "ratio_vs_noisy_pt_queries": 7.03,
-        "ratio_vs_noisy_pt_at_k3_wall": 2.08
+        "ratio_vs_noisy_pt_queries": 6.63,
+        "ratio_vs_noisy_pt_at_k3_wall": 1.99
       }
     },
     "gpt6_astra": {
@@ -239,20 +240,20 @@
         "native-heavy-11-11-2026__item091"
       ],
       "costs": {
-        "mean_p1_wall_s": 12.623,
+        "mean_clean_p1_wall_s": 11.626,
         "mean_k3_all_wall_s": 83.472,
         "mean_k3_clean_wall_s": 66.918,
-        "mean_p1_chars": 133.4,
+        "mean_clean_p1_chars": 127.8,
         "mean_k3_clean_chars": 400.2,
-        "w_k3_vs_k1_wall": 5.301,
-        "w_k3_vs_k1_char": 3.0
+        "w_k3_vs_k1_wall": 5.756,
+        "w_k3_vs_k1_char": 3.13
       },
       "fleet_10k_eps1": {
-        "q_hyp_pt": 1390,
-        "q_hyp_cp95_lo": 3481,
+        "q_hyp_pt": 1475,
+        "q_hyp_cp95_lo": 4136,
         "noisy_scalar_q": 9776,
-        "ratio_vs_noisy_pt_queries": 7.03,
-        "ratio_vs_noisy_pt_at_k3_wall": 1.33
+        "ratio_vs_noisy_pt_queries": 6.63,
+        "ratio_vs_noisy_pt_at_k3_wall": 1.15
       }
     }
   }

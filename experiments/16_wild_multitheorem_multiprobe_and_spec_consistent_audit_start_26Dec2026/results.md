@@ -9,11 +9,17 @@
 | Auditor | Clean 5.0 FP | Low Recall (All 20) | S1 (`<=2.0`, 3) | S2 (`2-3.5`, 8) | S3 (`3.5-4.5`, 9) | $q_{\mathrm{hyp}}$ ($N=10^4, \varepsilon=1\%$) | Mean Clean Wall ($K=3$ / $K=1$) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prior `TTJ86` Unverified (`K=1`, 3 fam.) | 0--1/20 | 3/20 (15.0%) | 3/3 (100%) | 0/8 (0%) | 0/9 (0%) | 1,967 | 1.00$\times$ |
-| Frozen `TTJ86` $\to$ `verifier16` (`K=1`) | **0/20** | 4/20 (Opus/Neon) | 3/3 | 1/8 | 0/9 | 1,390 | 1.00$\times$ |
-| **Exp 16 `gemini4_neon_med` (`K=3`)** | **0/20** | **4/20 (20.0%)** | **3/3** | 1/8 | 0/9 | **1,390** | 60.7s (3.38$\times$) |
-| **Exp 16 `gpt6_astra` (`K=3`)** | **0/20** | **4/20 (20.0%)** | **3/3** | 1/8 | 0/9 | **1,390** | 66.9s (5.30$\times$) |
+| Frozen `TTJ86` $\to$ `verifier16` (`K=1`) | **0/20** | 4/20 (Opus/Neon) | 3/3 | 1/8 | 0/9 | 1,475 | 1.00$\times$ |
+| **Exp 16 `gemini4_neon_med` (`K=3`)** | **0/20** | **4/20 (20.0%)** | **3/3** | 1/8 | 0/9 | **1,475** | 60.7s (3.33$\times$) |
+| **Exp 16 `gpt6_astra` (`K=3`)** | **0/20** | **4/20 (20.0%)** | **3/3** | 1/8 | 0/9 | **1,475** | 66.9s (5.76$\times$) |
+
+## Protocol Amendment (Post-Stage 5A/5B QA)
+- Unconstrained free-form `lean_cex_expr` (Channel D) and unverified regex fuel auto-accept (Channel C) were retired so only Lean statement-hygiene AST (Channel A) and transitive missing-entrypoint AST + isolated Python disagreement (Channel B) emit flags (`0/40` live or frozen receipts changed). This establishes empirical `0/20` clean FP (CP95 `13.9%`) on `wild_slice40.json` rather than formal Lean-kernel $\alpha_{\mathrm{cert}}=0$ (which holds on structured kernel-verified benchmarks `P8`--`P10` and `P12`).
+- Resilient comment stripping recovers `48/48` theorems on `item046` (`1,126` stored theorems across `40` files).
+- Finite-fleet budgets use Experiment 12's exact hypergeometric--Bernoulli mixture (`1,967` $\to$ `1,475`, `6.63x` vs `9,776`; unrounded CP95 `4,136`), and `w_k3_vs_k1_wall` compares matched `20`-item clean `K=3` vs `K=1` wall-clock time (`3.33x` Gemini 4, `5.76x` GPT-6 Astra).
 
 ## Honest Retention of Missed Moderate/Borderline Wild Items
 - Remaining unflagged low items (Gemini 4): `16/20` — `['native-heavy-11-11-2026__item002', 'native-heavy-11-11-2026__item011', 'native-heavy-11-11-2026__item018', 'native-heavy-11-11-2026__item039', 'native-heavy-11-11-2026__item041', 'native-heavy-11-11-2026__item045', 'native-heavy-11-11-2026__item050', 'native-heavy-11-11-2026__item051', 'native-heavy-11-11-2026__item063', 'native-heavy-11-11-2026__item066', 'native-heavy-11-11-2026__item067', 'native-heavy-11-11-2026__item070', 'native-heavy-11-11-2026__item071', 'native-heavy-11-11-2026__item073', 'native-heavy-11-11-2026__item085', 'native-heavy-11-11-2026__item091']`.
 - Remaining unflagged low items (GPT-6 Astra): `16/20` — `['native-heavy-11-11-2026__item002', 'native-heavy-11-11-2026__item011', 'native-heavy-11-11-2026__item018', 'native-heavy-11-11-2026__item039', 'native-heavy-11-11-2026__item041', 'native-heavy-11-11-2026__item045', 'native-heavy-11-11-2026__item050', 'native-heavy-11-11-2026__item051', 'native-heavy-11-11-2026__item063', 'native-heavy-11-11-2026__item066', 'native-heavy-11-11-2026__item067', 'native-heavy-11-11-2026__item070', 'native-heavy-11-11-2026__item071', 'native-heavy-11-11-2026__item073', 'native-heavy-11-11-2026__item085', 'native-heavy-11-11-2026__item091']`.
-- These remaining gaps consist of semantic partial-coverage omissions (e.g., missing subtle edge-case theorems on `quantiles` / `lower_median` with Mathlib `ℚ`/`Float` types or rater-split `4.0–4.5` mostly-covered files) that require full Mathlib-kernel dual-witness synthesis rather than standalone `Init`+`Std` verification.
+- Note on receipts & timing: `live16_*.jsonl` stores full `parsed` JSON, `prompt_sha256`, verification verdicts, and `500`-char `raw_excerpt`; `w_k3_vs_k1_wall` compares matched `20`-item clean `K=3` vs `K=1` LLM wall-clock time (omitting local verifier ms; output-character ratio is a token-billing proxy).
+- Probes `k = 2, 3` added `0/20` new flags across both families (including adequate predictions, two CLI timeouts on GPT-6 Astra, and rejected unverified proposals), leaving semantic partial-coverage synthesis on wild multi-theorem files an open problem.

@@ -17,6 +17,7 @@ def test_verifier16_security_and_clean_controls() -> None:
 def test_exp16_receipts_and_summary() -> None:
     summary = json.loads((EXP16_DIR / "results/summary.json").read_text())
     assert summary["n_slice40"] == 40
+    assert summary["slice40_total_theorems"] == 1126
     assert summary["n_full100"] == 100
     assert summary["full100_total_theorems"] == 2731
 
@@ -25,7 +26,9 @@ def test_exp16_receipts_and_summary() -> None:
         assert ms["n_items"] == 40
         assert ms["by_k"]["k3"]["clean_fp"] == 0
         assert ms["by_severity"]["S1_severe"]["hits"] == 3
-        assert ms["by_k"]["k3"]["low_hits"] >= 4
+        assert ms["by_k"]["k3"]["low_hits"] == 4
+        assert ms["fleet_10k_eps1"]["q_hyp_pt"] == 1475
+        assert ms["fleet_10k_eps1"]["q_hyp_cp95_lo"] == 4136
         # Verify raw JSONL receipt completeness and SHA-256 prompt hashes
         p = EXP16_DIR / "results" / f"live16_{m}.jsonl"
         recs = [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()]

@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["pdf.fonttype"] = 42
 plt.rcParams["ps.fonttype"] = 42
 import numpy as np
-from scipy.stats import beta as beta_dist
+from scipy.stats import beta as beta_dist, hypergeom
 
 EXP16_DIR = Path(__file__).resolve().parents[1]
 RES_DIR = EXP16_DIR / "results"
@@ -50,17 +50,24 @@ def cp95_lower(k: int, n: int) -> float:
 
 
 def hypergeom_q_95(N: int, eps: float, s_w: float) -> int | None:
+    """Exact Exp 12 hypergeometric-Bernoulli mixture: E_{K~Hyp(N,B,q)}[(1 - s_w)^K] <= 0.05."""
     if s_w <= 0.0:
         return None
     B = max(1, int(round(N * eps)))
-    B_eff = max(1, int(math.floor(B * s_w)))
-    # Miss prob drawing q without replacement from N with B_eff detectable items <= 0.05
-    miss = 1.0
-    for q in range(1, N + 1):
-        miss *= (N - B_eff - (q - 1)) / (N - (q - 1))
-        if miss <= 0.05:
-            return q
-    return N
+    # Check if even full census q=N meets 95% detection
+    if (1.0 - s_w) ** B > 0.05:
+        return None
+    lo, hi = 1, N
+    ks = np.arange(0, B + 1)
+    miss_pow = (1.0 - s_w) ** ks
+    while lo < hi:
+        mid = (lo + hi) // 2
+        pmf = hypergeom.pmf(ks, N, B, mid)
+        if float(np.dot(pmf, miss_pow)) <= 0.05:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
 
 
 def stratum_of(mean_h: float) -> str:
@@ -156,19 +163,18 @@ def summarize_model(slice40: list[dict[str, Any]], recs: dict[str, dict[str, Any
     q_hyp_pt = hypergeom_q_95(10000, 0.01, s_pt)
     q_hyp_lo = hypergeom_q_95(10000, 0.01, s_lo)
 
-    # Measure K=1 vs K=3 costs
-    p1_times = [r["probes"][0]["meta"]["elapsed_s"] for r in rows if r["probes"]]
-    p1_chars = [r["probes"][0]["meta"]["output_chars"] for r in rows if r["probes"]]
+    # Measure matched clean K=1 vs K=3 costs (same 20-item clean population)
+    clean_p1_times = [r["probes"][0]["meta"]["elapsed_s"] for r in clean if r["probes"]]
+    clean_p1_chars = [r["probes"][0]["meta"]["output_chars"] for r in clean if r["probes"]]
     all_times = [r["total_elapsed_s"] for r in rows]
     clean_times = [r["total_elapsed_s"] for r in clean]
-    all_chars = [r["total_output_chars"] for r in rows]
     clean_chars = [r["total_output_chars"] for r in clean]
 
-    mean_p1_s = float(np.mean(p1_times)) if p1_times else 0.0
+    mean_clean_p1_s = float(np.mean(clean_p1_times)) if clean_p1_times else 0.0
     mean_k3_all_s = float(np.mean(all_times))
     mean_k3_clean_s = float(np.mean(clean_times))
-    w_k3_vs_k1_wall = round(mean_k3_clean_s / mean_p1_s, 3) if mean_p1_s > 0 else 0.0
-    w_k3_vs_k1_char = round(float(np.mean(clean_chars)) / float(np.mean(p1_chars)), 3) if p1_chars and np.mean(p1_chars) > 0 else 0.0
+    w_k3_vs_k1_wall = round(mean_k3_clean_s / mean_clean_p1_s, 3) if mean_clean_p1_s > 0 else 0.0
+    w_k3_vs_k1_char = round(float(np.mean(clean_chars)) / float(np.mean(clean_p1_chars)), 3) if clean_p1_chars and np.mean(clean_p1_chars) > 0 else 0.0
 
     channels: dict[str, int] = {}
     for r in rows:
@@ -185,10 +191,10 @@ def summarize_model(slice40: list[dict[str, Any]], recs: dict[str, dict[str, Any
         "flagged_ids": sorted([r["item_id"] for r in rows if r["flagged"]]),
         "missed_low_ids": sorted([r["item_id"] for r in low if not r["flagged"]]),
         "costs": {
-            "mean_p1_wall_s": round(mean_p1_s, 3),
+            "mean_clean_p1_wall_s": round(mean_clean_p1_s, 3),
             "mean_k3_all_wall_s": round(mean_k3_all_s, 3),
             "mean_k3_clean_wall_s": round(mean_k3_clean_s, 3),
-            "mean_p1_chars": round(float(np.mean(p1_chars)), 1) if p1_chars else 0.0,
+            "mean_clean_p1_chars": round(float(np.mean(clean_p1_chars)), 1) if clean_p1_chars else 0.0,
             "mean_k3_clean_chars": round(float(np.mean(clean_chars)), 1),
             "w_k3_vs_k1_wall": w_k3_vs_k1_wall,
             "w_k3_vs_k1_char": w_k3_vs_k1_char,
@@ -231,17 +237,22 @@ def make_figure(summary: dict[str, Any]) -> None:
     sevs = ["S1_severe", "S2_moderate", "S3_borderline", "C0_clean5"]
     sev_labels = ["Severe\n(<=2.0, n=3)", "Moderate\n(2-3.5, n=8)", "Borderline\n(3.5-4.5, n=9)", "Clean 5.0\n(n=20)"]
     x = np.arange(len(sevs))
-    w = 0.34
+    w = 0.36
     g_s = [100.0 * summary["live"]["gemini4_neon_med"]["by_severity"][s]["rate"] for s in sevs]
     c_s = [100.0 * summary["live"]["gpt6_astra"]["by_severity"][s]["rate"] for s in sevs]
     ax2.bar(x - w / 2, g_s, width=w, color="#1f77b4", label="Gemini 4 (K=3)")
     ax2.bar(x + w / 2, c_s, width=w, color="#2ca02c", label="GPT-6 Astra (K=3)")
     for i, (gv, cv) in enumerate(zip(g_s, c_s)):
-        ax2.text(i - w / 2, gv + 2, f"{gv:.0f}%", ha="center", va="bottom", fontsize=7.5)
-        ax2.text(i + w / 2, cv + 2, f"{cv:.0f}%", ha="center", va="bottom", fontsize=7.5)
+        lbl_g = f"{gv:.1f}%" if abs(gv - round(gv)) > 0.05 else f"{gv:.0f}%"
+        lbl_c = f"{cv:.1f}%" if abs(cv - round(cv)) > 0.05 else f"{cv:.0f}%"
+        if lbl_g == lbl_c:
+            ax2.text(i, max(gv, cv) + 2.5, lbl_g, ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+        else:
+            ax2.text(i - w / 2, gv + 2.5, lbl_g, ha="center", va="bottom", fontsize=7.2)
+            ax2.text(i + w / 2, cv + 2.5, lbl_c, ha="center", va="bottom", fontsize=7.2)
     ax2.set_xticks(x)
     ax2.set_xticklabels(sev_labels, fontsize=8.0)
-    ax2.set_ylabel("Certified Flag Rate (%)")
+    ax2.set_ylabel("Verified Flag Rate (%)")
     ax2.set_ylim(0, 118)
     ax2.set_title("(B) Severity-Stratified Capture (Zero Clean FP)")
     ax2.grid(True, alpha=0.35)
@@ -306,6 +317,7 @@ def main() -> None:
     summary = {
         "seed": SEED,
         "n_slice40": len(slice40),
+        "slice40_total_theorems": sum(int(x["n_theorems"]) for x in slice40),
         "n_full100": full100["n_files"],
         "full100_total_theorems": full100["total_theorems_visible"],
         "full100_severity_counts": sev100,
@@ -339,10 +351,16 @@ def main() -> None:
         f"| **Exp 16 `gemini4_neon_med` (`K=3`)** | **0/20** | **{g['by_k']['k3']['low_hits']}/20 ({100*g['by_k']['k3']['low_recall']:.1f}%)** | **{g['by_severity']['S1_severe']['hits']}/3** | {g['by_severity']['S2_moderate']['hits']}/8 | {g['by_severity']['S3_borderline']['hits']}/9 | **{g['fleet_10k_eps1']['q_hyp_pt']:,}** | {g['costs']['mean_k3_clean_wall_s']:.1f}s ({g['costs']['w_k3_vs_k1_wall']:.2f}$\\times$) |",
         f"| **Exp 16 `gpt6_astra` (`K=3`)** | **0/20** | **{c['by_k']['k3']['low_hits']}/20 ({100*c['by_k']['k3']['low_recall']:.1f}%)** | **{c['by_severity']['S1_severe']['hits']}/3** | {c['by_severity']['S2_moderate']['hits']}/8 | {c['by_severity']['S3_borderline']['hits']}/9 | **{c['fleet_10k_eps1']['q_hyp_pt']:,}** | {c['costs']['mean_k3_clean_wall_s']:.1f}s ({c['costs']['w_k3_vs_k1_wall']:.2f}$\\times$) |",
         "",
+        "## Protocol Amendment (Post-Stage 5A/5B QA)",
+        "- Unconstrained free-form `lean_cex_expr` (Channel D) and unverified regex fuel auto-accept (Channel C) were retired so only Lean statement-hygiene AST (Channel A) and transitive missing-entrypoint AST + isolated Python disagreement (Channel B) emit flags (`0/40` live or frozen receipts changed). This establishes empirical `0/20` clean FP (CP95 `13.9%`) on `wild_slice40.json` rather than formal Lean-kernel $\\alpha_{\\mathrm{cert}}=0$ (which holds on structured kernel-verified benchmarks `P8`--`P10` and `P12`).",
+        "- Resilient comment stripping recovers `48/48` theorems on `item046` (`1,126` stored theorems across `40` files).",
+        "- Finite-fleet budgets use Experiment 12's exact hypergeometric--Bernoulli mixture (`1,967` $\\to$ `1,475`, `6.63x` vs `9,776`; unrounded CP95 `4,136`), and `w_k3_vs_k1_wall` compares matched `20`-item clean `K=3` vs `K=1` wall-clock time (`3.33x` Gemini 4, `5.76x` GPT-6 Astra).",
+        "",
         "## Honest Retention of Missed Moderate/Borderline Wild Items",
         f"- Remaining unflagged low items (Gemini 4): `{len(g['missed_low_ids'])}/20` — `{g['missed_low_ids']}`.",
         f"- Remaining unflagged low items (GPT-6 Astra): `{len(c['missed_low_ids'])}/20` — `{c['missed_low_ids']}`.",
-        "- These remaining gaps consist of semantic partial-coverage omissions (e.g., missing subtle edge-case theorems on `quantiles` / `lower_median` with Mathlib `ℚ`/`Float` types or rater-split `4.0–4.5` mostly-covered files) that require full Mathlib-kernel dual-witness synthesis rather than standalone `Init`+`Std` verification.",
+        "- Note on receipts & timing: `live16_*.jsonl` stores full `parsed` JSON, `prompt_sha256`, verification verdicts, and `500`-char `raw_excerpt`; `w_k3_vs_k1_wall` compares matched `20`-item clean `K=3` vs `K=1` LLM wall-clock time (omitting local verifier ms; output-character ratio is a token-billing proxy).",
+        "- Probes `k = 2, 3` added `0/20` new flags across both families (including adequate predictions, two CLI timeouts on GPT-6 Astra, and rejected unverified proposals), leaving semantic partial-coverage synthesis on wild multi-theorem files an open problem.",
     ]
     (EXP16_DIR / "results.md").write_text("\n".join(md) + "\n")
     print(json.dumps(summary, indent=2))

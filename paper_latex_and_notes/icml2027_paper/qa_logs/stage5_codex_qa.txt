@@ -1,0 +1,89 @@
+**Stage 5B fails at `f9cbc3d`.** The Lean library checks successfully, but Experiment 16’s verifier can certify false defect claims. Passing compilation and the existing sanitizer tests does not establish the paper’s claimed verifier soundness.
+
+Read-only audit completed: **1 model, 1 stage; no files edited.**
+
+**Critical finding**
+
+**C1 — Experiment 16’s “sound” verifier is unsound.** In [verifier16.py:438](/Users/brandomiranda/sublinear-scalable-oversight/experiments/16_wild_multitheorem_multiprobe_and_spec_consistent_audit_start_26Dec2026/scripts/verifier16.py:438), Channel D never connects the supplied Boolean expression to the specification, input, precondition, or Python disagreement.
+
+I executed this counterexample against a correct Lean specification:
+
+```lean
+def identity (n : Nat) : Nat := n
+theorem correct (n : Nat) : identity n = n := by rfl
+```
+
+With Python reference `identity(n)=n`, input `[1]`, mutant `f_bug(n)=0`, and `lean_cex_expr="true"`, the actual verifier returned:
+
+```text
+flagged=True
+channel=LEAN4_KERNEL_DUAL_WITNESS
+status=LEAN_KERNEL_VERIFIED
+lean_axioms=[]
+```
+
+Lean proved `true = true`. It did not prove a specification defect.
+
+Two additional executed counterexamples succeeded:
+
+- **Channel B:** a correct theorem expressed through two definition aliases is classified as missing entrypoint coverage.
+- **Channel C:** adding a redundant fuel-guarded theorem alongside an unconditional correctness theorem causes a false defect certification—even on an input inside the guard.
+
+Channel A also flags a harmless auxiliary `True` theorem in an otherwise complete specification. That establishes syntactic hygiene, not semantic incompleteness.
+
+Consequently, [appendix.tex:147](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:147)’s **“4 sound channels”** claim is false. The observed `0/20` clean flags remain reproducible, but they cannot establish structural zero false positives.
+
+**Major findings**
+
+1. **M1 — The multi-probe probability claim exceeds the formalization.**  
+   [VilleAndAdaptive.lean:365](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/VilleAndAdaptive.lean:365) proves algebra about a defined product. It does not connect that product to arbitrary jointly distributed probes. [The paper’s theorem](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:144) omits independence or appropriate conditional sensitivity assumptions. Three identical probes with 20% marginal recall retain **80% miss probability**, not `0.8³ = 51.2%`. Likewise, repeating an identical 5%-false-positive probe preserves 5%, rather than producing 14.2625%.
+
+2. **M2 — The claimed shift-induced positive drift is false as stated.**  
+   [paper_body.tex:143](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:143) says exceeding the calibrated clean rate creates strictly positive drift. The Lean theorem additionally requires **tight calibration and strictly different multipliers**. I kernel-checked a counterexample: `D=S=100`, `a_hi=4`, shifted rate numerator `5`, `mT=180`, `mF=95`. Calibration gives `9840 ≤ 10000`, but shifted expectation remains `9925 < 10000`. The Lean theorem is correct; the manuscript’s broader statement is not.
+
+3. **M3 — The finite-fleet calculator can invent detectability.**  
+   [analyze_exp16.py:52](/Users/brandomiranda/sublinear-scalable-oversight/experiments/16_wild_multitheorem_multiprobe_and_spec_consistent_audit_start_26Dec2026/scripts/analyze_exp16.py:52) replaces `floor(B*s_w)` with at least one detectable defect. Executing `hypergeom_q_95(100, .01, .2)` returns **95 queries**. With one defect detected with probability 0.2, detection after those queries is only **19%**, and even census achieves at most 20%. More generally, measured recall does not automatically establish a fixed detectable subset in a new fleet. The headline 1,390-query calculation is valid only under an additional detectable-subset assumption; it is not an empirically established 95% guarantee.
+
+4. **M4 — The supposedly complete Lean input is corrupted for parsing.**  
+   The frozen slice contains helper-body truncation markers in **21/40 files**, despite their `truncated=False` metadata. More decisively, item046 contains 48 theorem/lemma headers, but the actual verifier recognizes only **6**: malformed comment boundaries in the exported signatures cause its regular-expression comment stripper to remove 42. These are not reliable Lean abstract syntax trees. This undermines the missing-coverage checks and interpretation of failed witness synthesis.
+
+**Five minor findings**
+
+| Finding | Verified discrepancy |
+|---|---|
+| **m1 — Experiment 16 numbers disagree** | The prior hypergeometric budget is **1,810**, as Figure 6 correctly shows, rather than **1,967** in the prose. Stored theorem-count metadata totals **1,126**, not **1,137**. Table 5’s exact Clopper–Pearson budget should be **4,197**, not **4,195**, when calculated before rounding the sensitivity bound. |
+| **m2 — Cost comparisons use different populations** | The reported `3.385×/5.301×` divide clean K=3 time by K=1 time across all probed items. Matching clean items gives **3.332×/5.756×**. The recorded totals also omit verifier execution time. Output characters establish a proxy, not measured token-billing savings. |
+| **m3 — Stage 4 cost closure is incomplete** | The prose correctly adds **4.38×** for P10’s `q=309` alongside **4.44×** for the `q=305` scenario. However, saved Pareto outputs and Figure 5 retain the old pairing. The row labeled P10 wall-clock still uses P9’s `q=305`. |
+| **m4 — “Full raw receipts” is inaccurate** | Three GPT responses are truncated to 500 characters. Two probes end in CLI timeouts. Aggregated totals contain **720 seconds** absent from retained per-probe attempt metadata. Parsed predictions support decision replay, but complete execution reconstruction is unavailable. |
+| **m5 — The explanation of remaining misses is unsupported** | Zero additional detections does not demonstrate that remaining defects *require* full Mathlib synthesis. The receipts include adequate predictions, timeouts, and expression-length rejection. No controlled comparison establishes the claimed cause. |
+
+**What passed**
+
+- **120/120 tracked declarations across 12 modules:** freshly elaborated source and checked axioms under Lean **4.36.0**, followed by root-import verification. Only permitted standard axioms; zero compiler warnings.
+- Ville’s finite binary-tree maximal inequality and the calibrated betting bound are sound within their stated formal models.
+- The census crossover is a valid conditional comparison. It assumes the census costs at least `rN` and the witness budget is smaller; it establishes no broader lower bound against arbitrary identity-aware adaptive strategies. Its fourth numerical instance remains conditional.
+- **12/12 selected tests passed**, including all 18 existing verifier sanitizer cases.
+- **220 parsed live probes and 120 frozen predictions** reproduced stored decisions. All **222 prompt hashes** matched.
+- Both live models reproduce **4/20 low-stratum flags, 0/20 clean flags, 3/3 severe, 1/8 moderate, and 0/9 borderline**. Probes 2–3 add zero flags. The clean false-positive one-sided 95% upper bound remains **13.91%**, not zero.
+
+**Stage 4 closure**
+
+| Earlier finding | Status |
+|---|---|
+| [m1] Stale hub slope | **Closed:** `−0.3259` throughout the checked manuscript. |
+| [m2] Clean stopping cost | **Partially closed:** the 512-query cap is disclosed, but shifted clean fleets can reject early; not every clean trajectory consumes 512. |
+| [m3] Figure 3B abstention | **Closed:** inspected PDF shows the missing value and `Abst. (90/90)`. |
+| [m4] Table 4 / cost pairing | **Partial:** Table 4 is repaired; saved cost outputs remain inconsistent. |
+| [m5] Abstract / raw tags | **Closed:** checker counts 235 abstract words; specified raw tags are absent. |
+
+**PDF checks passed.** `verify_paper.py` succeeds for both 13-page PDFs; the main body ends on page 8, references start on page 9, no Type 3 fonts, no undefined references/citations, maximum logged overfull box 4.51 pt. Anonymous `main.pdf` has no detected identity leaks in extracted text, metadata, or link targets. `main_arxiv.pdf` intentionally contains author information. Both PDFs match HEAD. These checks do not validate scientific soundness.
+
+**ICML 2027 readiness: Reject at this commit. Award readiness: No.** The checked probability library and transparent negative results are real strengths. However, false certification by the central wild verifier and overstatements of the proved theorems prevent technical acceptance under [ICML’s soundness criteria](https://icml.cc/Conferences/2027/ReviewerInstructions). Repairing these issues could support a credible submission; declaration counts and passing formatting checks do not establish award-level novelty or impact.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 5B audit] Formal compilation passes; verifier soundness and manuscript claims fail.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 1
+MAJOR_ISSUES: 4
+MINOR_ISSUES: 5
+ICML_SCORE: 3.5/10

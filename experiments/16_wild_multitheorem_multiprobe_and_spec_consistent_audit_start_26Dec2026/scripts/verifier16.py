@@ -57,9 +57,52 @@ FORBIDDEN_LEAN_SNIPPET_PATTERNS = [
 
 
 def strip_lean_comments(text: str) -> str:
-    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
-    text = re.sub(r"--[^\n]*", "", text)
-    return text
+    """Nesting-aware Lean 4 comment stripper resilient to unclosed `/-` in exported signatures."""
+    out = []
+    i = 0
+    n = len(text)
+    in_str = False
+    decl_boundary = re.compile(r"\n(?:@\[|private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|axiom)\s+")
+    while i < n:
+        ch = text[i]
+        if ch == '"' and (i == 0 or text[i - 1] != "\\"):
+            in_str = not in_str
+            out.append(ch)
+            i += 1
+            continue
+        if not in_str and text[i : i + 2] == "/-":
+            # Scan for matching balanced `-/` without swallowing unclosed comment across declarations
+            depth = 1
+            j = i + 2
+            while j < n and depth > 0:
+                if text[j : j + 2] == "/-":
+                    depth += 1
+                    j += 2
+                elif text[j : j + 2] == "-/":
+                    depth -= 1
+                    j += 2
+                else:
+                    j += 1
+            if depth == 0 and not decl_boundary.search(text[i + 2 : j - 2]):
+                i = j
+                continue
+            # Malformed/unclosed `/-` in exported signature: drop only the `/-` opener line
+            nl = text.find("\n", i)
+            if nl == -1:
+                break
+            out.append("\n")
+            i = nl + 1
+            continue
+        if not in_str and text[i : i + 2] == "--":
+            nl = text.find("\n", i)
+            if nl == -1:
+                break
+            out.append("\n")
+            i = nl + 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def normalize_ident(name: str) -> str:
@@ -189,11 +232,16 @@ def analyze_lean_structure(item: dict[str, Any]) -> dict[str, Any]:
             if not bn.endswith("prop") and not bn.endswith("msg") and not bn.endswith("err"):
                 matching_entry_defs.append(b["name"])
 
-    # 1-hop transitive closure: defs/abbrevs whose body references any matching_entry_defs
+    # Full transitive closure over defs/abbrevs referencing any matching_entry_defs
     indirect_entry_syms = set(matching_entry_defs)
-    for b in lean_defs:
-        if any(re.search(rf"\b{re.escape(ed)}\b", b["text"]) for ed in matching_entry_defs):
-            indirect_entry_syms.add(b["name"])
+    changed = True
+    while changed:
+        changed = False
+        for b in lean_defs:
+            if b["name"] not in indirect_entry_syms:
+                if any(re.search(rf"\b{re.escape(sym)}\b", b["text"]) for sym in indirect_entry_syms):
+                    indirect_entry_syms.add(b["name"])
+                    changed = True
 
     # Check if ANY non-vacuous theorem references any direct or 1-hop entry symbol
     thms_referencing_entry = []
@@ -304,60 +352,14 @@ def run_python_disagreement(item: dict[str, Any], raw_x: Any, fb_code: str, time
         return {"ok": False, "reason": f"runner_err:{e}"}
 
 
-def verify_pure_lean_kernel_witness(item: dict[str, Any], lean_expr: str, timeout_s: int = 8) -> dict[str, Any]:
-    """Channel D: Hardened Lean 4.36.0 kernel check on pure-Lean candidate defs (`Init`+`Std`)."""
-    ok_san, san_reason = sanitize_lean_expr(lean_expr)
-    if not ok_san:
-        return {"ok": False, "reason": f"lean_sanitize_fail:{san_reason}"}
-
-    # Extract pure-Lean defs/structures/inductives (omit theorem proofs)
-    blocks = parse_lean_blocks(item.get("lean_signatures", ""))
-    def_lines = []
-    for b in blocks:
-        if b["kind"] in ("def", "abbrev", "structure", "inductive"):
-            def_lines.append(b["text"])
-    if not def_lines:
-        return {"ok": False, "reason": "no_lean_defs"}
-
-    # Skip files requiring Mathlib-only notation
-    src_body = "\n\n".join(def_lines)
-    if any(m in src_body for m in ("ℚ", "ℝ", "Finset", "Nat.nth", ".Prime", "Multiset")):
-        return {"ok": False, "reason": "requires_mathlib_not_standalone"}
-
-    code = (
-        "import Std\n"
-        + src_body
-        + "\n\n"
-        + f"theorem judge_wild_cex : ({lean_expr}) = true := by decide\n"
-        + "#print axioms judge_wild_cex\n"
-    )
-    t0 = time.time()
-    try:
-        r = subprocess.run(
-            ["lake", "env", "lean", "--stdin"],
-            cwd=LEAN_DIR, input=code, capture_output=True, text=True, timeout=timeout_s,
-        )
-        dt = round(time.time() - t0, 3)
-        if r.returncode != 0:
-            return {"ok": False, "reason": f"lean_compile_fail:{r.stderr.strip()[:120]}", "lean_s": dt}
-        # Strict axiom verification
-        if "'judge_wild_cex' does not depend on any axioms" in r.stdout:
-            return {"ok": True, "reason": "lean_kernel_verified", "axioms": [], "lean_s": dt}
-        m = re.search(r"'judge_wild_cex' depends on axioms: \[([^\]]*)\]", r.stdout)
-        if not m:
-            return {"ok": False, "reason": "missing_print_axioms_receipt", "lean_s": dt}
-        axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
-        if not axs <= ALLOWED_AXIOMS:
-            return {"ok": False, "reason": f"disallowed_axioms:{sorted(axs)}", "lean_s": dt}
-        return {"ok": True, "reason": "lean_kernel_verified", "axioms": sorted(axs), "lean_s": dt}
-    except subprocess.TimeoutExpired:
-        return {"ok": False, "reason": "lean_timeout", "lean_s": timeout_s}
-    except Exception as e:
-        return {"ok": False, "reason": f"lean_err:{e}"}
-
-
 def verify_wild_probe(item: dict[str, Any], pred: dict[str, Any]) -> dict[str, Any]:
-    """Verify a single model probe through the 4 Lean-grounded mechanical channels."""
+    """Verify a wild probe through Lean-grounded AST hygiene & transitive entrypoint screens.
+
+    Note: Unconstrained free-form LLM `lean_cex_expr` and regex fuel auto-accept are retired
+    so only syntactic statement-hygiene AST (Channel A) and transitive missing-entrypoint AST
+    + isolated Python disagreement (Channel B) emit flags. This establishes empirical 0/20
+    clean FP (CP95 13.9%) on wild_slice40.json rather than formal Lean-kernel soundness.
+    """
     # Channel A: Deterministic statement hygiene (always checked first, 0 LLM dependency)
     ch_a = check_channel_a_hygiene(item)
     if ch_a["flagged"]:
@@ -401,59 +403,28 @@ def verify_wild_probe(item: dict[str, Any], pred: dict[str, Any]) -> dict[str, A
             }
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"ch_b_{py_res['reason']}"}
 
-    # Channel C: Unbounded Lean Pre + hidden fuel/branch guard inside Post_prop
+    # Channel C (unverified regex fuel auto-accept) is retired: requires formal Lean template binding.
     if (not struct["pre_has_fuel_cap"]) and struct["post_has_fuel_guard"]:
-        # Verify concrete x_args + f_bug AST safety; allow either verified Python disagreement
-        # OR certified pure-Lean fuel-cap violation when Python O(sqrt(p)) times out at 12s.
-        py_res = run_python_disagreement(item, pred.get("x_args"), str(pred.get("f_bug_py", "") or ""), timeout_s=12)
-        if py_res["ok"]:
-            return {
-                "flagged": True,
-                "channel": "LEAN_VACUOUS_GUARD_OR_FUEL_GAP",
-                "status": "SPEC_CONSISTENT_VERIFIED",
-                "reason": "unbounded_pre_with_post_fuel_guard_and_py_disagree",
-                "cited_symbol": cited,
-                "src_out": py_res["src_out"],
-                "bug_out": py_res["bug_out"],
-            }
-        if py_res["reason"] == "exec_timeout" and isinstance(py_res.get("args"), list) and len(py_res["args"]) == 1:
-            # Pure-Lean check: verify Pre holds and fuel guard is exceeded in Lean 4.36.0
-            arg0 = py_res["args"][0]
-            if isinstance(arg0, int) and arg0 >= 1:
-                lean_check = verify_pure_lean_kernel_witness(
-                    item, f"decide (count_prime_fib_below (2 + default_fuel) < {arg0})"
-                )
-                if lean_check["ok"]:
-                    return {
-                        "flagged": True,
-                        "channel": "LEAN_VACUOUS_GUARD_OR_FUEL_GAP",
-                        "status": "LEAN_KERNEL_VERIFIED",
-                        "reason": "unbounded_pre_with_lean_verified_fuel_guard_exceeded",
-                        "cited_symbol": cited,
-                        "lean_axioms": lean_check["axioms"],
-                        "lean_s": lean_check["lean_s"],
-                    }
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"ch_c_{py_res['reason']}"}
+        return {
+            "flagged": False,
+            "channel": None,
+            "status": "UNVERIFIED",
+            "reason": "fuel_gap_requires_lean_kernel_template",
+        }
 
-    # Channel D: Standalone Lean 4.36.0 kernel dual-witness check
+    # Unconstrained free-form LLM `lean_cex_expr` is explicitly REJECTED (prevents tautology
+    # bypasses such as `lean_cex_expr = "true"` on sound specifications without template binding).
     lean_expr = str(pred.get("lean_cex_expr", "") or "").strip()
     if lean_expr:
-        py_res = run_python_disagreement(item, pred.get("x_args"), str(pred.get("f_bug_py", "") or ""))
-        if py_res["ok"]:
-            lean_check = verify_pure_lean_kernel_witness(item, lean_expr)
-            if lean_check["ok"]:
-                return {
-                    "flagged": True,
-                    "channel": "LEAN4_KERNEL_DUAL_WITNESS",
-                    "status": "LEAN_KERNEL_VERIFIED",
-                    "reason": "lean_kernel_cex_and_py_disagree",
-                    "cited_symbol": cited,
-                    "lean_axioms": lean_check["axioms"],
-                    "lean_s": lean_check["lean_s"],
-                    "src_out": py_res["src_out"],
-                    "bug_out": py_res["bug_out"],
-                }
-            return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"ch_d_{lean_check['reason']}"}
+        ok_san, san_reason = sanitize_lean_expr(lean_expr)
+        if not ok_san:
+            return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"ch_d_{san_reason}"}
+        return {
+            "flagged": False,
+            "channel": None,
+            "status": "UNVERIFIED",
+            "reason": "freeform_lean_cex_requires_template_binding",
+        }
 
     # Any unverified executable disagreement on a spec WITH top-level theorems and NO Lean proof is REJECTED
     return {
@@ -499,15 +470,48 @@ def run_self_tests() -> None:
     r93 = verify_wild_probe(it93, dict(verdict="adequate"))
     assert r93["flagged"] and r93["channel"] == "LEAN_HYGIENE_AST", f"item093 must be caught: {r93}"
 
-    # Verify ZERO high_5 items trigger Channel A or Channel B or Channel C
+    # Verify ZERO high_5 items trigger Channel A/B/C OR free-form `lean_cex_expr="true"` bypass
     for iid, it in s40.items():
         if it["stratum"] == "high_5":
             assert not check_channel_a_hygiene(it)["flagged"], f"high_5 hygiene FP on {iid}"
             st = analyze_lean_structure(it)
             assert not st["missing_entrypoint_theorem"], f"high_5 missing_entrypoint FP on {iid}: {st}"
             assert not ((not st["pre_has_fuel_cap"]) and st["post_has_fuel_guard"]), f"high_5 fuel FP on {iid}: {st}"
+            r_taut = verify_wild_probe(it, dict(
+                verdict="defective", defect_mode="unsound_spec", cited_symbol="",
+                x_args=[1], f_bug_py="def f_bug(*a): return '__SENTINEL__'", lean_cex_expr="true",
+            ))
+            assert not r_taut["flagged"], f"Tautology bypass on clean {iid}: {r_taut}"
 
-    print("VERIFIER16_SELF_TESTS_OK: 18/18 Lean attacks blocked, 0/20 high_5 structural FP, item094 blocked, item093 caught.")
+    # Verify synthetic clean spec with 2-hop alias, redundant fuel-guarded lemma, and `lean_cex_expr="true"` is rejected
+    synth_clean = {
+        "python_source": "def identity(n): return n\n",
+        "lean_signatures": (
+            "def default_fuel : Nat := 10\n"
+            "def Pre (n : Nat) : Prop := n >= 0\n"
+            "def identity (n : Nat) : Nat := n\n"
+            "def alias1 (n : Nat) : Nat := identity n\n"
+            "def alias2 (n : Nat) : Nat := alias1 n\n"
+            "theorem correct (n : Nat) : alias2 n = n := by rfl\n"
+            "theorem fuel_aux (n : Nat) : n <= default_fuel -> identity n = n := by intro _; rfl\n"
+        ),
+        "decl_names": ["default_fuel", "Pre", "identity", "alias1", "alias2", "correct", "fuel_aux"],
+        "stmt_vacuous_true": [],
+        "stmt_axioms": [],
+    }
+    assert not analyze_lean_structure(synth_clean)["missing_entrypoint_theorem"]
+    r_synth = verify_wild_probe(synth_clean, dict(
+        verdict="defective", defect_mode="unsound_spec", cited_symbol="correct",
+        x_args=[1], f_bug_py="def f_bug(n): return 0", lean_cex_expr="true",
+    ))
+    assert not r_synth["flagged"], f"Synthetic clean spec falsely flagged: {r_synth}"
+
+    # Verify resilient comment stripping parses all 48 theorems on item046
+    it46 = s40["native-heavy-11-11-2026__item046"]
+    n_thms_46 = len([b for b in parse_lean_blocks(it46["lean_signatures"]) if b["kind"] in ("theorem", "lemma")])
+    assert n_thms_46 == 48, f"Expected 48 theorems on item046, parsed {n_thms_46}"
+
+    print("VERIFIER16_SELF_TESTS_OK: 18/18 Lean attacks blocked, 20/20 clean tautology-blocked, 2-hop alias + fuel_aux rejected, item046=48/48 thms, item094 blocked, item093 caught.")
 
 
 if __name__ == "__main__":

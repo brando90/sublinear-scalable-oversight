@@ -111,6 +111,9 @@ def check_receipt_numbers() -> None:
     assert f"{g16['by_k']['k3']['clean_fp']}/20" in full
     assert f"{g16['by_k']['k3']['low_hits']}/20" in full
     assert f"{g16['fleet_10k_eps1']['q_hyp_pt']:,}" in full
+    assert "1,126" in full and "1,475" in full and "4,197" in full
+    for stale16 in ("1,390", "1,137", "4 sound channels"):
+        assert stale16 not in full, f"Stale Exp 16 claim found in manuscript: {stale16}"
     assert "120" in full and "12" in full
     # Abstract length & raw-tag hygiene ([m5])
     m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", body, re.S)

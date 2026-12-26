@@ -471,8 +471,7 @@ theorem ville_evalue_witness_40 (q : Nat) :
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Witness 2: Shifting clean FPR from calibrated `a_hi = 5%` to `a0_shift = 15%`
-    flips a tight Kelly bet (`mT = 200, mF = 95, S = 100`? Exact tight: `mT = 290, mF = 90`)
-    into strictly positive drift (`10000 < 12000`). -/
+    flips a tight Kelly bet (`mT = 290, mF = 90, S = 100`) into strictly positive drift (`10000 < 12000`). -/
 theorem shift_drift_witness :
     (100 : Int) * 100 < 15 * 290 + (100 - 15) * 90 :=
   shift_breaks_supermartingale_drift 5 15 100 290 90 100
@@ -487,9 +486,8 @@ theorem multiprobe_amplification_witness :
     (100 : Int) ^ 3 - (100 - 5) ^ 3 = 142625 := by
   refine ⟨multiprobe_witness_zero_fp 100 300 3, by decide, by decide, by decide⟩
 
-/-- Witness 4: Certified witness auditing at `eps=0.1%` (`N=10000, B=10, s_w=100%, c_w=2, m=1000`)
-    beats BOTH 1-repeat identity-aware census (`q_id >= 10000`, `2*(5*1000)`? Use `N=20000, B=20` or
-    `N=10000, B=100, eps=1%, c_w=2, m=100 -> 1000 < 10000` and `< q_iid` at `a0=5, s=30`)! -/
+/-- Witness 4: Certified witness auditing at `eps=1%` (`N=10000, B=100, s_w=100%, c_w=2, m=100`)
+    beats BOTH 1-repeat identity-aware census (`q_id >= 10000`) and every 95%/5% i.i.d. rule at `a0=5, s=30`. -/
 theorem identity_aware_crossover_witness (q_id q_iid : Nat) (T : List Bool → Bool)
     (hq_id : 1 * 10000 ≤ q_id)
     (hFP : 20 * falsePosMass ((10000 : Int) * 5) ((10000 : Int) * 100) q_iid T ≤

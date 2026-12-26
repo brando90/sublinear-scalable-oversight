@@ -234,7 +234,7 @@ Across 90 in-distribution task-disjoint folds (6 panels $\times$ 3 judges $\time
 Across 90 ordered \emph{cross-panel / cross-defect-class} transfers (training on panel $A$, testing unchanged on unseen panel $B$), conservative CP abstained on 14/90 pairs (vs.\ 6/90 for plug-in) and passed 57/76 decided pairs (75.0\% vs.\ 56/84 = 66.7\%), \textbf{still failing 19/76 (25.0\%) cross-class shifts} whenever an unseen defect class shifted outside the training confidence box (Table~\ref{tab:calibration}).
 Because item-level CP omits task-cluster dependence and $\delta$-splitting across 9 thresholds $\tau$, Experiment 13 benchmarks three stronger baselines on the exact same 90 ID folds, 90 cross-class shifts, and 15 \texttt{P0} human-rated folds (Table~\ref{tab:calibration}; Appendix~\ref{app:exp13}):
 (i) \textbf{Task-Clustered RCPS / Learn-Then-Test (LTT) + Bonferroni} \citep{bates2021distribution} (Hoeffding--KL task-cluster bounds with proper $\delta$-split $\delta_{\mathrm{cal}}=0.025/27$, $\delta_{\mathrm{dep}}=0.025$) honestly abstains on 90/90 small-task ID folds at $q_{\max}=512$ and 15/15 on \texttt{P0};
-(ii) \textbf{$\delta$-Split Sequential E-Values} \citep{waudbysmith2024estimating} (Kelly-betting supermartingale stopping at $E_t \ge 40$) decide 12/90 ID folds with \textbf{12/12 (100\%)} pass (0 FP fails, mean $\mathbb{E}[\tau] = 146.1$) and abstain 15/15 on \texttt{P0};
+(ii) \textbf{$\delta$-Split Sequential E-Values} \citep{waudbysmith2024estimating} (Kelly-betting supermartingale stopping at $E_t \ge 40$) decide 12/90 ID folds with \textbf{12/12 (100\%)} pass (0 FP fails, defective-fleet mean $\mathbb{E}[\tau] = 146.1$; clean fleets run to $q_{\max}=512$) and abstain 15/15 on \texttt{P0};
 (iii) a \textbf{Clean-Centered Score-Rectifier $t$-Test} (Student-$t$ critical value over clean task clusters) passes 68/90 ID folds (mean $F = 8.17\%$) and 6/15 \texttt{P0} folds.
 Crucially, under cross-class semantic shift, \textbf{every black-box statistical baseline still fails 18.8\%--61.8\% of decided shifts} (RCPS 12/48 = 25.0\%, E-Values 9/48 = 18.8\%, Score-Rect.\ $t$-Test 47/76 = 61.8\%), confirming that statistical calibration alone cannot defeat unseen semantic shift.
 
@@ -344,7 +344,7 @@ Selective classification \citep{geifman2017selective}, conformal risk control \c
 \paragraph{Limitations.}
 (1) Constructive dual-witness recall drops to 15.0\%--15.8\% on unconstrained wild multi-theorem files (\texttt{P11}); improving wild counterexample synthesis is the top open problem.
 (2) Live prospective \texttt{P12} ($n = 30$) covers decidable pure-Lean specs, and human triage cost $h = 100\times$ remains parameterized.
-(3) On interconnected \texttt{Init}+\texttt{Std} (Exp 14), unbounded transitive cones ($r = \infty$) still show hub growth ($-0.3099$), so sublinear reads rely on caching shared hubs or bounded Parnas--Ron interfaces ($r \le 2$).
+(3) On interconnected \texttt{Init}+\texttt{Std} (Exp 14), unbounded transitive cones ($r = \infty$) still show hub growth ($-0.3259$), so sublinear reads rely on caching shared hubs or bounded Parnas--Ron interfaces ($r \le 2$).
 (4) RL evaluation uses released \rlbench{} records rather than new training runs.
 
 \paragraph{Conclusion.}

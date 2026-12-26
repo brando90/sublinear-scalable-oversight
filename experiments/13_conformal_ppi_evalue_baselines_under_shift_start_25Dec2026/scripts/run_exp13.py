@@ -22,13 +22,15 @@ import matplotlib.pyplot as plt
 plt.rcParams["pdf.fonttype"] = 42
 plt.rcParams["ps.fonttype"] = 42
 import numpy as np
-from scipy.stats import norm
+from scipy.stats import norm, t as t_dist
 
 SEED = 20261225
 EPS = 0.30
 DELTA = 0.05
+DELTA_CAL = 0.025
+DELTA_DEP = 0.025
 MAX_Q = 512
-N_MC = 2000
+N_MC = 5000
 
 ROOT = Path(__file__).resolve().parents[3]
 EXP_DIR = Path(__file__).resolve().parents[1]
@@ -129,10 +131,12 @@ def task_cluster_means(rows: list[dict[str, Any]], tau: float) -> tuple[list[flo
     return c_means, d_means
 
 
-def calibrate_task_crc_bonf(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[str, Any]:
-    """M3: Task-Clustered Conformal Risk Control (Hoeffding-KL) + Bonferroni over 9 thresholds."""
+def calibrate_task_rcps_bonf(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[str, Any]:
+    """M3: Task-Clustered RCPS / Learn-Then-Test (Bates et al. 2021) + Bonferroni with proper delta-split:
+    alpha_cal = 0.025 / (3 * 9) across 9 thresholds x 3 bounds, delta_dep = 0.025 -> total <= 0.05.
+    """
     taus = [round(0.1 * i, 1) for i in range(1, 10)]
-    alpha_bonf = DELTA / len(taus)
+    alpha_bonf = DELTA_CAL / (3 * len(taus))
     best = None
     for tau in taus:
         c_means, d_means = task_cluster_means(train_rows, tau)
@@ -143,7 +147,10 @@ def calibrate_task_crc_bonf(train_rows: list[dict[str, Any]], eps: float = EPS) 
         a_hi = kl_chernoff_upper(a_bar, len(c_means), alpha_bonf)
         a_lo = kl_chernoff_lower(a_bar, len(c_means), alpha_bonf)
         s_lo = kl_chernoff_lower(s_bar, len(d_means), alpha_bonf)
-        fit = exp11.fit_min_q(a_hi, s_lo, eps=eps, max_q=MAX_Q, a0_mix=a_lo)
+        fit = exp11.fit_min_q(
+            a_hi, s_lo, eps=eps, max_q=MAX_Q, a0_mix=a_lo,
+            target_d=1.0 - DELTA_DEP, target_f=DELTA_DEP,
+        )
         if fit is None:
             continue
         q, k = fit
@@ -159,9 +166,9 @@ def calibrate_task_crc_bonf(train_rows: list[dict[str, Any]], eps: float = EPS) 
     return best
 
 
-def calibrate_ppi(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[str, Any]:
-    """M4: Task-clustered Prediction-Powered Inference (Angelopoulos et al. 2023),
-    clean-centered so E[hat_eps_PPI | clean] = 0 in-distribution without label-shift strawman.
+def calibrate_score_rect_t(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[str, Any]:
+    """M4: Clean-Centered Task-Clustered Score-Rectifier t-Test (PPI-style continuous score test
+    with exact Student-t critical value t_{0.95, m_tasks-1} for finite task counts).
     """
     clean_by_t: dict[str, list[float]] = defaultdict(list)
     def_by_t: dict[str, list[float]] = defaultdict(list)
@@ -180,10 +187,9 @@ def calibrate_ppi(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[st
     m_tasks = len(c_means)
     if m_tasks < 2 or not f_clean or not f_def:
         return {"abstain": True, "q": None}
-    # Under H0 (clean fleet, Y_def = 0), rectifier is Delta_clean = 0 - mean(f_clean)
     rect_mean = -float(np.mean(c_means))
     se_rect_sq = float(np.var(c_means, ddof=1)) / m_tasks
-    z = float(norm.ppf(1.0 - DELTA))
+    z = float(t_dist.ppf(1.0 - DELTA, df=m_tasks - 1))
 
     mu_def = eps * float(np.mean(f_def)) + (1.0 - eps) * float(np.mean(f_clean)) + rect_mean
     gap = mu_def
@@ -253,9 +259,11 @@ def eval_ppi(rule: dict[str, Any], test_rows: list[dict[str, Any]], rng: np.rand
 
 
 def calibrate_evalue_seq(train_rows: list[dict[str, Any]], eps: float = EPS) -> dict[str, Any]:
-    """M5: Sequential Anytime-Valid Betting Martingale / E-Value (Waudby-Smith & Ramdas 2024)."""
+    """M5: Sequential Anytime-Valid Betting Martingale / E-Value (Waudby-Smith & Ramdas 2024)
+    with proper delta-split: alpha_cal = 0.025 / (3 * 9), stopping threshold E_t >= 1/0.025 = 40.
+    """
     taus = [round(0.1 * i, 1) for i in range(1, 10)]
-    alpha_bonf = DELTA / len(taus)
+    alpha_bonf = DELTA_CAL / (3 * len(taus))
     best = None
     for tau in taus:
         c_means, d_means = task_cluster_means(train_rows, tau)
@@ -267,19 +275,15 @@ def calibrate_evalue_seq(train_rows: list[dict[str, Any]], eps: float = EPS) -> 
         p_mix_lo = eps * s_lo + (1.0 - eps) * a_lo
         if p_mix_lo <= a_hi + 1e-6:
             continue
-        # Optimal betting fraction lam maximizing E_{p_mix_lo}[log(1 + lam*(Z - a_hi))]
-        # Exact Kelly optimum for Bernoulli(p) vs null a_hi: lam* = (p - a_hi) / (a_hi * (1 - a_hi))
-        # Clipped to ensure 1 - lam * a_hi >= 0.10 (strictly positive wealth)
         lam_max = 0.90 / max(a_hi, 1e-6)
         lam_star = (p_mix_lo - a_hi) / max(a_hi * (1.0 - a_hi), 1e-6)
         lam = min(max(lam_star, 1e-3), lam_max)
-        # Expected log-wealth per step under p_mix_lo
         g1 = math.log(1.0 + lam * (1.0 - a_hi))
         g0 = math.log(1.0 - lam * a_hi)
         drift = p_mix_lo * g1 + (1.0 - p_mix_lo) * g0
         if drift <= 1e-6:
             continue
-        est_tau = math.log(1.0 / DELTA) / drift
+        est_tau = math.log(1.0 / DELTA_DEP) / drift
         if est_tau > MAX_Q:
             continue
         cand = {
@@ -300,7 +304,7 @@ def eval_evalue_seq(rule: dict[str, Any], test_rows: list[dict[str, Any]], rng: 
     tau = float(rule["tau"])
     g1 = float(rule["g1"])
     g0 = float(rule["g0"])
-    log_thresh = math.log(1.0 / DELTA)
+    log_thresh = math.log(1.0 / DELTA_DEP)
 
     n_def = sum(1 for r in test_rows if r["y"] == 0)
     tp = sum(1 for r in test_rows if r["y"] == 0 and r["p"] <= tau)
@@ -350,24 +354,24 @@ def eval_all_methods(
     e_cp["q_eff"] = float(r_cp["q"]) if not r_cp["abstain"] else None
     out["item_cp"] = e_cp
 
-    # M3: Task-Clustered CRC + Bonferroni
-    r_crc = calibrate_task_crc_bonf(train_rows, eps=EPS)
-    e_crc = exp11.eval_rule(r_crc, test_rows, eps=EPS)
-    e_crc["q_eff"] = float(r_crc["q"]) if not r_crc["abstain"] else None
-    out["task_crc_bonf"] = e_crc
+    # M3: Task-Clustered RCPS / LTT + Bonferroni (delta-split)
+    r_rcps = calibrate_task_rcps_bonf(train_rows, eps=EPS)
+    e_rcps = exp11.eval_rule(r_rcps, test_rows, eps=EPS)
+    e_rcps["q_eff"] = float(r_rcps["q"]) if not r_rcps["abstain"] else None
+    out["task_rcps_bonf"] = e_rcps
 
-    # M4: Prediction-Powered Inference (PPI)
-    r_ppi = calibrate_ppi(train_rows, eps=EPS)
-    out["ppi_ci"] = eval_ppi(r_ppi, test_rows, rng, eps=EPS)
+    # M4: Clean-Centered Task-Clustered Score-Rectifier t-Test
+    r_sr = calibrate_score_rect_t(train_rows, eps=EPS)
+    out["score_rect_t"] = eval_ppi(r_sr, test_rows, rng, eps=EPS)
 
-    # M5: Sequential Anytime-Valid E-Value
+    # M5: Sequential Anytime-Valid E-Value (delta-split)
     r_ev = calibrate_evalue_seq(train_rows, eps=EPS)
     out["evalue_seq"] = eval_evalue_seq(r_ev, test_rows, rng, eps=EPS)
     return out
 
 
 def summarize_records(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    methods = ["plugin", "item_cp", "task_crc_bonf", "ppi_ci", "evalue_seq"]
+    methods = ["plugin", "item_cp", "task_rcps_bonf", "score_rect_t", "evalue_seq"]
     summary = {}
     for m in methods:
         rs = [r for r in records if r["method"] == m]
@@ -398,8 +402,8 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]
 
 
 def make_figure(id_sum: dict, cc_sum: dict, p0_sum: dict) -> None:
-    methods = ["plugin", "item_cp", "task_crc_bonf", "ppi_ci", "evalue_seq"]
-    labels = ["Plug-in", "Item CP", "Task CRC\n+Bonf.", "PPI\n(Cont.)", "E-Value\n(Seq.)"]
+    methods = ["plugin", "item_cp", "task_rcps_bonf", "score_rect_t", "evalue_seq"]
+    labels = ["Plug-in", "Item CP", "Task RCPS\n+Bonf.", "Score-Rect\nt-Test", "E-Value\n(Seq.)"]
     x = np.arange(len(methods))
     w = 0.26
 

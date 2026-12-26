@@ -727,4 +727,78 @@ theorem witness_unconditional_separation (q_noisy : Nat) (T : List Bool → Bool
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     hFP hFN (by decide) (by decide)
 
+/--
+  Certified End-to-End Unconditional Separation at 95%/5%:
+  Chains `ChernoffAndWitness.witness_zero_fp_sublinear` (at t = 5, proving BOTH exact 0 FP
+  and miss probability <= 2^(-5) = 1/32 < 5% in q_w = 5 * m queries, with NO free h_wit premise!)
+  directly against `noisy_fleet_it_lower_bound_95` (for ANY fixed-length i.i.d. with-replacement
+  binary transcript rule T : List Bool -> Bool clearing 95%/5%).
+-/
+theorem unconditional_witness_separation_certified_95
+    (N B a0 s D c_w s_w m q_noisy : Nat) (T : List Bool → Bool)
+    (hB_pos : 0 < B) (hBN : B ≤ N) (ha0_pos : 0 < a0) (ha0D : a0 < D)
+    (hsD : s_w ≤ D) (hgap : a0 ≠ s) (hm : 1 ≤ m)
+    (hcov : D * N ≤ m * (s_w * B))
+    (hFP : 20 * falsePosMass ((N : Int) * (a0 : Int)) ((N : Int) * (D : Int)) q_noisy T ≤
+      ((N : Int) * (D : Int)) ^ q_noisy)
+    (hFN : 20 * falseNegMass ((N : Int) * (a0 : Int) + (B : Int) * ((s : Int) - (a0 : Int)))
+      ((N : Int) * (D : Int)) q_noisy T ≤ ((N : Int) * (D : Int)) ^ q_noisy)
+    (h_cross : 20 * (c_w : Int) * (m : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) ≤
+      3 * (a0 : Int) * ((D : Int) - (a0 : Int)) * ((N : Int) * (N : Int))) :
+    JudgeAwareAudit.upper 0 (D : Int) (5 * m) 1 = 0 ∧
+    (D * N - s_w * B) ^ (5 * m) * 2 ^ 5 ≤ (D * N) ^ (5 * m) ∧
+    (c_w : Int) * ((5 * m : Nat) : Int) < (q_noisy : Int) := by
+  have hw := ChernoffAndWitness.witness_zero_fp_sublinear N B D s_w m 5 hBN hsD hm hcov
+  have hlb := noisy_fleet_it_lower_bound_95 (N : Int) (B : Int) (a0 : Int) (s : Int) (D : Int)
+    q_noisy T (by omega) (by omega) (by omega) hFP hFN
+  have hdiff_sq_pos : 0 < ((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int)) := by
+    by_cases hlt : (a0 : Int) < (s : Int)
+    · exact Int.mul_pos (by omega) (by omega)
+    · have hneg : 0 < -((s : Int) - (a0 : Int)) := by omega
+      have hmul := Int.mul_pos hneg hneg
+      rw [Int.neg_mul_neg] at hmul
+      exact hmul
+  have hfac_pos : 0 < 4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) :=
+    Int.mul_pos (Int.mul_pos (by decide) (Int.mul_pos (by omega) (by omega))) hdiff_sq_pos
+  have hL : (c_w : Int) * ((5 * m : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int)))) =
+      20 * (c_w : Int) * (m : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) := by
+    have h5m : ((5 * m : Nat) : Int) = 5 * (m : Int) := by omega
+    have h20 : (5 : Int) * 4 = 20 := by decide
+    rw [h5m]
+    calc
+      (c_w : Int) * (5 * (m : Int)) * (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))))
+          = (5 * 4) * (c_w : Int) * (m : Int) * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) := by ac_rfl
+      _ = 20 * (c_w : Int) * (m : Int) * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) := by rw [h20]
+  have hR : 4 * (q_noisy : Int) * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))) =
+      (q_noisy : Int) * (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int)))) := by
+    ac_rfl
+  have htot : (c_w : Int) * ((5 * m : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int)))) <
+      (q_noisy : Int) * (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int)))) := by
+    rw [hL, ← hR]
+    exact Int.lt_of_le_of_lt h_cross hlb
+  have hsep : (c_w : Int) * ((5 * m : Nat) : Int) < (q_noisy : Int) := by
+    by_cases hlt : (c_w : Int) * ((5 * m : Nat) : Int) < (q_noisy : Int)
+    · exact hlt
+    · have hge : (q_noisy : Int) ≤ (c_w : Int) * ((5 * m : Nat) : Int) := by omega
+      have hmul := Int.mul_le_mul_of_nonneg_right hge (by omega : 0 ≤ 4 * ((B : Int) * (B : Int)) * (((s : Int) - (a0 : Int)) * ((s : Int) - (a0 : Int))))
+      omega
+  exact ⟨hw.1, hw.2, hsep⟩
+
+/-- Concrete certified separation instance at eps=0.01% (N=10000, B=1, alpha=5%, s=80%, s_w=95%, c_w=5, m=10527). -/
+theorem witness_certified_separation_95 (q_noisy : Nat) (T : List Bool → Bool)
+    (hFP : 20 * falsePosMass ((10000 : Int) * 5) ((10000 : Int) * 100) q_noisy T ≤
+      ((10000 : Int) * 100) ^ q_noisy)
+    (hFN : 20 * falseNegMass ((10000 : Int) * 5 + (1 : Int) * (80 - 5))
+      ((10000 : Int) * 100) q_noisy T ≤ ((10000 : Int) * 100) ^ q_noisy) :
+    JudgeAwareAudit.upper 0 100 (5 * 10527) 1 = 0 ∧
+    (100 * 10000 - 95 * 1) ^ (5 * 10527) * 2 ^ 5 ≤ (100 * 10000) ^ (5 * 10527) ∧
+    (5 : Int) * ((5 * 10527 : Nat) : Int) < (q_noisy : Int) :=
+  unconditional_witness_separation_certified_95 10000 1 5 80 100 5 95 10527 q_noisy T
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) hFP hFN (by decide)
+
 end SublinearOversight.InformationLowerBound

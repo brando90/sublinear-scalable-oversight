@@ -1,11 +1,10 @@
 \begin{abstract}
-When an artificial intelligence (AI) agent produces a massive formal library of $N$ theorem statements and interface contracts, a proof assistant such as Lean 4 mechanically verifies \emph{proof completion} ($P$), but cannot verify \emph{formal specification coverage} ($C$)---whether the stated theorems capture human intent rather than vacuous or weakened surrogates.
-We ask when a weaker human or large language model (LLM) overseer can certify specification coverage by inspecting only a sublinear $o(N)$ fraction of the agent's output.
-We close a formal-empirical loop combining 103 machine-checked Lean 4.36.0 declarations across 11 modules (zero placeholders, standard axioms only) with 15 pre-registered differential testing (DT) studies across 12 frontier-judge specification panels ($n = 826$ unique scalar items across 10+ semantic defect classes, 322 frozen constructive-witness items, and a live prospective 30-item Lean-certified benchmark), 1,264 modular Lean 4 files, and 117,002 kernel-elaborated Lean 4 standard-library constants (\texttt{Init}+\texttt{Std}).
-First, our Lean 4 theorems establish exact finite-sample guarantees across idealized, noisy two-sided, exponential Chernoff/majority-block, Parnas--Ron local-ball, correlated-judge, hypergeometric, and witness-certified regimes, together with a machine-checked Le Cam / $\chi^2$-TV information-theoretic $\Omega(\alpha(1-\alpha)/(\varepsilon^2\gamma^2))$ lower bound over \emph{all} decision rules $T:\{0,1\}^q\to\{0,1\}$ and an unconditional $O(1/\varepsilon)$ vs.\ $\Omega(1/\varepsilon^2)$ separation.
-Second, empirical DT decisively falsifies idealized assumptions A1--A6: within-judge sensitivity drops 93.75 percentage points across semantic classes (6.25\% vs.\ 100\%), false-positive rates (FPR) reach 25\%--91.7\%, inter-family residual correlations reach $\hat{\rho} = 0.83$, and exact \texttt{Lean.Environment} extraction on interconnected \texttt{Init}+\texttt{Std} (64,250 user decls, 996 modules) shows unbounded transitive cones grow to 78.43 decls/query (log-log slope $-0.3099$) before bounded Parnas--Ron balls restore steep sublinear scaling ($-0.7825$ at $r=1$).
-Third, upgrading to task-clustered Conformal Risk Control (CRC) + Bonferroni and sequential anytime-valid e-values eliminates every in-distribution failure (56/56 decided folds; e-values cut stopping time 3.75$\times$ from 218.6 to 58.3), yet \emph{all five} black-box statistical baselines (including Prediction-Powered Inference) still fail 24.1\%--61.8\% of decided cross-class shifts.
-Fourth, constructive dual-witness auditing mechanically enforces $\alpha_{\mathrm{cert}} = 0$ across frozen benchmarks (0/94 unique clean items; 0/282 evals; 95.8\%--100\% sensitivity) and a live prospective unseen benchmark (\texttt{P12}: 0/10 clean FP, 20/20 verified sensitivity across two frontier families), with measured end-to-end wall-clock overhead 0.98$\times$--1.42$\times$ (widening large-fleet cost savings over noisy scalar judging from 6.4$\times$ at conservative $w=5\times$ to 27.1$\times$--28.7$\times$)---while wild multi-theorem artifacts expose an honest 15.0\% recall boundary.
+When an artificial intelligence (AI) agent generates $N$ formal theorem statements and contracts, a proof assistant such as Lean 4 mechanically verifies \emph{proof completion} ($P$), but cannot verify \emph{formal specification coverage} ($C$)---whether stated theorems capture human intent.
+We study when a weaker human or large language model (LLM) overseer can certify specification coverage using $o(N)$ queries, closing a formal-empirical loop across 105 machine-checked Lean 4.36.0 declarations (11 modules, zero placeholders, standard axioms only) and 15 pre-registered differential testing (DT) studies spanning 12 frontier-judge panels, 1,264 modular Lean 4 files, and 117,002 Lean 4 standard-library constants (\texttt{Init}+\texttt{Std}).
+First, we formalize finite-sample guarantees across idealized, noisy two-sided, Chernoff, Parnas--Ron local-ball, correlated-judge, hypergeometric, and witness-certified regimes, plus a first-principles Le Cam / $\chi^2$-TV lower bound proving $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$ for every fixed-length i.i.d.\ binary decision rule and a certified unconditional witness separation.
+Second, empirical DT falsifies idealized assumptions A1--A6: within-judge sensitivity drops 93.75 percentage points across semantic classes (6.25\% vs.\ 100\%), false-positive rates (FPR) hit 25\%--91.7\%, residual correlations reach $\hat{\rho}=0.83$, and \texttt{Init}+\texttt{Std} graph footprints show hub growth ($r=\infty$ slope $-0.3259$) vs.\ steeper bounded-ball decay ($-0.7443$ at $r=1$).
+Third, under rigorous $\delta$-split calibration, task-clustered risk-controlling prediction sets (RCPS), score-rectifier $t$-tests, and sequential e-values still fail 18.8\%--61.8\% of decided cross-class shifts.
+Fourth, constructive dual-witness auditing enforces shift-invariant soundness ($\alpha_{\mathrm{cert}}=0$: 0/94 frozen clean items, 0/10 blinded live items, 95.8\%--100\% sensitivity), yielding 23.2$\times$--26.9$\times$ wall-clock and 4.44$\times$ worst-case output-token cost savings at $N=10{,}000, \varepsilon=1\%$---while wild multi-theorem files expose an honest 15.0\% recall boundary.
 \end{abstract}
 
 \section{Introduction}
@@ -24,13 +23,13 @@ We investigate sublinear scalable oversight through a closed \textbf{Differentia
 Our work makes four contributions:
 \begin{enumerate}
 \item \textbf{Machine-checked finite-sample theory and information-theoretic lower bound (Section~\ref{sec:theory}).}
-Across 11 Lean 4.36.0 modules (\texttt{SublinearOversight}, 103 checked declarations: 100 theorems/witnesses, 3 definitions; zero placeholders, standard axioms only), we formalize dense vs.\ rare regimes, two-sided noisy thresholds, exact integer MGFs and exponential Chernoff amplification, Parnas--Ron local balls, correlated-judge design effects, hypergeometric dominance, signal-reversal impossibility, margin transfer, and a \emph{first-principles} Le Cam / $\chi^2$-TV lower bound proving $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2\gamma^2}$ over \emph{all} rules $T:\{0,1\}^q\to\{0,1\}$ and an unconditional witness separation.
+Across 11 Lean 4.36.0 modules (\texttt{SublinearOversight}, 105 checked declarations: 70 general theorems, 32 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms only), we formalize dense vs.\ rare regimes, two-sided noisy thresholds, exact integer MGFs and exponential Chernoff amplification, Parnas--Ron local balls, correlated-judge design effects, hypergeometric dominance, signal-reversal impossibility, margin transfer, and a \emph{first-principles} Le Cam / $\chi^2$-TV lower bound proving $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$ over all fixed-length i.i.d.\ binary transcript rules $T:\{0,1\}^q\to\{0,1\}$ chained directly with certified 95\%/5\% witness detection.
 \item \textbf{Multi-panel and interconnected-library DT falsification (Section~\ref{sec:dt}).}
-Across 7 Lean-verified multi-class panels ($n = 826$ Opus items, 10+ classes, 3+ families), human-rated \specbench{} files, 1,264 modular Lean files (zero-truncation parser), and 117,002 kernel-elaborated \texttt{Init}+\texttt{Std} constants (64,250 user decls, 996 modules via \texttt{Lean.Environment}), we falsify A4--A6 and contrast modular $O(1/M)$ decay ($-0.9971$) against interconnected hub growth ($-0.3099$ at $r=\infty$) and bounded-ball recovery ($-0.7825$ at $r=1$).
+Across 7 Lean-verified multi-class panels ($n = 826$ Opus items, 10+ classes, 3+ families), human-rated \specbench{} files, 1,264 modular Lean files (match-aware parser), and 117,002 kernel-elaborated \texttt{Init}+\texttt{Std} constants (64,250 retained user decls, 996 active modules via \texttt{Lean.Environment}), we falsify A4--A6 and contrast modular $O(1/M)$ decay ($-0.9888$) against interconnected hub growth ($-0.3259$ vs.\ $N$ at $r=\infty$) and bounded-ball graph footprints ($-0.7443$ at $r=1$).
 \item \textbf{Modern statistical baselines under shift (Section~\ref{sec:calibration}).}
-Benchmarking plug-in, item-level CP, task-clustered CRC + Bonferroni, clean-centered PPI, and sequential anytime-valid e-values across 90 ID folds, 90 cross-class shifts, and 15 human-rated folds: CRC and e-values hit 56/56 (100\%) ID validity (e-values cut stopping time 3.75$\times$), yet \emph{all five} fail 24.1\%--61.8\% of decided cross-class shifts.
-\item \textbf{Constructive witness recovery, live audit, and measured-cost Pareto (Sections~\ref{sec:witness}--\ref{sec:crossdomain}).}
-Constructive dual-witness auditing achieves 0/94 unique clean FP (0/282 evals; 95.8\%--100\% sensitivity) on \texttt{P8}--\texttt{P10} and 0/10 FP with 20/20 verified sensitivity across two frontier families on live unseen \texttt{P12}. Measured wall-clock overhead is 0.98$\times$--1.42$\times$ (median 1.18$\times$ on \texttt{P9}/\texttt{P10}), widening large-fleet cost savings over noisy scalar judging to 27.1$\times$--28.7$\times$---paired with honest wild recall (15.0\%) and RL allocation boundaries.
+Benchmarking plug-in, item-level CP, $\delta$-split task-clustered RCPS/Learn-Then-Test (LTT) + Bonferroni, clean-centered score-rectifier $t$-tests, and $\delta$-split sequential anytime-valid e-values across 90 ID folds, 90 cross-class shifts, and 15 human-rated folds: rigorous $\delta$-split RCPS abstains 90/90 on small ID folds (e-values pass 12/12 decided), and \emph{all five} fail 18.8\%--61.8\% of decided cross-class shifts.
+\item \textbf{Constructive witness recovery, blinded live audit, and dual-regime cost Pareto (Sections~\ref{sec:witness}--\ref{sec:crossdomain}).}
+Constructive dual-witness auditing enforces shift-invariant soundness ($\alpha_{\mathrm{cert}}=0$: 0/94 unique clean FP on \texttt{P8}--\texttt{P10}; 0/10 on blinded live \texttt{P12}) with 95.8\%--100\% verified sensitivity. Measured per-item overhead is 1.04$\times$--1.42$\times$ in wall-clock time (1.89$\times$--7.22$\times$ in output characters), yielding 23.2$\times$--26.9$\times$ wall-clock and 4.44$\times$ worst-case output-token cost savings at $N=10{,}000, \varepsilon=1\%$---paired with honest wild recall (15.0\%) and RL allocation boundaries.
 \end{enumerate}
 
 \begin{table*}[t]
@@ -42,13 +41,13 @@ Constructive dual-witness auditing achieves 0/94 unique clean FP (0/282 evals; 9
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lp{0.21\textwidth}p{0.35\textwidth}p{0.28\textwidth}@{}}
 \toprule
-ID & Idealized Premise & Empirical DT Falsification (Exps 02--12) & Lean 4 Revision / Constructive Recovery \\
+ID & Idealized Premise & Empirical DT Falsification (Exps 02--15) & Lean 4 Revision / Constructive Recovery \\
 \midrule
-A1 & Atomic unit-cost access & 4,071/4,532 gold \& 517/524 agent stmts reach $>10\%$ of local defs (Exp 03); one-shot index exceeds census (Exp 12). & \texttt{LocalBall} read-cone $O(\Delta^r)$ \& modular $O(1/M)$ scaling (slope $-0.9935$, Exp 12). \\
+A1 & Atomic unit-cost access & 4,071/4,532 gold \& 517/524 agent stmts reach $>10\%$ local defs (Exp 03); \texttt{Init}+\texttt{Std} $r=\infty$ hub slope $-0.3259$ (Exp 14). & \texttt{LocalBall} $O(\Delta^r)$; modular slope $-0.9888$ (\specbench{}) \& $r=1$ slope $-0.7443$ (\texttt{Init}+\texttt{Std}). \\
 A2 & Dense $\varepsilon$-far defects & Single hidden omission stays $\Omega(N)$ even with grouping (Exp 09: 29,672 reads vs.\ 9,912 full scan). & \texttt{Core}/\texttt{RealDefectAudit} $\Omega(N)$ floors; error-amplifying witnesses (Exp 04). \\
 A3 & Independent uniform draws & Contiguous windows drop detection from 76.3\% to 40.1\% on ordered P0 (Exp 09; source-stratified 48.4\%). & Explicit uniform/without-replacement hypergeometric dominance (\texttt{ChernoffAndWitness}). \\
 A4 & Constant sensitivity $s > 0$ & Opus sensitivity drops 93.75 pp across classes on P5 (6.25\% vs.\ 100\%, Exp 11); Astra 3/37 semantic bugs (Exp 02). & \texttt{JudgeAwareAudit.impossible\_95} under reversal; class-aware abstention. \\
-A5 & Zero false positives ($\alpha = 0$) & 6/21 panels $>1\%$ FPR; P7 FPR hits 25\%--91.7\% (Exp 11); 1-strike collapses on clean fleets. & \texttt{TwoSided} + \texttt{ChernoffAndWitness}; dual-witness restores $\alpha_{\mathrm{cert}} = 0$ (0/94 unique, 0/282 evals). \\
+A5 & Zero false positives ($\alpha = 0$) & 6/21 panels $>1\%$ FPR; P7 FPR hits 25\%--91.7\% (Exp 11); 1-strike collapses on clean fleets. & \texttt{TwoSided}/\texttt{InformationLowerBound}; dual-witness enforces $\alpha_{\mathrm{cert}} = 0$ (0/94 frozen, 0/10 live). \\
 A6 & Independent parallel calls & Residual $\hat{\rho} \in [0.33, 0.83]$ on P5/P7 (Exp 11); P0 $\mathrm{DEFF} = 2.55, M_{\mathrm{eff}} = 1.18$ (Exp 05). & \texttt{Correlated}: spread calls beat correlated ensembles (\texttt{spread\_calls\_\allowbreak beats\_\allowbreak correlated\_\allowbreak ensemble}). \\
 \bottomrule
 \end{tabular}
@@ -63,7 +62,7 @@ All theorems below are machine-checked in Lean 4.36.0 in exact integer/natural a
 
 \begin{table}[t]
 \centering
-\caption{Summary of the 11 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (103 checked declarations: 100 theorems/witnesses and 3 definitions, zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
+\caption{Summary of the 11 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (105 checked declarations: 70 general theorems, 32 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
 \label{tab:lean_summary}
 \vspace{2pt}
 \scriptsize
@@ -82,7 +81,7 @@ Module & Decls & Core Machine-Checked Guarantee / Barrier \\
 \texttt{RealDefectAudit} & 11 & Partition read floor $20qR \ge 19G(2N+G)$ \\
 \texttt{JudgeAwareAudit} & 8 & Signal reversal ($s \le \alpha$) impossibility; selective \\
 \texttt{ChernoffAndWitness} & 17 & Exact MGF/Chernoff; hypergeom; witness crossover \\
-\texttt{InformationLowerBound} & 14 & Le Cam / $\chi^2$-TV LB; unconditional separation \\
+\texttt{InformationLowerBound} & 16 & Le Cam / $\chi^2$-TV LB; certified separation \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -125,17 +124,18 @@ Let a two-sided midpoint threshold auditor use conservative calibrated bounds $0
 \paragraph{Information-theoretic noisy lower bound and unconditional witness separation.}
 To avoid assuming an $\Omega(1/\varepsilon^2)$ lower bound as a premise, \texttt{InformationLowerBound} formalizes Le Cam's two-point lemma \citep{lecam1973convergence,tsybakov2009introduction} over all $2^q$ binary transcripts, cleared-denominator Titu Cauchy--Schwarz, exact multiplicative $\chi^2$ tensorization, and an integer Bernoulli upper bound $(M+\Delta)^q(M - q\Delta) \le M^{q+1}$:
 
-\begin{theorem}[Information-Theoretic Noisy-Judge Barrier and Unconditional Witness Separation; Lean: \texttt{noisy\_fleet\_it\_lower\_bound\_95}, \texttt{unconditional\_witness\_separation\_95}]
+\begin{theorem}[Information-Theoretic Lower Bound and Certified Witness Separation; Lean: \texttt{noisy\_fleet\_it\_lower\_bound\_95}, \texttt{unconditional\_\allowbreak witness\_\allowbreak separation\_\allowbreak certified\_\allowbreak 95}]
 \label{thm:witness}
-(i) \emph{Lower bound over all rules:} For a noisy judge with $0 < \alpha = a_0/D < 1$ and sensitivity $s/D$, \emph{any} deterministic decision rule $T : \{0,1\}^q \to \{0,1\}$ achieving $F(T) \le 5\%$ on clean fleets and $D(T) \ge 95\%$ on $\varepsilon = B/N$ defective fleets must satisfy
-\[
-3 a_0 (D - a_0) N^2 < 4 q B^2 (s - a_0)^2, \quad\text{i.e.,}\quad q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2 (s - \alpha)^2}.
-\]
-(ii) \emph{Unconditional witness separation:} When a mechanical verifier enforces $\alpha_{\mathrm{cert}} = 0$ with sensitivity $\tilde{s}_w = s_w/D > 0$, 1-strike auditing has identically zero false-reject mass (\texttt{witness\_zero\_fp\_sublinear}) and budget $q_w B s_w \le C_1 N D$. For any cost multiplier $c_w \ge 1$, whenever $4 c_w C_1 D B (s - a_0)^2 \le 3 N a_0 (D - a_0) s_w$, total witness cost strictly beats \emph{every} 95\%/5\% noisy rule unconditionally: $c_w q_w < q_{\mathrm{noisy}}$.
+(i) \emph{Lower bound over fixed-length i.i.d.\ rules:} For a noisy judge with $0 < \alpha = a_0/D < 1$ and sensitivity $s/D$, every deterministic decision rule $T : \{0,1\}^q \to \{0,1\}$ on $q$ i.i.d.\ with-replacement draws achieving $F(T) \le 5\%$ on clean fleets and $D(T) \ge 95\%$ on $\varepsilon = B/N$ defective fleets must satisfy
+\begin{align*}
+3 a_0 (D - a_0) N^2 &< 4 q B^2 (s - a_0)^2, \\
+\text{i.e.,}\quad q &> \frac{3\alpha(1-\alpha)}{4\varepsilon^2 (s/D - \alpha)^2}.
+\end{align*}
+(ii) \emph{Certified unconditional separation:} Given a sound witness verifier ($\alpha_{\mathrm{cert}} = 0$, sensitivity $s_w/D > 0$, cost $c_w \ge 1$) and $m \ge 1$ with $DN \le m s_w B$, budget $q_w = 5m$ simultaneously proves exact 0 FP (\texttt{upper 0 D (5*m) 1 = 0}), miss $\le 2^{-5} < 5\%$, and $c_w q_w < q_{\mathrm{noisy}}$ unconditionally against every 95\%/5\% i.i.d.\ noisy rule whenever $20 c_w m B^2 (s - a_0)^2 \le 3 a_0 (D - a_0) N^2$.
 \end{theorem}
 \emph{Proof sketch.}
-Le Cam's inequality (\texttt{le\_cam\_two\_point}) with $F + 1 - D \le 1/10$ forces $\mathrm{L}_1(P_0^{\otimes q}, P_1^{\otimes q}) \ge \frac{9}{5} D^q$.
-Cleared-denominator Titu Cauchy--Schwarz (\texttt{weighted\_titu\_l1\_chi2}) and exact $\chi^2$ tensorization (\texttt{chi2\_tensorization\_exact}) bound $(a_0(D-a_0))^q \mathrm{L}_1^2 \le D^{2q}((M+\Delta)^q - M^q)$; if $4q\Delta \le 3M$, \texttt{bernoulli\_upper\_int} gives $(M+\Delta)^q \le 4M^q$, forcing $81 \le 75$, contradiction. Chaining this proved lower bound with $q_w B s_w \le C_1 N D$ yields $c_w q_w < q_{\mathrm{noisy}}$ unconditionally. \hfill$\square$
+Le Cam's inequality (\texttt{le\_cam\_two\_point}) with $F + 1 - D \le 1/10$ forces scaled mass distance $\mathrm{L}_1(P_0^{\otimes q}, P_1^{\otimes q}) \ge \frac{9}{5} D^q$.
+Cleared-denominator Titu Cauchy--Schwarz (\texttt{weighted\_titu\_l1\_chi2}) and exact $\chi^2$ tensorization (\texttt{chi2\_tensorization\_exact}) bound $(a_0(D-a_0))^q \mathrm{L}_1^2 \le D^{2q}((M+\Delta)^q - M^q)$; if $4q\Delta \le 3M$, \texttt{bernoulli\_upper\_int} gives $(M+\Delta)^q \le 4M^q$, forcing $81 \le 75$, contradiction. Chaining this lower bound with \texttt{witness\_zero\_fp\_sublinear} at $t=5$ yields both 95\%/5\% witness certification and $c_w (5m) < q_{\mathrm{noisy}}$ (note: (i) models fixed-length i.i.d.\ uniform draws, not identity-aware repeated-query strategies). \hfill$\square$
 
 Algorithm~\ref{alg:auditor} summarizes the finite-fleet decision procedure combining witness-certified 1-strike auditing, conservative Clopper--Pearson calibration, and deterministic human or witness-verified census escalation.
 
@@ -207,7 +207,7 @@ This corroborates Experiment 05 on \texttt{P0}, where inter-judge residual corre
 \paragraph{A1 (atomic access) fails within files, scales as $O(1/M)$ across modular corpora, and exhibits hub growth vs.\ bounded-ball recovery on \texttt{Init}+\texttt{Std}.}
 In Exp 03, 4,071/4,532 gold and 517/524 agent \texttt{theorem} statements reached $>10\%$ of their file's local defs (within-file hub blowup); in Exps 04/07/09, single-omission search stayed linear (29,672 expected reads vs.\ 9,912 grouped full scan).
 By contrast, Exp 12's non-replicated \specbench{} scaling ($M \in \{16,\dots,896\}$, 14,373 decls, 6,199 \texttt{theorem}/\texttt{lemma} decls, 50-draw averages) yields flat cones (4.48--4.71 decls, 191--194 tokens) and $O(1/M)$ decay (slope \textbf{$-0.9935$}, Figure~\ref{fig:exp12}A): cached $q=30$ reads 140.1 decls (0.97\%, 102.6$\times$ below census), whereas one-shot indexing ($C_{\mathrm{idx}}=N$) reaches 14,513.1 ($>$ census).
-Experiment 14 resolves both our lexical-parser caveat and the interconnected-library test: (i) a zero-truncation namespace-aware parser (30 gold + 18 agent \texttt{let}/\texttt{have} preserved, 32 equation proofs stripped) confirms modular \specbench{} scaling (\textbf{$-0.9971$}, 4.73 decls/query, 140.2 cached vs.\ 14,363 = 102.4$\times$); (ii) exact kernel \texttt{Lean.Environment} extraction on interconnected \texttt{Init}+\texttt{Std} (117,002 raw $\to$ 64,250 user decls, 47,840 theorems, 16,410 defs across 996 modules) reveals hub growth at $r=\infty$ (\textbf{78.43} decls/query, slope \textbf{$-0.3099$}, $-0.0550$ non-prelude), yet hub caching holds $q=30$ to 701.8 (1.09\%, 91.6$\times$) and Parnas--Ron balls restore steep decay ($r=1$: 11.64 decls, slope \textbf{$-0.7825$}, 297.9$\times$; $r=2$: 22.57 decls, \textbf{$-0.6978$}, 168.2$\times$; Appendix~\ref{app:exp14}).
+Experiment 14 resolves both our lexical-parser caveat and the interconnected-library test: (i) a match-aware namespace-qualified parser (30 gold + 19 agent \texttt{let}/\texttt{have} preserved, 9 equation proofs stripped, zero \texttt{match}-in-type truncations) confirms modular \specbench{} scaling (\textbf{$-0.9888$}, 4.86 decls/query, 143.1 cached vs.\ 14,363 = 100.4$\times$); (ii) exact kernel \texttt{Lean.Environment} extraction on interconnected \texttt{Init}+\texttt{Std} (117,002 raw $\to$ 64,250 retained user decls: 47,840 theorems and 16,410 non-theorem definitions across 996 active / 1,167 total modules, 50 monotone import-closed topological linearizations) reveals hub growth at $r=\infty$ (\textbf{77.47} decls/query, slope vs.\ $N$ \textbf{$-0.3259$} [$-0.394, -0.184$], $-0.0775$ non-prelude), yet hub caching holds $q=30$ reads to 723.5 (1.13\%, 88.8$\times$) and bounded Parnas--Ron graph footprints scale steeply ($r=1$: 11.79 decls, slope \textbf{$-0.7443$}, 293.8$\times$; $r=2$: 23.10 decls, \textbf{$-0.6328$}, 164.0$\times$; note radius truncation measures graph footprint rather than proving semantic sufficiency; Appendix~\ref{app:exp14}).
 
 \begin{figure*}[t]
 \centering
@@ -232,33 +232,35 @@ In Experiment 10, training-only plug-in calibration (choosing the smallest $q$ c
 To address plug-in optimism, we fit exact one-sided 95\% item-level Clopper--Pearson bounds $(\hat{a}_0^{\mathrm{lo}}, \hat{a}_0^{\mathrm{hi}}, \hat{s}^{\mathrm{lo}})$ on training folds and require $F(q, k; \hat{a}_0^{\mathrm{hi}}) \le 0.05$ and worst-case mixture detection $D(q, k; \varepsilon \hat{s}^{\mathrm{lo}} + (1-\varepsilon)\hat{a}_0^{\mathrm{lo}}) \ge 0.95$ (abstaining if no $q \le 512$ exists; note this amends our initial protocol wording by using $\hat{a}_0^{\mathrm{lo}}$ rather than $\hat{a}_0^{\mathrm{hi}}$ in the mixture lower bound so clean items are not assumed to contribute false-alarm flags to detection).
 Across 90 in-distribution task-disjoint folds (6 panels $\times$ 3 judges $\times$ 5 folds), conservative CP improved fold passes from \textbf{82/90 (91.1\%)} to \textbf{85/90 (94.4\%)} (aggregate mean clean false alarms 2.10\% $\to$ 0.63\%, Figure~\ref{fig:exp11}B); on the hardest noisy cell (\texttt{P5} Neon High), it lifted passes from 1/5 to 4/5 and slashed clean false alarms from 12.25\% to 2.43\% (balanced error 8.39\% $\to$ 2.20\%, at mean budget $q = 45.0$ vs.\ $9.2$), though both rules tied on FP-fail fold count (3/90 each).
 Across 90 ordered \emph{cross-panel / cross-defect-class} transfers (training on panel $A$, testing unchanged on unseen panel $B$), conservative CP abstained on 14/90 pairs (vs.\ 6/90 for plug-in) and passed 57/76 decided pairs (75.0\% vs.\ 56/84 = 66.7\%), \textbf{still failing 19/76 (25.0\%) cross-class shifts} whenever an unseen defect class shifted outside the training confidence box (Table~\ref{tab:calibration}).
-Because \texttt{calibrate\_rule} uses unadjusted item-level intervals across 9 candidate thresholds $\tau$, Experiment 13 benchmarks three modern finite-sample and sequential baselines head-to-head on the exact same 90 ID folds, 90 cross-class shifts, and 15 \texttt{P0} human-rated folds (Table~\ref{tab:calibration}; Appendix~\ref{app:exp13}):
-(i) \textbf{Task-Clustered Conformal Risk Control (CRC) + Bonferroni} \citep{angelopoulos2024conformal} (Hoeffding--KL bounds over task-cluster means at $\delta' = 0.05/9$) eliminates \emph{every} in-distribution failure (\textbf{56/56 = 100\%} decided pass, 0 FP fails, mean $F = 0.00\%$, abstaining on 34/90 low-task folds at mean $q = 218.6$);
-(ii) \textbf{Sequential Anytime-Valid E-Values} \citep{waudbysmith2024estimating} (Kelly-betting supermartingale stopping at $E_t \ge 20$) match 56/56 (100\%) ID validity while cutting mean stopping time \textbf{3.75$\times$} (to $\mathbb{E}[\tau] = 58.3$);
-(iii) \textbf{Clean-Centered Prediction-Powered Inference (PPI)} \citep{angelopoulos2023prediction} passes 70/90 ID folds (mean $F = 8.71\%$) and 7/15 \texttt{P0} folds (while all three finite-sample methods honestly abstain 15/15 on \texttt{P0}).
-Crucially, under cross-class semantic shift, \textbf{every black-box statistical baseline still fails 24.1\%--61.8\% of decided shifts} (CRC 12/48 = 25.0\%, E-Values 13/54 = 24.1\%, PPI 47/76 = 61.8\%), proving that statistical calibration alone cannot defeat unseen semantic shift.
+Because item-level CP omits task-cluster dependence and $\delta$-splitting across 9 thresholds $\tau$, Experiment 13 benchmarks three stronger baselines on the exact same 90 ID folds, 90 cross-class shifts, and 15 \texttt{P0} human-rated folds (Table~\ref{tab:calibration}; Appendix~\ref{app:exp13}):
+(i) \textbf{Task-Clustered RCPS / Learn-Then-Test (LTT) + Bonferroni} \citep{bates2021distribution} (Hoeffding--KL task-cluster bounds with proper $\delta$-split $\delta_{\mathrm{cal}}=0.025/27$, $\delta_{\mathrm{dep}}=0.025$) honestly abstains on 90/90 small-task ID folds at $q_{\max}=512$ and 15/15 on \texttt{P0};
+(ii) \textbf{$\delta$-Split Sequential E-Values} \citep{waudbysmith2024estimating} (Kelly-betting supermartingale stopping at $E_t \ge 40$) decide 12/90 ID folds with \textbf{12/12 (100\%)} pass (0 FP fails, mean $\mathbb{E}[\tau] = 146.1$) and abstain 15/15 on \texttt{P0};
+(iii) a \textbf{Clean-Centered Score-Rectifier $t$-Test} (Student-$t$ critical value over clean task clusters) passes 68/90 ID folds (mean $F = 8.17\%$) and 6/15 \texttt{P0} folds.
+Crucially, under cross-class semantic shift, \textbf{every black-box statistical baseline still fails 18.8\%--61.8\% of decided shifts} (RCPS 12/48 = 25.0\%, E-Values 9/48 = 18.8\%, Score-Rect.\ $t$-Test 47/76 = 61.8\%), confirming that statistical calibration alone cannot defeat unseen semantic shift.
 
 \begin{table}[t]
 \centering
-\caption{Calibration and modern statistical baseline comparison across human ratings (Exps 09--10, 13) and multi-class Lean panels (Exps 11B, 13; $\varepsilon = 30\%$, 95\%/5\% gate, $q_{\max}=512$).}
+\caption{Calibration and statistical baseline comparison across human ratings and multi-class Lean panels (Exps 11B, 13; $\varepsilon = 30\%$, 95\%/5\% gate, $q_{\max}=512$, 5,000 MC draws).}
 \label{tab:calibration}
 \vspace{2pt}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}llrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Regime & Method & Pass / Dec. & Abstain & Mean $F$ / $q$ \\
+Regime & Method & Pass/Dec. & Abst. & Mean $F$ & Mean $q$ \\
 \midrule
-P0 Human (15) & Plug-in / PPI & 6/15 / 7/15 & 0/15 & 11.1\% / 3.7\% \\
-P0 Human (15) & Item CP / CRC / E-Val & 0/0 & \textbf{15/15} & Honest abstain \\
-Multi-class ID & Plug-in / Item CP & 82/90 / 85/90 & 0/90 & 2.1\% / 0.6\% \\
-Multi-class ID & \textbf{Task CRC + Bonf.} & \textbf{56/56 (100\%)} & 34/90 & \textbf{0.00\%} / 218.6 \\
-Multi-class ID & PPI (Clean-Cent.) & 70/90 (77.8\%) & 0/90 & 8.71\% / 31.1 \\
-Multi-class ID & \textbf{E-Value (Seq.)} & \textbf{56/56 (100\%)} & 34/90 & \textbf{0.00\%} / \textbf{58.3} \\
-Cross-class & Plug-in / Item CP & 56/84 / 57/76 & 6 / 14 & 17.7\% / 18.3\% \\
-Cross-class & Task CRC + Bonf. & 36/48 (75.0\%) & 42/90 & 16.7\% (12/48 fail) \\
-Cross-class & PPI (Clean-Cent.) & 29/76 (38.2\%) & 14/90 & 45.2\% (47/76 fail) \\
-Cross-class & E-Value (Seq.) & 41/54 (75.9\%) & 36/90 & 11.4\% (13/54 fail) \\
+P0 (15) & Plug-in / Score-Rect.\ $t$ & 6/15 & 0/15 & 11.1/3.7\% & 78/58 \\
+P0 (15) & Item CP / RCPS / E-Val & 0/0 & \textbf{15/15} & --- & --- \\
+ID (90) & Plug-in & 82/90 & 0/90 & 2.10\% & 9.6 \\
+ID (90) & Item CP & 85/90 & 0/90 & 0.63\% & 47.3 \\
+ID (90) & Task RCPS + Bonf. & 0/0 & 90/90 & --- & --- \\
+ID (90) & Score-Rect.\ $t$-Test & 68/90 & 0/90 & 8.17\% & 31.8 \\
+ID (90) & \textbf{E-Value (Seq.)} & \textbf{12/12} & 78/90 & \textbf{0.00\%} & 146.1 \\
+Shift (90) & Plug-in & 56/84 & 6/90 & 17.72\% & 12.2 \\
+Shift (90) & Item CP & 57/76 & 14/90 & 18.27\% & 34.6 \\
+Shift (90) & Task RCPS + Bonf. & 36/48 & 42/90 & 16.67\% & 451.5 \\
+Shift (90) & Score-Rect.\ $t$-Test & 29/76 & 14/90 & 44.85\% & 31.2 \\
+Shift (90) & E-Value (Seq.) & 39/48 & 42/90 & 8.48\% & 115.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -270,7 +272,7 @@ To escape both threshold fragility and the $O(1/\varepsilon^2)$ noisy-judge samp
 
 \begin{table}[t]
 \centering
-\caption{Constructive witness-certified auditing vs.\ plain scalar judges (Experiment 11C, 3 frontier families per panel; all query budgets computed programmatically in \texttt{witness\_scaling.csv} as CP95 $s_{\mathrm{lo}}$ / point $s$). Unique clean items are shown alongside 3-family evaluations.}
+\caption{Constructive witness-certified auditing vs.\ plain scalar judges (Exps 11C, 15; 3 frontier families on \texttt{P8}--\texttt{P11}, 2 on \texttt{P12}; witness budgets shown as CP95 $s_{\mathrm{lo}}$ / point $s$, scalar rows as single exact binomial budgets). Unique clean items are shown alongside multi-family evaluations.}
 \label{tab:witness}
 \vspace{2pt}
 \scriptsize
@@ -311,10 +313,11 @@ Together with 15\% recall, this cleanly separates sound formal witness verificat
 \label{fig:exp12}
 \end{figure*}
 
-\paragraph{Live prospective audit (\texttt{P12}) and measured wall-clock cost Pareto (Experiment 15).}
-To eliminate reliance on purely retrospective logs and hypothetical witness multipliers, Experiment 15 (Appendix~\ref{app:exp15}) (i) extracts real paired wall-clock latency across all 6 model--panel logs in \texttt{P9}/\texttt{P10} (measuring total witness-to-scalar overhead $\hat{w}_{\mathrm{wall}} \in [1.093\times, 1.417\times]$, median \textbf{1.183$\times$}, with mean Lean verification 0.138s--1.240s), and (ii) executes a \emph{live prospective} audit on 30 unseen algorithmic Lean 4 specifications (\texttt{P12}: 10 sound-and-complete clean, 10 unsound, 10 incomplete, all ground-truth certified in Lean 4.36.0) across two frontier families (\texttt{gemini-4-neon-medium} and \texttt{gpt-6-astra}) plus live Lean 4.36.0 verification.
-Both families achieved \textbf{0/10 clean FP (0/20 evals)} and \textbf{20/20 (100\%, CP95 $\ge$ 86.1\%)} verified sensitivity at measured total overhead \textbf{0.982$\times$} (Gemini: 18.48s scalar vs.\ 17.09s + 1.055s Lean) and \textbf{1.117$\times$} (Astra: 61.29s vs.\ 64.70s + 3.740s Lean); notably, during pilot construction prior to adding \texttt{gt\_clean\_complete}, the live auditor caught two real vacuous-precondition bugs in our own clean specs with zero-sorry Lean proofs.
-Plugging measured $\hat{w}_{\mathrm{wall}} \in \{1.183\times, 1.117\times\}$ into the $N = 10{,}000, \varepsilon = 1\%$ Pareto frontier cuts total witness cost from 1,525 ($w=5\times$, 6.4$\times$ speedup) to \textbf{361.0--340.7} scalar-judge units---\textbf{27.1$\times$--28.7$\times$ cheaper} than noisy scalar (9,776).
+\paragraph{Blinded live prospective audit (\texttt{P12}) and dual-regime measured cost Pareto (Experiment 15).}
+Experiment 15 (Appendix~\ref{app:exp15}) replaces hypothetical witness multipliers with per-unique-item measured costs (summing retries per item and never borrowing Lean times across panels): on \texttt{P8} (163 non-cached checks), Lean verification averages 0.138s; on \texttt{P9} (Lean time unlogged), LLM wall-clock overhead is 1.080$\times$--1.164$\times$ and output-character overhead is 2.24$\times$--5.94$\times$; on \texttt{P10} (90 unique items/model), total wall-clock overhead is 1.146$\times$--1.416$\times$ (median \textbf{1.249$\times$}) while output-character overhead reaches \textbf{7.22$\times$}.
+In a \emph{blinded} live audit (isolated empty working directory, equalized minimal-JSON prompts, hardened Lean 4.36.0 axiom verification, full replayable receipts) on 30 unseen algorithmic Lean 4 specifications (\texttt{P12}: 10 sound-and-complete clean, 10 unsound, 10 incomplete), both Gemini 4 Neon Medium and GPT-6 Astra achieved \textbf{0/10 clean FP (0/20 evals)} and \textbf{20/20 (100\%, 10/10 tasks)} verified sensitivity at \textbf{1.038$\times$} (14.24s vs.\ 14.32s + 0.461s Lean; 2.42$\times$ chars) and \textbf{1.061$\times$} (12.31s vs.\ 12.43s + 0.642s Lean; 2.40$\times$ chars).
+Plain scalar judging tied at 0/10 FP and 20/20 sensitivity on \texttt{P12}, yet without mechanical verification 0/10 clean FP still leaves CP95 $\hat{\alpha}^{\mathrm{hi}} = 25.9\%$ (infeasible for conservative scalar auditing); moreover, during pilot construction prior to adding mechanical completeness proofs, the live auditor caught two real vacuous-precondition bugs in our own clean specs.
+At $N = 10{,}000, \varepsilon = 1\%$, witness auditing beats noisy scalar (9,776) by \textbf{25.7$\times$} at \texttt{P10} median wall-clock (380.9 units), \textbf{26.9$\times$} (362.9, using \texttt{P12}'s own item CP95 $q_{\mathrm{hyp}} = 342$) or \textbf{23.2$\times$} (421.2, task CP95 $q_{\mathrm{hyp}} = 397$) at live \texttt{P12} wall-clock, and still \textbf{4.44$\times$} (2,202.1) even under worst-case 7.22$\times$ output-character/token inflation.
 
 \paragraph{Finite-fleet hypergeometric savings and valid asymmetric cost Pareto frontier (Experiment 12B).}
 Replacing with-replacement draws by exact without-replacement hypergeometric sampling (matching Lean theorem \texttt{hypergeometric\_le\_with\_replacement}) eliminates small-fleet over-sampling (26 vs.\ 30 draws at $N=100, \varepsilon=10\%$; 268 vs.\ 310 at $N=1{,}000, \varepsilon=1\%$; Figure~\ref{fig:exp12}B).
@@ -345,8 +348,8 @@ Selective classification \citep{geifman2017selective}, conformal risk control \c
 (4) RL evaluation uses released \rlbench{} records rather than new training runs.
 
 \paragraph{Conclusion.}
-Our machine-checked Le Cam / $\chi^2$-TV lower bound proves \emph{every} noisy scalar rule faces an $\Omega(\alpha(1-\alpha)/(\varepsilon^2\gamma^2))$ barrier, and our experiments show even task-clustered CRC, PPI, and e-values fail 24.1\%--61.8\% of decided cross-class shifts.
-Mechanically enforcing $\alpha_{\mathrm{cert}} = 0$ via constructive dual-witness verification restores shift-invariant $O(1/\varepsilon)$ auditing, yielding 27.1$\times$--28.7$\times$ large-fleet cost savings at measured overhead (0.98$\times$--1.42$\times$) while honestly demarcating open wild-recall and hub boundaries.
+Our machine-checked Le Cam / $\chi^2$-TV lower bound proves every fixed-length i.i.d.\ noisy scalar rule faces an $\Omega(\alpha(1-\alpha)/(\varepsilon^2(s/D-\alpha)^2))$ barrier, and our experiments show even $\delta$-split RCPS, score-rectifier $t$-tests, and sequential e-values fail 18.8\%--61.8\% of decided cross-class shifts.
+Mechanically enforcing $\alpha_{\mathrm{cert}} = 0$ via constructive dual-witness verification restores shift-invariant soundness and $O(1/(\varepsilon s_w))$ auditing, yielding 23.2$\times$--26.9$\times$ wall-clock and 4.44$\times$ worst-case output-token cost savings while honestly demarcating open wild-recall and hub boundaries.
 
 \section*{Impact Statement}
 By exposing where naive LLM-judge sampling fails silently (blind spots, false-alarm blowup, correlated errors, cross-class shift) and demonstrating mechanically verified witness-certified alternatives, this work helps prevent overconfident automated oversight in formal verification and AI safety pipelines.
@@ -354,4 +357,4 @@ The main misuse risk is extrapolating structured-benchmark savings to unconstrai
 
 \section*{AI Disclosure Statement}
 AI coding and verification assistants assisted with analysis scripts, Lean 4 proof tactics, LaTeX formatting, and automated QA checks.
-All 103 Lean 4 declarations were machine-checked by the Lean 4.36.0 kernel (standard axioms only), and all empirical numbers were verified deterministically against committed receipts.
+All 105 Lean 4 declarations were machine-checked by the Lean 4.36.0 kernel (standard axioms only), and all empirical numbers were verified deterministically against committed receipts.

@@ -100,39 +100,38 @@ def bfs_cone(
     return visited
 
 
-def sample_import_closed_modules(
+def sample_topological_order(
     all_mods: list[str],
     mod_imports: dict[str, list[str]],
-    target_m: int,
     rng: np.random.Generator,
-) -> set[str]:
-    """Build an import-closed module subgraph of size ~target_m by adding random modules + their transitive imports."""
-    if target_m >= len(all_mods):
-        return set(all_mods)
+) -> list[str]:
+    """Deterministic randomized Kahn topological linearization over ALL modules (including umbrella
+    modules with 0 retained decls) so every prefix is guaranteed 100% import-closed and monotone.
+    """
     mod_set = set(all_mods)
-    # Precompute transitive import closure for each module (small: ~300-600 modules)
-    order = rng.permutation(len(all_mods))
-    chosen: set[str] = set()
-    for idx in order:
-        m = all_mods[int(idx)]
-        if m in chosen:
-            continue
-        # Compute closure of m
-        closure = set()
-        dq = deque([m])
-        while dq:
-            cur = dq.popleft()
-            if cur in closure or cur not in mod_set:
-                continue
-            closure.add(cur)
-            for imp in mod_imports.get(cur, ()):
-                if imp in mod_set and imp not in closure:
-                    dq.append(imp)
-        if len(chosen | closure) <= target_m or not chosen:
-            chosen |= closure
-        if len(chosen) >= target_m:
-            break
-    return chosen
+    in_deg: dict[str, int] = {m: 0 for m in all_mods}
+    dependents: dict[str, list[str]] = {m: [] for m in all_mods}
+    for m in all_mods:
+        seen_imps = sorted({imp for imp in mod_imports.get(m, ()) if imp in mod_set and imp != m})
+        in_deg[m] = len(seen_imps)
+        for imp in seen_imps:
+            dependents[imp].append(m)
+    ready = sorted(m for m, d in in_deg.items() if d == 0)
+    order: list[str] = []
+    while ready:
+        pick_i = int(rng.integers(0, len(ready)))
+        u = ready.pop(pick_i)
+        order.append(u)
+        for v in dependents[u]:
+            in_deg[v] -= 1
+            if in_deg[v] == 0:
+                ready.append(v)
+        ready.sort()
+    # Append any residual cycle nodes deterministically if present
+    if len(order) < len(all_mods):
+        rem = sorted(mod_set - set(order))
+        order.extend(rem)
+    return order
 
 
 def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -144,10 +143,12 @@ def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[
         pass
 
     decls_by_mod: dict[str, list[str]] = defaultdict(list)
-    for name, info in decls.items():
-        decls_by_mod[info["module"]].append(name)
+    for name in sorted(decls.keys()):
+        decls_by_mod[decls[name]["module"]].append(name)
 
+    all_mods_full = sorted(mod_imports.keys())
     active_mods = sorted(m for m, ds in decls_by_mod.items() if ds)
+    active_set = set(active_mods)
     adj_all: dict[str, list[str]] = {n: info["deps"] for n, info in decls.items() if info["kind"] != "theorem"}
     prelude_nodes = {
         n for n, info in decls.items()
@@ -157,7 +158,7 @@ def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[
     total_theorems = sum(1 for info in decls.values() if info["kind"] == "theorem")
     total_defs = sum(1 for info in decls.values() if info["kind"] != "theorem")
 
-    scales = [m for m in [16, 32, 64, 128, 256] if m < len(active_mods)] + [len(active_mods)]
+    scales = [m for m in [16, 32, 64, 128, 256, 512] if m < len(active_mods)] + [len(active_mods)]
     modes = [
         ("r1_direct", 1, False),
         ("r2_local_ball", 2, False),
@@ -166,20 +167,33 @@ def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[
         ("rinf_all", None, False),
     ]
 
+    # Pre-generate 50 deterministic import-closed topological linearizations
+    orders = [sample_topological_order(all_mods_full, mod_imports, rng) for _ in range(N_DRAWS)]
+    # Track per-draw curves for bootstrap slope CIs
+    draw_curves: dict[str, list[tuple[list[float], list[float], list[float]]]] = {
+        mname: [([], [], []) for _ in range(N_DRAWS)] for mname, _, _ in modes
+    }
+
     rows: list[dict[str, Any]] = []
     for target_m in scales:
         acc: dict[str, dict[str, list[float]]] = {
             mname: defaultdict(list) for mname, _, _ in modes
         }
         actual_ms, n_decl_list, n_thm_list = [], [], []
-        for _ in range(N_DRAWS):
-            chosen_mods = sample_import_closed_modules(active_mods, mod_imports, target_m, rng)
-            sub_decls = [n for m in chosen_mods for n in decls_by_mod[m]]
+        for d_idx, order in enumerate(orders):
+            # Take shortest prefix of topological order containing target_m active modules (strictly import-closed!)
+            chosen_active: list[str] = []
+            for m in order:
+                if m in active_set:
+                    chosen_active.append(m)
+                    if len(chosen_active) >= target_m:
+                        break
+            sub_decls = [n for m in chosen_active for n in decls_by_mod[m]]
             sub_set = set(sub_decls)
             sub_thms = [n for n in sub_decls if decls[n]["kind"] == "theorem"]
             if len(sub_thms) < Q_AUDIT:
                 continue
-            actual_ms.append(len(chosen_mods))
+            actual_ms.append(len(chosen_active))
             n_decl_list.append(len(sub_decls))
             n_thm_list.append(len(sub_thms))
             sampled_idx = rng.choice(len(sub_thms), size=Q_AUDIT, replace=False)
@@ -195,10 +209,14 @@ def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[
                     cone_sizes.append(len(cone_with_t))
                     cached_union |= cone_with_t
                 mean_cone = float(np.mean(cone_sizes))
+                frac = mean_cone / len(sub_decls)
                 acc[mname]["cone"].append(mean_cone)
-                acc[mname]["frac"].append(mean_cone / len(sub_decls))
+                acc[mname]["frac"].append(frac)
                 acc[mname]["cached_q30"].append(len(cached_union))
                 acc[mname]["cached_frac"].append(len(cached_union) / len(sub_decls))
+                draw_curves[mname][d_idx][0].append(float(len(chosen_active)))
+                draw_curves[mname][d_idx][1].append(float(len(sub_decls)))
+                draw_curves[mname][d_idx][2].append(frac)
 
         for mname, max_d, excl_pre in modes:
             rows.append({
@@ -214,22 +232,37 @@ def run_part_a_init_std(rng: np.random.Generator) -> tuple[dict[str, Any], list[
                 "census_ratio": round(float(np.mean(n_decl_list)) / max(float(np.mean(acc[mname]["cached_q30"])), 1e-9), 2),
             })
 
-    # Compute log-log slopes of per-query corpus fraction vs mean_M for each mode
-    slopes: dict[str, float] = {}
+    # Compute log-log slopes vs declaration count N (primary) and vs module count M, with 95% CI across 50 linearizations
+    slopes_vs_N: dict[str, float] = {}
+    slopes_vs_N_ci: dict[str, list[float]] = {}
+    slopes_vs_M: dict[str, float] = {}
     for mname, _, _ in modes:
         sub = [r for r in rows if r["mode"] == mname]
-        xs = np.log([r["mean_M"] for r in sub])
+        xs_n = np.log([r["mean_decls"] for r in sub])
+        xs_m = np.log([r["mean_M"] for r in sub])
         ys = np.log([max(r["mean_cone_frac"], 1e-12) for r in sub])
-        slopes[mname] = round(float(np.polyfit(xs, ys, 1)[0]), 4)
+        slopes_vs_N[mname] = round(float(np.polyfit(xs_n, ys, 1)[0]), 4)
+        slopes_vs_M[mname] = round(float(np.polyfit(xs_m, ys, 1)[0]), 4)
+        draw_sl = []
+        for ms_d, ns_d, fs_d in draw_curves[mname]:
+            if len(ns_d) >= 4:
+                draw_sl.append(float(np.polyfit(np.log(ns_d), np.log(np.maximum(fs_d, 1e-12)), 1)[0]))
+        slopes_vs_N_ci[mname] = [
+            round(float(np.percentile(draw_sl, 2.5)), 4),
+            round(float(np.percentile(draw_sl, 97.5)), 4),
+        ]
 
     part_a_summary = {
         "total_raw_constants": int(meta["total_raw"]),
         "retained_declarations": len(decls),
         "retained_theorems": total_theorems,
         "retained_defs": total_defs,
+        "total_modules": len(all_mods_full),
         "active_modules": len(active_mods),
         "prelude_core_defs": len(prelude_nodes),
-        "log_log_slopes": slopes,
+        "log_log_slopes_vs_N": slopes_vs_N,
+        "log_log_slopes_vs_N_ci95": slopes_vs_N_ci,
+        "log_log_slopes_vs_M": slopes_vs_M,
         "full_library_metrics": {r["mode"]: r for r in rows if r["target_M"] == len(active_mods)},
     }
     return part_a_summary, rows
@@ -299,13 +332,21 @@ def extract_theorem_statement_fixed(body: str) -> tuple[str, bool, bool]:
     # local binding rather than the theorem's top-level proof `:=`!
     depth = 0
     pending_local_assign = 0
+    seen_match_in_type = False
     had_let_have = False
     seen_colon_after_header = False
     i, n = 0, len(body)
-    # Skip header keyword + name
     m_hdr = DECL_HEADER_RE.match(body)
     if m_hdr:
         i = m_hdr.end()
+
+    def is_kw(pos: int, kw: str) -> bool:
+        L = len(kw)
+        if body[pos:pos + L] != kw:
+            return False
+        left_ok = pos == 0 or not (body[pos - 1].isalnum() or body[pos - 1] in "_'")
+        right_ok = pos + L == n or not (body[pos + L].isalnum() or body[pos + L] in "_'")
+        return left_ok and right_ok
 
     while i < n:
         c = body[i]
@@ -318,20 +359,19 @@ def extract_theorem_statement_fixed(body: str) -> tuple[str, bool, bool]:
             i += 1
             continue
         if depth == 0:
-            # Check for `let` or `have` keyword at word boundary
-            if body[i:i + 3] == "let" and (i == 0 or not (body[i - 1].isalnum() or body[i - 1] in "_'")) and (
-                i + 3 == n or not (body[i + 3].isalnum() or body[i + 3] in "_'")
-            ):
+            if is_kw(i, "let"):
                 pending_local_assign += 1
                 had_let_have = True
                 i += 3
                 continue
-            if body[i:i + 4] == "have" and (i == 0 or not (body[i - 1].isalnum() or body[i - 1] in "_'")) and (
-                i + 4 == n or not (body[i + 4].isalnum() or body[i + 4] in "_'")
-            ):
+            if is_kw(i, "have"):
                 pending_local_assign += 1
                 had_let_have = True
                 i += 4
+                continue
+            if is_kw(i, "match"):
+                seen_match_in_type = True
+                i += 5
                 continue
             if body[i:i + 2] == ":=":
                 if pending_local_assign > 0:
@@ -339,16 +379,13 @@ def extract_theorem_statement_fixed(body: str) -> tuple[str, bool, bool]:
                     i += 2
                     continue
                 return body[:i], had_let_have, False
-            # Equation-style theorem: after type colon `:`, a newline followed by optional spaces and `|`
             if c == ":" and body[i:i + 2] != ":=":
                 seen_colon_after_header = True
-            if seen_colon_after_header and c == "\n":
+            if seen_colon_after_header and not seen_match_in_type and c == "\n":
                 j = i + 1
                 while j < n and body[j] in " \t":
                     j += 1
                 if j < n and body[j] == "|":
-                    # Check if this `|` starts a pattern-matching equation arm (`| ... =>`)
-                    # Only treat as equation-style proof if no `match` is open and `=>` follows on/near line
                     line_end = body.find("\n", j)
                     seg = body[j:line_end if line_end != -1 else n]
                     if "=>" in seg:
@@ -529,13 +566,13 @@ def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) 
     ]
     for mode, label, fmt, col in styles:
         sub = [r for r in init_rows if r["mode"] == mode]
-        ax.plot([r["mean_M"] for r in sub], [r["mean_cone_decls"] for r in sub], fmt, color=col, linewidth=2, label=label)
-    ax.plot([r["M"] for r in vb_rows], [r["mean_cone_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed parser)")
+        ax.plot([r["mean_decls"] for r in sub], [r["mean_cone_decls"] for r in sub], fmt, color=col, linewidth=2, label=label)
+    ax.plot([r["mean_decls"] for r in vb_rows], [r["mean_cone_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed)")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("Library Size $M$ (Modules / Files, log scale)")
+    ax.set_xlabel("Corpus Size $N$ (Declarations, log scale)")
     ax.set_ylabel("Mean Read Cone per Query (Decls, log)")
-    ax.set_title("(A) Hub Blowup ($r=\\infty$) vs. Bounded Cones")
+    ax.set_title("(A) Hub Growth ($r=\\infty$) vs. Bounded Cones")
     ax.grid(True, which="both", alpha=0.35)
     ax.legend(fontsize=7.3, loc="upper left")
 
@@ -543,11 +580,11 @@ def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) 
     ax2 = axes[1]
     for mode, label, fmt, col in styles:
         sub = [r for r in init_rows if r["mode"] == mode]
-        ax2.plot([r["mean_M"] for r in sub], [100.0 * r["cached_q30_frac"] for r in sub], fmt, color=col, linewidth=2, label=label)
-    ax2.plot([r["M"] for r in vb_rows], [100.0 * r["cached_q30_decls"] / r["mean_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed)")
+        ax2.plot([r["mean_decls"] for r in sub], [100.0 * r["cached_q30_frac"] for r in sub], fmt, color=col, linewidth=2, label=label)
+    ax2.plot([r["mean_decls"] for r in vb_rows], [100.0 * r["cached_q30_decls"] / r["mean_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed)")
     ax2.set_xscale("log")
     ax2.set_yscale("log")
-    ax2.set_xlabel("Library Size $M$ (Modules / Files, log scale)")
+    ax2.set_xlabel("Corpus Size $N$ (Declarations, log scale)")
     ax2.set_ylabel("Cached $q=30$ Corpus Read (% of Decls, log)")
     ax2.set_title("(B) Sublinear $q=30$ Read Fraction vs. Scale")
     ax2.grid(True, which="both", alpha=0.35)

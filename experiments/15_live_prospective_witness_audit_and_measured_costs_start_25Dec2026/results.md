@@ -1,30 +1,22 @@
-# Experiment 15 Results: Live Prospective Witness-Auditing Benchmark & Measured Wall-Clock Cost Pareto
+# Experiment 15 Results: Blinded Live Prospective Witness-Auditing Benchmark & Measured Cost Pareto
 
-**Date:** 12-25-2026 | **Spend:** `$0.00` paid API spend (frozen `TTJ80/81/85` logs + locally signed-in `agy` and `codex` CLI subscriptions + local Lean 4.36.0 kernel)
+**Date:** 12-25-2026 | **Spend:** `$0.00` paid API spend (frozen `TTJ80/81/85` logs + blinded locally signed-in `agy` and `codex` CLIs in `/tmp/exp15_blind_cwd` + local Lean 4.36.0 kernel)
 **Scripts:** [extract_measured_costs.py](scripts/extract_measured_costs.py), [build_prospective_bank.py](scripts/build_prospective_bank.py), [run_exp15_live.py](scripts/run_exp15_live.py)
-**Tests:** [test_exp15.py](tests/test_exp15.py) | **Figure:** [exp15_live_prospective_and_costs.pdf](figures/exp15_live_prospective_and_costs.pdf) | **Summary receipt:** [summary.json](results/summary.json)
+**Tests:** [test_exp15.py](tests/test_exp15.py) (`3/3` passed, including `#exit` directive bypass rejection)
+**Figure:** [exp15_live_prospective_and_costs.pdf](figures/exp15_live_prospective_and_costs.pdf) | **Summary receipt:** [summary.json](results/summary.json)
 
-## Main Findings
+## Main Findings (Stage 3A/3B Hardened, Blinded & Replayable)
 
-1. **H15A (`SUPPORTED`) — Real measured wall-clock witness overhead is `0.98×–1.42×`, far below Experiment 12's conservative $w = 5\times$:**
-   - Across `6` paired model–panel logs in `P9` (`TTJ81`) and `P10` (`TTJ85`), total end-to-end wall-clock overhead $\hat{w}_{\mathrm{wall}} = (\bar{t}_{\mathrm{LLM,wit}} + \bar{t}_{\mathrm{Lean}}) / \bar{t}_{\mathrm{LLM,scalar}}$ ranges from **`1.093×`** (GPT-6 Astra on `P9`) to **`1.417×`** (Gemini 4 Carbon High on `P10`), with median **`1.183×`** (`0.138s` mean Lean check on `P9`, `1.240s` on `P10`).
-   - On live unseen `Prospective-30` (`P12`), total measured wall-clock overhead is **`0.982×`** for `agy_gemini4` (`18.48s` scalar vs `17.09s` witness LLM + `1.055s` Lean; `1.583s` when invoked) and **`1.117×`** for `codex_gpt6_astra` (`61.29s` scalar vs `64.70s` witness LLM + `3.740s` Lean; `5.610s` when invoked).
-2. **H15B (`SUPPORTED`) — Live unseen `Prospective-30` achieves `0/10` clean FP and `20/20 (100%)` Lean-verified sensitivity across both frontier families:**
-   - All `30/30` ground-truth items (`10` sound-and-complete clean, `10` unsound, `10` incomplete) were mechanically certified in Lean 4.36.0 (`gt_clean_sound`, `gt_clean_complete`, `gt_unsound_cex`, `gt_inc_sat` + `gt_inc_diff`, zero `sorryAx`).
-   - Both `agy_gemini4` (`gemini-4-neon-medium`) and `codex_gpt6_astra` (`gpt-6-astra`) achieved **`0/10` clean FP (`0/20` clean model–item evaluations)** and **`20/20 (100.0%, CP95 ≥ 86.1%)` Lean-4.36.0-verified defect sensitivity** with `30/30` valid parses each.
-   - *Authentic pilot bug catch:* During initial benchmark construction (before adding `gt_clean_complete`), `agy_gemini4`'s live dual-witness auditor caught two real vacuous-precondition incompleteness bugs (`p12_clamp_int__clean` and `p12_midpoint_nat__clean`, where `lo ≤ hi → ...` left `lo > hi` unconstrained) with machine-checked zero-sorry Lean 4 proofs—directly illustrating the real-world bug-finding power of constructive witness auditing.
-3. **H15C (`SUPPORTED`) — Measured-cost Pareto widens witness speedup over noisy scalar to `27.1×–28.7×`:**
-   - At $N = 10{,}000, \varepsilon = 1\%$ (`q_hyp = 305` vs `q_noisy = 9,776`), plugging in frozen median $\hat{w} = 1.183\times$ gives **`361.0` scalar-judge units (`27.1×` cheaper than noisy scalar)**, and plugging in live max $\hat{w} = 1.117\times$ gives **`340.7` units (`28.7×` cheaper)**, compared to `1,525` (`6.4×`) under Experiment 12's conservative $w = 5\times$.
-
-## Measured Cost Ratios Table
-
-| Panel / Benchmark | Judge | $n$ (Sc/Wit) | Scalar (s) | Witness LLM (s) | Lean (s) | $\hat{w}_{\mathrm{wall}}$ | $\hat{w}_{\mathrm{char}}$ |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `P9` (`TTJ81`) | Claude Opus 5.5 | 120 / 120 | 6.85 | 7.49 | 0.138 | **1.113×** | 2.24× |
-| `P9` (`TTJ81`) | Gemini 4 Neon High | 120 / 120 | 25.50 | 29.67 | 0.138 | **1.169×** | 5.94× |
-| `P9` (`TTJ81`) | GPT-6 Astra | 120 / 120 | 10.73 | 11.59 | 0.138 | **1.093×** | 5.78× |
-| `P10` (`TTJ85`) | Claude Opus 5.5 | 111 / 106 | 15.82 | 17.71 | 1.240 | **1.198×** | 1.98× |
-| `P10` (`TTJ85`) | Gemini 4 Neon High | 90 / 90 | 24.00 | 28.86 | 1.240 | **1.254×** | 7.18× |
-| `P10` (`TTJ85`) | Gemini 4 Carbon High | 90 / 90 | 125.34 | 176.34 | 1.240 | **1.417×** | 7.22× |
-| **Live `P12` (`Prospective-30`)** | **AGY (`gemini-4-neon-medium`)** | **30 / 30** | **18.48** | **17.09** | **1.055** | **0.982×** | 0.39× |
-| **Live `P12` (`Prospective-30`)** | **Codex (`gpt-6-astra`)** | **30 / 30** | **61.29** | **64.70** | **3.740** | **1.117×** | 0.40× |
+1. **Per-unique-item frozen measured costs (`P8`/`P9`/`P10`, no borrowed Lean times):**
+   - `P8` (`TTJ80`, `163` non-cached receipts): mean Lean verification `0.138s`.
+   - `P9` (`TTJ81`, `120` unique items/model; Lean verification time unlogged in `P9` receipts): LLM wall-clock ratios `1.080×–1.164×`, output-character ratios **`2.24×–5.94×`**.
+   - `P10` (`TTJ85`, `90` unique items/model, summing all retries per logical item): Opus 5.5 `19.51s` scalar vs `20.85s` witness + `1.506s` Lean = **`1.146×`** (`1.89×` chars); Neon High `24.00s` vs `28.86s + 1.130s` = **`1.249×`** (`7.18×` chars); Carbon High `125.34s` vs `176.34s + 1.082s` = **`1.416×`** (`7.22×` chars). Median `P10` total wall-clock overhead is **`1.249×`**; worst-case `P9`/`P10` output-character overhead is **`7.22×`**.
+2. **Blinded, equalized, replayable live `Prospective-30` (`P12`):**
+   - Executed in an isolated empty directory (`/tmp/exp15_blind_cwd`) with equalized minimal-JSON prompts, hardened Lean verifier (blocking `#`, newlines, directives, and requiring exact `#print axioms` output for `judge_unsound_cex` or both `judge_inc_sat` and `judge_inc_diff`), and full raw response + Lean output receipts saved in `preds_live_*.jsonl`.
+   - Both `Gemini 4 Neon Medium` and `GPT-6 Astra` achieved **`0/10` clean FP (`0/20` evals)** and **`20/20 (100.0%)` Lean-4.36.0-verified sensitivity (`10/10` tasks)** at measured total wall-clock overhead **`1.038×`** (`14.24s` vs `14.32s + 0.461s` Lean; `2.42×` chars) and **`1.061×`** (`12.31s` vs `12.43s + 0.642s` Lean; `2.40×` chars).
+   - *Explicit scalar tie disclosure:* Plain scalar judging ALSO achieved `0/10` clean FP and `20/20 (100%)` sensitivity on both models on `P12`; as on `P9`/`P10`, the decisive advantage of witness verification is **structural $\alpha_{\mathrm{cert}} = 0$** (without it, `0/10` clean FP leaves CP95 upper bound $\hat{\alpha}^{\mathrm{hi}} = 25.9\%$, rendering conservative scalar auditing infeasible!).
+   - *Pilot engineering catch:* Prior to adding `gt_clean_complete` to `build_prospective_bank.py`, the live Lean witness auditor caught two real vacuous-precondition bugs (`p12_clamp_int__clean`, `p12_midpoint_nat__clean`) with zero-sorry Lean proofs.
+3. **Honest Pareto across BOTH wall-clock AND worst-case output-token/char regimes ($N=10{,}000, \varepsilon=1\%$, `q_noisy=9,776`):**
+   - `P10` median wall-clock (`1.249×`, `q=305`): **`380.9` units (`25.7×` cheaper)**.
+   - Live `P12` max wall-clock (`1.061×`, using `P12`'s OWN hypergeometric budget: `q=342` at item CP95 `86.1%`, or `q=397` at task-cluster CP95 `74.1%`): **`362.9` units (`26.9×` cheaper)** / **`421.2` units (`23.2×` cheaper)**.
+   - Worst-case `P9`/`P10` output-character/token ratio (`7.22×`, `q=305`): **`2,202.1` units (`4.44×` cheaper even under 7.22× token inflation!)**.

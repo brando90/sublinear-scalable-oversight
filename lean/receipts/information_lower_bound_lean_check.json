@@ -17,7 +17,9 @@
     "SublinearOversight.InformationLowerBound.unconditional_witness_separation_95",
     "SublinearOversight.InformationLowerBound.witness_le_cam_lower_95",
     "SublinearOversight.InformationLowerBound.witness_chi2_tensor_example",
-    "SublinearOversight.InformationLowerBound.witness_unconditional_separation"
+    "SublinearOversight.InformationLowerBound.witness_unconditional_separation",
+    "SublinearOversight.InformationLowerBound.unconditional_witness_separation_certified_95",
+    "SublinearOversight.InformationLowerBound.witness_certified_separation_95"
   ],
   "axioms": {
     "SublinearOversight.InformationLowerBound.sumBits_pmf": [
@@ -77,6 +79,16 @@
       "propext"
     ],
     "SublinearOversight.InformationLowerBound.witness_unconditional_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.unconditional_witness_separation_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.InformationLowerBound.witness_certified_separation_95": [
       "Classical.choice",
       "Quot.sound",
       "propext"

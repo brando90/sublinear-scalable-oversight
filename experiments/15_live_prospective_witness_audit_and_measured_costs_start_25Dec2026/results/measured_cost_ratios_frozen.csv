@@ -1,7 +1,8 @@
-panel,model,n_scalar,n_witness,scalar_mean_s,scalar_med_s,witness_llm_mean_s,witness_llm_med_s,lean_verify_mean_s,w_llm_ratio,w_total_wall_ratio,w_char_ratio
-P9_TTJ81,claude-opus-5-5,120,120,6.85,5.8,7.49,6.5,0.138,1.093,1.113,2.236
-P9_TTJ81,gemini-4-neon-high,120,120,25.5,24.45,29.67,27.95,0.138,1.164,1.169,5.935
-P9_TTJ81,gpt-6-astra,120,120,10.73,8.45,11.59,9.2,0.138,1.08,1.093,5.781
-P10_TTJ85,claude-opus-5-5,111,106,15.82,12.8,17.71,14.52,1.24,1.119,1.198,1.979
-P10_TTJ85,gemini-4-carbon-high,90,90,125.34,105.97,176.34,158.66,1.24,1.407,1.417,7.22
-P10_TTJ85,gemini-4-neon-high,90,90,24.0,22.12,28.86,27.39,1.24,1.202,1.254,7.179
+panel,model,n_unique_scalar,n_unique_witness,scalar_mean_s,witness_llm_mean_s,lean_verify_mean_s,w_llm_ratio,w_total_wall_ratio,w_char_ratio
+P8_TTJ80_lean_only,all_3_families,0,163,,,0.138,,,
+P9_TTJ81,claude-opus-5-5,120,120,6.85,7.49,,1.093,,2.236
+P9_TTJ81,gemini-4-neon-high,120,120,25.5,29.67,,1.164,,5.935
+P9_TTJ81,gpt-6-astra,120,120,10.73,11.59,,1.08,,5.781
+P10_TTJ85,claude-opus-5-5,90,90,19.51,20.85,1.506,1.069,1.146,1.89
+P10_TTJ85,gemini-4-carbon-high,90,90,125.34,176.34,1.082,1.407,1.416,7.22
+P10_TTJ85,gemini-4-neon-high,90,90,24.0,28.86,1.13,1.202,1.249,7.179

@@ -36,7 +36,7 @@ def test_evalue_supermartingale_under_null() -> None:
 def test_exp13_receipts_present_and_consistent() -> None:
     s = json.loads((EXP_DIR / "results/summary.json").read_text())
     for key, expected_n in [("in_distribution_90", 90), ("cross_class_90", 90), ("p0_human_15", 15)]:
-        for m in ["plugin", "item_cp", "task_crc_bonf", "ppi_ci", "evalue_seq"]:
+        for m in ["plugin", "item_cp", "task_rcps_bonf", "score_rect_t", "evalue_seq"]:
             entry = s[key][m]
             assert entry["n_total"] == expected_n
             assert entry["n_decided"] + entry["n_abstain"] == expected_n

@@ -3,7 +3,7 @@
   "eps": 0.3,
   "delta": 0.05,
   "max_q": 512,
-  "n_mc": 2000,
+  "n_mc": 5000,
   "in_distribution_90": {
     "plugin": {
       "n_total": 90,
@@ -35,50 +35,50 @@
       "mean_W": 0.0193,
       "mean_q_eff": 47.33
     },
-    "task_crc_bonf": {
+    "task_rcps_bonf": {
       "n_total": 90,
-      "n_decided": 56,
-      "n_abstain": 34,
-      "n_pass": 56,
+      "n_decided": 0,
+      "n_abstain": 90,
+      "n_pass": 0,
       "n_fail": 0,
       "n_fp_fail": 0,
       "n_fn_fail": 0,
-      "pass_of_total": 0.6222,
-      "pass_of_decided": 1.0,
-      "mean_F": 0.0,
-      "mean_D": 0.999,
-      "mean_W": 0.0005,
-      "mean_q_eff": 218.61
+      "pass_of_total": 0.0,
+      "pass_of_decided": 0.0,
+      "mean_F": null,
+      "mean_D": null,
+      "mean_W": null,
+      "mean_q_eff": null
     },
-    "ppi_ci": {
+    "score_rect_t": {
       "n_total": 90,
       "n_decided": 90,
       "n_abstain": 0,
-      "n_pass": 70,
-      "n_fail": 20,
+      "n_pass": 68,
+      "n_fail": 22,
       "n_fp_fail": 17,
-      "n_fn_fail": 3,
-      "pass_of_total": 0.7778,
-      "pass_of_decided": 0.7778,
-      "mean_F": 0.0871,
-      "mean_D": 0.9896,
-      "mean_W": 0.0487,
-      "mean_q_eff": 31.07
+      "n_fn_fail": 5,
+      "pass_of_total": 0.7556,
+      "pass_of_decided": 0.7556,
+      "mean_F": 0.0817,
+      "mean_D": 0.9888,
+      "mean_W": 0.0464,
+      "mean_q_eff": 31.78
     },
     "evalue_seq": {
       "n_total": 90,
-      "n_decided": 56,
-      "n_abstain": 34,
-      "n_pass": 56,
+      "n_decided": 12,
+      "n_abstain": 78,
+      "n_pass": 12,
       "n_fail": 0,
       "n_fp_fail": 0,
       "n_fn_fail": 0,
-      "pass_of_total": 0.6222,
+      "pass_of_total": 0.1333,
       "pass_of_decided": 1.0,
       "mean_F": 0.0,
-      "mean_D": 1.0,
-      "mean_W": 0.0,
-      "mean_q_eff": 58.34
+      "mean_D": 0.9994,
+      "mean_W": 0.0003,
+      "mean_q_eff": 146.13
     }
   },
   "cross_class_90": {
@@ -112,7 +112,7 @@
       "mean_W": 0.1089,
       "mean_q_eff": 34.63
     },
-    "task_crc_bonf": {
+    "task_rcps_bonf": {
       "n_total": 90,
       "n_decided": 48,
       "n_abstain": 42,
@@ -123,11 +123,11 @@
       "pass_of_total": 0.4,
       "pass_of_decided": 0.75,
       "mean_F": 0.1667,
-      "mean_D": 0.963,
-      "mean_W": 0.1018,
-      "mean_q_eff": 103.75
+      "mean_D": 0.9473,
+      "mean_W": 0.1097,
+      "mean_q_eff": 451.5
     },
-    "ppi_ci": {
+    "score_rect_t": {
       "n_total": 90,
       "n_decided": 76,
       "n_abstain": 14,
@@ -137,25 +137,25 @@
       "n_fn_fail": 9,
       "pass_of_total": 0.3222,
       "pass_of_decided": 0.3816,
-      "mean_F": 0.4522,
-      "mean_D": 0.9545,
-      "mean_W": 0.2488,
-      "mean_q_eff": 30.71
+      "mean_F": 0.4485,
+      "mean_D": 0.9533,
+      "mean_W": 0.2476,
+      "mean_q_eff": 31.18
     },
     "evalue_seq": {
       "n_total": 90,
-      "n_decided": 54,
-      "n_abstain": 36,
-      "n_pass": 41,
-      "n_fail": 13,
-      "n_fp_fail": 9,
+      "n_decided": 48,
+      "n_abstain": 42,
+      "n_pass": 39,
+      "n_fail": 9,
+      "n_fp_fail": 5,
       "n_fn_fail": 4,
-      "pass_of_total": 0.4556,
-      "pass_of_decided": 0.7593,
-      "mean_F": 0.1142,
-      "mean_D": 0.9383,
-      "mean_W": 0.088,
-      "mean_q_eff": 70.44
+      "pass_of_total": 0.4333,
+      "pass_of_decided": 0.8125,
+      "mean_F": 0.0848,
+      "mean_D": 0.9172,
+      "mean_W": 0.0838,
+      "mean_q_eff": 115.21
     }
   },
   "p0_human_15": {
@@ -189,7 +189,7 @@
       "mean_W": null,
       "mean_q_eff": null
     },
-    "task_crc_bonf": {
+    "task_rcps_bonf": {
       "n_total": 15,
       "n_decided": 0,
       "n_abstain": 15,
@@ -204,20 +204,20 @@
       "mean_W": null,
       "mean_q_eff": null
     },
-    "ppi_ci": {
+    "score_rect_t": {
       "n_total": 15,
       "n_decided": 15,
       "n_abstain": 0,
-      "n_pass": 7,
-      "n_fail": 8,
+      "n_pass": 6,
+      "n_fail": 9,
       "n_fp_fail": 2,
-      "n_fn_fail": 7,
-      "pass_of_total": 0.4667,
-      "pass_of_decided": 0.4667,
+      "n_fn_fail": 8,
+      "pass_of_total": 0.4,
+      "pass_of_decided": 0.4,
       "mean_F": 0.0368,
-      "mean_D": 0.8586,
-      "mean_W": 0.0891,
-      "mean_q_eff": 50.27
+      "mean_D": 0.8487,
+      "mean_W": 0.094,
+      "mean_q_eff": 57.73
     },
     "evalue_seq": {
       "n_total": 15,

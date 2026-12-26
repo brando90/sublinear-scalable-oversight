@@ -37,6 +37,20 @@ def test_fixed_parser_strips_equation_style_proof() -> None:
     assert "rfl" not in stmt
 
 
+def test_fixed_parser_preserves_match_in_type() -> None:
+    sample = """theorem match_in_type (n : Nat) :
+  match n with
+  | 0 => True
+  | _ + 1 => True := by
+  cases n <;> trivial
+"""
+    stmt, had_lh, was_eq = mod.extract_theorem_statement_fixed(sample)
+    assert was_eq is False
+    assert "| 0 => True" in stmt
+    assert "| _ + 1 => True" in stmt
+    assert "trivial" not in stmt
+
+
 def test_exp14_receipts_consistent() -> None:
     s = json.loads((EXP_DIR / "results/summary.json").read_text())
     pa = s["part_a_init_std_lean_env"]

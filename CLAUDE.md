@@ -25,7 +25,7 @@ Then read [README.md](README.md), including the core research questions from Bra
   - [paper_latex_and_notes/](paper_latex_and_notes/README.md): papers, research notes, and summaries of the Rubinfeld course notes.
   - [src/](src/README.md): shared code (audit simulators, samplers, testers) and shared prompts.
   - `lean/`: Lean 4 (`v4.36.0`) formalization of the sublinear oversight guarantees (`SublinearOversight/Core.lean`, `SublinearOversight/TwoSided.lean`).
-- **Status:** Active (`12-25-2026`): Experiments 01–15, all 11 Lean 4.36.0 modules (`103/103` verified declarations through `lean/SublinearOversight.lean`, including machine-checked Le Cam / $\chi^2$-TV lower bound and unconditional witness separation), the 8-page ICML 2027 manuscript (`paper_latex_and_notes/icml2027_paper/main.pdf`), and the 15-study technical report are live on `main`. Never invent results, numbers, or citations.
+- **Status:** Active (`12-25-2026`): Experiments 01–15, all 11 Lean 4.36.0 modules (`105/105` verified declarations through `lean/SublinearOversight.lean`, including machine-checked Le Cam / $\chi^2$-TV lower bound and certified unconditional witness separation), the 8-page ICML 2027 manuscript (`paper_latex_and_notes/icml2027_paper/main.pdf`), and the 15-study technical report are live on `main`. Never invent results, numbers, or citations.
 
 ## 2. Research workflow: numbered dated experiment folders straight to `main`
 

@@ -42,9 +42,9 @@ def check_log_clean(log_path: Path, label: str) -> None:
     assert not undef_ref, f"{label}: undefined refs: {undef_ref}"
     assert not undef_cit, f"{label}: undefined citations: {undef_cit}"
     overfull = [float(x) for x in re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", text)]
-    severe = [x for x in overfull if x > 10.0]
-    print(f"{label}: 0 undefined refs/cits; max overfull hbox = {max(overfull) if overfull else 0.0:.2f}pt (severe >10pt: {len(severe)})")
-    assert not severe, f"{label}: severe overfull hboxes > 10pt: {severe}"
+    severe = [x for x in overfull if x > 5.0]
+    print(f"{label}: 0 undefined refs/cits; max overfull hbox = {max(overfull) if overfull else 0.0:.2f}pt (severe >5pt: {len(severe)})")
+    assert not severe, f"{label}: severe overfull hboxes > 5pt: {severe}"
 
 
 def check_receipt_numbers() -> None:
@@ -87,25 +87,27 @@ def check_receipt_numbers() -> None:
     assert str(s12["part_a"]["gold_files"]) in full
     assert f"{s12['part_a']['per_query_frac_loglog_slope']:.4f}" in full, "Exact negative slope missing!"
     # Exp 13
-    crc_id = s13["in_distribution_90"]["task_crc_bonf"]
-    crc_cc = s13["cross_class_90"]["task_crc_bonf"]
+    rcps_cc = s13["cross_class_90"]["task_rcps_bonf"]
+    ev_id = s13["in_distribution_90"]["evalue_seq"]
     ev_cc = s13["cross_class_90"]["evalue_seq"]
-    assert f"{crc_id['n_pass']}/{crc_id['n_decided']}" in full
-    assert f"{crc_cc['n_fail']}/{crc_cc['n_decided']}" in full
+    assert f"{ev_id['n_pass']}/{ev_id['n_decided']}" in full
+    assert f"{rcps_cc['n_fail']}/{rcps_cc['n_decided']}" in full
     assert f"{ev_cc['n_fail']}/{ev_cc['n_decided']}" in full
     # Exp 14
     pa14 = s14["part_a_init_std_lean_env"]
     pb14 = s14["part_b_veribench_fixed"]
     assert f"{pa14['total_raw_constants']:,}" in full
     assert f"{pa14['retained_declarations']:,}" in full
-    assert f"{pa14['log_log_slopes']['rinf_all']:.4f}" in full
-    assert f"{pa14['log_log_slopes']['r1_direct']:.4f}" in full
+    assert f"{pa14['log_log_slopes_vs_N']['rinf_all']:.4f}" in full
+    assert f"{pa14['log_log_slopes_vs_N']['r1_direct']:.4f}" in full
     assert f"{pb14['log_log_slope']:.4f}" in full
     # Exp 15
-    assert f"{s15['w_frozen_median']:.3f}" in full
-    assert f"{s15['live_prospective_30']['agy_gemini4']['w_total_wall_ratio']:.3f}" in full
-    assert f"{s15['live_prospective_30']['codex_gpt6_astra']['w_total_wall_ratio']:.3f}" in full
-    assert "103" in full and "11" in full
+    assert f"{s15['w_p10_wall_median']:.3f}" in full
+    assert f"{s15['w_frozen_char_max']:.2f}" in full
+    assert f"{s15['live_prospective_30']['gemini4_neon_med']['w_total_wall_ratio']:.3f}" in full
+    assert f"{s15['live_prospective_30']['gpt6_astra']['w_total_wall_ratio']:.3f}" in full
+    assert "105" in full and "11" in full
+    assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
     print("Receipt number & exact-consistency checks (Exps 11-15 + 11 Lean modules): PASS")
 

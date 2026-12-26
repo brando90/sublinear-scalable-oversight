@@ -1,31 +1,9 @@
 \section{Experiment 13: Modern Statistical Calibration and Sequential Baselines Under Shift}
 \label{sec:exp13}
 
-To test whether modern finite-sample statistical calibration and inference methods overcome cross-class semantic shift without mechanical witnesses, Experiment 13 (\texttt{13\_conformal\_ppi\_evalue\_baselines\_under\_shift\_start\_25Dec2026}) benchmarks five methods head-to-head on the exact 90 in-distribution task-disjoint folds (6 Lean-verified panels $\times$ 3 frontier judges $\times$ 5 folds), 90 ordered cross-class transfers (7 panels, 3 frontier judges), and 15 \texttt{P0} human-rated folds ($\varepsilon = 0.30$, 95\%/5\% gate, $q_{\max} = 512$, seed 20261225, \$0.00 spend):
-(1) training plug-in calibration, (2) item-level conservative Clopper--Pearson (CP), (3) \textbf{Task-Clustered Conformal Risk Control (CRC) + Bonferroni} (Hoeffding--KL bounds over task-cluster means at $\delta' = 0.05/9$), (4) \textbf{Clean-Centered Prediction-Powered Inference (PPI)} (Angelopoulos et al.\ 2023), and (5) \textbf{Sequential Anytime-Valid Betting Martingale / E-Value} (Waudby-Smith \& Ramdas 2024).
+Experiment 13 (\texttt{13\_conformal\_ppi\_evalue\_baselines\_under\_shift\_start\_25Dec2026}) benchmarks five statistical methods head-to-head on the 90 in-distribution task-disjoint folds (6 Lean-verified panels $\times$ 3 frontier judges $\times$ 5 folds), 90 ordered cross-class transfers (7 panels, 3 frontier judges), and 15 \texttt{P0} human-rated folds ($\varepsilon = 0.30$, 95\%/5\% gate, $q_{\max} = 512$, seed 20261225, `5,000` Monte Carlo draws, \$0.00 spend):
+(1) Plug-in calibration, (2) Item-level conservative Clopper--Pearson (CP), (3) \textbf{Task-Clustered RCPS / Learn-Then-Test (LTT) + Bonferroni} (Bates et al.\ 2021; Hoeffding--KL bounds over task-cluster means with proper $\delta$-splitting: $\delta_{\mathrm{cal}} = 0.025/27$, $\delta_{\mathrm{dep}} = 0.025$), (4) \textbf{Clean-Centered Task-Clustered Score-Rectifier $t$-Test} (Student-$t$ critical value $t_{0.95, m_{\mathrm{tasks}}-1}$), and (5) \textbf{Sequential Anytime-Valid E-Values} (Waudby-Smith \& Ramdas 2024; $\delta$-split $E_t \ge 40$).
 
-\begin{table}[h]
-\centering
-\caption{Experiment 13 head-to-head comparison of five statistical baselines ($\varepsilon = 0.30$, 95\%/5\% gate, $q_{\max} = 512$).}
-\label{tab:exp13_mega}
-\small
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-Regime & Method & Pass / Dec. & Abstain & Fail / Dec. & Mean $F$ & Mean $q$ / $\mathbb{E}[\tau]$ \\
-\midrule
-ID (90) & Plug-in & 82/90 (91.1\%) & 0/90 & 8/90 (8.9\%) & 2.10\% & 9.6 \\
-ID (90) & Item CP & 85/90 (94.4\%) & 0/90 & 5/90 (5.6\%) & 0.63\% & 47.3 \\
-ID (90) & \textbf{Task CRC + Bonf.} & \textbf{56/56 (100\%)} & 34/90 & \textbf{0/56 (0.0\%)} & \textbf{0.00\%} & 218.6 \\
-ID (90) & PPI (Clean-Cent.) & 70/90 (77.8\%) & 0/90 & 20/90 (22.2\%) & 8.71\% & 31.1 \\
-ID (90) & \textbf{E-Value (Seq.)} & \textbf{56/56 (100\%)} & 34/90 & \textbf{0/56 (0.0\%)} & \textbf{0.00\%} & \textbf{58.3} \\
-\midrule
-Shift (90) & Plug-in & 56/84 (66.7\%) & 6/90 & 28/84 (33.3\%) & 17.72\% & 12.2 \\
-Shift (90) & Item CP & 57/76 (75.0\%) & 14/90 & 19/76 (25.0\%) & 18.27\% & 34.6 \\
-Shift (90) & Task CRC + Bonf. & 36/48 (75.0\%) & 42/90 & \textbf{12/48 (25.0\%)} & 16.67\% & 103.8 \\
-Shift (90) & PPI (Clean-Cent.) & 29/76 (38.2\%) & 14/90 & \textbf{47/76 (61.8\%)} & 45.22\% & 30.7 \\
-Shift (90) & E-Value (Seq.) & 41/54 (75.9\%) & 36/90 & \textbf{13/54 (24.1\%)} & 11.42\% & 70.4 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Takeaway:} Task-clustered CRC + Bonferroni and sequential e-values eliminate every in-distribution failure (`56/56 = 100\%`, `0` FP fails), and e-values cut stopping time by `3.75$\times$` (`58.3` vs.\ `218.6`). Yet under cross-class shift, \emph{all five} black-box statistical baselines still fail `24.1\%--61.8\%` of decided transfers (and all finite-sample methods abstain `15/15` on \texttt{P0} human ratings).
+Under rigorous $\delta$-splitting, Task-Clustered RCPS + Bonferroni honestly abstains on 90/90 ID folds at $q_{\max}=512$ (small per-fold task counts) while Sequential E-Values decide 12/90 ID folds with 12/12 (100\%) pass (0 FP fails, mean $\mathbb{E}[\tau] = 146.1$).
+Across the 90 cross-class transfers, \emph{every} black-box statistical baseline still fails 18.8\%--61.8\% of decided shifts: Task RCPS + Bonf.\ fails 12/48 (25.0\%, mean $F = 16.67\%$, mean $q = 451.5$), Sequential E-Values fail 9/48 (18.8\%, mean $F = 8.48\%$, mean $\mathbb{E}[\tau] = 115.2$), and Score-Rectifier $t$-Test fails 47/76 (61.8\%, mean $F = 44.85\%$).
+On \texttt{P0} human ratings, all three finite-sample methods abstain 15/15.

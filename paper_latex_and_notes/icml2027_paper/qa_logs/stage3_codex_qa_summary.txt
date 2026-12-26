@@ -1,0 +1,260 @@
+For the e-process, even a valid 95% calibration event combined with a conditional 5% stopping guarantee yields an unconditional bound of **9.75%**, not 5%. This is a guarantee-accounting problem, not a claim that observed FPR was 9.75%.
+
+Additionally, calibration averages tasks equally while evaluation pools items; unequal cluster sizes change the estimand. The manuscript must state the sampling distribution and distinguish conditional from unconditional guarantees.
+
+**M5. The advertised 3.75× sequential speedup omits clean-fleet stopping costs.**  
+Locations: [E13/run_exp13.py:315](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:315), [line 327](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:327), [paper_body.tex:237](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:237).
+
+The reported **58.34** queries average only defective-fleet trajectories. In the reported ID simulations, clean trajectories never reject and consume all **512** queries. Under an illustrative equal mixture of clean and defective fleets, the mean becomes **285.17**, exceeding CRC’s **218.61**.
+
+The defective-fleet speedup is real within the simulation, but the unconditional speedup claim is not. Report both stopping distributions and specify workload prevalence.
+
+**M6. The live sensitivity interval uses the wrong independence unit, and its Pareto forecast uses another panel’s sensitivity.**  
+Locations: [E15/run_exp15_live.py:397](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:397), [line 408](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:408), [paper_body.tex:316](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:316).
+
+The 20 defective cases comprise two variants of ten tasks. Item-binomial CP gives **86.09%**, but independence of sibling variants is not justified. Treating ten successful task clusters as the independent units gives **74.11%** for the corresponding task-success bound.
+
+Separately, the Pareto calculation hardcodes `q=305` from older-panel sensitivity. Using even the paper’s optimistic live item-level bound, exact hypergeometric detection at 305 queries is only **93.09%**; **342** queries are needed for 95%. The resulting speedup is **25.59×**, not 28.7×. Under the illustrative task-level bound, the corresponding budget is **397** and speedup **22.05×**.
+
+These remain conditional projections. The noisy scalar comparator is parameterized, not a measured 10,000-item paired deployment.
+
+**M7. Frozen “paired end-to-end” costs are pooled attempt averages with borrowed verification time.**  
+Locations: [E15/extract_measured_costs.py:35](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/extract_measured_costs.py:35), [line 53](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/extract_measured_costs.py:53), [E15/results.md:26](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/results.md:26).
+
+P9 receives mean Lean time from TTJ80 rather than matched P9 executions. Records are averaged without pairing item identities or aggregating repeated attempts.
+
+For P10 Opus, I found **111 scalar attempts and 106 witness attempts for 90 distinct items each**. Aggregate LLM time per item is **19.51s scalar versus 20.85s witness**, not the published per-attempt means of 15.82s and 17.71s. Recompute costs per completed logical item, including retries and matched verification, before calling them paired end-to-end measurements.
+
+**M8. The prospective evaluation is not sufficiently isolated or recorded to establish unseen, replayable model performance.**  
+Locations: [E15/run_exp15_live.py:89](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:89), [line 255](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:255), [line 345](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:345), [build_prospective_bank.py:204](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/build_prospective_bank.py:204).
+
+The agent CLIs inherit a workspace containing labels and ground-truth construction code; read-only access does not prevent reading answers. No retained tool traces establish isolation.
+
+Receipts discard raw responses and witness terms, retaining only summary fields and a short Lean-output prefix. Therefore, the actual model witnesses cannot be independently rechecked. Cache reuse depends only on item ID, despite acknowledged pilot specification changes. Finally, disjoint task-ID strings do not establish semantic non-overlap.
+
+These are unresolved validity risks, not evidence that leakage actually occurred. A blinded, content-hashed, fully recorded rerun is needed.
+
+**M9. The “exact” environment graph is a filtered induced graph, and sampled subgraphs need not be import-closed.**  
+Locations: [extract_lean_env_graph.lean:45](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/extract_lean_env_graph.lean:45), [line 87](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/extract_lean_env_graph.lean:87), [E14/run_exp14.py:125](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:125), [line 150](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:150).
+
+Private helpers, generated declarations, and constructors are removed before edges are built. Paths through removed definitions disappear rather than being contracted, so retained transitive cones need not represent semantic dependency closure.
+
+Import traversal also stops at modules without retained declarations. I reproduced the failure on `A → Umbrella → C`: with active modules `{A,C}`, the sampler can return `{A}`. Subsequent cone computation silently excludes dependencies outside the sampled set. Correct these definitions before interpreting the reported cone sizes as exact audit requirements.
+
+**M10. The “zero-truncation” parser still removes theorem-statement content in the actual referenced corpus.**  
+Locations: [E14/run_exp14.py:345](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:345), [line 417](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:417), [E14/results.md:15](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/results.md:15).
+
+The parser treats a newline followed by `| … =>` as proof syntax without tracking an open `match`. I found **18 affected statements: three gold and fifteen agent statements** in the referenced corpus.
+
+For example, [7_queue_threadsafe.lean:204](/Users/brandomiranda/veribench/veribench_dataset/lean_src/veribench/realcode_set/7_queue_threadsafe.lean:204) is truncated immediately after `match fifoPut q x with`, deleting its asserted property. The same happens to [6_queue_simple.lean:183](/Users/brandomiranda/veribench/veribench_dataset/lean_src/veribench/realcode_set/6_queue_simple.lean:183). Short-name matching also connects every matching definition rather than resolving Lean names. The claimed parser correction and resulting dependency measurements require revision.
+
+**M11. Smaller truncated cones do not demonstrate correct sublinear oversight.**  
+Locations: [E14/run_exp14.py:93](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:93), [LocalBall.lean:52](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/LocalBall.lean:52), [E14/results.md:13](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/results.md:13).
+
+Radius truncation mechanically reduces reads. No experiment establishes that the omitted context preserves specification-audit accuracy or that the claimed interfaces supply sufficient information.
+
+The Lean theorem proves a conditional finite inequality, `reads < N`; that alone is not asymptotic `o(N)`. The experiment also fixes 30 sampled theorems without demonstrating the associated detection guarantee. Present these as graph-footprint measurements until correctness and asymptotic assumptions are connected.
+
+**Minor — 7**
+
+**m1. Probability and integer-mass notation are mixed.**  
+[paper_body.tex:132](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:132) defines sensitivity as `s/D` but writes `(s−α)²` in the normalized denominator; it should use `(s/D−α)²`. [Line 137](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:137) also needs to distinguish scaled masses from normalized probability measures in the L₁ expression.
+
+**m2. Experiment 14 is not reproducible from its NumPy seed alone, and slope precision is overstated.**  
+[E14/run_exp14.py:177](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:177) iterates a Python set before seeded sampling. [Line 217](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:217) fits six aggregate points without uncertainty. Requested sizes 16/32/64 actually average 115.9/126.9/118.3 modules. Sort inputs, retain draw-level data, and report uncertainty rather than four-decimal exponents.
+
+**m3. Blanket frozen-protocol and provenance claims exceed the artifacts.**  
+[appendix.tex:145](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:145) claims frozen protocols and full SHA-256 manifests for all studies. E13’s [protocol:26](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/PROTOCOL.md:26) specifies a different rectifier, and [line 30](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/PROTOCOL.md:30) specifies a different betting denominator. E14’s [protocol:12](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/PROTOCOL.md:12) includes constructors, while implementation excludes them. E14/E15 lack the claimed complete input manifests. Record amendments and narrow the reproducibility claim.
+
+**m4. Monte Carlo pass/fail decisions omit simulation uncertainty.**  
+[E13/run_exp13.py:251](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:251) thresholds estimates from 2,000 simulations directly. For example, [p0_human_baselines.csv:55](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/results/p0_human_baselines.csv:55) passes at estimated detection `.953`, insufficiently separated from `.95` to certify that gate without an interval.
+
+**m5. Some “concrete satisfiability witnesses” are conditional theorem instances.**  
+[appendix.tex:5](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:5) counts 29 satisfiability witnesses. [InformationLowerBound.lean:708](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:708) and [line 722](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:722) retain arbitrary tests and assumed error bounds; they do not exhibit satisfying tests. The declaration count is valid, but this characterization is not.
+
+**m6. Undefined correlations are reported as zero.**  
+[run_exp11.py:611](/Users/brandomiranda/sublinear-scalable-oversight/experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/scripts/run_exp11.py:611) substitutes `0.0` when either residual variance vanishes. [appendix.tex:37](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:37) presents ceiling-panel values as correlations. Report these as undefined; zero variance does not establish independence.
+
+**m7. The PDF passes pagination but retains layout overflow.**  
+The equation at [paper_body.tex:132](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:132) produces a **9.73pt overfull box**; smaller table overflows remain. [verify_paper.py:44](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/verify_paper.py:44) tolerates everything below 10pt. This is a formatting defect, not an eight-page violation.
+
+**ICML readiness and award assessment**
+
+My AC-style recommendation is **reject at this commit**. The specification-coverage framing is worthwhile, and the formal arithmetic is substantive work. However, the central mechanical-soundness claim fails an executable counterexample; the modern-baseline comparison needs reconstruction; and the headline scaling and cost conclusions need corrected experiments.
+
+This is **not currently an award-paper contender**. The number of studies and checked declarations does not compensate for missing links between mathematical assumptions, verifier behavior, and empirical guarantees. The classical information-theoretic argument is correctly formalized within its model, but the claimed broader scientific advance is not yet established.
+
+The probabilities below are subjective assessments of submitting this commit unchanged. I did not regenerate the full Init+Std extraction, and the missing live witness terms prevent replaying those model certificates.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 3B audit] Read-only audit complete: formal compilation passes; scientific readiness fails.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 1
+MAJOR_ISSUES: 11
+MINOR_ISSUES: 7
+ICML_SCORE: 3.5/10
+ACCEPT_PROB: 5%-15%
+SPOTLIGHT_PROB: 0%-1%
+ORAL_PROB: 0%-0.2%
+BEST_PAPER_PROB: 0%-0.01%
+tokens used
+359,994
+**This commit is not submission-ready.** I found **1 Critical, 11 Major, and 7 Minor issues**. The Lean kernel checks succeed, but the implemented witness verifier is unsound, and several central statistical and scalability claims exceed the evidence.
+
+I audited `4ce15652a15cce7b8b4661d83ed8995f2dcf9768` without editing files. This was **1 model, 1 stage**, with no delegated reviews.
+
+What passed:
+
+- All 11 Lean modules compiled together from source in memory under Lean 4.36.0. All **103 tracked declarations** passed axiom checks using only the permitted standard axioms.
+- The Le Cam/χ²–TV arithmetic is sound **for its stated fixed-length i.i.d. Bernoulli experiment**.
+- Seven Lean tests passed. Eight Experiment 13–15 tests passed with plotting imports stubbed because Matplotlib required a writable cache.
+- Experiment 13’s headline aggregates match its CSVs; its 23 provenance hashes matched the referenced inputs.
+- The 30 prospective ground-truth cases recompiled successfully. This verifies benchmark labels, not the discarded model-generated witnesses.
+- Both PDFs have **13 total pages**, with the main body ending on page 8, references beginning on page 9, and appendices afterward. I found no identity leak in `main.pdf`’s text, metadata, or links. The named `main_arxiv.pdf` is appropriately a preprint. These checks satisfy the inspected page-limit and anonymity requirements. [ICML 2027 author instructions](https://icml.cc/Conferences/2027/AuthorInstructions)
+
+Below, E13–E15 denote their numbered experiment folders.
+
+**Critical — 1**
+
+**C1. The live verifier accepts a clean specification as “verified incomplete” without checking the required theorems.**  
+Locations: [E15/run_exp15_live.py:153](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:153), [line 182](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:182), [line 214](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:214).
+
+I reproduced acceptance on `p12_relu_int__clean` using:
+
+```json
+{"verdict":"incomplete","f_bug_lean":"fn_ref\n#exit\n","diff_input":"0"}
+```
+
+The generated Lean program exits before `judge_inc_sat` and `judge_inc_diff`. Lean returns success with an exit warning; the harness checks only return code and absence of `sorryAx`, then reports `verified_incomplete`. The proposed function is the reference function itself, so the claimed disagreement is impossible.
+
+This directly invalidates the implementation’s structural `α_cert = 0` guarantee. It is a harness failure, not a Lean-kernel failure. It does **not** establish that any recorded model exploited it. Acceptance must require the expected declarations, their exact types, and permitted axioms, with untrusted input restricted to terms.
+
+**Major — 11**
+
+**M1. The manuscript generalizes an i.i.d. observation lower bound to every noisy scalar auditor.**  
+Locations: [InformationLowerBound.lean:526](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:526), [line 623](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:623), [paper_body.tex:130](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:130), [line 348](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:348).
+
+The theorem covers decision rules applied to product-Bernoulli transcripts. It does not cover arbitrary identity-aware sampling, repeated queries to selected items, or adaptive acquisition.
+
+A concrete counterexample to the broader wording: for `N=1,000`, one defective item, clean FPR `.05`, and sensitivity `.8`, query every item ten times and reject if any item receives at least six flags. Under independent calls, this uses **10,000 queries**, with clean rejection **0.2751%** and detection at least **96.7207%**. The manuscript’s unrestricted formula would require more than **63,333 queries**. Explicitly restrict the observation model throughout.
+
+**M2. “Unconditional witness separation” does not establish an equally accurate witness auditor; “shift-invariant” efficiency is unsupported.**  
+Locations: [InformationLowerBound.lean:651](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:651), [paper_body.tex:134](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:134), [line 349](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:349).
+
+The separation theorem assumes the witness budget inequality `h_wit`; it contains no witness acceptance rule or witness detection guarantee. Even `q_w = 0` satisfies that budget premise. The proved cost comparison is valid, but it does not itself construct a witness auditor achieving 95% detection.
+
+Likewise, soundness under shift does not preserve recall. The query bound depends on `1/(ε s_w)`; if shifted recall approaches zero, the claimed uniform recovery disappears. Separate invariant soundness from conditional efficiency, and connect the witness budget to an explicit detection theorem.
+
+**M3. The named CRC and PPI baselines are not faithful implementations of the cited methods.**  
+Locations: [E13/run_exp13.py:132](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:132), [line 183](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:183), [paper_body.tex:235](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:235).
+
+“CRC” implements concentration bounds and a minimum-query search, not the cited conformal-risk correction. The original method explicitly distinguishes its expected-risk guarantee from concentration-based high-probability risk control. [Conformal Risk Control](https://proceedings.iclr.cc/paper_files/paper/2024/file/f3549ef9b5ff520a7e41ff3cc306ab2b-Paper-Conference.pdf)
+
+“PPI” subtracts only the clean calibration score mean. With stable class-conditional distributions, its expectation is `ε(μ_def − μ_clean)`, not defect prevalence `ε`. It can serve as a score-shift test, but it is not the advertised prevalence estimator with a representative labeled-data rectifier. [Prediction-powered inference](https://www.stat.ubc.ca/~john/papers/AngelopoulosScience2023.pdf)
+
+Consequently, these results do not support the broad claim that the cited methods have been defeated by semantic shift. Rename the adaptations or implement the actual methods and their assumptions.
+
+**M4. Calibration uncertainty is not included in the advertised 5% risk guarantee.**  
+Locations: [E13/run_exp13.py:134](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:134), [line 258](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:258), [line 303](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:303).
+
+There are three one-sided bounds at each of nine thresholds, each assigned `.05/9`. A simple simultaneous union bound is **15%, not 5%**. Audit error then consumes an additional budget.
+
+For the e-process, even a valid 95% calibration event combined with a conditional 5% stopping guarantee yields an unconditional bound of **9.75%**, not 5%. This is a guarantee-accounting problem, not a claim that observed FPR was 9.75%.
+
+Additionally, calibration averages tasks equally while evaluation pools items; unequal cluster sizes change the estimand. The manuscript must state the sampling distribution and distinguish conditional from unconditional guarantees.
+
+**M5. The advertised 3.75× sequential speedup omits clean-fleet stopping costs.**  
+Locations: [E13/run_exp13.py:315](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:315), [line 327](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:327), [paper_body.tex:237](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:237).
+
+The reported **58.34** queries average only defective-fleet trajectories. In the reported ID simulations, clean trajectories never reject and consume all **512** queries. Under an illustrative equal mixture of clean and defective fleets, the mean becomes **285.17**, exceeding CRC’s **218.61**.
+
+The defective-fleet speedup is real within the simulation, but the unconditional speedup claim is not. Report both stopping distributions and specify workload prevalence.
+
+**M6. The live sensitivity interval uses the wrong independence unit, and its Pareto forecast uses another panel’s sensitivity.**  
+Locations: [E15/run_exp15_live.py:397](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:397), [line 408](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:408), [paper_body.tex:316](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:316).
+
+The 20 defective cases comprise two variants of ten tasks. Item-binomial CP gives **86.09%**, but independence of sibling variants is not justified. Treating ten successful task clusters as the independent units gives **74.11%** for the corresponding task-success bound.
+
+Separately, the Pareto calculation hardcodes `q=305` from older-panel sensitivity. Using even the paper’s optimistic live item-level bound, exact hypergeometric detection at 305 queries is only **93.09%**; **342** queries are needed for 95%. The resulting speedup is **25.59×**, not 28.7×. Under the illustrative task-level bound, the corresponding budget is **397** and speedup **22.05×**.
+
+These remain conditional projections. The noisy scalar comparator is parameterized, not a measured 10,000-item paired deployment.
+
+**M7. Frozen “paired end-to-end” costs are pooled attempt averages with borrowed verification time.**  
+Locations: [E15/extract_measured_costs.py:35](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/extract_measured_costs.py:35), [line 53](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/extract_measured_costs.py:53), [E15/results.md:26](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/results.md:26).
+
+P9 receives mean Lean time from TTJ80 rather than matched P9 executions. Records are averaged without pairing item identities or aggregating repeated attempts.
+
+For P10 Opus, I found **111 scalar attempts and 106 witness attempts for 90 distinct items each**. Aggregate LLM time per item is **19.51s scalar versus 20.85s witness**, not the published per-attempt means of 15.82s and 17.71s. Recompute costs per completed logical item, including retries and matched verification, before calling them paired end-to-end measurements.
+
+**M8. The prospective evaluation is not sufficiently isolated or recorded to establish unseen, replayable model performance.**  
+Locations: [E15/run_exp15_live.py:89](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:89), [line 255](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:255), [line 345](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/run_exp15_live.py:345), [build_prospective_bank.py:204](/Users/brandomiranda/sublinear-scalable-oversight/experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/scripts/build_prospective_bank.py:204).
+
+The agent CLIs inherit a workspace containing labels and ground-truth construction code; read-only access does not prevent reading answers. No retained tool traces establish isolation.
+
+Receipts discard raw responses and witness terms, retaining only summary fields and a short Lean-output prefix. Therefore, the actual model witnesses cannot be independently rechecked. Cache reuse depends only on item ID, despite acknowledged pilot specification changes. Finally, disjoint task-ID strings do not establish semantic non-overlap.
+
+These are unresolved validity risks, not evidence that leakage actually occurred. A blinded, content-hashed, fully recorded rerun is needed.
+
+**M9. The “exact” environment graph is a filtered induced graph, and sampled subgraphs need not be import-closed.**  
+Locations: [extract_lean_env_graph.lean:45](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/extract_lean_env_graph.lean:45), [line 87](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/extract_lean_env_graph.lean:87), [E14/run_exp14.py:125](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:125), [line 150](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:150).
+
+Private helpers, generated declarations, and constructors are removed before edges are built. Paths through removed definitions disappear rather than being contracted, so retained transitive cones need not represent semantic dependency closure.
+
+Import traversal also stops at modules without retained declarations. I reproduced the failure on `A → Umbrella → C`: with active modules `{A,C}`, the sampler can return `{A}`. Subsequent cone computation silently excludes dependencies outside the sampled set. Correct these definitions before interpreting the reported cone sizes as exact audit requirements.
+
+**M10. The “zero-truncation” parser still removes theorem-statement content in the actual referenced corpus.**  
+Locations: [E14/run_exp14.py:345](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:345), [line 417](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:417), [E14/results.md:15](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/results.md:15).
+
+The parser treats a newline followed by `| … =>` as proof syntax without tracking an open `match`. I found **18 affected statements: three gold and fifteen agent statements** in the referenced corpus.
+
+For example, [7_queue_threadsafe.lean:204](/Users/brandomiranda/veribench/veribench_dataset/lean_src/veribench/realcode_set/7_queue_threadsafe.lean:204) is truncated immediately after `match fifoPut q x with`, deleting its asserted property. The same happens to [6_queue_simple.lean:183](/Users/brandomiranda/veribench/veribench_dataset/lean_src/veribench/realcode_set/6_queue_simple.lean:183). Short-name matching also connects every matching definition rather than resolving Lean names. The claimed parser correction and resulting dependency measurements require revision.
+
+**M11. Smaller truncated cones do not demonstrate correct sublinear oversight.**  
+Locations: [E14/run_exp14.py:93](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:93), [LocalBall.lean:52](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/LocalBall.lean:52), [E14/results.md:13](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/results.md:13).
+
+Radius truncation mechanically reduces reads. No experiment establishes that the omitted context preserves specification-audit accuracy or that the claimed interfaces supply sufficient information.
+
+The Lean theorem proves a conditional finite inequality, `reads < N`; that alone is not asymptotic `o(N)`. The experiment also fixes 30 sampled theorems without demonstrating the associated detection guarantee. Present these as graph-footprint measurements until correctness and asymptotic assumptions are connected.
+
+**Minor — 7**
+
+**m1. Probability and integer-mass notation are mixed.**  
+[paper_body.tex:132](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:132) defines sensitivity as `s/D` but writes `(s−α)²` in the normalized denominator; it should use `(s/D−α)²`. [Line 137](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:137) also needs to distinguish scaled masses from normalized probability measures in the L₁ expression.
+
+**m2. Experiment 14 is not reproducible from its NumPy seed alone, and slope precision is overstated.**  
+[E14/run_exp14.py:177](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:177) iterates a Python set before seeded sampling. [Line 217](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/scripts/run_exp14.py:217) fits six aggregate points without uncertainty. Requested sizes 16/32/64 actually average 115.9/126.9/118.3 modules. Sort inputs, retain draw-level data, and report uncertainty rather than four-decimal exponents.
+
+**m3. Blanket frozen-protocol and provenance claims exceed the artifacts.**  
+[appendix.tex:145](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:145) claims frozen protocols and full SHA-256 manifests for all studies. E13’s [protocol:26](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/PROTOCOL.md:26) specifies a different rectifier, and [line 30](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/PROTOCOL.md:30) specifies a different betting denominator. E14’s [protocol:12](/Users/brandomiranda/sublinear-scalable-oversight/experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/PROTOCOL.md:12) includes constructors, while implementation excludes them. E14/E15 lack the claimed complete input manifests. Record amendments and narrow the reproducibility claim.
+
+**m4. Monte Carlo pass/fail decisions omit simulation uncertainty.**  
+[E13/run_exp13.py:251](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/scripts/run_exp13.py:251) thresholds estimates from 2,000 simulations directly. For example, [p0_human_baselines.csv:55](/Users/brandomiranda/sublinear-scalable-oversight/experiments/13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026/results/p0_human_baselines.csv:55) passes at estimated detection `.953`, insufficiently separated from `.95` to certify that gate without an interval.
+
+**m5. Some “concrete satisfiability witnesses” are conditional theorem instances.**  
+[appendix.tex:5](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:5) counts 29 satisfiability witnesses. [InformationLowerBound.lean:708](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:708) and [line 722](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/InformationLowerBound.lean:722) retain arbitrary tests and assumed error bounds; they do not exhibit satisfying tests. The declaration count is valid, but this characterization is not.
+
+**m6. Undefined correlations are reported as zero.**  
+[run_exp11.py:611](/Users/brandomiranda/sublinear-scalable-oversight/experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/scripts/run_exp11.py:611) substitutes `0.0` when either residual variance vanishes. [appendix.tex:37](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/appendix.tex:37) presents ceiling-panel values as correlations. Report these as undefined; zero variance does not establish independence.
+
+**m7. The PDF passes pagination but retains layout overflow.**  
+The equation at [paper_body.tex:132](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:132) produces a **9.73pt overfull box**; smaller table overflows remain. [verify_paper.py:44](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/verify_paper.py:44) tolerates everything below 10pt. This is a formatting defect, not an eight-page violation.
+
+**ICML readiness and award assessment**
+
+My AC-style recommendation is **reject at this commit**. The specification-coverage framing is worthwhile, and the formal arithmetic is substantive work. However, the central mechanical-soundness claim fails an executable counterexample; the modern-baseline comparison needs reconstruction; and the headline scaling and cost conclusions need corrected experiments.
+
+This is **not currently an award-paper contender**. The number of studies and checked declarations does not compensate for missing links between mathematical assumptions, verifier behavior, and empirical guarantees. The classical information-theoretic argument is correctly formalized within its model, but the claimed broader scientific advance is not yet established.
+
+The probabilities below are subjective assessments of submitting this commit unchanged. I did not regenerate the full Init+Std extraction, and the missing live witness terms prevent replaying those model certificates.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 3B audit] Read-only audit complete: formal compilation passes; scientific readiness fails.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 1
+MAJOR_ISSUES: 11
+MINOR_ISSUES: 7
+ICML_SCORE: 3.5/10
+ACCEPT_PROB: 5%-15%
+SPOTLIGHT_PROB: 0%-1%
+ORAL_PROB: 0%-0.2%
+BEST_PAPER_PROB: 0%-0.01%

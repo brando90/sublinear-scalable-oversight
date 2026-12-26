@@ -1,0 +1,89 @@
+{
+  "file": "SublinearOversight/VilleAndAdaptive.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.VilleAndAdaptive.stoppedRejectMass_nonneg",
+    "SublinearOversight.VilleAndAdaptive.stoppedRejectMass_eq_sumBits",
+    "SublinearOversight.VilleAndAdaptive.ville_maximal_supermartingale",
+    "SublinearOversight.VilleAndAdaptive.ville_anytime_crossing_bound",
+    "SublinearOversight.VilleAndAdaptive.betting_wealth_supermartingale",
+    "SublinearOversight.VilleAndAdaptive.betting_evalue_anytime_40",
+    "SublinearOversight.VilleAndAdaptive.shift_breaks_supermartingale_drift",
+    "SublinearOversight.VilleAndAdaptive.multiprobe_witness_zero_fp",
+    "SublinearOversight.VilleAndAdaptive.multiprobe_miss_contraction",
+    "SublinearOversight.VilleAndAdaptive.multiprobe_unverified_fp_blowup",
+    "SublinearOversight.VilleAndAdaptive.identity_aware_repeat_vs_witness_crossover",
+    "SublinearOversight.VilleAndAdaptive.ville_evalue_witness_40",
+    "SublinearOversight.VilleAndAdaptive.shift_drift_witness",
+    "SublinearOversight.VilleAndAdaptive.multiprobe_amplification_witness",
+    "SublinearOversight.VilleAndAdaptive.identity_aware_crossover_witness"
+  ],
+  "axioms": {
+    "SublinearOversight.VilleAndAdaptive.stoppedRejectMass_nonneg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.stoppedRejectMass_eq_sumBits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.ville_maximal_supermartingale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.ville_anytime_crossing_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.betting_wealth_supermartingale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.betting_evalue_anytime_40": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.shift_breaks_supermartingale_drift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.multiprobe_witness_zero_fp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.multiprobe_miss_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.multiprobe_unverified_fp_blowup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.identity_aware_repeat_vs_witness_crossover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.ville_evalue_witness_40": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.shift_drift_witness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.multiprobe_amplification_witness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.VilleAndAdaptive.identity_aware_crossover_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

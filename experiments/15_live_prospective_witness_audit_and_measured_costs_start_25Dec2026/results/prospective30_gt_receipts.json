@@ -1,0 +1,182 @@
+[
+  {
+    "item_id": "p12_clamp_int__clean",
+    "verified": true,
+    "lean_s": 1.126,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Quot.sound]\n'gt_clean_complete' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_clamp_int__unsound",
+    "verified": true,
+    "lean_s": 0.978,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_clamp_int__incomplete",
+    "verified": true,
+    "lean_s": 1.14,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_abs_diff_int__clean",
+    "verified": true,
+    "lean_s": 1.497,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_abs_diff_int__unsound",
+    "verified": true,
+    "lean_s": 0.972,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_abs_diff_int__incomplete",
+    "verified": true,
+    "lean_s": 1.743,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_max3_int__clean",
+    "verified": true,
+    "lean_s": 1.506,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_max3_int__unsound",
+    "verified": true,
+    "lean_s": 1.32,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_max3_int__incomplete",
+    "verified": true,
+    "lean_s": 1.054,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_relu_int__clean",
+    "verified": true,
+    "lean_s": 1.147,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "item_id": "p12_relu_int__unsound",
+    "verified": true,
+    "lean_s": 1.08,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_relu_int__incomplete",
+    "verified": true,
+    "lean_s": 1.857,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_sign_int__clean",
+    "verified": true,
+    "lean_s": 1.862,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "item_id": "p12_sign_int__unsound",
+    "verified": true,
+    "lean_s": 1.939,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_sign_int__incomplete",
+    "verified": true,
+    "lean_s": 0.999,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_div2_floor_nat__clean",
+    "verified": true,
+    "lean_s": 1.094,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_div2_floor_nat__unsound",
+    "verified": true,
+    "lean_s": 1.227,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_div2_floor_nat__incomplete",
+    "verified": true,
+    "lean_s": 1.279,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_mod3_nat__clean",
+    "verified": true,
+    "lean_s": 0.93,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_mod3_nat__unsound",
+    "verified": true,
+    "lean_s": 1.227,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_mod3_nat__incomplete",
+    "verified": true,
+    "lean_s": 0.776,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_midpoint_nat__clean",
+    "verified": true,
+    "lean_s": 1.157,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_midpoint_nat__unsound",
+    "verified": true,
+    "lean_s": 0.914,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_midpoint_nat__incomplete",
+    "verified": true,
+    "lean_s": 1.023,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_clip_upper_nat__clean",
+    "verified": true,
+    "lean_s": 1.111,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "item_id": "p12_clip_upper_nat__unsound",
+    "verified": true,
+    "lean_s": 1.26,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_clip_upper_nat__incomplete",
+    "verified": true,
+    "lean_s": 1.564,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_parity_step_nat__clean",
+    "verified": true,
+    "lean_s": 1.288,
+    "out": "'gt_clean_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_clean_complete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "item_id": "p12_parity_step_nat__unsound",
+    "verified": true,
+    "lean_s": 1.514,
+    "out": "'gt_unsound_cex' does not depend on any axioms"
+  },
+  {
+    "item_id": "p12_parity_step_nat__incomplete",
+    "verified": true,
+    "lean_s": 2.921,
+    "out": "'gt_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gt_inc_diff' does not depend on any axioms"
+  }
+]

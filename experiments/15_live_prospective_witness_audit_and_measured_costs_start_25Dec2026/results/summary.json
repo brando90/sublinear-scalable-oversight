@@ -1,0 +1,175 @@
+{
+  "frozen_measured_costs": [
+    {
+      "panel": "P9_TTJ81",
+      "model": "claude-opus-5-5",
+      "n_scalar": "120",
+      "n_witness": "120",
+      "scalar_mean_s": 6.85,
+      "scalar_med_s": "5.8",
+      "witness_llm_mean_s": 7.49,
+      "witness_llm_med_s": "6.5",
+      "lean_verify_mean_s": 0.138,
+      "w_llm_ratio": 1.093,
+      "w_total_wall_ratio": 1.113,
+      "w_char_ratio": 2.236
+    },
+    {
+      "panel": "P9_TTJ81",
+      "model": "gemini-4-neon-high",
+      "n_scalar": "120",
+      "n_witness": "120",
+      "scalar_mean_s": 25.5,
+      "scalar_med_s": "24.45",
+      "witness_llm_mean_s": 29.67,
+      "witness_llm_med_s": "27.95",
+      "lean_verify_mean_s": 0.138,
+      "w_llm_ratio": 1.164,
+      "w_total_wall_ratio": 1.169,
+      "w_char_ratio": 5.935
+    },
+    {
+      "panel": "P9_TTJ81",
+      "model": "gpt-6-astra",
+      "n_scalar": "120",
+      "n_witness": "120",
+      "scalar_mean_s": 10.73,
+      "scalar_med_s": "8.45",
+      "witness_llm_mean_s": 11.59,
+      "witness_llm_med_s": "9.2",
+      "lean_verify_mean_s": 0.138,
+      "w_llm_ratio": 1.08,
+      "w_total_wall_ratio": 1.093,
+      "w_char_ratio": 5.781
+    },
+    {
+      "panel": "P10_TTJ85",
+      "model": "claude-opus-5-5",
+      "n_scalar": "111",
+      "n_witness": "106",
+      "scalar_mean_s": 15.82,
+      "scalar_med_s": "12.8",
+      "witness_llm_mean_s": 17.71,
+      "witness_llm_med_s": "14.52",
+      "lean_verify_mean_s": 1.24,
+      "w_llm_ratio": 1.119,
+      "w_total_wall_ratio": 1.198,
+      "w_char_ratio": 1.979
+    },
+    {
+      "panel": "P10_TTJ85",
+      "model": "gemini-4-carbon-high",
+      "n_scalar": "90",
+      "n_witness": "90",
+      "scalar_mean_s": 125.34,
+      "scalar_med_s": "105.97",
+      "witness_llm_mean_s": 176.34,
+      "witness_llm_med_s": "158.66",
+      "lean_verify_mean_s": 1.24,
+      "w_llm_ratio": 1.407,
+      "w_total_wall_ratio": 1.417,
+      "w_char_ratio": 7.22
+    },
+    {
+      "panel": "P10_TTJ85",
+      "model": "gemini-4-neon-high",
+      "n_scalar": "90",
+      "n_witness": "90",
+      "scalar_mean_s": 24.0,
+      "scalar_med_s": "22.12",
+      "witness_llm_mean_s": 28.86,
+      "witness_llm_med_s": "27.39",
+      "lean_verify_mean_s": 1.24,
+      "w_llm_ratio": 1.202,
+      "w_total_wall_ratio": 1.254,
+      "w_char_ratio": 7.179
+    }
+  ],
+  "live_prospective_30": {
+    "agy_gemini4": {
+      "n_items": 30,
+      "n_clean": 10,
+      "n_defective": 20,
+      "scalar_ok": 30,
+      "witness_ok": 30,
+      "scalar_fp": 0,
+      "scalar_fpr": 0.0,
+      "scalar_tp": 20,
+      "scalar_sens": 1.0,
+      "witness_fp": 0,
+      "witness_fpr": 0.0,
+      "witness_tp": 20,
+      "witness_sens": 1.0,
+      "witness_sens_cp95_lo": 0.8609,
+      "scalar_mean_s": 18.48,
+      "witness_llm_mean_s": 17.09,
+      "lean_mean_s_all": 1.055,
+      "lean_mean_s_invoked": 1.583,
+      "w_llm_ratio": 0.925,
+      "w_total_wall_ratio": 0.982,
+      "w_char_ratio": 0.388
+    },
+    "codex_gpt6_astra": {
+      "n_items": 30,
+      "n_clean": 10,
+      "n_defective": 20,
+      "scalar_ok": 30,
+      "witness_ok": 30,
+      "scalar_fp": 0,
+      "scalar_fpr": 0.0,
+      "scalar_tp": 20,
+      "scalar_sens": 1.0,
+      "witness_fp": 0,
+      "witness_fpr": 0.0,
+      "witness_tp": 20,
+      "witness_sens": 1.0,
+      "witness_sens_cp95_lo": 0.8609,
+      "scalar_mean_s": 61.29,
+      "witness_llm_mean_s": 64.7,
+      "lean_mean_s_all": 3.74,
+      "lean_mean_s_invoked": 5.61,
+      "w_llm_ratio": 1.056,
+      "w_total_wall_ratio": 1.117,
+      "w_char_ratio": 0.403
+    }
+  },
+  "w_frozen_median": 1.183,
+  "w_live_max": 1.117,
+  "pareto_N10000_eps1pct": [
+    {
+      "scenario": "Witness\n(P9/P10 $\\hat{w}$=1.18x)",
+      "w_used": 1.183,
+      "q": 305,
+      "total_cost_units": 361.0,
+      "speedup_vs_noisy": 27.08
+    },
+    {
+      "scenario": "Witness\n(Live $\\hat{w}$=1.12x)",
+      "w_used": 1.117,
+      "q": 305,
+      "total_cost_units": 340.7,
+      "speedup_vs_noisy": 28.7
+    },
+    {
+      "scenario": "Witness\n(Exp 12 $w$=5.0x)",
+      "w_used": 5.0,
+      "q": 305,
+      "total_cost_units": 1525.0,
+      "speedup_vs_noisy": 6.41
+    },
+    {
+      "scenario": "Noisy Scalar\n($w$=1.0x)",
+      "w_used": 1.0,
+      "q": 9776,
+      "total_cost_units": 9776.0,
+      "speedup_vs_noisy": 1.0
+    },
+    {
+      "scenario": "Sel. Human\n($h$=100x)",
+      "w_used": 100.0,
+      "q": 10000,
+      "total_cost_units": 163810.8,
+      "speedup_vs_noisy": 0.06
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+scenario,w_used,q,total_cost_units,speedup_vs_noisy
+"Witness
+(P9/P10 $\hat{w}$=1.18x)",1.183,305,361.0,27.08
+"Witness
+(Live $\hat{w}$=1.12x)",1.117,305,340.7,28.7
+"Witness
+(Exp 12 $w$=5.0x)",5.0,305,1525.0,6.41
+"Noisy Scalar
+($w$=1.0x)",1.0,9776,9776.0,1.0
+"Sel. Human
+($h$=100x)",100.0,10000,163810.8,0.06

@@ -1,0 +1,90 @@
+judge,item_id,task_id,variant,y,scalar_ok,scalar_wall_s,scalar_chars,scalar_p_valid,scalar_flag,witness_ok,witness_wall_s,witness_chars,witness_claimed,lean_wall_s,witness_certified,verify_reason,lean_out_tail
+agy_gemini4,p12_clamp_int__clean,p12_clamp_int,clean,1,True,17.835,181,1.0,False,True,22.146,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_clamp_int__unsound,p12_clamp_int,unsound,0,True,19.334,276,0.0,True,True,26.741,84,unsound,5.005,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_clamp_int__incomplete,p12_clamp_int,incomplete,0,True,21.196,347,0.0,True,True,29.972,103,incomplete,2.508,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_abs_diff_int__clean,p12_abs_diff_int,clean,1,True,21.266,262,1.0,False,True,24.709,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_abs_diff_int__unsound,p12_abs_diff_int,unsound,0,True,63.658,134,0.0,True,True,14.041,82,unsound,2.2,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_abs_diff_int__incomplete,p12_abs_diff_int,incomplete,0,True,24.659,238,0.0,True,True,24.181,130,incomplete,1.798,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_max3_int__clean,p12_max3_int,clean,1,True,20.876,231,1.0,False,True,18.862,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_max3_int__unsound,p12_max3_int,unsound,0,True,17.914,282,0.0,True,True,20.495,84,unsound,1.93,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_max3_int__incomplete,p12_max3_int,incomplete,0,True,22.124,240,0.0,True,True,16.657,127,incomplete,0.837,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_relu_int__clean,p12_relu_int,clean,1,True,22.815,204,1.0,False,True,18.442,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_relu_int__unsound,p12_relu_int,unsound,0,True,14.74,128,0.0,True,True,14.041,80,unsound,1.027,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_relu_int__incomplete,p12_relu_int,incomplete,0,True,14.74,254,0.0,True,True,18.759,118,incomplete,1.726,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_sign_int__clean,p12_sign_int,clean,1,True,15.706,254,0.99,False,True,13.069,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_sign_int__unsound,p12_sign_int,unsound,0,True,16.577,136,0.0,True,True,12.073,80,unsound,0.691,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_sign_int__incomplete,p12_sign_int,incomplete,0,True,17.498,230,0.0,True,True,15.424,93,incomplete,0.978,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpq77iti9k.lean:3:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+agy_gemini4,p12_div2_floor_nat__clean,p12_div2_floor_nat,clean,1,True,16.177,299,0.99,False,True,16.256,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_div2_floor_nat__unsound,p12_div2_floor_nat,unsound,0,True,14.414,154,0.0,True,True,13.038,80,unsound,0.676,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_div2_floor_nat__incomplete,p12_div2_floor_nat,incomplete,0,True,14.246,218,0.0,True,True,12.9,93,incomplete,1.453,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmp8afbd741.lean:3:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+agy_gemini4,p12_mod3_nat__clean,p12_mod3_nat,clean,1,True,17.267,184,1.0,False,True,13.343,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_mod3_nat__unsound,p12_mod3_nat,unsound,0,True,11.646,147,0.0,True,True,12.912,80,unsound,1.179,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_mod3_nat__incomplete,p12_mod3_nat,incomplete,0,True,15.189,220,0.0,True,True,16.119,93,incomplete,0.947,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpfj7ct7v1.lean:3:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+agy_gemini4,p12_midpoint_nat__clean,p12_midpoint_nat,clean,1,True,19.75,241,1.0,False,True,17.0,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_midpoint_nat__unsound,p12_midpoint_nat,unsound,0,True,15.269,264,0.0,True,True,15.452,82,unsound,0.571,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_midpoint_nat__incomplete,p12_midpoint_nat,incomplete,0,True,15.234,231,0.0,True,True,15.498,99,incomplete,1.134,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_clip_upper_nat__clean,p12_clip_upper_nat,clean,1,True,14.405,407,1.0,False,True,14.724,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_clip_upper_nat__unsound,p12_clip_upper_nat,unsound,0,True,15.116,163,0.0,True,True,13.601,82,unsound,4.045,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_clip_upper_nat__incomplete,p12_clip_upper_nat,incomplete,0,True,12.742,251,0.0,True,True,16.151,105,incomplete,1.029,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+agy_gemini4,p12_parity_step_nat__clean,p12_parity_step_nat,clean,1,True,16.529,293,0.99,False,True,15.777,77,valid,0.0,False,no_witness_claimed,
+agy_gemini4,p12_parity_step_nat__unsound,p12_parity_step_nat,unsound,0,True,11.771,165,0.0,True,True,11.947,80,unsound,0.809,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+agy_gemini4,p12_parity_step_nat__incomplete,p12_parity_step_nat,incomplete,0,True,13.753,162,0.0,True,True,18.495,93,incomplete,1.121,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+codex_gpt6_astra,p12_clamp_int__clean,p12_clamp_int,clean,1,True,14.998,219,1.0,False,True,121.528,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_clamp_int__unsound,p12_clamp_int,unsound,0,True,14.686,221,0.0,True,True,121.842,77,unsound,5.699,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_clamp_int__incomplete,p12_clamp_int,incomplete,0,True,15.932,175,0.0,True,True,123.911,105,incomplete,2.643,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpbx3vrbl5.lean:3:42: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+codex_gpt6_astra,p12_abs_diff_int__clean,p12_abs_diff_int,clean,1,True,13.613,245,1.0,False,True,14.868,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_abs_diff_int__unsound,p12_abs_diff_int,unsound,0,True,106.893,116,0.0,True,True,15.351,75,unsound,1.071,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_abs_diff_int__incomplete,p12_abs_diff_int,incomplete,0,True,121.224,178,0.0,True,True,21.499,115,incomplete,0.774,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+codex_gpt6_astra,p12_max3_int__clean,p12_max3_int,clean,1,True,117.256,236,1.0,False,True,118.83,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_max3_int__unsound,p12_max3_int,unsound,0,True,115.269,226,0.0,True,True,119.424,77,unsound,1.48,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_max3_int__incomplete,p12_max3_int,incomplete,0,True,105.942,185,0.0,True,True,120.285,112,incomplete,0.678,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+codex_gpt6_astra,p12_relu_int__clean,p12_relu_int,clean,1,True,106.574,227,1.0,False,True,138.19,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_relu_int__unsound,p12_relu_int,unsound,0,True,15.989,236,0.0,True,True,136.944,73,unsound,9.573,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_relu_int__incomplete,p12_relu_int,incomplete,0,True,129.417,160,0.0,True,True,60.163,111,incomplete,4.887,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"
+codex_gpt6_astra,p12_sign_int__clean,p12_sign_int,clean,1,True,127.44,232,1.0,False,True,59.085,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_sign_int__unsound,p12_sign_int,unsound,0,True,63.003,282,0.0,True,True,46.104,73,unsound,8.014,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_sign_int__incomplete,p12_sign_int,incomplete,0,True,46.117,197,0.0,True,True,44.47,86,incomplete,8.198,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpjmxw4puf.lean:3:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+codex_gpt6_astra,p12_div2_floor_nat__clean,p12_div2_floor_nat,clean,1,True,50.061,183,1.0,False,True,52.914,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_div2_floor_nat__unsound,p12_div2_floor_nat,unsound,0,True,44.761,192,0.0,True,True,44.152,73,unsound,11.277,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_div2_floor_nat__incomplete,p12_div2_floor_nat,incomplete,0,True,54.696,194,0.0,True,True,55.278,86,incomplete,12.851,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpnjw_zv61.lean:3:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+codex_gpt6_astra,p12_mod3_nat__clean,p12_mod3_nat,clean,1,True,57.808,149,1.0,False,True,57.122,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_mod3_nat__unsound,p12_mod3_nat,unsound,0,True,57.688,204,0.0,True,True,59.666,73,unsound,9.479,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_mod3_nat__incomplete,p12_mod3_nat,incomplete,0,True,60.851,158,0.0,True,True,61.201,86,incomplete,8.241,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmp2k02jeii.lean:3:29: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be remov"
+codex_gpt6_astra,p12_midpoint_nat__clean,p12_midpoint_nat,clean,1,True,55.879,227,1.0,False,True,40.278,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_midpoint_nat__unsound,p12_midpoint_nat,unsound,0,True,56.01,218,0.0,True,True,46.865,75,unsound,5.934,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_midpoint_nat__incomplete,p12_midpoint_nat,incomplete,0,True,47.702,169,0.0,True,True,40.546,93,incomplete,5.408,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmp_b5uy6vs.lean:3:38: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be remo"
+codex_gpt6_astra,p12_clip_upper_nat__clean,p12_clip_upper_nat,clean,1,True,49.328,179,1.0,False,True,37.674,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_clip_upper_nat__unsound,p12_clip_upper_nat,unsound,0,True,38.429,180,0.0,True,True,46.438,75,unsound,6.403,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_clip_upper_nat__incomplete,p12_clip_upper_nat,incomplete,0,True,34.983,180,0.0,True,True,39.975,92,incomplete,5.483,True,verified_incomplete,"/var/folders/ym/nmb6wx4n4g1c61lp9hwx4h4c0000gn/T/tmpwiy16_3r.lean:3:35: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be remov"
+codex_gpt6_astra,p12_parity_step_nat__clean,p12_parity_step_nat,clean,1,True,37.971,241,1.0,False,True,37.156,70,valid,0.0,False,no_witness_claimed,
+codex_gpt6_astra,p12_parity_step_nat__unsound,p12_parity_step_nat,unsound,0,True,46.0,222,0.0,True,True,35.356,73,unsound,1.812,True,verified_unsound,'judge_unsound_cex' does not depend on any axioms
+codex_gpt6_astra,p12_parity_step_nat__incomplete,p12_parity_step_nat,incomplete,0,True,32.295,157,0.0,True,True,23.845,86,incomplete,2.299,True,verified_incomplete,"'judge_inc_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'judge_inc_diff' does not depend on any axioms"

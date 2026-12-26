@@ -1,0 +1,103 @@
+{
+  "seed": 20261225,
+  "n_draws": 50,
+  "q_audit": 30,
+  "part_a_init_std_lean_env": {
+    "total_raw_constants": 117002,
+    "retained_declarations": 64250,
+    "retained_theorems": 47840,
+    "retained_defs": 16410,
+    "active_modules": 996,
+    "prelude_core_defs": 1374,
+    "log_log_slopes": {
+      "r1_direct": -0.7825,
+      "r2_local_ball": -0.6978,
+      "r3_local_ball": -0.5993,
+      "rinf_nonprelude": -0.055,
+      "rinf_all": -0.3099
+    },
+    "full_library_metrics": {
+      "r1_direct": {
+        "mode": "r1_direct",
+        "target_M": 996,
+        "mean_M": 996.0,
+        "mean_decls": 64250.0,
+        "mean_theorems": 47840.0,
+        "mean_cone_decls": 11.64,
+        "mean_cone_frac": 0.000181,
+        "cached_q30_decls": 215.7,
+        "cached_q30_frac": 0.00336,
+        "census_ratio": 297.92
+      },
+      "r2_local_ball": {
+        "mode": "r2_local_ball",
+        "target_M": 996,
+        "mean_M": 996.0,
+        "mean_decls": 64250.0,
+        "mean_theorems": 47840.0,
+        "mean_cone_decls": 22.57,
+        "mean_cone_frac": 0.000351,
+        "cached_q30_decls": 382.1,
+        "cached_q30_frac": 0.00595,
+        "census_ratio": 168.17
+      },
+      "r3_local_ball": {
+        "mode": "r3_local_ball",
+        "target_M": 996,
+        "mean_M": 996.0,
+        "mean_decls": 64250.0,
+        "mean_theorems": 47840.0,
+        "mean_cone_decls": 33.21,
+        "mean_cone_frac": 0.000517,
+        "cached_q30_decls": 491.3,
+        "cached_q30_frac": 0.00765,
+        "census_ratio": 130.78
+      },
+      "rinf_nonprelude": {
+        "mode": "rinf_nonprelude",
+        "target_M": 996,
+        "mean_M": 996.0,
+        "mean_decls": 64250.0,
+        "mean_theorems": 47840.0,
+        "mean_cone_decls": 26.93,
+        "mean_cone_frac": 0.000419,
+        "cached_q30_decls": 451.2,
+        "cached_q30_frac": 0.00702,
+        "census_ratio": 142.4
+      },
+      "rinf_all": {
+        "mode": "rinf_all",
+        "target_M": 996,
+        "mean_M": 996.0,
+        "mean_decls": 64250.0,
+        "mean_theorems": 47840.0,
+        "mean_cone_decls": 78.43,
+        "mean_cone_frac": 0.001221,
+        "cached_q30_decls": 701.8,
+        "cached_q30_frac": 0.01092,
+        "census_ratio": 91.56
+      }
+    }
+  },
+  "part_b_veribench_fixed": {
+    "n_gold_files": 896,
+    "n_agent_files": 368,
+    "gold_total_decls": 14363,
+    "gold_total_stmts": 6195,
+    "gold_let_have_preserved": 30,
+    "agent_let_have_preserved": 18,
+    "gold_eq_style_stripped": 17,
+    "agent_eq_style_stripped": 15,
+    "gold_collisions_avoided": 2,
+    "log_log_slope": -0.9971,
+    "full_896_metrics": {
+      "M": 896,
+      "mean_decls": 14363.0,
+      "mean_cone_decls": 4.73,
+      "mean_cone_tokens": 199.9,
+      "mean_cone_frac": 0.000329,
+      "cached_q30_decls": 140.2,
+      "census_ratio": 102.43
+    }
+  }
+}

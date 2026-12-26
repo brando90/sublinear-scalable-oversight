@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2027}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\icmltitlerunning{Sublinear Algorithms for Scalable Specification Oversight}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Sublinear Algorithms for Scalable Specification Oversight:\\
+Machine-Checked Guarantees, Assumption Falsification, and Witness-Certified Recovery}
+
+\begin{icmlauthorlist}
+\icmlauthor{Brando Miranda}{stanford}
+\end{icmlauthorlist}
+\icmlaffiliation{stanford}{Department of Computer Science, Stanford University, Stanford, CA, USA}
+\icmlcorrespondingauthor{Brando Miranda}{brando9@stanford.edu}
+\icmlkeywords{Scalable Oversight, Sublinear Algorithms, Formal Specifications, Lean 4, LLM Judges, Differential Testing}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{paper_body}
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}

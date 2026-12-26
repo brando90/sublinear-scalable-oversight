@@ -28,19 +28,16 @@ A variance bound alone cannot predict majority accuracy.\\
 
 \subsection*{What would change the conclusion?}
 \textbf{Specification coverage.}
-\negative{Real judge scaling\enspace NOT\_ESTABLISHED.}
-Freeze each judge's budget and cutoff before collecting independent task panels at several sizes.
-Measure errors by defect class and compare against a full scan.
-Charge for building and authenticating the index, context and repeated reads.
-Measure elapsed time separately.
+\study{11} closed A4, A5, and A6 across 7 Lean-verified panels ($n = 826$ unique items on Opus) and verified constructive dual-witness zero-FP recovery (0/282 clean FP, 31.9x--47.6x query savings) on structured benchmarks, while \study{12} established non-replicated $O(1/M)$ corpus read scaling (slope $-0.9937$) and asymmetric cost Pareto frontiers.
+Remaining open gates: prospective live unseen-benchmark deployment and closing the wild multi-theorem witness recall bottleneck (15.0\% on TTJ86).
 
 \textbf{Training decisions.} Freeze a predictor before collecting independent blends. Compare with fixed HL under matched training seeds and reserve new prompts. In the released panel, 350 of 1,024 prompts at 14B also appeared at 8B. No evaluation IDs matched training IDs exactly, but 14/1,000 evaluation prompts reached word five-gram Jaccard similarity of at least 0.7. \negative{New-run generalization\enspace NOT\_ESTABLISHED.}
 
 \subsection*{Reproduction and proof scope}
 The Python replays use archived observations with no new inference or training.
 \study{9} uses seed 20261220 for task resampling, following the earlier simulations with seed 20261214.
-The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports eight modules.
-The 64 checks cover 62 theorems and witnesses plus two definitions in RealDefectAudit.
+The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports ten modules.
+The 89 checks cover 86 theorems and witnesses plus three definitions across all ten modules.
 They establish conditional statements.
 The labels, parser, sampling assumptions and numerical fits remain outside the proofs.
 See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.

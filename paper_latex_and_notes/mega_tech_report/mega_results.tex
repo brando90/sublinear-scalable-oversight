@@ -11,6 +11,9 @@
 7 & 12-14-2026 & 7 & At 30\% defects the model minimum was 36 draws. One hidden defect still required linear search. \\
 8 & 12-14-2026 & 8 & All five predictors missed the blend. At half cost, every eligible certificate rule abstained. \\
 9 & 12-20-2026 & 9 & No judge passed all folds. A grouped scan used fewer reads than sampling with replacement. \\
+10 & 12-20-2026 & 10 & No plug-in calibrated rule passed both accuracy and cost; selective abstention missed fold 1. \\
+11 & 12-25-2026 & 11 & Multi-class Lean panels falsify A4/A5/A6; dual-witness judges restore zero FP and 31.9x--47.6x savings. \\
+12 & 12-25-2026 & 12 & Non-replicated VeriBench scaling confirms $O(1/M)$ read fraction; hypergeometric witness wins for $N \ge 5{,}000$. \\
 \bottomrule
 \end{longtable}
 
@@ -58,3 +61,18 @@
 \section{Does the 36-draw rule transfer across tasks?}
 \ResultMeta{9}{9}{12-20-2026 09:31}{09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026}
 \input{results/09_real_defects}
+
+\clearpage
+\section{Does training-only plug-in calibration transfer?}
+\ResultMeta{10}{10}{12-20-2026 16:41}{10_judge_aware_calibrated_audit_after_heldout_transfer_failure_start_20Dec2026}
+\input{results/10_calibrated_audit}
+
+\clearpage
+\section{Multi-class defect testing, margin calibration, and witness recovery}
+\ResultMeta{11}{11}{12-25-2026 20:45}{11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026}
+\input{results/11_multiclass_witness}
+
+\clearpage
+\section{Non-replicated corpus scaling and asymmetric cost Pareto frontier}
+\ResultMeta{12}{12}{12-25-2026 20:50}{12_nonreplicated_corpus_scaling_and_cost_pareto_start_25Dec2026}
+\input{results/12_nonreplicated_pareto}

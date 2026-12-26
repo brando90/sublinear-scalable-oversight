@@ -1,0 +1,8 @@
+%% result-date: 12-25-2026
+%% result-time: 20:50
+%% experiment: 12_nonreplicated_corpus_scaling_and_cost_pareto_start_25Dec2026
+%% headline: Non-replicated VeriBench scaling confirms O(1/M) read fraction (-0.9937); hypergeometric witness auditing wins for N >= 5,000.
+\kicker{Experiment 12}
+Commit \sourcecommit{572dd22}. \textbf{Across 16 to 896 distinct, non-replicated gold VeriBench Lean 4 files (14,373 declarations, 6,199 theorem statements, parse time 743.5 ms), per-query read cones stayed flat (4.47--4.61 declarations, 190--193 tokens) and corpus read fraction scaled as $O(1/M)$ (log-log slope $-0.9937$).}
+At $M = 896$, a 30-query cached statement audit read 141.0 declarations (0.98\% of corpus, 101.9x below census), whereas charging one-shot index construction ($C_{\mathrm{idx}} = N$) raised indexed reads to 14,514, exceeding full census.
+Under exact without-replacement hypergeometric sampling (\formal{ChernoffAndWitness}, \thm{hypergeometric_le_with_replacement}, \thm{hypergeometric_certain_detection}), witness-certified auditing never exceeds $N$ (26 vs.\ 30 draws at $N=100, \varepsilon=10\%$; 268 vs.\ 310 at $N=1{,}000, \varepsilon=1\%$) and dominates asymmetric cost Pareto frontiers even at 5x witness overhead (1,525 vs.\ 9,920 scalar-judge units at $N=10{,}000, \varepsilon=1\%$, 6.5x cheaper than noisy scalar and 107.5x cheaper than selective human fallback at $h=100$).

@@ -1,0 +1,12 @@
+%% result-date: 12-20-2026
+%% result-time: 16:41
+%% experiment: 10_judge_aware_calibrated_audit_after_heldout_transfer_failure_start_20Dec2026
+%% headline: No plug-in calibrated rule passed both accuracy and cost; selective abstention missed the reversed fold.
+\kicker{Experiment 10}
+Commit \sourcecommit{c474bea}. \textbf{Training-only plug-in calibration failed both accuracy and clean-list cost gates on TTJ28.}
+Across five task-disjoint folds of 137 human-rated files, selecting the minimum plug-in budget $q$ without an estimation-error margin left every calibrated policy at 0/5 joint passes.
+The selective rule decided on two folds (including the reversed fold 1, where Gemini 4 Argon flagged 0/4 low and 1/29 high files) and abstained on folds 2--4 (60\%), yielding 49.10\% mean balanced error at 30\% low prevalence ([28.0, 53.4] supplementary interval).
+In fold 0, Claude Opus 5.5's false-alarm rate jumped from 3/80 in training to 4/16 on test, pushing clean rejection to 86.47\%.
+
+\formal{JudgeAwareAudit} proves \thm{signal_reversal} and \thm{impossible_95}: whenever $s \le a$, no upper-threshold rule at any fixed budget $q$ can achieve simultaneous 95\% detection and 5\% false alarms.
+\thm{selective_sound} proves the conditional counting bound $1 - \delta - \varepsilon$ among decided worlds.

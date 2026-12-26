@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\icmltitlerunning{Sublinear Algorithms for Scalable Specification Oversight}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Sublinear Algorithms for Scalable Specification Oversight:\\
+Machine-Checked Guarantees, Assumption Falsification, and Witness-Certified Recovery}
+
+\icmlsetsymbol{equal}{*}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author(s)}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Affiliation withheld for double-blind review}
+\icmlcorrespondingauthor{Anonymous Author(s)}{anonymous@example.com}
+\icmlkeywords{Scalable Oversight, Sublinear Algorithms, Formal Specifications, Lean 4, LLM Judges, Differential Testing}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{paper_body}
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}

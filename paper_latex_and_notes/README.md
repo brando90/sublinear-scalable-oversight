@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-20-2026, [Sublinear audits of specifications and training decisions](mega_tech_report/mega_tech_report.pdf) covers Experiments 01–09. The [LaTeX source](mega_tech_report/mega_tech_report.tex) links each study to its protocol, results, receipts and Lean statements. [Number audit](exp09_integration_20Dec2026/number_audit.md) · [Run status and review](exp09_integration_20Dec2026/STATUS.md) · [Source checksums](mega_tech_report/source_sha256.txt).
+As of 12-25-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [12-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–12 and all 10 Lean 4.36.0 modules (89 verified declarations via [check_theorems_12.py](exp12_integration_25Dec2026/check_theorems_12.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
 
 The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 

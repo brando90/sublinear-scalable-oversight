@@ -1,0 +1,76 @@
+"""Automated verifier for the 8-page ICML 2027 manuscript and Lean/receipt consistency."""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+PAPER_DIR = Path(__file__).resolve().parent
+ROOT = PAPER_DIR.parents[1]
+
+
+def check_pdf_pages(pdf: Path, label: str) -> None:
+    out = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+    m = re.search(r"Pages:\s+(\d+)", out)
+    assert m, f"Could not read page count for {pdf}"
+    n_pages = int(m.group(1))
+    print(f"{label}: {n_pages} total pages")
+    # Check Page 8 contains Impact Statement and Page 9 starts with References
+    p8 = subprocess.check_output(["pdftotext", "-f", "8", "-l", "8", str(pdf), "-"], text=True)
+    p9 = subprocess.check_output(["pdftotext", "-f", "9", "-l", "9", str(pdf), "-"], text=True)
+    assert "Impact Statement" in p8, f"{label}: Impact Statement not found on Page 8!"
+    assert "References" in p9, f"{label}: References not found on Page 9!"
+    print(f"{label}: PASS — Impact Statement on Page 8, References on Page 9.")
+
+
+def check_log_clean(log_path: Path, label: str) -> None:
+    text = log_path.read_text(errors="replace")
+    undef_ref = re.findall(r"LaTeX Warning: Reference .* undefined", text)
+    undef_cit = re.findall(r"LaTeX Warning: Citation .* undefined", text)
+    assert not undef_ref, f"{label}: undefined refs: {undef_ref}"
+    assert not undef_cit, f"{label}: undefined citations: {undef_cit}"
+    overfull = [float(x) for x in re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", text)]
+    severe = [x for x in overfull if x > 10.0]
+    print(f"{label}: 0 undefined refs/cits; max overfull hbox = {max(overfull) if overfull else 0.0:.2f}pt (severe >10pt: {len(severe)})")
+    assert not severe, f"{label}: severe overfull hboxes > 10pt: {severe}"
+
+
+def check_receipt_numbers() -> None:
+    body = (PAPER_DIR / "paper_body.tex").read_text()
+    app = (PAPER_DIR / "appendix.tex").read_text()
+    full = body + "\n" + app
+
+    s11 = json.loads((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/summary.json").read_text())
+    s12 = json.loads((ROOT / "experiments/12_nonreplicated_corpus_scaling_and_cost_pareto_start_25Dec2026/results/summary.json").read_text())
+
+    assert str(s11["n_unique_scalar_items_opus"]) in full
+    assert f"{s11['id_cv_cp_passed_folds']}/{s11['id_cv_cp_decided_folds']}" in full
+    assert f"{s11['id_cv_plugin_passed_folds']}/{s11['id_cv_plugin_decided_folds']}" in full
+    assert "0/282" in full
+    assert str(s12["part_a"]["gold_files"]) in full
+    assert f"{s12['part_a']['per_query_frac_loglog_slope']:.4f}".lstrip("-") in full
+    assert "89" in full
+    assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
+    print("Receipt number checks: PASS")
+
+
+def check_anonymity(pdf: Path) -> None:
+    txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+    leaks = re.findall(r"\b(Brando|Miranda|brando90|Stanford|skampere)\b", txt, flags=re.I)
+    assert not leaks, f"{pdf.name}: double-blind anonymity leak(s): {sorted(set(leaks))}"
+    print(f"{pdf.name}: PASS — 0 double-blind anonymity leaks.")
+
+
+def main() -> None:
+    check_pdf_pages(PAPER_DIR / "main.pdf", "main.pdf (ICML 2027 anonymous)")
+    check_pdf_pages(PAPER_DIR / "main_arxiv.pdf", "main_arxiv.pdf (preprint)")
+    check_anonymity(PAPER_DIR / "main.pdf")
+    check_log_clean(PAPER_DIR / "main.log", "main.log")
+    check_log_clean(PAPER_DIR / "main_arxiv.log", "main_arxiv.log")
+    check_receipt_numbers()
+    print("ALL ICML PAPER CHECKS PASSED.")
+
+
+if __name__ == "__main__":
+    main()

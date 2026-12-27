@@ -118,7 +118,7 @@ def check_receipt_numbers() -> None:
     assert f"{g17['persistent_5of5_count']}/24" in full
     assert f"{c17['persistent_5of5_count']}/24" in full
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
-    assert "135" in full and "13" in full
+    assert "136" in full and "13" in full
     for stale16 in ("1,390", "1,137", "4 sound channels"):
         assert stale16 not in full, f"Stale Exp 16 claim found in manuscript: {stale16}"
     # Abstract length & raw-tag hygiene ([m5])

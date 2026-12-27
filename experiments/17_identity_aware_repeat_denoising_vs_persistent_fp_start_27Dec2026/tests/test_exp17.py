@@ -16,6 +16,8 @@ def test_exhaustive_search_handles_non_monotone_counterexamples() -> None:
     assert exact_binomial_two_sided_m(0.25, 1.0, eps=0.01, max_m=36462) == 36461
     # Counterexample 2: true minimum 9823 lies >2500 below binary-search bracket
     assert exact_binomial_two_sided_m(5e-6, 0.03, eps=0.01, max_m=200000) == 9823
+    # Endpoint boundary: p0=0, p1=1 -> m=1 without math domain error
+    assert exact_binomial_two_sided_m(0.0, 1.0, eps=1.0) == 1
 
 
 def test_saved_summary_exact_minima() -> None:

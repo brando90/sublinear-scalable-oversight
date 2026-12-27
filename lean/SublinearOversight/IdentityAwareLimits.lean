@@ -9,11 +9,13 @@ import SublinearOversight.VilleAndAdaptive
   integer arithmetic (zero external libraries, standard axioms only):
     1. Idealized Independent-Repeat Regime (`bernoulli_union_int`,
        `identity_aware_indep_clean_fp_bound`, `identity_aware_indep_95_clean_gate`,
-       `identity_aware_indep_detect_bound`): proves separate clean-gate (`20 m a_0^r <= D^r`)
-       and detection (`m = t k`, `D N <= k s^r B`) conditions; for `0 < alpha < s <= 1`,
-       simultaneous feasibility requires `(s/alpha)^r >= 20 t / eps`, yielding
-       `O(eps^(-(1+gamma)) log(1/eps))` total calls with `gamma = log(1/s)/log(s/alpha)`
-       (`O((1/eps) log(1/eps))` when `s = 1`).
+       `identity_aware_indep_detect_bound`, `identity_aware_indep_joint_95`): proves
+       clean-gate (`20 m a_0^r <= D^r`), detection (`m = t k`, `D^r N <= k s^r B`), and
+       exact joint simultaneous 95%/5% feasibility under `200 N a_0^r <= B s^r`
+       (i.e. `((s/D)/(a_0/D))^r >= 200/eps`) with `k = ceil(D^r N / (s^r B)) <= 2 D^r N / (s^r B)`
+       and `m = 5k`; analytically choosing `r = ceil(log_{s/a_0}(200/eps))` for `0 < a_0 < s <= D`
+       yields `O(eps^(-(1+gamma)) log(1/eps))` calls with `gamma = log(D/s)/log(s/a_0)`
+       (`O((1/eps) log(1/eps))` when `s = D`).
     2. Persistent Item-Level False-Positive Floor (`persistent_mixture_fp_floor`,
        `persistent_mixture_fp_le_denom`, `persistent_fp_any_unanimous_aggregator_floor`,
        `identity_aware_1strike_persistent_collapse`): proves any aggregator accepting
@@ -68,7 +70,7 @@ private theorem int_pow_le_pow {a b : Int} (ha : 0 ≤ a) (hab : a ≤ b) (n : N
       a ^ k * a ≤ b ^ k * a := Int.mul_le_mul_of_nonneg_right ih ha
       _ ≤ b ^ k * b := Int.mul_le_mul_of_nonneg_left hab (int_pow_nonneg_local (by omega) k)
 
-/-! Section 1: Idealized Independent-Repeat Regime (`O((1/eps) log(1/eps))`). -/
+/-! Section 1: Idealized Independent-Repeat Regime (Joint 95%/5% Feasibility). -/
 
 /-- Exact cleared-denominator Bernoulli union bound for all `m : Nat`:
     `M * (M^m - (M - x)^m) <= m * x * M^m` whenever `0 <= x <= M`. -/
@@ -149,6 +151,98 @@ theorem identity_aware_indep_detect_bound (N B D s r k t : Nat)
     (D ^ r * N - s ^ r * B) ^ (t * k) * 2 ^ t ≤ (D ^ r * N) ^ (t * k) :=
   SublinearOversight.sublinear_noisy_audit_bound N B (D ^ r) (s ^ r) k t
     hBN (Nat.pow_le_pow_left hsD r) hk hcov
+
+/-- Joint simultaneous 95%/5% feasibility of independent `r`-unanimity:
+    whenever `200 * N * a0^r <= B * s^r` (cleared-denominator `((s/D)/(a0/D))^r >= 200/eps`)
+    with `0 < B <= N`, `0 < s <= D`, `a0 <= D`, choosing `k = ceil((D^r * N) / (s^r * B))`
+    and `m = 5 * k` simultaneously satisfies:
+      (1) `1 <= k` and `k * (s^r * B) <= 2 * (D^r * N)`,
+      (2) exact `<= 5%` clean-fleet false-alarm mass (`20 * FP <= (D^r)^(5*k)`), and
+      (3) exact `<= 2^(-5) = 1/32 < 5%` defective-fleet miss mass. -/
+theorem identity_aware_indep_joint_95
+    (N B D a0 s r : Nat)
+    (hB_pos : 0 < B) (hBN : B ≤ N) (hs_pos : 0 < s) (hsD : s ≤ D) (ha0D : a0 ≤ D)
+    (hsep : 200 * (N : Int) * (a0 : Int) ^ r ≤ (B : Int) * (s : Int) ^ r) :
+    let k : Nat := (D ^ r * N + s ^ r * B - 1) / (s ^ r * B)
+    1 ≤ k ∧
+    k * (s ^ r * B) ≤ 2 * (D ^ r * N) ∧
+    20 * (((D : Int) ^ r) ^ (5 * k) - ((D : Int) ^ r - (a0 : Int) ^ r) ^ (5 * k)) ≤
+      ((D : Int) ^ r) ^ (5 * k) ∧
+    (D ^ r * N - s ^ r * B) ^ (5 * k) * 2 ^ 5 ≤ (D ^ r * N) ^ (5 * k) := by
+  dsimp only
+  let d : Nat := s ^ r * B
+  let x : Nat := D ^ r * N
+  let k : Nat := (x + d - 1) / d
+  have hd_pos : 0 < d := Nat.mul_pos (Nat.pow_pos hs_pos) hB_pos
+  have hdx : d ≤ x := Nat.mul_le_mul (Nat.pow_le_pow_left hsD r) hBN
+  have hk1 : 1 ≤ k := by
+    have h1 : d ≤ x + d - 1 := by omega
+    have h2 : d / d ≤ (x + d - 1) / d := Nat.div_le_div_right h1
+    rw [Nat.div_self hd_pos] at h2
+    exact h2
+  have hcov : x ≤ k * d := by
+    have hdm : k * d + (x + d - 1) % d = x + d - 1 := by
+      rw [Nat.mul_comm]
+      exact Nat.div_add_mod (x + d - 1) d
+    have hmod := Nat.mod_lt (x + d - 1) hd_pos
+    omega
+  have hk_ub : k * d ≤ 2 * x := by
+    have h1 : k * d ≤ x + d - 1 := Nat.div_mul_le_self (x + d - 1) d
+    omega
+  have hGate : 20 * ((5 * k : Nat) : Int) * (a0 : Int) ^ r ≤ (D : Int) ^ r := by
+    have hd_int_pos : (0 : Int) < (d : Int) := by omega
+    have hDr_nn : (0 : Int) ≤ (D : Int) ^ r := int_pow_nonneg_local (by omega) r
+    have ha0r_nn : (0 : Int) ≤ (a0 : Int) ^ r := int_pow_nonneg_local (by omega) r
+    have hkd_int : ((k * d : Nat) : Int) ≤ ((2 * x : Nat) : Int) := Int.ofNat_le.mpr hk_ub
+    have hmul_ub : 100 * ((k * d : Nat) : Int) * (a0 : Int) ^ r ≤
+        100 * ((2 * x : Nat) : Int) * (a0 : Int) ^ r := by
+      have h1 := Int.mul_le_mul_of_nonneg_left hkd_int (by decide : (0 : Int) ≤ 100)
+      exact Int.mul_le_mul_of_nonneg_right h1 ha0r_nn
+    have hL : 20 * ((5 * k : Nat) : Int) * (a0 : Int) ^ r * (d : Int) =
+        100 * ((k * d : Nat) : Int) * (a0 : Int) ^ r := by
+      rw [Int.natCast_mul, Int.natCast_mul]
+      calc
+        (20 : Int) * ((5 : Int) * (k : Int)) * (a0 : Int) ^ r * (d : Int)
+            = (20 * 5) * ((k : Int) * (d : Int)) * (a0 : Int) ^ r := by ac_rfl
+        _ = 100 * ((k : Int) * (d : Int)) * (a0 : Int) ^ r := by rfl
+    have hM : 100 * ((2 * x : Nat) : Int) * (a0 : Int) ^ r =
+        (D : Int) ^ r * (200 * (N : Int) * (a0 : Int) ^ r) := by
+      have hx_cast : ((2 * x : Nat) : Int) = 2 * ((D : Int) ^ r * (N : Int)) := by
+        show ((2 * (D ^ r * N) : Nat) : Int) = 2 * ((D : Int) ^ r * (N : Int))
+        rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_pow]
+        rfl
+      rw [hx_cast]
+      calc
+        (100 : Int) * (2 * ((D : Int) ^ r * (N : Int))) * (a0 : Int) ^ r
+            = (D : Int) ^ r * ((100 * 2) * (N : Int) * (a0 : Int) ^ r) := by ac_rfl
+        _ = (D : Int) ^ r * (200 * (N : Int) * (a0 : Int) ^ r) := by rfl
+    have hR : (D : Int) ^ r * ((B : Int) * (s : Int) ^ r) = (D : Int) ^ r * (d : Int) := by
+      have hd_cast : (d : Int) = (s : Int) ^ r * (B : Int) := by
+        show ((s ^ r * B : Nat) : Int) = (s : Int) ^ r * (B : Int)
+        rw [Int.natCast_mul, Int.natCast_pow]
+      rw [hd_cast]
+      ac_rfl
+    have hsep_mul : (D : Int) ^ r * (200 * (N : Int) * (a0 : Int) ^ r) ≤
+        (D : Int) ^ r * ((B : Int) * (s : Int) ^ r) :=
+      Int.mul_le_mul_of_nonneg_left hsep hDr_nn
+    have hcomb : 20 * ((5 * k : Nat) : Int) * (a0 : Int) ^ r * (d : Int) ≤
+        (D : Int) ^ r * (d : Int) := by
+      rw [hL]
+      calc
+        100 * ((k * d : Nat) : Int) * (a0 : Int) ^ r
+            ≤ 100 * ((2 * x : Nat) : Int) * (a0 : Int) ^ r := hmul_ub
+        _ = (D : Int) ^ r * (200 * (N : Int) * (a0 : Int) ^ r) := hM
+        _ ≤ (D : Int) ^ r * ((B : Int) * (s : Int) ^ r) := hsep_mul
+        _ = (D : Int) ^ r * (d : Int) := hR
+    by_cases hle : 20 * ((5 * k : Nat) : Int) * (a0 : Int) ^ r ≤ (D : Int) ^ r
+    · exact hle
+    · have hgt : (D : Int) ^ r < 20 * ((5 * k : Nat) : Int) * (a0 : Int) ^ r := by omega
+      have hmul := Int.mul_lt_mul_of_pos_right hgt hd_int_pos
+      omega
+  have hFP := identity_aware_indep_95_clean_gate (a0 : Int) (D : Int) (5 * k) r
+    (by omega) (Int.ofNat_le.mpr ha0D) (by omega) hGate
+  have hDet := identity_aware_indep_detect_bound N B D s r k 5 hBN hsD hk1 hcov
+  exact ⟨hk1, hk_ub, hFP, hDet⟩
 
 /-! Section 2: Persistent Item-Level False-Positive Floor (Assumption A6 Breakdown). -/
 

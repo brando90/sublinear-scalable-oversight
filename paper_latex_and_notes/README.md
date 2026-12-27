@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-25-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [12-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–12 and all 10 Lean 4.36.0 modules (89 verified declarations via [check_theorems_12.py](exp12_integration_25Dec2026/check_theorems_12.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
+As of 12-27-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [17-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–17 and all 13 Lean 4.36.0 modules (136 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
 
 The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 
@@ -10,13 +10,15 @@ Uniform search stayed linear for one hidden defect. In the [Anarres allocation s
 
 ## Reproduction
 
-Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean), including RealDefectAudit. The [Lean checker](exp09_integration_20Dec2026/check_theorems.py) resolves each cited name through the root and compares all 64 archived axiom sets across eight modules.
+Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean) across all 13 modules through `IdentityAwareLimits`. The [Lean checker](exp17_integration_27Dec2026/check_theorems_17.py) resolves all 136 declarations through the root and verifies standard axioms only.
 
 ```bash
-I=paper_latex_and_notes/exp09_integration_20Dec2026
 (cd lean && lake build)
-python3 "$I/check_theorems.py"
-python3 -m pytest -q experiments/0*/tests
+python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py
+python3 -m pytest -q
+(cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex)
+(cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main_arxiv.tex && bibtex main_arxiv && pdflatex -interaction=nonstopmode main_arxiv.tex && pdflatex -interaction=nonstopmode main_arxiv.tex)
+python3 paper_latex_and_notes/icml2027_paper/verify_paper.py
 cmp -s AGENTS.md CLAUDE.md
 git diff --check
 ```

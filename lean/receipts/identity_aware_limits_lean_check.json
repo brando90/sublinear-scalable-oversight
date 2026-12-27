@@ -8,6 +8,7 @@
     "SublinearOversight.IdentityAwareLimits.identity_aware_indep_clean_fp_bound",
     "SublinearOversight.IdentityAwareLimits.identity_aware_indep_95_clean_gate",
     "SublinearOversight.IdentityAwareLimits.identity_aware_indep_detect_bound",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_joint_95",
     "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_floor",
     "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_le_denom",
     "SublinearOversight.IdentityAwareLimits.persistent_fp_any_unanimous_aggregator_floor",
@@ -37,6 +38,11 @@
       "propext"
     ],
     "SublinearOversight.IdentityAwareLimits.identity_aware_indep_detect_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_joint_95": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

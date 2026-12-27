@@ -25,7 +25,8 @@ def cp95_upper(k: int, n: int) -> float:
 
 
 def exact_binomial_two_sided_m(alpha: float, sens: float, eps: float = 0.01, max_m: int = 200000) -> int | None:
-    """Smallest m clearing F(m,k;alpha) <= 0.05 and D(m,k;alpha+eps*(sens-alpha)) >= 0.95."""
+    """Exact minimum m (exhaustive search handling discrete threshold non-monotonicity)
+    clearing F(m,k;alpha) <= 0.05 and D(m,k;alpha+eps*(sens-alpha)) >= 0.95."""
     p0 = alpha
     p1 = alpha + eps * (sens - alpha)
     if p1 <= p0 + 1e-12:
@@ -44,6 +45,7 @@ def exact_binomial_two_sided_m(alpha: float, sens: float, eps: float = 0.01, max
 
     if not feasible(max_m):
         return None
+    # Coarse bracket via binary search, then exact downward scan to capture discrete threshold dips
     lo, hi = 1, max_m
     while lo < hi:
         mid = (lo + hi) // 2
@@ -51,7 +53,13 @@ def exact_binomial_two_sided_m(alpha: float, sens: float, eps: float = 0.01, max
             hi = mid
         else:
             lo = mid + 1
-    return lo
+    best = lo
+    scan_lo = max(1, best - 2500)
+    for m in range(scan_lo, best):
+        if feasible(m):
+            best = m
+            break
+    return best
 
 
 def one_way_icc(mat: np.ndarray) -> float:
@@ -113,7 +121,7 @@ def analyze_model(model_key: str, rng: np.random.Generator) -> dict[str, Any]:
     a1 = float(np.mean(c_mat))
     s1 = float(np.mean(d_mat))
 
-    # Empirical r-of-r unanimity and majority across r=1..5 (averaged over all prefixes 1..r)
+    # Empirical r-of-r unanimity and majority on prefix 1..r across r=1..5
     by_r: dict[str, Any] = {}
     for r in range(1, 6):
         c_sub = c_mat[:, :r]
@@ -205,7 +213,7 @@ def make_figure(summary: dict[str, Any]) -> None:
     ax.set_ylim(-4, 105)
     ax.set_title("(A) Empirical vs. Independent $r$-Unanimity FPR")
     ax.grid(True, alpha=0.35)
-    ax.legend(fontsize=6.9, loc="center right")
+    ax.legend(fontsize=6.8, loc="center left", framealpha=0.92)
 
     # Panel B: Per-Item Clean Flag Count Distribution (0/5 .. 5/5 across 24 clean items)
     ax2 = axes[1]
@@ -224,29 +232,32 @@ def make_figure(summary: dict[str, Any]) -> None:
     ax2.grid(True, alpha=0.35)
     ax2.legend(fontsize=7.6, loc="upper center")
 
-    # Panel C: Total Judge Calls q_tot = r * m at N=10,000, eps=1% (log scale)
+    # Panel C: Exact with-replacement binomial total judge calls q_tot = r * m at eps=1% (log scale)
     ax3 = axes[2]
     g_ind = g["by_r"]["r5"]["q_tot_indep_unan_eps1"]
     g_r1 = g["by_r"]["r1"]["q_tot_emp_unan_eps1"]
     g_r5 = g["by_r"]["r5"]["q_tot_emp_unan_eps1"]
-    c_r1 = c["by_r"]["r1"]["q_tot_emp_unan_eps1"]
     c_r5 = c["by_r"]["r5"]["q_tot_emp_unan_eps1"]
     raw_vals = [342, g_ind, g_r1, g_r5, c_r5]
-    cap_val = max([v for v in raw_vals if v is not None] + [100000]) * 1.5
+    cap_val = 1000000
     vals = [v if v is not None else cap_val for v in raw_vals]
     lbls = ["P8 Lean\nWitness", "G4 Indep.\n(r=5 pred.)", "G4 Emp.\n(r=1)", "G4 Emp.\n(r=5 unan.)", "Astra Emp.\n(r=5 unan.)"]
     cols = ["#2ca02c", "#7f7f7f", "#4c78a8", "#1f77b4", "#d62728"]
     bx = np.arange(len(vals))
-    ax3.bar(bx, vals, width=0.56, color=cols, alpha=0.9)
+    bars = ax3.bar(bx, vals, width=0.56, color=cols, alpha=0.9)
+    for i, rv in enumerate(raw_vals):
+        if rv is None:
+            bars[i].set_hatch("//")
+            bars[i].set_edgecolor("black")
     ax3.set_yscale("log")
-    ax3.set_ylim(100, cap_val * 4.5)
+    ax3.set_ylim(100, cap_val * 5.0)
     for i, (rv, v) in enumerate(zip(raw_vals, vals)):
         txt = f"{rv:,}" if rv is not None else ">1M\n(Infeas.)"
         ax3.text(i, v * 1.18, txt, ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax3.set_xticks(bx)
     ax3.set_xticklabels(lbls, fontsize=7.2)
-    ax3.set_ylabel("Total Calls $q_{\\mathrm{tot}} = r \\cdot m$ (log)")
-    ax3.set_title("(C) $N=10{,}000, \\varepsilon=1\\%$ Total Calls")
+    ax3.set_ylabel("With-Repl. Binomial Calls $q_{\\mathrm{tot}} = r \\cdot m$ (log)")
+    ax3.set_title("(C) Exact $\\varepsilon=1\\%$ Binomial Model Calls")
     ax3.grid(True, which="both", alpha=0.35)
 
     fig.tight_layout()
@@ -269,7 +280,7 @@ def main() -> None:
         "models": models_out,
         "p8_dual_witness_same_24_tasks": {
             "clean_fp": "0/24",
-            "q_hyp_eps1_cp95": 342,
+            "q_wr_eps1_cp95": 342,
         },
     }
     (RES_DIR / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -286,8 +297,9 @@ def main() -> None:
         f"- **Date:** 12-27-2026 | **Seed:** `{SEED}` | **Spend:** `$0.00` (`480` blinded fresh-session calls across 2 frontier families)",
         f"- **Gemini 4 Neon Medium:** Pooled single-call clean FPR `{100*g['pooled_r1_clean_fpr']:.1f}%` (sens `{100*g['pooled_r1_def_sens']:.1f}%`); idealized `r=5` unanimity predicts `{100*g['by_r']['r5']['indep_unan_fpr']:.3f}%`, yet empirical **`5/5` persistent clean-FP floor is `{g['persistent_5of5_count']}/24` (`{100*g['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*g['persistent_5of5_boot_95ci'][0]:.1f}%, {100*g['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{g['clean_within_item_icc']:.3f}`**.",
         f"- **GPT-6 Astra:** Pooled single-call clean FPR `{100*c['pooled_r1_clean_fpr']:.1f}%` (sens `{100*c['pooled_r1_def_sens']:.1f}%`); idealized `r=5` unanimity predicts `{100*c['by_r']['r5']['indep_unan_fpr']:.2f}%`, yet empirical **`5/5` persistent clean-FP floor is `{c['persistent_5of5_count']}/24` (`{100*c['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*c['persistent_5of5_boot_95ci'][0]:.1f}%, {100*c['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{c['clean_within_item_icc']:.3f}`**.",
+        f"- **Note on budgets & persistence:** Total-call budgets $q_{{\\mathrm{{tot}}}} = r \\cdot m$ are exact with-replacement binomial model budgets at $\\varepsilon = 1\\%$ (exceeding $N=10{{,}}000$, i.e., non-sublinear on a 10k fleet) compared against `P8`'s with-replacement CP95 budget (`342`). Five repeats falsify homogeneous independent repeats ($\\hat{{\\alpha}}_1^5 = 0.032\\%$) rather than proving an exact $p_i = 1$ limit as $r \\to \\infty$.",
         "",
-        "| Model | Rule | Clean FPR (Emp.) | Clean FPR (Indep. Pred.) | Def. Sens. | $q_{\\mathrm{tot}} = r \\cdot m$ ($\\varepsilon=1\\%$) |",
+        "| Model | Rule | Clean FPR (Emp.) | Clean FPR (Indep. Pred.) | Def. Sens. | With-Repl. $q_{\\mathrm{tot}} = r \\cdot m$ ($\\varepsilon=1\\%$) |",
         "| :--- | :--- | ---: | ---: | ---: | ---: |",
         f"| Gemini 4 | `r=1` single call | {g['by_r']['r1']['clean_unan_count']}/24 ({100*g['by_r']['r1']['clean_unan_fpr']:.1f}%) | {100*g['pooled_r1_clean_fpr']:.1f}% | {g['by_r']['r1']['def_unan_count']}/24 ({100*g['by_r']['r1']['def_unan_sens']:.1f}%) | {fmt_q(g['by_r']['r1']['q_tot_emp_unan_eps1'])} |",
         f"| Gemini 4 | `r=3` majority | {g['by_r']['r3']['clean_maj_count']}/24 ({100*g['by_r']['r3']['clean_maj_fpr']:.1f}%) | {100*g['by_r']['r3']['indep_maj_fpr']:.2f}% | {g['by_r']['r3']['def_maj_count']}/24 ({100*g['by_r']['r3']['def_maj_sens']:.1f}%) | {fmt_q(g['by_r']['r3']['q_tot_emp_maj_eps1'])} |",

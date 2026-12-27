@@ -159,14 +159,15 @@ Probes $k=2,3$ add 0/20 new verified flags while multiplying matched 20-item cle
 \section{Experiment 17 Extended Results: Identity-Aware Repeat Denoising vs.\ Persistent Clean False Positives}
 \label{app:exp17}
 
-Experiment 17 tests Theorem~\ref{thm:adaptive}(iii)'s sublinear identity-aware dichotomy on \texttt{P7} (24 clean + 24 defective items across 24 tasks; 480 blinded fresh-session calls across Gemini 4 Neon Medium and GPT-6 Astra, $r=5$ repeats per item, \$0.00 paid API spend).
-On Gemini 4 Neon Medium (pooled single-call clean FPR 20.0\%, sensitivity 100.0\%), idealized independent $r=5$ unanimity predicts 0.032\% clean FPR (2,290 total calls at $\varepsilon=1\%$), yet empirical $5/5$ persistent clean FP stays pinned at \textbf{4/24 (16.7\%, 24-task bootstrap 95\% CI [4.2\%, 33.3\%])} with within-item clean ICC \textbf{0.875} (bimodal histogram: 18 items 0/5, 4 items 5/5), inflating total calls from 36,508 ($r=1$) to 87,021 ($r=3$ majority) and \textbf{111,335 ($r=5$ unanimity, 325.5$\times$ above \texttt{P8} Lean dual-witness 342 on the exact same 24 tasks)}.
-On GPT-6 Astra (pooled single-call clean FPR 90.0\%, sensitivity 100.0\%), idealized $r=5$ unanimity predicts 59.05\%, yet empirical $5/5$ persistent clean FP pins at \textbf{21/24 (87.5\% [75.0\%, 100.0\%], ICC 0.776)}, remaining infeasible ($>200\text{k}$ items) for all $r \le 5$ (Figure~\ref{fig:app_exp17}).
+Experiment 17 tests Theorem~\ref{thm:adaptive}(iii)'s fixed-$r$ identity-aware repeat model on \texttt{P7} (24 clean + 24 defective items across 24 tasks; 480 blinded fresh-session calls across Gemini 4 Neon Medium and GPT-6 Astra, $r=5$ repeats per item, \$0.00 paid API spend).
+On Gemini 4 Neon Medium (pooled single-call clean FPR 20.0\%, sensitivity 100.0\%), homogeneous independent $r=5$ unanimity predicts 0.032\% clean FPR (2,290 exact with-replacement binomial calls at $\varepsilon=1\%$, fleet threshold $k=2$), yet empirical $5/5$ clean FP stays at \textbf{4/24 (16.7\%, 24-task bootstrap 95\% CI [4.2\%, 33.3\%])} with within-item clean ICC \textbf{0.875} (bimodal histogram: 18 items 0/5, 4 items 5/5), inflating exact with-replacement binomial model calls from 36,461 ($r=1$) to 86,670 ($r=3$ majority) and \textbf{110,435 ($r=5$ unanimity, 3.03$\times$ worse than $r=1$ and 322.9$\times$ above \texttt{P8} with-replacement dual-witness 342 on the exact same 24 tasks)}.
+On GPT-6 Astra (pooled single-call clean FPR 90.0\%, sensitivity 100.0\%), homogeneous independent $r=5$ unanimity predicts 59.05\%, yet empirical $5/5$ clean FP stays at \textbf{21/24 (87.5\% [75.0\%, 100.0\%], ICC 0.776)}, remaining infeasible ($>200\text{k}$ items) for all $r \le 5$.
+Note that five repeats falsify homogeneous independent repeat denoising rather than proving an exact $p_i=1$ limit as $r \to \infty$, and with-replacement binomial budgets exceeding $10{,}000$ indicate non-sublinear cost on a $10{,}000$-item fleet (Figure~\ref{fig:app_exp17}).
 
 \begin{figure*}[ht]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/exp17_identity_aware_repeats.pdf}
-\caption{Experiment 17: (A) Empirical vs.\ idealized independent $r$-unanimity clean FPR across $r=1\text{--}5$; (B) Bimodal per-item clean flag-count distribution across 5 fresh calls; (C) Exact $N=10{,}000, \varepsilon=1\%$ total call budget $q_{\mathrm{tot}} = r \cdot m$ vs.\ \texttt{P8} Lean dual-witness (342) on the exact same 24 tasks.}
+\caption{Experiment 17: (A) Empirical vs.\ homogeneous independent $r$-unanimity clean FPR across $r=1\text{--}5$; (B) Bimodal per-item clean flag-count distribution across 5 fresh calls; (C) Exact $\varepsilon=1\%$ with-replacement binomial model calls $q_{\mathrm{tot}} = r \cdot m$ vs.\ \texttt{P8} with-replacement Lean dual-witness (342) on the exact same 24 tasks.}
 \label{fig:app_exp17}
 \end{figure*}
 

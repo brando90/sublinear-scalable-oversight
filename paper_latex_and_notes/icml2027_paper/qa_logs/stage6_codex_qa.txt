@@ -1,0 +1,68 @@
+**FAIL at `d9a8373`.** The Lean statements compile and the receipts are internally consistent. The manuscript’s advertised identity-aware dichotomy exceeds what those statements prove, and Experiment 17’s “exact” budget calculations contain errors. No files were edited. Review scope: **1 model, 1 stage**.
+
+The following checks passed:
+
+- **Lean:** Recompiled all 13 module sources in memory with Lean **4.36.0**, then checked declarations through the root import. **135/135 tracked declarations**—132 theorems and 3 definitions—resolve with only `propext`, `Classical.choice`, and `Quot.sound`. All **15 `IdentityAwareLimits` theorems** pass. I found no intrinsically contradictory hypotheses; the problems concern their interpretation and omitted conditions.
+- **Receipts:** Validated **480/480** records against the source bank: unique item/repeat pairs, labels, reconstructed prompt hashes, raw-response parsing, flag thresholds, successful exit status, and completeness. Reproduced the saved summary and bootstrap intervals.
+- **PDFs:** `verify_paper.py` passes. Both PDFs have **14 total pages**, Impact and AI Disclosure on page 8, References on page 9, no Type 3 fonts, and maximum logged overfull width **4.80 pt**. Additional metadata/link checks found no identity leak in `main.pdf`. `main_arxiv.pdf` intentionally identifies Brando Miranda.
+
+The verified Experiment 17 statistics are:
+
+| Statistic | Gemini | Astra |
+|---|---:|---:|
+| Clean calls flagged | 24/120 | 108/120 |
+| Clean items flagged 5/5 times | 4/24 | 21/24 |
+| One-way intraclass correlation, ICC(1,1) | 0.874673 | 0.776439 |
+| 2,000-resample task-bootstrap interval for 5/5 frequency | 4.2%–33.3% | 75.0%–100.0% |
+| Defective calls flagged | 120/120 | 120/120 |
+
+**C1 — Critical: The independent-unanimity complexity claim omits sensitivity decay.**  
+[Theorem 4(iii)](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:146) attaches \(O(\varepsilon^{-1}\log\varepsilon^{-1})\) to a theorem that establishes only a clean false-positive bound. The separate [detection theorem](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/IdentityAwareLimits.lean:139) correctly requires coverage proportional to \(1/(\varepsilon s^r)\), using normalized sensitivity \(s\).
+
+For fixed \(s<1\), unanimity sensitivity decays as repeats increase. Taking \(m=\Theta(1/\varepsilon)\) and \(r=\Theta(\log(1/\varepsilon))\) therefore does **not** provide the advertised detection guarantee. Concrete check: \(\alpha=0.2,\ s=0.8,\ \varepsilon=10^{-4},\ m=30{,}000,\ r=9\) satisfies the clean gate, with **1.52% false alarms but only 34.16% detection**. The abstract, introduction, module summary, and theorem all overclaim this branch.
+
+**C2 — Critical: The persistent-repeat lower bound and witness separation lose essential scope restrictions in the paper.**  
+The [formal lower bound](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/IdentityAwareLimits.lean:211) applies to **\(m\) independent Bernoulli aggregate verdicts**, with fixed effective rates. Its proof multiplies the existing bound by \(r\); it does not model arbitrary identity-aware strategies using complete repeat transcripts.
+
+This distinction matters: if clean items always produce either all-zero or all-one transcripts, while defective items sometimes produce mixed transcripts, a mixed-transcript detector can have zero false positives despite persistent clean positive responses. The current formal model does not cover that strategy.
+
+Furthermore, [certified separation](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/IdentityAwareLimits.lean:255) explicitly requires `hcov` and the cost/signal crossover condition `h_cross`. Theorem 4(iii)’s “beaten by” claim omits them. The repeat-penalty lemma also compares positive numerators, not complete bounds whose effective sensitivity changes with \(r\). These are valid restricted algebraic statements, **not the claimed complete dichotomy**.
+
+**M1 — Major: Experiment 17’s budgets do not describe its stated distinct-item finite-fleet auditor.**  
+The [experiment definition](/Users/brandomiranda/sublinear-scalable-oversight/experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/README.md:4) samples \(m\) distinct specifications. Yet at \(N=10{,}000\), the reported Gemini budgets require **36,508 distinct items for \(r=1\)** and **22,267 for \(r=5\)**.
+
+The calculation instead uses an independent binomial mixture and does not use \(N\). Those are model extrapolations, not executable distinct-item budgets for this fleet. The P8 value **342** is reproducible, but it is a **with-replacement** budget using Opus’s sensitivity lower bound; the saved key incorrectly calls it `q_hyp_eps1_cp95`.
+
+**M2 — Major: Binary search does not find the claimed exact minimum.**  
+[The search implementation](/Users/brandomiranda/sublinear-scalable-oversight/experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/scripts/analyze_exp17.py:27) assumes feasibility is monotone in sample size. Discrete threshold jumps violate that assumption. Exhaustive enumeration under the implementation’s own binomial model gives:
+
+| Gemini rule | Reported total calls | Actual minimum total calls |
+|---|---:|---:|
+| \(r=1\) | 36,508 | **36,461** |
+| \(r=3\), majority | 87,021 | **86,670** |
+| \(r=5\), unanimity | 111,335 | **110,435** |
+
+For example, \(m=36{,}461\) passes, but \(m=36{,}462\) fails after the threshold increases. The corrected headline ratios are **3.029×** and **322.91×**, rather than 3.05× and 325.5×.
+
+The independent prediction **2,290** is correct for a fleet threshold of **two** flagged items. It does not instantiate the theorem’s one-strike clean gate: one-strike rejection at that budget has **13.63%** false alarms.
+
+**M3 — Major: Five-repeat unanimity does not identify an indefinitely persistent floor.**  
+The measured 4/24 and 21/24 frequencies are correct. Their interpretation in the [experiment hypothesis](/Users/brandomiranda/sublinear-scalable-oversight/experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/README.md:7) is too strong. Five successes cannot establish an item’s flag probability is exactly one, or a nonzero limiting floor as \(r\to\infty\).
+
+Heterogeneous item-specific probabilities below one can produce high ICC and many 5/5 observations while unanimity eventually vanishes. These data challenge the **homogeneous pooled-rate prediction**; they do not establish the persistent-mixture premise needed for the asymptotic conclusion.
+
+Three minor issues remain:
+
+1. **README rank 10 misattributes mean regret.** It attaches **0.288** to the 48/256 audit; the [source result](/Users/brandomiranda/sublinear-scalable-oversight/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md:47) is **0.312 ± 0.232 percentage points**. The 0.288 value belongs to fixed-HL/full-information choices.
+2. **README rank 11 changes the outcome label.** Composition transfer is **NOT_SUPPORTED**, not NOT_ESTABLISHED; the latter concerns new-run generalization. See [the source verdict](/Users/brandomiranda/sublinear-scalable-oversight/experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/results.md:18).
+3. **Figure 7 misrepresents the censored Astra budget visually.** [The plotting code](/Users/brandomiranda/sublinear-scalable-oversight/experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/scripts/analyze_exp17.py:234) places its “>1M” bar at **167,002.5**, without an axis break.
+
+The ranking contains all **17 experiments exactly once**, its links resolve, and its section/figure references match. Its priority ordering is editorial judgment, however; claims such as “only valid auditor” and “proves methods cannot replace” exceed comparisons among the tested methods.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 6B read-only audit] Formal integrity and receipt integrity pass; scientific QA fails. **ICML 2027: reject in the current form, not submission-ready. Award readiness: no.** The substantial reproducibility work does not compensate for incorrect scope in the headline theorem.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 2
+MAJOR_ISSUES: 3
+MINOR_ISSUES: 3
+ICML_SCORE: 4.0/10

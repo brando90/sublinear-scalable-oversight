@@ -41,9 +41,9 @@
           "indep_unan_sens": 1.0,
           "indep_maj_fpr": 0.2,
           "indep_maj_sens": 1.0,
-          "q_tot_emp_unan_eps1": 36508,
-          "q_tot_emp_maj_eps1": 36508,
-          "q_tot_indep_unan_eps1": 27491
+          "q_tot_emp_unan_eps1": 36461,
+          "q_tot_emp_maj_eps1": 36461,
+          "q_tot_indep_unan_eps1": 27476
         },
         "r2": {
           "r": 2,
@@ -59,9 +59,9 @@
           "indep_unan_sens": 1.0,
           "indep_maj_fpr": 0.04,
           "indep_maj_sens": 1.0,
-          "q_tot_emp_unan_eps1": 44534,
-          "q_tot_emp_maj_eps1": 44534,
-          "q_tot_indep_unan_eps1": 10106
+          "q_tot_emp_unan_eps1": 44174,
+          "q_tot_emp_maj_eps1": 44174,
+          "q_tot_indep_unan_eps1": 10064
         },
         "r3": {
           "r": 3,
@@ -77,9 +77,9 @@
           "indep_unan_sens": 1.0,
           "indep_maj_fpr": 0.104,
           "indep_maj_sens": 1.0,
-          "q_tot_emp_unan_eps1": 66801,
-          "q_tot_emp_maj_eps1": 87021,
-          "q_tot_indep_unan_eps1": 4458
+          "q_tot_emp_unan_eps1": 66261,
+          "q_tot_emp_maj_eps1": 86670,
+          "q_tot_indep_unan_eps1": 4056
         },
         "r4": {
           "r": 4,
@@ -95,8 +95,8 @@
           "indep_unan_sens": 1.0,
           "indep_maj_fpr": 0.0272,
           "indep_maj_sens": 1.0,
-          "q_tot_emp_unan_eps1": 89068,
-          "q_tot_emp_maj_eps1": 89068,
+          "q_tot_emp_unan_eps1": 88348,
+          "q_tot_emp_maj_eps1": 88348,
           "q_tot_indep_unan_eps1": 2668
         },
         "r5": {
@@ -113,8 +113,8 @@
           "indep_unan_sens": 1.0,
           "indep_maj_fpr": 0.05792,
           "indep_maj_sens": 1.0,
-          "q_tot_emp_unan_eps1": 111335,
-          "q_tot_emp_maj_eps1": 145035,
+          "q_tot_emp_unan_eps1": 110435,
+          "q_tot_emp_maj_eps1": 144450,
           "q_tot_indep_unan_eps1": 2290
         }
       }
@@ -230,13 +230,13 @@
           "indep_maj_sens": 1.0,
           "q_tot_emp_unan_eps1": null,
           "q_tot_emp_maj_eps1": null,
-          "q_tot_indep_unan_eps1": 780080
+          "q_tot_indep_unan_eps1": 779160
         }
       }
     }
   },
   "p8_dual_witness_same_24_tasks": {
     "clean_fp": "0/24",
-    "q_hyp_eps1_cp95": 342
+    "q_wr_eps1_cp95": 342
   }
 }

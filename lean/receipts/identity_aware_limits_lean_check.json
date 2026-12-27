@@ -1,0 +1,92 @@
+{
+  "file": "SublinearOversight/IdentityAwareLimits.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.IdentityAwareLimits.bernoulli_union_int",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_clean_fp_bound",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_95_clean_gate",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_detect_bound",
+    "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_floor",
+    "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_le_denom",
+    "SublinearOversight.IdentityAwareLimits.persistent_fp_any_unanimous_aggregator_floor",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_1strike_persistent_collapse",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_le_cam_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_repeat_penalty",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_vs_witness_certified_95",
+    "SublinearOversight.IdentityAwareLimits.witness_indep_repeat_sublinear_95",
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_floor_invariant",
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_1strike_collapse",
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_vs_certified_95"
+  ],
+  "axioms": {
+    "SublinearOversight.IdentityAwareLimits.bernoulli_union_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_clean_fp_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_95_clean_gate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_indep_detect_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.persistent_mixture_fp_le_denom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.persistent_fp_any_unanimous_aggregator_floor": [
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_1strike_persistent_collapse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_le_cam_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_repeat_penalty": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_persistent_vs_witness_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_indep_repeat_sublinear_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_floor_invariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_1strike_collapse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_vs_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

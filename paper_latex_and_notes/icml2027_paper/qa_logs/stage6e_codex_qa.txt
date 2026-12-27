@@ -1,0 +1,171 @@
+# Stage 6E — Adversarial closure verification
+
+**PASS at [`ca100a3`](https://github.com/brando90/sublinear-scalable-oversight/commit/ca100a374f4c7216e2c11a968d01c24ceb6f02f3).** The critical mathematical defect is closed. All three specific Stage 6D minor corrections are present. I found four additional non-blocking issues during adversarial verification.
+
+**Review scope:** 1 model, 1 stage. Read-only throughout. No files edited.
+
+## 1. Critical issue C1 — CLOSED
+
+| Finding | Verdict | Verification |
+|---|---|---|
+| C1a — Incorrect denominator | **CLOSED** | Theorem 4(iii) correctly distinguishes integer numerators from normalized rates and uses \(D^rN\le ks^rB\). |
+| C1b — Integer feasibility | **CLOSED** | The new Lean theorem establishes the ceiling construction and both probability guarantees simultaneously. |
+| C1c — Necessity overclaim | **CLOSED** | The manuscript, Experiment 17 README and results correctly present \(200/\varepsilon\) as sufficient. |
+| Analytical complexity | **CLOSED** | The logarithmic schedule and sensitivity-dependent exponent are correct and explicitly identified as analytical. |
+| Declaration inventory | **CLOSED** | Both manuscript tables and rendered PDFs agree with the verified Lean inventory. |
+
+### Independent mathematical verification
+
+[IdentityAwareLimits.lean, lines 155–245](lean/SublinearOversight/IdentityAwareLimits.lean#L155) establishes, under its stated positivity and separation hypotheses,
+
+\[
+k=\left\lceil\frac{D^rN}{s^rB}\right\rceil,\qquad m=5k,
+\]
+
+with simultaneous guarantees
+
+\[
+1\le k,\qquad ks^rB\le 2D^rN,
+\]
+
+\[
+P_{\mathrm{FP}}\le 0.05,\qquad
+P_{\mathrm{miss}}\le 2^{-5}=0.03125.
+\]
+
+The proof correctly accounts for integer rounding through the factor of two. Its clean-fleet proof derives the required gate from \(200Na_0^r\le Bs^r\).
+
+The analytical consequence in [Theorem 4(iii)](paper_latex_and_notes/icml2027_paper/paper_body.tex#L144) also survives independent derivation:
+
+\[
+q_{\mathrm{tot}}
+=O\!\left(\varepsilon^{-(1+\gamma)}
+\log(1/\varepsilon)\right),
+\qquad
+\gamma=\frac{\log(1/\tilde s)}{\log(\tilde s/\alpha)}.
+\]
+
+The subquadratic condition \(\tilde s^2>\alpha\) is correct.
+
+### Retesting the Stage 6D counterexample
+
+For \(D=25,a_0=2,s=20,N=100,B=1\):
+
+| Quantity | Stage 6D | Stage 6E |
+|---|---:|---:|
+| Repeat count | 4 | 5 |
+| Feasible integer \(k\) | None under old joint gates | 306 |
+| Sampled draws \(m\) | Infeasible | 1,530 |
+| Clean false-alarm probability | — | 0.5001% |
+| Defective-fleet miss upper bound | — | 0.6593% |
+
+I independently machine-checked six additional Lean declarations through standard input, including the old counterexample's exclusion, the repaired construction, equality at the separation boundary, perfect sensitivity and zero false positives. **6/6 passed.**
+
+**C1 is genuinely resolved.**
+
+## 2. Stage 6D residual minors
+
+| Minor | Verdict | Evidence |
+|---|---|---|
+| #1 — Strict-majority convention | **CLOSED** | [H17a](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/README.md#L7) uses \(\lfloor r/2\rfloor+1\), matching empirical and analytical implementations. |
+| #2 — Perfect-detection endpoint | **CLOSED** | The requested function returns `1`. The regression assertion is present and passes. |
+| #3 — Stale Lean reproduction instructions | **CLOSED** | [Reproduction guide](paper_latex_and_notes/README.md#L13) correctly lists 136 declarations, 13 modules, the current checker and both PDF builds. |
+
+## 3. Deterministic verification
+
+| Check | Observed outcome |
+|---|---|
+| Lean 4.36.0 source type-checking | **PASS — 13/13 modules plus root** |
+| `check_theorems_17.py` | **PASS — 136/136** |
+| Independent combined-source axiom audit | **PASS — 136/136** |
+| Declaration inventory | 133 tracked theorems, 3 tracked definitions |
+| `IdentityAwareLimits.lean` | **PASS — 16/16 tracked theorems** |
+| Regenerated Lean receipts | **3/3 byte-identical** |
+| Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` only |
+| Appendix Table 6 | **PASS — 13 module counts, 136 declarations** |
+| Experiment 17 regenerated summary and results | **2/2 byte-identical** |
+| Independent binomial budget calculation | **30/30 matched**, including censored entries |
+| `verify_paper.py` | **PASS — both PDFs** |
+| PDF length | 14 pages each |
+| Abstract | 246 words by verifier |
+| Impact and AI disclosure | Page 8 |
+| References | Page 9 |
+| Type 3 fonts | 0 |
+| Anonymous manuscript leaks | 0 detected |
+| Maximum overfull box | 4.80 pt in both builds |
+| Full pytest suite | **125 passed, 3 skipped in 11.69 s** |
+| `cmp -s AGENTS.md CLAUDE.md` | PASS |
+| `git diff --check f58d7d9 ca100a3` | PASS |
+| Tracked working tree | Unchanged |
+
+The three skipped tests require the unavailable pinned `~/anarres-readonly` checkout. I used existing PDF build logs, regenerated receipts and temporary fixtures in memory, and disabled disk caches. All 31 pre-existing untracked files were preserved.
+
+## 4. Four newly identified minor issues
+
+**m1 — Another exact-binomial boundary error.**  
+[analyze_exp17.py, line 38](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/scripts/analyze_exp17.py#L38) still mishandles exact 95% detection.
+
+| Input | Expected | Observed |
+|---|---:|---:|
+| `(0.0, 1.0, eps=1.0)` | 1 | 1 |
+| `(0.0, 0.95, eps=1.0)` | 1 | **2** |
+| `(0.0, 1.0, eps=0.95, max_m=1)` | 1 | **None** |
+
+Floating-point division produces `1.0000000000000002` before applying the ceiling. The published 1% budgets remain correct.
+
+**m2 — Secondary report reproduction commands fail.**  
+The [technical-report reproduction section](paper_latex_and_notes/README.md#L43) still invokes the historical nine-study checker. The checksum command passes 142/143 entries and fails on `lean/SublinearOversight.lean`. The subsequent checker independently raises `AssertionError` on that same file. The primary manuscript reproduction instructions are correct.
+
+**m3 — Implicit positivity conditions.**  
+Theorem 4(iii) should explicitly scope the joint construction to \(0<B\le N\) and \(0<s\le D\), matching Lean. Its ratio representation additionally requires \(\alpha>0\). The intended positive-rate regime is clear from the analytical schedule, but the preceding standalone implication admits undefined divisions if read literally.
+
+**m4 — Misleading Lean documentation.**  
+[IdentityAwareLimits.lean, line 118](lean/SublinearOversight/IdentityAwareLimits.lean#L118) equates the clean gate with \(r=O(\log m)\). For fixed \(0<\alpha<1\), the actual requirement is
+
+\[
+r\ge \frac{\log(20m)}{\log(1/\alpha)}.
+\]
+
+A logarithmic repeat count suffices with the appropriate coefficient. Arbitrary \(O(\log m)\) choices need not suffice. The formal theorem itself is correct.
+
+None of these findings invalidates the newly established joint theorem or changes a published Experiment 17 budget.
+
+## 5. Updated ICML 2027 verdict
+
+**Recommendation: Weak Accept — 6.5/10. High confidence in the closure assessment.**
+
+Under the [ICML 2027 Theory contribution criteria](https://icml.cc/Conferences/2027/ContributionTypes), the repaired mathematical result materially improves the submission.
+
+| Dimension | Stage 6D | Stage 6E |
+|---|---:|---:|
+| Technical soundness | 5 | 8 |
+| Originality | 7 | 7 |
+| Significance | 7 | 7 |
+| Empirical rigor | 7 | 7 |
+| Reproducibility | 9 | 8 |
+| Presentation | 7 | 7 |
+| **Overall** | **5.5** | **6.5** |
+
+The strongest contribution is the combination of mechanically verified guarantees, empirical falsification of their assumptions, and constructive witness-based recovery. Experiment 17 strengthens that argument considerably.
+
+The independent-repeat prediction of 0.032% clean false positives versus the observed Gemini rate of 4/24 (16.7%, 95% task-bootstrap interval 4.2%–33.3%) is compelling. The independently reproduced comparison of 110,435 modeled calls against 393 matched witness calls is particularly persuasive, conditional on the estimated rates.
+
+### Award readiness — No
+
+**Award score: 3/10.**
+
+Three limitations remain decisive:
+
+- The persistent-error lower bound covers fixed-repeat, binary-aggregated independent fleet observations. Adaptive identity-aware strategies retaining full transcripts remain unresolved.
+- The repeat study covers only 24 tasks. Five observations per item cannot establish an asymptotic persistent-error floor.
+- Wild-domain verified recall remains 4/20 (20%), including 0/9 borderline defects. Structured witness recovery has limited demonstrated generality.
+
+I would reconsider the award assessment following a substantive extension to adaptive full-transcript auditing, supported by convincing held-out evidence beyond the structured panels.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 6E closure] C1 and all three specifically requested Stage 6D corrections are closed. All requested deterministic checks pass. Four newly identified minor issues remain. I would lift the critical submission block and recommend Weak Accept. Award readiness remains insufficient.
+
+VERDICT: PASS
+CRITICAL_ISSUES: 0
+MAJOR_ISSUES: 0
+MINOR_ISSUES: 4
+ICML_SCORE: 6.5/10

@@ -1,0 +1,221 @@
+# Stage 6C — Final verification QA
+
+**FAIL at [`0924847`](https://github.com/brando90/sublinear-scalable-oversight/commit/0924847).** The revised numerical results reproduce, and all 135 tracked Lean declarations pass verification. However, Theorem 4(iii) still omits essential hypotheses, and the purported exhaustive budget search remains demonstrably incorrect on valid inputs.
+
+**Review scope:** 1 model, 1 stage. Read-only throughout. No files edited.
+
+## 1. Stage 6B closure matrix
+
+| Finding | Status | Assessment |
+|---|---|---|
+| C1 — Independent-repeat complexity | **PARTIAL** | Sensitivity dependence restored, but the joint asymptotic guarantee remains underspecified. |
+| C2 — Persistent-FP lower bound | **PARTIAL** | Binary aggregation and fixed-\(r\) scope restored. Essential hypotheses still missing. |
+| M1 — With-replacement budgets | **CLOSED** | Correct sampling interpretation, receipt key and numerical comparison. |
+| M2 — Exact minimum search | **OPEN** | Published minima correct. Implementation still fails counterexamples. |
+| M3 — Five-repeat persistence | **PARTIAL** | Appendix caveat corrected. Conflicting claims remain elsewhere. |
+| Rank 10 — Experiment 06 | **CLOSED** | Correct regret and comparator. |
+| Rank 11 — Experiment 08 | **CLOSED** | Correct outcome labels. |
+| Figure 7(A/C) | **CLOSED** | Visually verified in both rendered PDFs. |
+| Reproduction and repository documentation | **PARTIAL** | Updated commands, inaccurate module inventory and missing build prerequisites. |
+
+## 2. Remaining critical issues
+
+### C1 — The independent-repeat guarantee still needs a joint feasibility argument
+
+[Manuscript, lines 4, 26 and 146](paper_latex_and_notes/icml2027_paper/paper_body.tex#L146) · [Lean detection theorem](lean/SublinearOversight/IdentityAwareLimits.lean#L139)
+
+The abstract, introduction and Experiment 17 README now contain the corrected sensitivity-dependent expression
+
+\[
+O\left(\frac{1}{\varepsilon s^r}
+\log\frac1\varepsilon\right).
+\]
+
+Theorem 4(iii) gives the item-budget dependence and the perfect-sensitivity special case. Experiment 17's `results.md` does not state the general complexity expression.
+
+The remaining mathematical problem matters more. Using normalized sensitivity \(s\), Lean establishes separate sufficient conditions
+
+\[
+20m\alpha^r\le1,\qquad
+m=t k,\quad k\varepsilon s^r\ge1.
+\]
+
+The paper must establish their simultaneous feasibility. For fixed positive \(\alpha\) and fixed \(r\), the first condition bounds \(m\) independently of \(\varepsilon\), while detection requires increasing \(m\).
+
+**Concrete counterexample using the paper's own idealized Gemini parameters.** At \(\alpha=0.2,\ s=1,\ r=5,\ \varepsilon=0.01\), exact one-strike probabilities give
+
+- At most **160 items** for a 5% false-alarm ceiling.
+- At least **289 items** for 95% detection.
+
+No item budget satisfies both requirements.
+
+For \(0<\alpha<s\), an appropriate logarithmically growing repeat schedule can reconcile the conditions. That schedule and its assumptions need to accompany the advertised complexity.
+
+The [Lean module summary](lean/SublinearOversight/IdentityAwareLimits.lean#L10) also retains the old sensitivity-independent claim.
+
+### C2 — The printed universal lower bound remains false as quantified
+
+[Theorem 4(iii)](paper_latex_and_notes/icml2027_paper/paper_body.tex#L146) · [Lean lower bound](lean/SublinearOversight/IdentityAwareLimits.lean#L211) · [Certified separation](lean/SublinearOversight/IdentityAwareLimits.lean#L255)
+
+The fixed-\(r\), binary-aggregated, independent and identically distributed fleet-rule restriction is correctly restored.
+
+However, the manuscript says **every** such rule obeys the lower bound. Lean requires the rule to satisfy both `hFP` and `hFN`, meaning at most 5% false alarms and at least 95% detection. It also requires an interior effective false-positive rate.
+
+A constant-accept rule with \(m=1\) immediately contradicts the printed universal statement. At the module's numerical example parameters, the bound requires \(m>2,500\).
+
+Furthermore, the manuscript merely says “under coverage and crossover.” The actual separation conditions are
+
+\[
+DN\le m_w s_w B
+\]
+
+and
+
+\[
+20c_wm_wB^2(s_{\mathrm{eff}}-a_{\mathrm{eff}})^2
+\le
+3r a_{\mathrm{eff}}(D-a_{\mathrm{eff}})N^2.
+\]
+
+These conditions determine when the witness auditor is cheaper. They deserve explicit inclusion.
+
+The persistent-floor argument also requires an aggregator accepting unanimous positive transcripts. That restriction should remain distinct from the subsequent binary fleet decision rule.
+
+**The underlying Lean proofs pass. The manuscript still states stronger conclusions than those proofs establish.**
+
+## 3. Experiment 17 — Independent numerical verification
+
+[Experiment 17 results](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results.md) · [Analysis implementation](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/scripts/analyze_exp17.py)
+
+I independently enumerated sample sizes using binomial tails, advancing the smallest admissible fleet threshold at each sample size. All **30/30 saved budget entries**, including censored entries, matched the independent calculation.
+
+### Verified minima
+
+At 1% defect prevalence, with replacement, requiring at least 95% detection and at most 5% false alarms:
+
+| Gemini 4 Neon Medium rule | Minimum items \(m\) | Threshold \(k\) | Total calls |
+|---|---:|---:|---:|
+| Single call | 36,461 | 9,252 | **36,461** |
+| Three-repeat majority | 28,890 | 6,133 | **86,670** |
+| Five-repeat unanimity | 22,087 | 3,773 | **110,435** |
+| Idealized independent five-repeat unanimity | 458 | 2 | **2,290** |
+| P8 dual-witness, conservative sensitivity | 342 | 1 | **342** |
+
+The corrected ratios are **3.02885×** and **322.90936×**. The `q_wr_eps1_cp95` key is correct.
+
+The [appendix](paper_latex_and_notes/icml2027_paper/appendix.tex#L163) correctly identifies \(k=2\) for the 2,290-call prediction. A one-strike rule at that budget has **13.63%** false alarms.
+
+Extending the independent scan beyond the manuscript's 200,000-item cap gives **754,310 items, or 3,771,550 calls**, for Astra five-repeat unanimity. The censored Figure 7(C) representation is justified.
+
+### M2 — The implementation is still not exhaustive
+
+[Analysis script, lines 46–62](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/scripts/analyze_exp17.py#L46)
+
+The function still performs binary search, assumes failure at `max_m` implies global infeasibility, and searches only the preceding 2,500 sample sizes.
+
+I reproduced two failures directly:
+
+| \(\alpha\) | Sensitivity | `max_m` | Script result | Actual minimum |
+|---:|---:|---:|---:|---:|
+| 0.25 | 1.00 | 36,462 | Infeasible | **36,461** |
+| 0.000005 | 0.03 | 200,000 | 15,555 | **9,823** |
+
+Both use \(\varepsilon=0.01\). The second counterexample uses the default search cap.
+
+The published numbers survive independent verification. The general algorithm's exactness claim fails.
+
+### M3 — Finite-horizon interpretation remains inconsistent
+
+I validated **480/480** raw records against the source bank, including item identities, labels, repeat indices, prompt hashes, raw-response parsing, successful execution and flag thresholds. Both complete saved model summaries reproduced exactly.
+
+| Statistic | Gemini 4 | GPT-6 Astra |
+|---|---:|---:|
+| Clean calls flagged | 24/120 | 108/120 |
+| Defective calls flagged | 120/120 | 120/120 |
+| Clean items flagged five times | 4/24 | 21/24 |
+| 95% task-bootstrap interval, 2,000 draws | 4.2%–33.3% | 75.0%–100.0% |
+| Within-item intraclass correlation | 0.8747 | 0.7764 |
+
+The appendix explicitly acknowledges that five repeats cannot identify an asymptotic floor. Nevertheless:
+
+- [Results, lines 4–5](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results.md#L4) still call the observed frequencies a persistent floor.
+- Figure 7(B) retains “Bimodal Persistent Clean-FP Floor.”
+- [Hypothesis H17a](experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/README.md#L7) conflates the majority prediction with the unanimity prediction \(\alpha^r\). Astra's three-repeat majority rate is **91.7%**, below its independent-majority prediction of **97.2%**.
+- H17b infers asymptotic scaling failure from one prevalence and fleet size. Exceeding 10,000 calls at one operating point cannot establish an asymptotic growth rate.
+
+The finite-horizon result is compelling. Its asymptotic interpretation remains overstated.
+
+### Important comparator qualification
+
+I verified the P8 source receipt against its recorded hash. The **342** budget uses Claude Opus 5.5's **46/48** defective sensitivity, combining two defect types. Experiment 17 uses only the 24 wrong-program defects.
+
+Restricting P8 to those exact defective items gives **22/24**, a one-sided 95% sensitivity lower bound of **0.7602**, and **393** with-replacement calls. The corresponding savings remain substantial at **281.0×**.
+
+The published 322.9× comparison is arithmetically correct for its stated pooled baseline. The matched-defect comparison is scientifically cleaner.
+
+## 4. Minor findings and presentation
+
+**Verified closed**
+
+- [README Rank 10](README.md#L26) correctly reports **0.312 ± 0.232 percentage points** of mean regret ± standard deviation for 48/256 groups, versus **0.288** for fixed HL and full probing.
+- [README Rank 11](README.md#L27) correctly distinguishes `NOT_SUPPORTED` composition transfer from `NOT_ESTABLISHED` new-run generalization.
+- All 17 ranking links resolve, with every experiment included exactly once.
+- Figure 7(A)'s legend clears the curves. Figure 7(C)'s Astra bar is hatched at exactly \(10^6\). Both PDFs render the same figure.
+
+**Three remaining minor issues**
+
+1. [README line 108](README.md#L108) names three nonexistent modules, `WitnessRecovery`, `LeCamLowerBound` and `MultiProbeWitness`. The actual imports are `JudgeAwareAudit`, `ChernoffAndWitness` and `InformationLowerBound`.
+2. The [reproduction instructions](README.md#L86) omit PDF compilation. `verify_paper.py` requires `main.log` and `main_arxiv.log`, both ignored and absent from the commit. The linked reproduction guide also describes an older module inventory.
+3. [README line 52](README.md#L52) says calibration “failed 0/5” folds. The [source result](experiments/10_judge_aware_calibrated_audit_after_heldout_transfer_failure_start_20Dec2026/results.md#L5) establishes **0/5 passes**. The ranking's absolute language has been softened in places, although claims of verified marginal acceptance impact remain editorial judgments.
+
+## 5. Deterministic verification
+
+| Check | Observed result |
+|---|---|
+| Lean 4.36.0 source compilation | **PASS — 13/13 modules plus root** |
+| `check_theorems_17.py` | **PASS — 135/135**, comprising 132 theorems and 3 tracked definitions |
+| `IdentityAwareLimits.lean` | **PASS — 15/15 tracked theorems** |
+| Approved axioms | **PASS** — `propext`, `Classical.choice`, `Quot.sound` only |
+| `verify_paper.py` | **PASS** for both PDFs |
+| PDF layout | 14 pages each, Impact and AI Disclosure on page 8, References on page 9 |
+| PDF typography | Zero Type 3 fonts, maximum logged overfull width 4.80 pt |
+| Anonymous manuscript | No detected author or affiliation leakage |
+| `pytest -q` | **124 passed, 3 skipped**, 18.67 seconds |
+| `cmp -s AGENTS.md CLAUDE.md` | **PASS** |
+| Independent Experiment 17 budget verification | **30/30 matched** |
+
+To preserve read-only operation, I redirected generated Lean receipts and pytest temporary fixtures to memory and disabled disk caches. All three regenerated Lean receipts matched their committed contents. The three skipped tests require the unavailable pinned `~/anarres-readonly` checkout.
+
+`git diff --check d9a8373 0924847` additionally reports five trailing-whitespace occurrences in the archived Stage 6B review log. No tracked working-tree changes were present.
+
+## 6. ICML 2027 and award readiness
+
+**Recommendation: Reject in the current form. High confidence.**
+
+Using the [ICML 2027 theory-review criteria](https://icml.cc/Conferences/2027/ContributionTypes), my assessment is:
+
+| Dimension | Score |
+|---|---:|
+| Technical soundness | 5/10 |
+| Originality | 7/10 |
+| Significance | 7/10 |
+| Empirical rigor | 6/10 |
+| Reproducibility | 8/10 |
+| Presentation | 6/10 |
+| **Overall** | **5/10** |
+
+The strongest contribution is the combination of machine-checked guarantees, explicit empirical falsification of assumptions, and constructive witness-based recovery. The corrected repeat-query comparison materially strengthens the paper.
+
+The principal weakness is that the manuscript continues to advertise more than its formal statements establish. The new repeat lower bound mathematically multiplies an existing binary-transcript lower bound by \(r\). Its novelty depends on accurately characterizing the restricted observation model and demonstrating why that restriction is practically meaningful.
+
+**Award readiness: No.** The wild-domain result remains **4/20 recall**, and the 480-call repeat study covers only 24 tasks. These are valuable findings, including the negative results, but they leave considerable distance between the structured guarantees and general specification oversight.
+
+The result that would most improve my assessment is a rigorous characterization of when identity-aware repeat strategies can escape the quadratic barrier, including the joint clean/detection feasibility conditions, accompanied by a matched-defect comparison against witness auditing. The current empirical evidence makes that contribution plausible.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 6C verification] The numerical corrections and formal compilation pass. Two critical theorem-scope issues, two major analysis/interpretation issues and three documentation issues remain. Submission and award readiness are not established.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 2
+MAJOR_ISSUES: 2
+MINOR_ISSUES: 3
+ICML_SCORE: 5.0/10

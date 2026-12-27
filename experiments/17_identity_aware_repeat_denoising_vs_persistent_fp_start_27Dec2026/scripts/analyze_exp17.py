@@ -25,41 +25,36 @@ def cp95_upper(k: int, n: int) -> float:
 
 
 def exact_binomial_two_sided_m(alpha: float, sens: float, eps: float = 0.01, max_m: int = 200000) -> int | None:
-    """Exact minimum m (exhaustive search handling discrete threshold non-monotonicity)
-    clearing F(m,k;alpha) <= 0.05 and D(m,k;alpha+eps*(sens-alpha)) >= 0.95."""
+    """Exact minimum m in [1, max_m] via exhaustive ascending vectorized scan
+    (handling discrete threshold non-monotonicity; never assuming failure at max_m
+    implies infeasibility) clearing F(m,k;alpha) <= 0.05 and D(m,k;alpha+eps*(sens-alpha)) >= 0.95."""
     p0 = alpha
     p1 = alpha + eps * (sens - alpha)
     if p1 <= p0 + 1e-12:
         return None
     if p0 <= 1e-12:
-        return int(math.ceil(math.log(0.05) / math.log(1.0 - p1)))
+        m0 = int(math.ceil(math.log(0.05) / math.log(1.0 - p1)))
+        return m0 if m0 <= max_m else None
 
-    def feasible(m: int) -> bool:
-        k = int(binom.ppf(0.95, m, p0)) + 1
-        while k > 0 and float(binom.sf(k - 1, m, p0)) <= 0.05:
-            k -= 1
-        k += 1
-        if k > m:
-            return False
-        return float(binom.sf(k - 1, m, p1)) >= 0.95
-
-    if not feasible(max_m):
-        return None
-    # Coarse bracket via binary search, then exact downward scan to capture discrete threshold dips
-    lo, hi = 1, max_m
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if feasible(mid):
-            hi = mid
-        else:
-            lo = mid + 1
-    best = lo
-    scan_lo = max(1, best - 2500)
-    for m in range(scan_lo, best):
-        if feasible(m):
-            best = m
-            break
-    return best
+    chunk = 10000
+    for start in range(1, max_m + 1, chunk):
+        end = min(max_m, start + chunk - 1)
+        ms = np.arange(start, end + 1, dtype=np.int64)
+        ks = binom.ppf(0.95, ms, p0).astype(np.int64) + 1
+        while True:
+            dec = (ks > 0) & (binom.sf(ks - 2, ms, p0) <= 0.05)
+            if not np.any(dec):
+                break
+            ks[dec] -= 1
+        while True:
+            inc = binom.sf(ks - 1, ms, p0) > 0.05
+            if not np.any(inc):
+                break
+            ks[inc] += 1
+        ok = (ks <= ms) & (binom.sf(ks - 1, ms, p1) >= 0.95)
+        if np.any(ok):
+            return int(ms[int(np.argmax(ok))])
+    return None
 
 
 def one_way_icc(mat: np.ndarray) -> float:
@@ -228,7 +223,7 @@ def make_figure(summary: dict[str, Any]) -> None:
     ax2.set_xlabel("Flags Across 5 Fresh Calls (24 Clean Specs)")
     ax2.set_ylabel("Number of Clean Specifications")
     ax2.set_ylim(0, max(max(gh), max(ch)) + 4)
-    ax2.set_title("(B) Bimodal Persistent Clean-FP Floor")
+    ax2.set_title("(B) Bimodal 5-Repeat Clean Flag Counts")
     ax2.grid(True, alpha=0.35)
     ax2.legend(fontsize=7.6, loc="upper center")
 
@@ -281,6 +276,8 @@ def main() -> None:
         "p8_dual_witness_same_24_tasks": {
             "clean_fp": "0/24",
             "q_wr_eps1_cp95": 342,
+            "q_wr_eps1_cp95_matched_wp": 393,
+            "matched_wp_note": "Opus 22/24 on exact same 24 wrong_prog_incomplete items -> CP95 s_lo=0.7602 -> 393 with-replacement calls (281.0x vs Gemini 4 r=5 110,435); pooled P8 46/48 -> 342 (322.9x).",
         },
     }
     (RES_DIR / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -295,9 +292,9 @@ def main() -> None:
         "# Experiment 17 Results — Identity-Aware Repeat Denoising vs. Persistent Clean FP (`P7`, `24` Tasks, `r = 5`)",
         "",
         f"- **Date:** 12-27-2026 | **Seed:** `{SEED}` | **Spend:** `$0.00` (`480` blinded fresh-session calls across 2 frontier families)",
-        f"- **Gemini 4 Neon Medium:** Pooled single-call clean FPR `{100*g['pooled_r1_clean_fpr']:.1f}%` (sens `{100*g['pooled_r1_def_sens']:.1f}%`); idealized `r=5` unanimity predicts `{100*g['by_r']['r5']['indep_unan_fpr']:.3f}%`, yet empirical **`5/5` persistent clean-FP floor is `{g['persistent_5of5_count']}/24` (`{100*g['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*g['persistent_5of5_boot_95ci'][0]:.1f}%, {100*g['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{g['clean_within_item_icc']:.3f}`**.",
-        f"- **GPT-6 Astra:** Pooled single-call clean FPR `{100*c['pooled_r1_clean_fpr']:.1f}%` (sens `{100*c['pooled_r1_def_sens']:.1f}%`); idealized `r=5` unanimity predicts `{100*c['by_r']['r5']['indep_unan_fpr']:.2f}%`, yet empirical **`5/5` persistent clean-FP floor is `{c['persistent_5of5_count']}/24` (`{100*c['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*c['persistent_5of5_boot_95ci'][0]:.1f}%, {100*c['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{c['clean_within_item_icc']:.3f}`**.",
-        f"- **Note on budgets & persistence:** Total-call budgets $q_{{\\mathrm{{tot}}}} = r \\cdot m$ are exact with-replacement binomial model budgets at $\\varepsilon = 1\\%$ (exceeding $N=10{{,}}000$, i.e., non-sublinear on a 10k fleet) compared against `P8`'s with-replacement CP95 budget (`342`). Five repeats falsify homogeneous independent repeats ($\\hat{{\\alpha}}_1^5 = 0.032\\%$) rather than proving an exact $p_i = 1$ limit as $r \\to \\infty$.",
+        f"- **Gemini 4 Neon Medium:** Pooled single-call clean FPR `{100*g['pooled_r1_clean_fpr']:.1f}%` (sens `{100*g['pooled_r1_def_sens']:.1f}%`); homogeneous independent `r=5` unanimity predicts `{100*g['by_r']['r5']['indep_unan_fpr']:.3f}%`, yet empirical **`5/5` clean-FP rate is `{g['persistent_5of5_count']}/24` (`{100*g['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*g['persistent_5of5_boot_95ci'][0]:.1f}%, {100*g['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{g['clean_within_item_icc']:.3f}`**.",
+        f"- **GPT-6 Astra:** Pooled single-call clean FPR `{100*c['pooled_r1_clean_fpr']:.1f}%` (sens `{100*c['pooled_r1_def_sens']:.1f}%`); homogeneous independent `r=5` unanimity predicts `{100*c['by_r']['r5']['indep_unan_fpr']:.2f}%`, yet empirical **`5/5` clean-FP rate is `{c['persistent_5of5_count']}/24` (`{100*c['persistent_5of5_fpr']:.1f}%`, 24-task boot 95% CI `[{100*c['persistent_5of5_boot_95ci'][0]:.1f}%, {100*c['persistent_5of5_boot_95ci'][1]:.1f}%]`)**, with within-item clean ICC **`{c['clean_within_item_icc']:.3f}`**.",
+        f"- **Note on budgets, theory & persistence:** Under homogeneous independent repeats (`0 < \\alpha < s`), joint 95%/5% feasibility requires $(s/\\alpha)^r \\ge 100/\\varepsilon$, yielding $O(\\varepsilon^{{-(1+\\gamma)}}\\log(1/\\varepsilon))$ calls with $\\gamma = \\log(1/s)/\\log(s/\\alpha)$ ($O((1/\\varepsilon)\\log(1/\\varepsilon))$ at $s=1$). Empirical total-call budgets $q_{{\\mathrm{{tot}}}} = r \\cdot m$ are exact with-replacement binomial model budgets at $\\varepsilon = 1\\%$ (exceeding $N=10{{,}}000$, i.e., non-sublinear on a 10k fleet) compared against `P8` with-replacement CP95 (`342` pooled `46/48`, `322.9x`; `393` matched wrong-program `22/24`, `281.0x`). Five repeats falsify homogeneous independent repeats ($\\hat{{\\alpha}}_1^5 = 0.032\\%$) over the $r=5$ horizon rather than proving an exact $p_i = 1$ limit as $r \\to \\infty$.",
         "",
         "| Model | Rule | Clean FPR (Emp.) | Clean FPR (Indep. Pred.) | Def. Sens. | With-Repl. $q_{\\mathrm{tot}} = r \\cdot m$ ($\\varepsilon=1\\%$) |",
         "| :--- | :--- | ---: | ---: | ---: | ---: |",
@@ -307,7 +304,7 @@ def main() -> None:
         f"| GPT-6 Astra | `r=1` single call | {c['by_r']['r1']['clean_unan_count']}/24 ({100*c['by_r']['r1']['clean_unan_fpr']:.1f}%) | {100*c['pooled_r1_clean_fpr']:.1f}% | {c['by_r']['r1']['def_unan_count']}/24 ({100*c['by_r']['r1']['def_unan_sens']:.1f}%) | {fmt_q(c['by_r']['r1']['q_tot_emp_unan_eps1'])} |",
         f"| GPT-6 Astra | `r=3` majority | {c['by_r']['r3']['clean_maj_count']}/24 ({100*c['by_r']['r3']['clean_maj_fpr']:.1f}%) | {100*c['by_r']['r3']['indep_maj_fpr']:.2f}% | {c['by_r']['r3']['def_maj_count']}/24 ({100*c['by_r']['r3']['def_maj_sens']:.1f}%) | {fmt_q(c['by_r']['r3']['q_tot_emp_maj_eps1'])} |",
         f"| GPT-6 Astra | `r=5` unanimity | {c['by_r']['r5']['clean_unan_count']}/24 ({100*c['by_r']['r5']['clean_unan_fpr']:.1f}%) | {100*c['by_r']['r5']['indep_unan_fpr']:.2f}% | {c['by_r']['r5']['def_unan_count']}/24 ({100*c['by_r']['r5']['def_unan_sens']:.1f}%) | {fmt_q(c['by_r']['r5']['q_tot_emp_unan_eps1'])} |",
-        "| **P8 Lean Dual-Witness** | **Same 24 tasks (`K=1`)** | **0/24 (0.0%)** | **0.0% ($\\alpha_{\\mathrm{cert}}=0$)** | **95.8%–97.9%** | **342** |",
+        "| **P8 Lean Dual-Witness** | **Same 24 tasks (`K=1`)** | **0/24 (0.0%)** | **0.0% ($\\alpha_{\\mathrm{cert}}=0$)** | **95.8%–97.9% (22/24 matched WP)** | **342 (393 matched WP)** |",
     ]
     (EXP17_DIR / "results.md").write_text("\n".join(md) + "\n")
     print(json.dumps(summary, indent=2))

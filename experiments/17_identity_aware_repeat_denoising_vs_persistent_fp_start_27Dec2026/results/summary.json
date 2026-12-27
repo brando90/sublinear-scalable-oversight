@@ -237,6 +237,8 @@
   },
   "p8_dual_witness_same_24_tasks": {
     "clean_fp": "0/24",
-    "q_wr_eps1_cp95": 342
+    "q_wr_eps1_cp95": 342,
+    "q_wr_eps1_cp95_matched_wp": 393,
+    "matched_wp_note": "Opus 22/24 on exact same 24 wrong_prog_incomplete items -> CP95 s_lo=0.7602 -> 393 with-replacement calls (281.0x vs Gemini 4 r=5 110,435); pooled P8 46/48 -> 342 (322.9x)."
   }
 }

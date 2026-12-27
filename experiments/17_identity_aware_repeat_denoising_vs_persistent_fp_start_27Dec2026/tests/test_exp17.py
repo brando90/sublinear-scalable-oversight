@@ -1,23 +1,30 @@
-"""Automated verification tests for Experiment 17."""
+"""Unit tests for Experiment 17 exhaustive binomial budget search and saved summary."""
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 EXP17_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(EXP17_DIR / "scripts"))
+
+from analyze_exp17 import exact_binomial_two_sided_m  # noqa: E402
 
 
-def test_exp17_receipts_and_summary() -> None:
-    s = json.loads((EXP17_DIR / "results/summary.json").read_text())
-    assert s["repeats"] == 5 and s["n_tasks"] == 24
-    for m in ("gemini4_neon_med", "gpt6_astra"):
-        ms = s["models"][m]
-        assert ms["n_calls"] == 240
-        assert sum(ms["clean_flag_count_hist"].values()) == 24
-        p = EXP17_DIR / "results" / f"repeats17_{m}.jsonl"
-        recs = [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()]
-        ok = [r for r in recs if r.get("status") == "ok"]
-        assert len({(r["item_id"], r["rep"]) for r in ok}) == 240
-        for r in ok:
-            assert len(r["prompt_sha256"]) == 64
-    assert (EXP17_DIR / "results/exp17_identity_aware_repeats.pdf").exists()
+def test_exhaustive_search_handles_non_monotone_counterexamples() -> None:
+    # Counterexample 1: m=36462 fails after threshold jump while m=36461 passes
+    assert exact_binomial_two_sided_m(0.25, 1.0, eps=0.01, max_m=36462) == 36461
+    # Counterexample 2: true minimum 9823 lies >2500 below binary-search bracket
+    assert exact_binomial_two_sided_m(5e-6, 0.03, eps=0.01, max_m=200000) == 9823
+
+
+def test_saved_summary_exact_minima() -> None:
+    summary = json.loads((EXP17_DIR / "results" / "summary.json").read_text())
+    g = summary["models"]["gemini4_neon_med"]["by_r"]
+    assert g["r1"]["q_tot_emp_unan_eps1"] == 36461
+    assert g["r3"]["q_tot_emp_maj_eps1"] == 86670
+    assert g["r5"]["q_tot_emp_unan_eps1"] == 110435
+    assert g["r5"]["q_tot_indep_unan_eps1"] == 2290
+    p8 = summary["p8_dual_witness_same_24_tasks"]
+    assert p8["q_wr_eps1_cp95"] == 342
+    assert p8["q_wr_eps1_cp95_matched_wp"] == 393

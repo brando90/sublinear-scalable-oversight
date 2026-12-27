@@ -4,23 +4,28 @@ import SublinearOversight.VilleAndAdaptive
 /-!
   SublinearOversight.IdentityAwareLimits
 
-  Machine-checked dichotomy for sublinear identity-aware repeated-query auditors
-  (sampling `m` distinct items and querying each item `r` times) in pure Lean 4
+  Machine-checked fixed-`r` identity-aware repeated-query analysis
+  (sampling `m` items and querying each item `r` times) in pure Lean 4
   integer arithmetic (zero external libraries, standard axioms only):
     1. Idealized Independent-Repeat Regime (`bernoulli_union_int`,
        `identity_aware_indep_clean_fp_bound`, `identity_aware_indep_95_clean_gate`,
-       `identity_aware_indep_detect_bound`): proves when `r`-of-`r` unanimity achieves
-       `O((1/eps) log(1/eps))` total calls under Assumption A6.
+       `identity_aware_indep_detect_bound`): proves separate clean-gate (`20 m a_0^r <= D^r`)
+       and detection (`m = t k`, `D N <= k s^r B`) conditions; for `0 < alpha < s <= 1`,
+       simultaneous feasibility requires `(s/alpha)^r >= 20 t / eps`, yielding
+       `O(eps^(-(1+gamma)) log(1/eps))` total calls with `gamma = log(1/s)/log(s/alpha)`
+       (`O((1/eps) log(1/eps))` when `s = 1`).
     2. Persistent Item-Level False-Positive Floor (`persistent_mixture_fp_floor`,
        `persistent_mixture_fp_le_denom`, `persistent_fp_any_unanimous_aggregator_floor`,
-       `identity_aware_1strike_persistent_collapse`): proves NO repeat count `r` can drive
-       clean FPR below persistent fraction `a_p / D`, causing 1-strike collapse.
+       `identity_aware_1strike_persistent_collapse`): proves any aggregator accepting
+       unanimous positive transcripts keeps clean FPR `>= a_p / D`, causing 1-strike collapse.
     3. Persistent-FP Information-Theoretic Lower Bound & Certified Witness Separation
        (`identity_aware_persistent_le_cam_lower_bound_95`,
         `identity_aware_persistent_repeat_penalty`,
-        `identity_aware_persistent_vs_witness_certified_95`): proves total calls
-       `q_tot = r * m` scale as `Omega(r / eps^2)` and are strictly beaten by
-       `alpha_cert = 0` constructive dual-witness auditing.
+        `identity_aware_persistent_vs_witness_certified_95`): proves every 95%/5%
+       fixed-`r` binary-aggregated i.i.d. fleet rule `T : {0,1}^m -> {0,1}` with
+       `0 < a_eff < D` obeys `q_tot = r * m = Omega(r / eps^2)`, strictly beaten by
+       `alpha_cert = 0` dual-witness auditing under coverage (`D*N <= m_w*s_w*B`) and
+       crossover (`20*c_w*m_w*B^2*(s_eff - a_eff)^2 <= 3*r*a_eff*(D - a_eff)*N^2`).
     4. Four concrete numeric/certified witnesses.
 -/
 
@@ -247,10 +252,12 @@ theorem identity_aware_persistent_repeat_penalty
   exact hlt
 
 /--
-  Certified End-to-End Separation Against Persistent-FP Identity-Aware `r`-Repeat Auditors:
-  Constructive dual-witness auditing (`q_w = 5 * m_w`) simultaneously proves exact `0` FP,
-  `>= 95%` detection (`<= 2^-5 < 5%` miss), AND strictly beats EVERY `r`-repeat identity-aware
-  auditor (`c_w * (5 * m_w) < r * m`) with persistent clean FPR `a_eff / D`.
+  Certified End-to-End Separation Against Persistent-FP Fixed-`r` Binary-Aggregated Auditors:
+  Under coverage (`D*N <= m_w*s_w*B`) and crossover (`20*c_w*m_w*B^2*(s_eff - a_eff)^2 <=
+  3*r*a_eff*(D - a_eff)*N^2`), constructive dual-witness auditing (`q_w = 5 * m_w`)
+  simultaneously proves exact `0` FP, `>= 95%` detection (`<= 2^-5 < 5%` miss), AND strictly
+  beats every 95%/5% fixed-`r` binary-aggregated i.i.d. fleet rule (`c_w * (5 * m_w) < r * m`)
+  with interior effective clean FPR `0 < a_eff < D`.
 -/
 theorem identity_aware_persistent_vs_witness_certified_95
     (N B a_eff s_eff D c_w s_w m_w m r : Nat) (T : List Bool → Bool)

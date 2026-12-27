@@ -152,12 +152,12 @@
   "q_live_task_10k": 397,
   "pareto_N10000_eps1pct": [
     {
-      "scenario": "P10 wall-clock (median w=1.25x, q=305)",
+      "scenario": "P10 wall-clock (median w=1.25x, own q=309)",
       "short_label": "P10 Wall\n(1.25x)",
       "w_used": 1.249,
-      "q": 305,
-      "total_cost_units": 380.9,
-      "speedup_vs_noisy": 25.66
+      "q": 309,
+      "total_cost_units": 385.9,
+      "speedup_vs_noisy": 25.33
     },
     {
       "scenario": "Live P12 wall-clock (max w=1.06x, own q_item=342)",
@@ -176,12 +176,12 @@
       "speedup_vs_noisy": 6.41
     },
     {
-      "scenario": "Worst-case P9/P10 char/token (w=7.22x, q=305)",
+      "scenario": "Worst-case P10 char/token (w=7.22x, own q=309)",
       "short_label": "Max Char\n(7.22x)",
       "w_used": 7.22,
-      "q": 305,
-      "total_cost_units": 2202.1,
-      "speedup_vs_noisy": 4.44
+      "q": 309,
+      "total_cost_units": 2231.0,
+      "speedup_vs_noisy": 4.38
     },
     {
       "scenario": "Noisy scalar (alpha=5%, s=80%, w=1.0x)",

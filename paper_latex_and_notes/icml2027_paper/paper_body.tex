@@ -1,10 +1,10 @@
 \begin{abstract}
 When an AI agent generates $N$ theorem statements, Lean 4 verifies \emph{proof completion} ($P$) but not \emph{formal specification coverage} ($C$)---whether statements capture human intent.
-We study when a weaker overseer can certify $C$ in $o(N)$ queries across 120 machine-checked Lean 4.36.0 declarations (12 modules, standard axioms only) and 16 differential testing (DT) studies over 12 judge panels, 1,264 Lean files, and 117,002 \texttt{Init}+\texttt{Std} constants.
-First, we prove finite-sample bounds, a Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$ for i.i.d.\ binary rules, Ville's optional-stopping bound for e-values, and witness separation against i.i.d.\ rules and $r$-repeat censuses.
-Second, DT falsifies A1--A6: sensitivity drops 93.75 pp across classes, false-positive rates (FPR) hit 25\%--91.7\%, residual correlations reach $\hat{\rho}=0.83$, and \texttt{Init}+\texttt{Std} cones show hub growth ($-0.3259$) vs.\ bounded-ball decay ($-0.7443$).
+We study when a weaker overseer can certify $C$ in $o(N)$ queries across 135 machine-checked Lean 4.36.0 declarations (13 modules, standard axioms only) and 17 differential testing (DT) studies over 12 judge panels, 1,264 Lean files, and 117,002 \texttt{Init}+\texttt{Std} constants.
+First, we prove finite-sample bounds, a Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$ for i.i.d.\ binary rules, Ville's optional-stopping bound, and an identity-aware $r$-repeat dichotomy: independent repeats reach $O(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$, whereas persistent clean-item FPR $\alpha_{\mathrm{pers}}>0$ forces $\Omega(r/\varepsilon^2)$.
+Second, DT falsifies A1--A6: sensitivity drops 93.75 pp, clean FPR hits 25\%--91.7\%, $r=5$ repeats leave persistent clean-FP floors of 16.7\%--87.5\% (ICC 0.78--0.87), and \texttt{Init}+\texttt{Std} cones show hub growth ($-0.3259$) vs.\ bounded-ball decay ($-0.7443$).
 Third, $\delta$-split RCPS, score-rectifier $t$-tests, and e-values fail 18.8\%--61.8\% of cross-class shifts.
-Fourth, dual-witness auditing enforces $\alpha_{\mathrm{cert}}=0$ (0/94 frozen, 0/10 live, 95.8\%--100\% sensitivity), yielding 23.2$\times$--26.9$\times$ wall-clock and 4.38$\times$--4.44$\times$ token-proxy savings at $N=10{,}000, \varepsilon=1\%$; on wild files, Lean-grounded AST screening yields 0/20 empirical clean FP and 3/3 severe capture at 20.0\% overall recall.
+Fourth, dual-witness auditing enforces $\alpha_{\mathrm{cert}}=0$ (0/94 frozen, 0/10 live, 95.8\%--100\% sensitivity), yielding 23.2$\times$--26.9$\times$ wall-clock and 4.38$\times$--4.44$\times$ token-proxy savings at $N=10{,}000, \varepsilon=1\%$; wild AST screening yields 0/20 empirical clean FP and 3/3 severe capture at 20.0\% recall.
 \end{abstract}
 
 \section{Introduction}
@@ -23,9 +23,9 @@ We investigate sublinear scalable oversight through a closed \textbf{Differentia
 \begin{enumerate}
 \itemsep0.15em
 \item \textbf{Machine-checked theory (Section~\ref{sec:theory}).}
-Across 12 Lean 4.36.0 modules (120 declarations: 81 general theorems, 36 numeric/conditional instances, 3 definitions; standard axioms only), we prove dense/rare regimes, two-sided Chebyshev/Chernoff bounds, Parnas--Ron local balls, correlated-judge floors, hypergeometric dominance, signal-reversal impossibility, a first-principles Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville optional stopping, multi-probe witness amplification, and crossover against $r$-repeat per-item censuses.
-\item \textbf{Multi-panel and library DT (Section~\ref{sec:dt}).}
-Across 7 Lean-verified panels ($n = 826$ Opus items, 10+ classes, 3+ families), human-rated \specbench{} files, 1,264 modular Lean files, and 117,002 \texttt{Init}+\texttt{Std} constants (64,250 user decls, 996 active modules via \texttt{Lean.Environment}), we falsify A4--A6 and contrast modular $O(1/M)$ decay ($-0.9888$) against hub growth ($-0.3259$ at $r=\infty$) and bounded-ball decay ($-0.7443$ at $r=1$).
+Across 13 Lean 4.36.0 modules (135 declarations: 92 general theorems, 40 numeric/conditional instances, 3 definitions; standard axioms only), we prove dense/rare regimes, two-sided Chebyshev/Chernoff bounds, Parnas--Ron local balls, correlated-judge floors, hypergeometric dominance, signal-reversal impossibility, a Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville optional stopping, multi-probe witness amplification, and a complete sublinear identity-aware $r$-repeat dichotomy (independent $O(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ vs.\ persistent-FP $\Omega(r/\varepsilon^2)$).
+\item \textbf{Multi-panel, repeat-denoising, and library DT (Section~\ref{sec:dt}).}
+Across 7 Lean-verified panels ($n = 826$ Opus items, 10+ classes), 480 blinded $r=5$ fresh-session repeat calls on \texttt{P7} (Exp 17), human-rated \specbench{} files, 1,264 modular Lean files, and 117,002 \texttt{Init}+\texttt{Std} constants (64,250 user decls, 996 active modules), we falsify A4--A6---showing $r=5$ repeats leave persistent clean-FP floors of 16.7\%--87.5\% (ICC 0.78--0.87)---and contrast modular $O(1/M)$ decay ($-0.9888$) against hub growth ($-0.3259$) and bounded-ball decay ($-0.7443$).
 \item \textbf{Modern baselines under shift (Section~\ref{sec:calibration}).}
 Across 90 ID folds, 90 cross-class shifts, and 15 \texttt{P0} folds, $\delta$-split task-clustered RCPS/LTT + Bonferroni abstains 90/90 ID (e-values pass 12/12 decided), and \emph{all five} black-box baselines fail 18.8\%--61.8\% of decided cross-class shifts.
 \item \textbf{Constructive recovery, live/wild audits, and Pareto (Sections~\ref{sec:witness}--\ref{sec:crossdomain}).}
@@ -41,7 +41,7 @@ Dual-witness auditing enforces $\alpha_{\mathrm{cert}}=0$ (0/94 frozen \texttt{P
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lp{0.21\textwidth}p{0.35\textwidth}p{0.28\textwidth}@{}}
 \toprule
-ID & Idealized Premise & Empirical DT Falsification (Exps 02--16) & Lean 4 Revision / Constructive Recovery \\
+ID & Idealized Premise & Empirical DT Falsification (Exps 02--17) & Lean 4 Revision / Constructive Recovery \\
 \midrule
 A1 & Atomic unit-cost access & 4,071/4,532 gold \& 517/524 agent stmts reach $>10\%$ local defs (Exp 03); \texttt{Init}+\texttt{Std} $r=\infty$ hub slope $-0.3259$ (Exp 14). & \texttt{LocalBall} $O(\Delta^r)$; modular slope $-0.9888$ (\specbench{}) \& $r=1$ slope $-0.7443$ (\texttt{Init}+\texttt{Std}). \\
 A2 & Dense $\varepsilon$-far defects & Single hidden omission stays $\Omega(N)$ even with grouping (Exp 09: 29,672 reads vs.\ 9,912 full scan). & \texttt{Core}/\texttt{RealDefectAudit} $\Omega(N)$ floors; error-amplifying witnesses (Exp 04). \\
@@ -58,11 +58,11 @@ A6 & Independent parallel calls & Residual $\hat{\rho} \in [0.33, 0.83]$ on P5/P
 
 Let an agent output consist of $N > 0$ checkable specification units (theorem statements or contracts), of which $B \in \{0,\dots,N\}$ are semantically defective (defect prevalence $\varepsilon = B/N$).
 An auditor queries $q$ units (with or without replacement) using a judge with defect sensitivity $s \in [0,1]$ and clean false-positive rate (FPR) $\alpha \in [0,1]$, aiming to reject defective fleets with detection probability $D \ge 1 - \delta$ (default 95\%) and accept clean fleets ($B = 0$) with false-alarm probability $F \le \delta$ (default 5\%), minimizing balanced error $W = (1 - D + F)/2$.
-All theorems below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 12 modules (full declaration and axiom table in Appendix~\ref{app:lean}).
+All theorems below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 13 modules (full declaration and axiom table in Appendix~\ref{app:lean}).
 
 \begin{table}[t]
 \centering
-\caption{Summary of the 12 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (120 checked declarations: 81 general theorems, 36 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
+\caption{Summary of the 13 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (135 checked declarations: 92 general theorems, 40 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
 \label{tab:lean_summary}
 \vspace{2pt}
 \scriptsize
@@ -83,6 +83,7 @@ Module & Decls & Core Machine-Checked Guarantee / Barrier \\
 \texttt{ChernoffAndWitness} & 17 & Exact MGF/Chernoff; hypergeom; witness crossover \\
 \texttt{InformationLowerBound} & 16 & Le Cam / $\chi^2$-TV LB; certified separation \\
 \texttt{VilleAndAdaptive} & 15 & Ville optional stopping; $K$-probe; $rN$ crossover \\
+\texttt{IdentityAwareLimits} & 15 & Indep.\ $O(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ vs.\ persistent-FP $\Omega(r/\varepsilon^2)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -138,11 +139,11 @@ To avoid assuming an $\Omega(1/\varepsilon^2)$ lower bound as a premise, \texttt
 Le Cam's inequality (\texttt{le\_cam\_two\_point}) with $F + 1 - D \le 1/10$ forces scaled mass distance $\mathrm{L}_1(P_0^{\otimes q}, P_1^{\otimes q}) \ge \frac{9}{5} D^q$.
 Cleared-denominator Titu Cauchy--Schwarz (\texttt{weighted\_titu\_l1\_chi2}) and exact $\chi^2$ tensorization (\texttt{chi2\_tensorization\_exact}) bound $(a_0(D-a_0))^q \mathrm{L}_1^2 \le D^{2q}((M+\Delta)^q - M^q)$; if $4q\Delta \le 3M$, \texttt{bernoulli\_upper\_int} gives $(M+\Delta)^q \le 4M^q$, forcing $81 \le 75$, contradiction. Chaining this lower bound with \texttt{witness\_zero\_fp\_sublinear} at $t=5$ yields both 95\%/5\% witness certification and $c_w (5m) < q_{\mathrm{noisy}}$ (note: (i) models fixed-length i.i.d.\ uniform draws, not identity-aware repeated-query strategies). \hfill$\square$
 
-\begin{theorem}[Ville Optional Stopping, Multi-Probe Amplification, and $r$-Repeat Crossover; Lean: \texttt{VilleAndAdaptive}]
+\begin{theorem}[Ville Optional Stopping, Multi-Probe Amplification, and Identity-Aware $r$-Repeat Dichotomy; Lean: \texttt{VilleAndAdaptive}, \texttt{IdentityAwareLimits}]
 \label{thm:adaptive}
-(i) For calibrated Kelly multipliers $(m_T, m_F, S)$ with $a_{\mathrm{hi}} m_T + (D - a_{\mathrm{hi}}) m_F \le DS$ ($0 \le m_F \le m_T$) and $a_0 \le a_{\mathrm{hi}}$, crossing $E_t \ge 40$ obeys $40 \cdot \mathrm{anytimePathMass} \le D^q$ for all $q$ (\texttt{betting\_evalue\_anytime\_40}), whereas under tight calibration ($= DS$) with $m_F < m_T$, shift $a_0' > a_{\mathrm{hi}}$ creates strictly positive drift (\texttt{shift\_breaks\_\allowbreak supermartingale\_drift}).
-(ii) Across $K$ independent probes, certified probes ($\alpha_{\mathrm{cert}}=0$) keep 0 FP (\texttt{multiprobe\_witness\_zero\_fp}) while contracting miss as $\prod_j (D-s_j)$, whereas $K$ independent unverified probes ($0 < a_0 < D$) inflate clean FPR as $D^K - (D-a_0)^K$.
-(iii) Whenever $5 c_w m < r N$ and Theorem~\ref{thm:witness} holds, $q_w = 5m$ beats both every 95\%/5\% i.i.d.\ noisy rule and every $r$-repeat per-item census ($q_{\mathrm{id}} \ge r N$, \texttt{identity\_aware\_\allowbreak repeat\_vs\_\allowbreak witness\_crossover}).
+(i) For calibrated Kelly multipliers $a_{\mathrm{hi}} m_T + (D - a_{\mathrm{hi}}) m_F \le DS$ ($0 \le m_F \le m_T$, $a_0 \le a_{\mathrm{hi}}$), crossing $E_t \ge 40$ obeys $40 \cdot \mathrm{anytimePathMass} \le D^q$ (\texttt{betting\_evalue\_anytime\_40}), whereas tight calibration ($= DS$, $m_F < m_T$) under shift $a_0' > a_{\mathrm{hi}}$ yields positive drift.
+(ii) Across $K$ independent probes, certified probes ($\alpha_{\mathrm{cert}}=0$) keep 0 FP (\texttt{multiprobe\_witness\_zero\_fp}) while contracting miss as $\prod_j (D-s_j)$, whereas unverified probes inflate FPR as $D^K - (D-a_0)^K$.
+(iii) \emph{Identity-aware $r$-repeat dichotomy:} Independent $r$-unanimity over $m$ items clears 5\% FP whenever $20 m a_0^r \le D^r$ ($O(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$, \texttt{identity\_aware\_indep\_95\_clean\_gate}); conversely, persistent clean-item FP $\alpha_{\mathrm{pers}} = a_p/D > 0$ floors clean FPR at $\ge \alpha_{\mathrm{pers}}$ for all $r$ (\texttt{persistent\_mixture\_fp\_floor}) and forces $3 r a_{\mathrm{eff}}(D-a_{\mathrm{eff}}) N^2 < 4 (r m) B^2 (s_{\mathrm{eff}}-a_{\mathrm{eff}})^2$ ($\Omega(r/\varepsilon^2)$, beaten by $\alpha_{\mathrm{cert}}=0$ witness auditing, \texttt{identity\_aware\_\allowbreak persistent\_vs\_\allowbreak witness\_certified\_95}).
 \end{theorem}
 
 Algorithm~\ref{alg:auditor} summarizes the finite-fleet decision procedure combining witness-certified 1-strike auditing, conservative Clopper--Pearson calibration, and deterministic human or witness-verified census escalation.
@@ -210,7 +211,8 @@ Similarly, on Experiment 02's mutation probes, GPT-6 Astra caught 38/38 vacuous 
 \paragraph{A5 (zero false positives) and A6 (independent errors) are decisively falsified.}
 Across 21 panel--judge cells in Experiment 11, 6/21 exceeded 1\% FPR; on cue-free wrong-program completeness (\texttt{P7}), clean FPR spiked to 25.0\% (Gemini 4 Neon High, 6/24), 45.8\% (Claude Opus 5.5, 11/24), and 91.7\% (GPT-6 Astra, 22/24).
 For A6, 9/21 judge pairs exceeded continuous score-residual Pearson correlation $\hat{\rho} > 0.10$ of $(p - y)$, reaching $\hat{\rho} \in [0.33, 0.56]$ on \texttt{P5} and $\hat{\rho} \in [0.52, 0.83]$ on \texttt{P7} (note: score-residual correlation reflects shared continuous difficulty; binary voting-error correlation is lower, e.g., $0.11$ for Opus--Neon on \texttt{P5} where Astra has 0 binary errors).
-This corroborates Experiment 05 on \texttt{P0}, where inter-judge residual correlation yielded $\mathrm{DEFF} = 2.55$ ($M_{\mathrm{eff}} = 1.18$ effective judges out of 3), and at equal 90-call budget spreading calls across distinct specs yielded lower balanced error than a 3-judge majority vote for Argon and Opus.
+This corroborates Experiment 05 on \texttt{P0} ($\mathrm{DEFF} = 2.55$, $M_{\mathrm{eff}} = 1.18$), where spreading 90 calls across distinct specs beat a 3-judge majority vote for Argon and Opus.
+Experiment 17 (Appendix~\ref{app:exp17}) directly tests Theorem~\ref{thm:adaptive}(iii) via 480 blinded fresh-session calls ($r=5$ repeats on 24 clean + 24 defective \texttt{P7} items): idealized independent $r=5$ unanimity predicts 0.032\% FPR (2,290 calls at $\varepsilon=1\%$) for Gemini 4, yet empirical $5/5$ persistent clean FP pins at \textbf{4/24 (16.7\% [4.2, 33.3], ICC 0.875)}, inflating total calls from 36,508 ($r=1$) to \textbf{111,335 ($r=5$, 3.05$\times$ worse and 325.5$\times$ above \texttt{P8} dual-witness 342 on the same 24 tasks)}; GPT-6 Astra pins at \textbf{21/24 (87.5\% [75.0, 100.0], ICC 0.776)}, infeasible at all $r \le 5$.
 
 \paragraph{A1 (atomic access) fails within files, scales as $O(1/M)$ across modular corpora, and exhibits hub growth vs.\ bounded-ball recovery on \texttt{Init}+\texttt{Std}.}
 In Exp 03, 4,071/4,532 gold and 517/524 agent \texttt{theorem} statements reached $>10\%$ of their file's local defs (within-file hub blowup); in Exps 04/07/09, single-omission search stayed linear (29,672 expected reads vs.\ 9,912 grouped full scan).
@@ -351,10 +353,10 @@ Sublinear property/distribution testing \citep{blum1993self,goldreich1998propert
 Selective classification \citep{geifman2017selective}, conformal risk control \citep{bates2021distribution,angelopoulos2024conformal}, PPI \citep{angelopoulos2023prediction}, and betting e-values \citep{waudbysmith2024estimating} control risk under exchangeability, while formal theorem-proving benchmarks \citep{zheng2022minif2f,azerbayev2023proofnet,yang2023leandojo} target proof completion ($P$) rather than specification coverage ($C$).
 
 \paragraph{Limitations.}
-(1) On unconstrained wild multi-theorem files (\texttt{P11}, Exp 16), Lean-grounded AST screening achieves 0/20 empirical clean FP (CP95 13.9\%) and 3/3 (100\%) severe capture, yet overall recall stops at 20.0\% (4/20; probes $k=2,3$ add 0 flags); formal kernel-verified witness synthesis for partial-coverage wild specs remains open.
-(2) Live prospective \texttt{P12} ($n = 30$) covers decidable pure-Lean specs, and human triage cost $h = 100\times$ remains parameterized.
-(3) On interconnected \texttt{Init}+\texttt{Std} (Exp 14), unbounded cones ($r = \infty$) show hub growth ($-0.3259$), so sublinear reads rely on caching hubs or bounded interfaces ($r \le 2$).
-(4) RL evaluation uses released \rlbench{} records rather than new training runs.
+(1) On wild multi-theorem files (\texttt{P11}, Exp 16), Lean-grounded AST screening yields 0/20 empirical clean FP (CP95 13.9\%) and 3/3 severe capture, yet recall stops at 20.0\% (4/20; $k=2,3$ add 0 flags); kernel-verified wild synthesis remains open.
+(2) Live \texttt{P12} ($n = 30$) covers decidable pure-Lean specs; human cost $h = 100\times$ is parameterized.
+(3) On \texttt{Init}+\texttt{Std} (Exp 14), $r=\infty$ cones show hub growth ($-0.3259$), so sublinear reads rely on caching hubs or $r \le 2$.
+(4) RL evaluation uses released \rlbench{} records.
 
 \paragraph{Conclusion.}
 Our machine-checked Le Cam / $\chi^2$-TV and Ville theorems prove fixed-length i.i.d.\ noisy scalar rules face an $\Omega(\alpha(1-\alpha)/(\varepsilon^2(s/D-\alpha)^2))$ barrier while shifted clean rates break tight betting supermartingales, matching Experiments 11--13 where every black-box baseline fails 18.8\%--61.8\% of cross-class shifts.
@@ -366,4 +368,4 @@ The main misuse risk is extrapolating structured-benchmark savings to unconstrai
 
 \section*{AI Disclosure Statement}
 AI coding and verification assistants assisted with analysis scripts, Lean 4 proof tactics, LaTeX formatting, and automated QA checks.
-All 120 Lean 4 declarations were machine-checked by the Lean 4.36.0 kernel (standard axioms only), and all empirical numbers were verified deterministically against committed receipts.
+All 135 Lean 4 declarations were machine-checked by the Lean 4.36.0 kernel (standard axioms only), and all empirical numbers were verified deterministically against committed receipts.

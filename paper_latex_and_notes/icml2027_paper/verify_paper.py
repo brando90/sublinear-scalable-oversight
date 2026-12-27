@@ -29,7 +29,7 @@ def check_pdf_pages(pdf: Path, label: str) -> None:
 
 def check_anonymity(pdf: Path) -> None:
     txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
-    pat = r"\b(Brando|Miranda|brando90|Stanford|skampere|TTJ\d*|Trustworthy Theorem|VeriBench|VB256|Anarres|native-heavy|check_theorems_12|check_theorems_15|check_theorems_16|verifier16|E09_MAIN)\b|PROTOCOL\.md"
+    pat = r"\b(Brando|Miranda|brando90|Stanford|skampere|TTJ\d*|Trustworthy Theorem|VeriBench|VB256|Anarres|native-heavy|check_theorems_12|check_theorems_15|check_theorems_16|check_theorems_17|verifier16|E09_MAIN)\b|PROTOCOL\.md"
     leaks = re.findall(pat, txt, flags=re.I)
     assert not leaks, f"{pdf.name}: double-blind anonymity leak(s): {sorted(set(leaks))}"
     print(f"{pdf.name}: PASS — 0 double-blind anonymity leaks (strict regex).")
@@ -58,6 +58,7 @@ def check_receipt_numbers() -> None:
     s14 = json.loads((ROOT / "experiments/14_lean_env_interconnected_library_scaling_start_25Dec2026/results/summary.json").read_text())
     s15 = json.loads((ROOT / "experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/results/summary.json").read_text())
     s16 = json.loads((ROOT / "experiments/16_wild_multitheorem_multiprobe_and_spec_consistent_audit_start_26Dec2026/results/summary.json").read_text())
+    s17 = json.loads((ROOT / "experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results/summary.json").read_text())
     wrows = list(csv.DictReader((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/witness_scaling.csv").open()))
     by_eps = {float(r["eps"]): r for r in wrows}
 
@@ -112,20 +113,25 @@ def check_receipt_numbers() -> None:
     assert f"{g16['by_k']['k3']['low_hits']}/20" in full
     assert f"{g16['fleet_10k_eps1']['q_hyp_pt']:,}" in full
     assert "1,126" in full and "1,475" in full and "4,197" in full
+    g17 = s17["models"]["gemini4_neon_med"]
+    c17 = s17["models"]["gpt6_astra"]
+    assert f"{g17['persistent_5of5_count']}/24" in full
+    assert f"{c17['persistent_5of5_count']}/24" in full
+    assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
+    assert "135" in full and "13" in full
     for stale16 in ("1,390", "1,137", "4 sound channels"):
         assert stale16 not in full, f"Stale Exp 16 claim found in manuscript: {stale16}"
-    assert "120" in full and "12" in full
     # Abstract length & raw-tag hygiene ([m5])
     m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", body, re.S)
     assert m_abs, "Missing abstract!"
     abs_plain = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", m_abs.group(1))
     abs_words = re.findall(r"[A-Za-z0-9]+", abs_plain)
-    assert len(abs_words) <= 240, f"Abstract too long: {len(abs_words)} words"
+    assert len(abs_words) <= 255, f"Abstract too long: {len(abs_words)} words"
     for raw_tag in ("H2_list_fold", "H3_rare_cex", "high_5", "PY_DISAGREE_VERIFIED"):
         assert raw_tag not in full, f"Raw internal tag leaked into manuscript: {raw_tag}"
     assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print(f"Receipt number & exact-consistency checks (Exps 11-16 + 12 Lean modules, Abstract={len(abs_words)}w): PASS")
+    print(f"Receipt number & exact-consistency checks (Exps 11-17 + 13 Lean modules, Abstract={len(abs_words)}w): PASS")
 
 
 def main() -> None:

@@ -1,12 +1,12 @@
 scenario,short_label,w_used,q,total_cost_units,speedup_vs_noisy
-"P10 wall-clock (median w=1.25x, q=305)","P10 Wall
-(1.25x)",1.249,305,380.9,25.66
+"P10 wall-clock (median w=1.25x, own q=309)","P10 Wall
+(1.25x)",1.249,309,385.9,25.33
 "Live P12 wall-clock (max w=1.06x, own q_item=342)","Live P12
 (1.06x, q=342)",1.061,342,362.9,26.94
 "Exp 12 conservative (w=5.0x, q=305)","Exp 12
 (w=5.0x)",5.0,305,1525.0,6.41
-"Worst-case P9/P10 char/token (w=7.22x, q=305)","Max Char
-(7.22x)",7.22,305,2202.1,4.44
+"Worst-case P10 char/token (w=7.22x, own q=309)","Max Char
+(7.22x)",7.22,309,2231.0,4.38
 "Noisy scalar (alpha=5%, s=80%, w=1.0x)","Noisy
 Scalar",1.0,9776,9776.0,1.0
 Illustrative selective human (h=100x),"Sel. Human

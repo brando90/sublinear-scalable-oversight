@@ -483,16 +483,17 @@ def main() -> None:
     q_live_item = max(v["q_hyp_10k_eps1pct_item"] for v in live_summary.values())
     q_live_task = max(v["q_hyp_10k_eps1pct_task"] for v in live_summary.values())
     q_p9_10k = 305
+    q_p10_10k = 309
     q_noisy_10k = 9776
 
     pareto_rows = [
         {
-            "scenario": f"P10 wall-clock (median w={w_p10_med:.2f}x, q=305)",
+            "scenario": f"P10 wall-clock (median w={w_p10_med:.2f}x, own q=309)",
             "short_label": f"P10 Wall\n({w_p10_med:.2f}x)",
             "w_used": round(w_p10_med, 3),
-            "q": q_p9_10k,
-            "total_cost_units": round(w_p10_med * q_p9_10k, 1),
-            "speedup_vs_noisy": round(q_noisy_10k / (w_p10_med * q_p9_10k), 2),
+            "q": q_p10_10k,
+            "total_cost_units": round(w_p10_med * q_p10_10k, 1),
+            "speedup_vs_noisy": round(q_noisy_10k / (w_p10_med * q_p10_10k), 2),
         },
         {
             "scenario": f"Live P12 wall-clock (max w={w_live_max:.2f}x, own q_item={q_live_item})",
@@ -511,12 +512,12 @@ def main() -> None:
             "speedup_vs_noisy": round(q_noisy_10k / (5.0 * q_p9_10k), 2),
         },
         {
-            "scenario": f"Worst-case P9/P10 char/token (w={w_char_max:.2f}x, q=305)",
+            "scenario": f"Worst-case P10 char/token (w={w_char_max:.2f}x, own q=309)",
             "short_label": f"Max Char\n({w_char_max:.2f}x)",
             "w_used": round(w_char_max, 3),
-            "q": q_p9_10k,
-            "total_cost_units": round(w_char_max * q_p9_10k, 1),
-            "speedup_vs_noisy": round(q_noisy_10k / (w_char_max * q_p9_10k), 2),
+            "q": q_p10_10k,
+            "total_cost_units": round(w_char_max * q_p10_10k, 1),
+            "speedup_vs_noisy": round(q_noisy_10k / (w_char_max * q_p10_10k), 2),
         },
         {
             "scenario": "Noisy scalar (alpha=5%, s=80%, w=1.0x)",

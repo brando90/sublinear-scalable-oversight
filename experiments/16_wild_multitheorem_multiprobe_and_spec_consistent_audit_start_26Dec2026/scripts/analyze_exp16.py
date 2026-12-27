@@ -278,6 +278,7 @@ def make_figure(summary: dict[str, Any]) -> None:
     ax3.grid(True, alpha=0.35)
 
     fig.tight_layout()
+    fig.subplots_adjust(wspace=0.34)
     fig.savefig(RES_DIR / "exp16_wild_multiprobe.pdf", bbox_inches="tight")
     plt.close(fig)
 

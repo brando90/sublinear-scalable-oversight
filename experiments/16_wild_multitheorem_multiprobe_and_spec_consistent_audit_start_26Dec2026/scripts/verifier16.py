@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""Lean-Grounded Spec-Consistent Wild Witness Verifier for Experiment 16.
+"""Lean-Grounded Wild AST Screener for Experiment 16.
 
-Enforces four strictly Lean-grounded mechanical verification channels (zero unverified
-LLM-invented Python spec-check loopholes):
-  - Channel A (LEAN_HYGIENE_AST): Deterministic statement-level vacuous `: True`,
-    syntactic `P -> P` tautology, or custom `axiom` (0 LLM calls; proof-body `sorry` excluded).
-  - Channel B (LEAN_MISSING_ENTRYPOINT_AST): Deterministic Lean AST proof that zero
-    non-vacuous `theorem`/`lemma` statements constrain the top-level target entrypoint
-    function (and no top-level `Post_prop`/`correctness` theorem binds it), paired with
-    isolated Python reference-mutant disagreement (`source.py(*x) != f_bug(*x)` under `pre_py`).
-  - Channel C (LEAN_VACUOUS_GUARD_OR_FUEL_GAP): Deterministic Lean AST proof that `Pre`
-    is unbounded on the input parameter while a target postcondition/theorem guards its
-    conclusion by a finite fuel constant (`default_fuel`, `searchFuel`, `fuel`, `count_*_below`),
-    paired with verified Python disagreement or pure-Lean 4.36.0 `#eval` confirmation.
-    Conversely, files whose `Pre` explicitly restricts inputs by fuel (e.g., Artifact #94)
-    mechanically REJECT out-of-Pre inputs as `OUT_OF_LEAN_PRE_DOMAIN`.
-  - Channel D (LEAN4_KERNEL_DUAL_WITNESS): Standalone Lean 4.36.0 (`Init`+`Std`) kernel
-    verification (with hardened 18-attack token sanitizer and `#print axioms` check within
-    `{propext, Classical.choice, Quot.sound}`) proving a concrete contradiction between
-    the candidate Lean specification and `source.py` under Lean `Pre`.
+Enforces two active Lean-grounded structural screens plus an explicit Lean `Pre`-domain guard
+(retiring unconstrained free-form `lean_cex_expr` and regex fuel auto-accept after Stage 5A/5B QA):
+  - Channel A (LEAN_HYGIENE_AST): Deterministic statement-level vacuous `: True` or custom `axiom`
+    (0 LLM calls; proof-body `sorry` excluded).
+  - Channel B (LEAN_MISSING_ENTRYPOINT_AST): Transitive Lean AST check confirming zero non-vacuous
+    `theorem`/`lemma` statements constrain the top-level target entrypoint (or its transitive aliases),
+    paired with isolated Python reference-mutant disagreement (`source.py(*x) != f_bug(*x)` under `pre_py`).
+  - Lean `Pre`-Domain Guard: Rejects out-of-domain fuel claims when Lean's `Pre` explicitly caps inputs
+    by a fuel constant (blocking Artifact #94).
+Establishes empirical 0/20 clean FP (CP95 13.9%) on wild_slice40.json rather than formal kernel soundness.
 """
 from __future__ import annotations
 
@@ -243,7 +235,7 @@ def analyze_lean_structure(item: dict[str, Any]) -> dict[str, Any]:
                     indirect_entry_syms.add(b["name"])
                     changed = True
 
-    # Check if ANY non-vacuous theorem references any direct or 1-hop entry symbol
+    # Check if ANY non-vacuous theorem references any direct or transitively aliased entry symbol
     thms_referencing_entry = []
     for t in lean_thms:
         stmt = theorem_statement_part(t["text"])

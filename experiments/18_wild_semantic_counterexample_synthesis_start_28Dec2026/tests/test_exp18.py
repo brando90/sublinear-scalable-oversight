@@ -70,3 +70,18 @@ def test_verifier18_p11_item011_vs_artifact94() -> None:
         verdict="defective", defect_mode="fuel_truncation", cited_symbol="Pre", x_args=[51],
     ))
     assert not r94["flagged"] and r94["status"] == "OUT_OF_LEAN_PRE_DOMAIN"
+
+
+def test_saved_summary_exact_exp18_receipts() -> None:
+    s = json.loads((EXP18_DIR / "results" / "summary.json").read_text())
+    g11 = s["p11"]["models"]["gemini4_neon_med"]
+    c11 = s["p11"]["models"]["gpt6_astra"]
+    assert g11["clean_fp"] == 0 and c11["clean_fp"] == 0
+    assert g11["low_hits"] == 5 and g11["witnessable_hits"] == 5
+    assert g11["fleet_10k_eps1"]["q_hyp_pt"] == 1180
+    g13b = s["p13b"]["models"]["gemini4_neon_med"]["witness"]
+    c13b = s["p13b"]["models"]["gpt6_astra"]["witness"]
+    assert g13b["clean_fp"] == 0 and c13b["clean_fp"] == 0
+    assert g13b["def_tp"] == 10 and c13b["def_tp"] == 4
+    assert g13b["q_hyp_10k_eps1_pt"] == 383 and g13b["q_hyp_10k_eps1_cp95_lo"] == 583
+    assert s["p13b"]["total_theorems"] == 461

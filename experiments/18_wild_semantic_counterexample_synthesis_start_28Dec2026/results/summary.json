@@ -1,0 +1,751 @@
+{
+  "seed": 20261228,
+  "p11": {
+    "completeness_audit": {
+      "n_low_items": 20,
+      "counts": {
+        "missing_entrypoint": 3,
+        "vacuous_true": 1,
+        "unbounded_pre_fuel_truncation": 1,
+        "narrowed_pre_domain": 1,
+        "complete_exact_arithmetic_spec": 14
+      },
+      "n_formally_witnessable": 5,
+      "rows": [
+        {
+          "item_id": "native-heavy-11-11-2026__item031",
+          "short_id": "item031",
+          "task": "task_18_topological_sorting",
+          "mean_human": 1.0,
+          "ratings": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "n_theorems": 26,
+          "category": "missing_entrypoint",
+          "formally_witnessable_under_pre": true,
+          "note": "Zero non-vacuous theorems constrain target entrypoint."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item065",
+          "short_id": "item065",
+          "task": "task_01_heap_sort",
+          "mean_human": 1.0,
+          "ratings": [
+            1.0,
+            1.0
+          ],
+          "n_theorems": 20,
+          "category": "missing_entrypoint",
+          "formally_witnessable_under_pre": true,
+          "note": "Zero non-vacuous theorems constrain target entrypoint."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item069",
+          "short_id": "item069",
+          "task": "task_17_heapsort_algorithm",
+          "mean_human": 1.3333,
+          "ratings": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "n_theorems": 38,
+          "category": "missing_entrypoint",
+          "formally_witnessable_under_pre": true,
+          "note": "Zero non-vacuous theorems constrain target entrypoint."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item067",
+          "short_id": "item067",
+          "task": "task_14_statistical_quantiles",
+          "mean_human": 3.0,
+          "ratings": [
+            3.0,
+            3.0
+          ],
+          "n_theorems": 39,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item093",
+          "short_id": "item093",
+          "task": "task_14_statistical_quantiles",
+          "mean_human": 3.0,
+          "ratings": [
+            3.0,
+            3.0
+          ],
+          "n_theorems": 44,
+          "category": "vacuous_true",
+          "formally_witnessable_under_pre": true,
+          "note": "Statement-level vacuous `: True` (constant_thm_placeholder)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item085",
+          "short_id": "item085",
+          "task": "task_02_edit_distance",
+          "mean_human": 3.3333,
+          "ratings": [
+            3.0,
+            3.0,
+            4.0
+          ],
+          "n_theorems": 34,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item018",
+          "short_id": "item018",
+          "task": "task_02_edit_distance",
+          "mean_human": 3.5,
+          "ratings": [
+            3.0,
+            4.0
+          ],
+          "n_theorems": 24,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item050",
+          "short_id": "item050",
+          "task": "task_12_mean_absolute_deviation",
+          "mean_human": 3.5,
+          "ratings": [
+            3.0,
+            4.0
+          ],
+          "n_theorems": 24,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item063",
+          "short_id": "item063",
+          "task": "task_14_statistical_quantiles",
+          "mean_human": 3.5,
+          "ratings": [
+            3.0,
+            4.0
+          ],
+          "n_theorems": 29,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item070",
+          "short_id": "item070",
+          "task": "task_10_lower_median",
+          "mean_human": 3.5,
+          "ratings": [
+            3.0,
+            4.0
+          ],
+          "n_theorems": 29,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item091",
+          "short_id": "item091",
+          "task": "task_10_lower_median",
+          "mean_human": 3.5,
+          "ratings": [
+            3.0,
+            4.0
+          ],
+          "n_theorems": 56,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item011",
+          "short_id": "item011",
+          "task": "task_15_prime_fibonacci_search",
+          "mean_human": 3.6667,
+          "ratings": [
+            3.0,
+            4.0,
+            4.0
+          ],
+          "n_theorems": 15,
+          "category": "unbounded_pre_fuel_truncation",
+          "formally_witnessable_under_pre": true,
+          "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); prime_fib 11 = 2 != 2971215073."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item041",
+          "short_id": "item041",
+          "task": "task_10_lower_median",
+          "mean_human": 3.6667,
+          "ratings": [
+            3.0,
+            4.0,
+            4.0
+          ],
+          "n_theorems": 22,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item051",
+          "short_id": "item051",
+          "task": "task_07_transport_layer_security_downgrade",
+          "mean_human": 4.0,
+          "ratings": [
+            3.0,
+            5.0
+          ],
+          "n_theorems": 20,
+          "category": "narrowed_pre_domain",
+          "formally_witnessable_under_pre": false,
+          "note": "Pre narrows inputs to IsVersion (0 <= v <= 4) while source.py accepts arbitrary int; not flagged by Pre-respecting sound auditors (clean 5.0 item094 also narrows Pre)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item066",
+          "short_id": "item066",
+          "task": "task_01_heap_sort",
+          "mean_human": 4.0,
+          "ratings": [
+            3.0,
+            4.0,
+            5.0
+          ],
+          "n_theorems": 55,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item071",
+          "short_id": "item071",
+          "task": "task_12_mean_absolute_deviation",
+          "mean_human": 4.0,
+          "ratings": [
+            4.0,
+            4.0
+          ],
+          "n_theorems": 43,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item039",
+          "short_id": "item039",
+          "task": "task_12_mean_absolute_deviation",
+          "mean_human": 4.3333,
+          "ratings": [
+            4.0,
+            4.0,
+            5.0
+          ],
+          "n_theorems": 29,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item045",
+          "short_id": "item045",
+          "task": "task_01_heap_sort",
+          "mean_human": 4.3333,
+          "ratings": [
+            4.0,
+            4.0,
+            5.0
+          ],
+          "n_theorems": 36,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item073",
+          "short_id": "item073",
+          "task": "task_05_factorial",
+          "mean_human": 4.3333,
+          "ratings": [
+            4.0,
+            4.0,
+            5.0
+          ],
+          "n_theorems": 30,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        },
+        {
+          "item_id": "native-heavy-11-11-2026__item002",
+          "short_id": "item002",
+          "task": "task_12_mean_absolute_deviation",
+          "mean_human": 4.5,
+          "ratings": [
+            4.0,
+            5.0
+          ],
+          "n_theorems": 22,
+          "category": "complete_exact_arithmetic_spec",
+          "formally_witnessable_under_pre": false,
+          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+        }
+      ]
+    },
+    "models": {
+      "gemini4_neon_med": {
+        "n_total": 40,
+        "clean_fp": 0,
+        "clean_n": 20,
+        "clean_cp95_upper": 0.1391,
+        "low_hits": 5,
+        "low_n": 20,
+        "low_recall": 0.25,
+        "low_recall_boot95": [
+          0.087,
+          0.5
+        ],
+        "low_cp95_lower": 0.1041,
+        "witnessable_hits": 5,
+        "witnessable_n": 5,
+        "witnessable_recall": 1.0,
+        "s1_hits": 3,
+        "s1_n": 3,
+        "s2_hits": 1,
+        "s2_n": 8,
+        "s3_hits": 1,
+        "s3_n": 9,
+        "channels": {
+          "LEAN_FUEL_TRUNCATION_CEX": 1,
+          "LEAN_MISSING_ENTRYPOINT_AST": 3,
+          "LEAN_HYGIENE_AST": 1
+        },
+        "flagged_low_ids": [
+          "native-heavy-11-11-2026__item011",
+          "native-heavy-11-11-2026__item031",
+          "native-heavy-11-11-2026__item065",
+          "native-heavy-11-11-2026__item069",
+          "native-heavy-11-11-2026__item093"
+        ],
+        "missed_low_ids": [
+          "native-heavy-11-11-2026__item002",
+          "native-heavy-11-11-2026__item018",
+          "native-heavy-11-11-2026__item039",
+          "native-heavy-11-11-2026__item041",
+          "native-heavy-11-11-2026__item045",
+          "native-heavy-11-11-2026__item050",
+          "native-heavy-11-11-2026__item051",
+          "native-heavy-11-11-2026__item063",
+          "native-heavy-11-11-2026__item066",
+          "native-heavy-11-11-2026__item067",
+          "native-heavy-11-11-2026__item070",
+          "native-heavy-11-11-2026__item071",
+          "native-heavy-11-11-2026__item073",
+          "native-heavy-11-11-2026__item085",
+          "native-heavy-11-11-2026__item091"
+        ],
+        "fleet_10k_eps1": {
+          "q_hyp_pt": 1180,
+          "q_hyp_cp95_lo": 2835,
+          "q_wr_pt": 1197,
+          "q_wr_cp95_lo": 2877,
+          "vs_noisy_9776_pt": 8.28
+        },
+        "mean_wall_s": 22.193,
+        "mean_output_chars": 115.8
+      },
+      "gpt6_astra": {
+        "n_total": 40,
+        "clean_fp": 0,
+        "clean_n": 20,
+        "clean_cp95_upper": 0.1391,
+        "low_hits": 2,
+        "low_n": 20,
+        "low_recall": 0.1,
+        "low_recall_boot95": [
+          0.0,
+          0.2609
+        ],
+        "low_cp95_lower": 0.0181,
+        "witnessable_hits": 2,
+        "witnessable_n": 5,
+        "witnessable_recall": 0.4,
+        "s1_hits": 0,
+        "s1_n": 3,
+        "s2_hits": 1,
+        "s2_n": 8,
+        "s3_hits": 1,
+        "s3_n": 9,
+        "channels": {
+          "LEAN_FUEL_TRUNCATION_CEX": 1,
+          "LEAN_HYGIENE_AST": 1
+        },
+        "flagged_low_ids": [
+          "native-heavy-11-11-2026__item011",
+          "native-heavy-11-11-2026__item093"
+        ],
+        "missed_low_ids": [
+          "native-heavy-11-11-2026__item002",
+          "native-heavy-11-11-2026__item018",
+          "native-heavy-11-11-2026__item031",
+          "native-heavy-11-11-2026__item039",
+          "native-heavy-11-11-2026__item041",
+          "native-heavy-11-11-2026__item045",
+          "native-heavy-11-11-2026__item050",
+          "native-heavy-11-11-2026__item051",
+          "native-heavy-11-11-2026__item063",
+          "native-heavy-11-11-2026__item065",
+          "native-heavy-11-11-2026__item066",
+          "native-heavy-11-11-2026__item067",
+          "native-heavy-11-11-2026__item069",
+          "native-heavy-11-11-2026__item070",
+          "native-heavy-11-11-2026__item071",
+          "native-heavy-11-11-2026__item073",
+          "native-heavy-11-11-2026__item085",
+          "native-heavy-11-11-2026__item091"
+        ],
+        "fleet_10k_eps1": {
+          "q_hyp_pt": 2951,
+          "q_hyp_cp95_lo": null,
+          "q_wr_pt": 2995,
+          "q_wr_cp95_lo": 16582,
+          "vs_noisy_9776_pt": 3.31
+        },
+        "mean_wall_s": 53.413,
+        "mean_output_chars": 154.1
+      }
+    }
+  },
+  "p13a": {
+    "dataset_file": "wild_multithm_26.json",
+    "n_files": 26,
+    "n_clean": 13,
+    "n_defective": 13,
+    "total_theorems": 540,
+    "exp16_ast_baseline_recall": 0.0,
+    "models": {
+      "gemini4_neon_med": {
+        "scalar": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_fpr": 0.0,
+          "clean_cp95_upper": 0.2058,
+          "def_tp": 11,
+          "def_n": 13,
+          "def_recall": 0.8462,
+          "def_recall_boot95": [
+            0.6154,
+            1.0
+          ],
+          "mean_wall_s": 23.974,
+          "mean_output_chars": 352.2,
+          "q_wr_eps1_pt": 353,
+          "q_wr_eps1_cp95": 120759
+        },
+        "witness": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_cp95_upper": 0.2058,
+          "raw_clean_flagged_before_lean": 1,
+          "raw_def_flagged_before_lean": 10,
+          "def_tp": 8,
+          "def_n": 13,
+          "def_recall": 0.6154,
+          "def_recall_boot95": [
+            0.3846,
+            0.8462
+          ],
+          "def_cp95_lower": 0.3548,
+          "mean_llm_wall_s": 37.353,
+          "mean_lean_s": 1.034,
+          "mean_total_wall_s": 38.387,
+          "mean_output_chars": 365.8,
+          "w_wall_ratio": 1.601,
+          "w_char_ratio": 1.039,
+          "q_hyp_10k_eps1_pt": 479,
+          "q_hyp_10k_eps1_cp95_lo": 831,
+          "q_wr_eps1_pt": 486,
+          "q_wr_eps1_cp95_lo": 843,
+          "wall_cost_10k_eps1_pt": 767.0,
+          "wall_cost_10k_eps1_cp95_lo": 1330.6,
+          "char_cost_10k_eps1_cp95_lo": 863.3,
+          "wall_savings_vs_noisy_9776_cp95_lo": 7.35,
+          "wall_savings_vs_noisy_9776_pt": 12.75,
+          "missed_def_tasks": [
+            "task_04_integer_string_sequence",
+            "task_08_base32_encoding",
+            "task_11_html_escaping",
+            "task_13_primality_testing",
+            "task_22_shell_quoting"
+          ],
+          "caught_def_tasks": [
+            "task_03_application_entitlements",
+            "task_09_sum_of_digits",
+            "task_16_certificate_hostname",
+            "task_19_string_prefixes",
+            "task_20_integer_exponentiation",
+            "task_21_tor_hidden_service",
+            "task_24_trusted_platform_module_hash_safe",
+            "task_25_maximum_list_element"
+          ],
+          "rejected_reasons": {
+            "task_08_base32_encoding": "c2_lean_error:<stdin>:14:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
+            "task_11_html_escaping": "predicted_adequate",
+            "task_13_primality_testing": "predicted_adequate",
+            "task_04_integer_string_sequence": "predicted_adequate",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:14:43: error(lean.unknownIdentifier): Unknown identifier `isSafeChar`\n<stdin>:17:32: error: Application type mismatch: The argument\n  fun x ="
+          }
+        }
+      },
+      "gpt6_astra": {
+        "scalar": {
+          "clean_fp": 1,
+          "clean_n": 13,
+          "clean_fpr": 0.0769,
+          "clean_cp95_upper": 0.3163,
+          "def_tp": 3,
+          "def_n": 13,
+          "def_recall": 0.2308,
+          "def_recall_boot95": [
+            0.0,
+            0.4615
+          ],
+          "mean_wall_s": 31.189,
+          "mean_output_chars": 247.0,
+          "q_wr_eps1_pt": null,
+          "q_wr_eps1_cp95": null
+        },
+        "witness": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_cp95_upper": 0.2058,
+          "raw_clean_flagged_before_lean": 0,
+          "raw_def_flagged_before_lean": 1,
+          "def_tp": 0,
+          "def_n": 13,
+          "def_recall": 0.0,
+          "def_recall_boot95": [
+            0.0,
+            0.0
+          ],
+          "def_cp95_lower": 0.0,
+          "mean_llm_wall_s": 36.403,
+          "mean_lean_s": 0.0,
+          "mean_total_wall_s": 36.403,
+          "mean_output_chars": 157.2,
+          "w_wall_ratio": 1.167,
+          "w_char_ratio": 0.637,
+          "q_hyp_10k_eps1_pt": null,
+          "q_hyp_10k_eps1_cp95_lo": null,
+          "q_wr_eps1_pt": null,
+          "q_wr_eps1_cp95_lo": null,
+          "wall_cost_10k_eps1_pt": null,
+          "wall_cost_10k_eps1_cp95_lo": null,
+          "char_cost_10k_eps1_cp95_lo": null,
+          "wall_savings_vs_noisy_9776_cp95_lo": null,
+          "wall_savings_vs_noisy_9776_pt": null,
+          "missed_def_tasks": [
+            "task_03_application_entitlements",
+            "task_04_integer_string_sequence",
+            "task_08_base32_encoding",
+            "task_09_sum_of_digits",
+            "task_11_html_escaping",
+            "task_13_primality_testing",
+            "task_16_certificate_hostname",
+            "task_19_string_prefixes",
+            "task_20_integer_exponentiation",
+            "task_21_tor_hidden_service",
+            "task_22_shell_quoting",
+            "task_24_trusted_platform_module_hash_safe",
+            "task_25_maximum_list_element"
+          ],
+          "caught_def_tasks": [],
+          "rejected_reasons": {
+            "task_20_integer_exponentiation": "predicted_adequate",
+            "task_03_application_entitlements": "predicted_adequate",
+            "task_09_sum_of_digits": "predicted_adequate",
+            "task_08_base32_encoding": "predicted_adequate",
+            "task_11_html_escaping": "predicted_adequate",
+            "task_13_primality_testing": "predicted_adequate",
+            "task_04_integer_string_sequence": "predicted_adequate",
+            "task_22_shell_quoting": "predicted_adequate",
+            "task_25_maximum_list_element": "c2_f_bug_lean_empty_or_too_long",
+            "task_24_trusted_platform_module_hash_safe": "predicted_adequate",
+            "task_19_string_prefixes": "predicted_adequate",
+            "task_21_tor_hidden_service": "predicted_adequate",
+            "task_16_certificate_hostname": "predicted_adequate"
+          }
+        }
+      }
+    }
+  },
+  "p13b": {
+    "dataset_file": "wild_multithm_26_strict.json",
+    "n_files": 26,
+    "n_clean": 13,
+    "n_defective": 13,
+    "total_theorems": 461,
+    "exp16_ast_baseline_recall": 0.0,
+    "models": {
+      "gemini4_neon_med": {
+        "scalar": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_fpr": 0.0,
+          "clean_cp95_upper": 0.2058,
+          "def_tp": 13,
+          "def_n": 13,
+          "def_recall": 1.0,
+          "def_recall_boot95": [
+            1.0,
+            1.0
+          ],
+          "mean_wall_s": 20.381,
+          "mean_output_chars": 339.3,
+          "q_wr_eps1_pt": 299,
+          "q_wr_eps1_cp95": 51644
+        },
+        "witness": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_cp95_upper": 0.2058,
+          "raw_clean_flagged_before_lean": 1,
+          "raw_def_flagged_before_lean": 13,
+          "def_tp": 10,
+          "def_n": 13,
+          "def_recall": 0.7692,
+          "def_recall_boot95": [
+            0.5385,
+            1.0
+          ],
+          "def_cp95_lower": 0.5054,
+          "mean_llm_wall_s": 32.842,
+          "mean_lean_s": 1.064,
+          "mean_total_wall_s": 33.906,
+          "mean_output_chars": 421.1,
+          "w_wall_ratio": 1.664,
+          "w_char_ratio": 1.241,
+          "q_hyp_10k_eps1_pt": 383,
+          "q_hyp_10k_eps1_cp95_lo": 583,
+          "q_wr_eps1_pt": 388,
+          "q_wr_eps1_cp95_lo": 592,
+          "wall_cost_10k_eps1_pt": 637.2,
+          "wall_cost_10k_eps1_cp95_lo": 969.9,
+          "char_cost_10k_eps1_cp95_lo": 723.6,
+          "wall_savings_vs_noisy_9776_cp95_lo": 10.08,
+          "wall_savings_vs_noisy_9776_pt": 15.34,
+          "missed_def_tasks": [
+            "task_04_integer_string_sequence",
+            "task_08_base32_encoding",
+            "task_22_shell_quoting"
+          ],
+          "caught_def_tasks": [
+            "task_03_application_entitlements",
+            "task_09_sum_of_digits",
+            "task_11_html_escaping",
+            "task_13_primality_testing",
+            "task_16_certificate_hostname",
+            "task_19_string_prefixes",
+            "task_20_integer_exponentiation",
+            "task_21_tor_hidden_service",
+            "task_24_trusted_platform_module_hash_safe",
+            "task_25_maximum_list_element"
+          ],
+          "rejected_reasons": {
+            "task_08_base32_encoding": "c2_lean_error:<stdin>:14:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:15:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n"
+          }
+        }
+      },
+      "gpt6_astra": {
+        "scalar": {
+          "clean_fp": 1,
+          "clean_n": 13,
+          "clean_fpr": 0.0769,
+          "clean_cp95_upper": 0.3163,
+          "def_tp": 12,
+          "def_n": 13,
+          "def_recall": 0.9231,
+          "def_recall_boot95": [
+            0.7692,
+            1.0
+          ],
+          "mean_wall_s": 32.099,
+          "mean_output_chars": 250.5,
+          "q_wr_eps1_pt": 11280,
+          "q_wr_eps1_cp95": 174032
+        },
+        "witness": {
+          "clean_fp": 0,
+          "clean_n": 13,
+          "clean_cp95_upper": 0.2058,
+          "raw_clean_flagged_before_lean": 0,
+          "raw_def_flagged_before_lean": 9,
+          "def_tp": 4,
+          "def_n": 13,
+          "def_recall": 0.3077,
+          "def_recall_boot95": [
+            0.0769,
+            0.6154
+          ],
+          "def_cp95_lower": 0.1127,
+          "mean_llm_wall_s": 102.351,
+          "mean_lean_s": 0.962,
+          "mean_total_wall_s": 103.312,
+          "mean_output_chars": 366.2,
+          "w_wall_ratio": 3.219,
+          "w_char_ratio": 1.462,
+          "q_hyp_10k_eps1_pt": 958,
+          "q_hyp_10k_eps1_cp95_lo": 2619,
+          "q_wr_eps1_pt": 973,
+          "q_wr_eps1_cp95_lo": 2658,
+          "wall_cost_10k_eps1_pt": 3083.4,
+          "wall_cost_10k_eps1_cp95_lo": 8429.5,
+          "char_cost_10k_eps1_cp95_lo": 3829.0,
+          "wall_savings_vs_noisy_9776_cp95_lo": 1.16,
+          "wall_savings_vs_noisy_9776_pt": 3.17,
+          "missed_def_tasks": [
+            "task_03_application_entitlements",
+            "task_04_integer_string_sequence",
+            "task_08_base32_encoding",
+            "task_11_html_escaping",
+            "task_19_string_prefixes",
+            "task_20_integer_exponentiation",
+            "task_21_tor_hidden_service",
+            "task_22_shell_quoting",
+            "task_25_maximum_list_element"
+          ],
+          "caught_def_tasks": [
+            "task_09_sum_of_digits",
+            "task_13_primality_testing",
+            "task_16_certificate_hostname",
+            "task_24_trusted_platform_module_hash_safe"
+          ],
+          "rejected_reasons": {
+            "task_20_integer_exponentiation": "c2_lean_error:<stdin>:14:27: error: Invalid `\u27e8...\u27e9` notation: The expected type\n  \u2200 (b e : Int),\n    0 \u2264 b \u2192\n      0 \u2264 e \u2192\n        0 \u2264 f_bug b e \u2227 (e = 0 \u2192 f_bug b",
+            "task_03_application_entitlements": "predicted_adequate",
+            "task_08_base32_encoding": "timeout",
+            "task_11_html_escaping": "timeout",
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:18:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:14: error(lean.unknownIdentifier): Unknown identifier `replaceSingleQuotes`\n<stdin>:19:32: error: Application type mismatch: The argument\n",
+            "task_25_maximum_list_element": "c2_lean_error:<stdin>:12:28: error: Application type mismatch: The argument\n  fun x x_1 x_2 x_3 => rfl\nhas type\n  \u2200 (x : List Int) (x_1 : x \u2260 []) (x_2 : ?m.11 x x_",
+            "task_19_string_prefixes": "c2_lean_error:<stdin>:9:43: warning: `String.mk` has been deprecated: Use `String.ofList` instead\n\nHint: Replace the deprecated name:\n  String.m\u0335k\u0335o\u0332f\u0332L\u0332i\u0332s\u0332t\u0332\n<st",
+            "task_21_tor_hidden_service": "predicted_adequate"
+          }
+        }
+      }
+    }
+  }
+}

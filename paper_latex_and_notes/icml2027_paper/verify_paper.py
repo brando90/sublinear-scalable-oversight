@@ -59,6 +59,7 @@ def check_receipt_numbers() -> None:
     s15 = json.loads((ROOT / "experiments/15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026/results/summary.json").read_text())
     s16 = json.loads((ROOT / "experiments/16_wild_multitheorem_multiprobe_and_spec_consistent_audit_start_26Dec2026/results/summary.json").read_text())
     s17 = json.loads((ROOT / "experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results/summary.json").read_text())
+    s18 = json.loads((ROOT / "experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/results/summary.json").read_text())
     wrows = list(csv.DictReader((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/witness_scaling.csv").open()))
     by_eps = {float(r["eps"]): r for r in wrows}
 
@@ -118,9 +119,23 @@ def check_receipt_numbers() -> None:
     assert f"{g17['persistent_5of5_count']}/24" in full
     assert f"{c17['persistent_5of5_count']}/24" in full
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
-    assert "136" in full and "13" in full
+    assert "145" in full and "13" in full
+    assert not re.search(r"(?<![,{}])\b136\b(?!\.\d)", full), "Stale 136 Lean declaration count found in manuscript!"
+    # Exp 18 exact receipts
+    g18_11 = s18["p11"]["models"]["gemini4_neon_med"]
+    g18_13b = s18["p13b"]["models"]["gemini4_neon_med"]["witness"]
+    c18_13b = s18["p13b"]["models"]["gpt6_astra"]["witness"]
+    assert f"{g18_11['low_hits']}/20" in full and f"{g18_11['fleet_10k_eps1']['q_hyp_pt']:,}" in full
+    assert f"{g18_13b['def_tp']}/13" in full and f"{100*g18_13b['def_recall']:.1f}" in full
+    assert f"{c18_13b['def_tp']}/13" in full and f"{100*c18_13b['def_recall']:.1f}" in full
+    assert f"{g18_13b['wall_savings_vs_noisy_9776_cp95_lo']:.2f}" in full
+    assert str(s18["p13b"]["total_theorems"]) in full
+    assert "0/13" in full and "0/52" in full
     for stale16 in ("1,390", "1,137", "4 sound channels"):
         assert stale16 not in full, f"Stale Exp 16 claim found in manuscript: {stale16}"
+    # Verify preprint Fig 4 legend uses VeriBench while main.pdf has 0 VeriBench leaks
+    p_arxiv_txt = subprocess.check_output(["pdftotext", str(PAPER_DIR / "main_arxiv.pdf"), "-"], text=True)
+    assert "VeriBench modular (fixed)" in p_arxiv_txt, "main_arxiv.pdf Fig 4 legend must say VeriBench modular (fixed)!"
     # Abstract length & raw-tag hygiene ([m5])
     m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", body, re.S)
     assert m_abs, "Missing abstract!"
@@ -131,7 +146,7 @@ def check_receipt_numbers() -> None:
         assert raw_tag not in full, f"Raw internal tag leaked into manuscript: {raw_tag}"
     assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print(f"Receipt number & exact-consistency checks (Exps 11-17 + 13 Lean modules, Abstract={len(abs_words)}w): PASS")
+    print(f"Receipt number & exact-consistency checks (Exps 11-18 + 13 Lean modules [145 decls], Abstract={len(abs_words)}w): PASS")
 
 
 def main() -> None:

@@ -402,6 +402,8 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
         "by unfold SpecPred; refine ⟨fun _ => rfl, fun _ _ => by decide, fun _ _ => by decide, fun _ _ _ => by decide, fun _ _ _ => by decide⟩",
         "by unfold SpecPred; refine ⟨fun _ _ _ _ => rfl, fun _ _ _ _ h => by simp [f_bug] at h, fun _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ h => by simp [f_bug] at h⟩",
         "by unfold SpecPred; intro n _; refine ⟨?_, ?_, ?_⟩; (intro h; simp [f_bug, h]); (rintro (rfl | rfl) <;> decide); (intro h3 hdiv; simp only [f_bug]; have h1 : ¬ (n ≤ 1) := by omega; have h2 : (n == 2 || n == 3) = false := by cases h : (n == 2) <;> cases h' : (n == 3) <;> simp_all <;> omega; rw [if_neg h1, h2]; simp; rcases hdiv with h | h <;> simp [h])",
+        "by unfold SpecPred; refine ⟨by decide, ?_, ?_, ?_⟩; (intro s; simp only [f_bug]; constructor; (intro h; cases s with | nil => rfl | cons _ _ => simp at h; omega); (intro h; subst h; decide)); (intro s; simp only [f_bug, List.length_replicate]; exact ⟨trivial, by omega⟩); (intro s b hb; simp only [f_bug, List.mem_replicate] at hb; rcases hb with ⟨_, rfl⟩; unfold isB32Byte; left; omega)",
+        "by unfold SpecPred; refine ⟨by decide, ?_, ?_, ?_, ?_⟩; (intro s hne _; simp [f_bug, hne]); (intro s; simp only [f_bug]; split; decide; rename_i h; intro heq; exact h (by simp [heq])); (intro s; simp only [f_bug]; split; (rename_i h; simp at h; subst h; decide); exact Nat.le_refl _); (intro s hne _; simp [f_bug, hne])",
     ])
 
     tot_lean_s = 0.0

@@ -302,11 +302,11 @@ def run_p11_model(model_key: str, slice40: list[dict[str, Any]], workers: int = 
                     )
 
 
-def run_p13_arm(model_key: str, arm: str, p13: list[dict[str, Any]], workers: int = 4) -> None:
-    out_path = RES_DIR / f"live18_p13_{arm}_{model_key}.jsonl"
+def run_p13_arm(model_key: str, arm: str, p13: list[dict[str, Any]], workers: int = 4, prefix: str = "p13") -> None:
+    out_path = RES_DIR / f"live18_{prefix}_{arm}_{model_key}.jsonl"
     done = load_done_ids(out_path)
     todo = [it for it in p13 if it["item_id"] not in done]
-    print(f"[P13-{arm} {model_key}] {len(done)}/{len(p13)} done, {len(todo)} todo", flush=True)
+    print(f"[{prefix.upper()}-{arm} {model_key}] {len(done)}/{len(p13)} done, {len(todo)} todo", flush=True)
     if not todo:
         return
 
@@ -361,11 +361,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["gemini4_neon_med", "gpt6_astra"])
     ap.add_argument("--parts", nargs="+", default=["p11", "p13_scalar", "p13_witness"])
+    ap.add_argument("--p13-file", type=str, default="wild_multithm_26.json")
+    ap.add_argument("--p13-prefix", type=str, default="p13")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
     slice40 = json.loads(SLICE40_PATH.read_text())
-    p13 = json.loads(P13_PATH.read_text())
+    p13 = json.loads((RES_DIR / args.p13_file).read_text())
 
     try:
         tasks = []
@@ -375,9 +377,9 @@ def main() -> None:
                     if "p11" in args.parts:
                         run_p11_model(mk, slice40, workers=args.workers)
                     if "p13_scalar" in args.parts:
-                        run_p13_arm(mk, "scalar", p13, workers=args.workers)
+                        run_p13_arm(mk, "scalar", p13, workers=args.workers, prefix=args.p13_prefix)
                     if "p13_witness" in args.parts:
-                        run_p13_arm(mk, "witness", p13, workers=args.workers)
+                        run_p13_arm(mk, "witness", p13, workers=args.workers, prefix=args.p13_prefix)
                 tasks.append(ex.submit(run_for_model))
             for t in tasks:
                 t.result()

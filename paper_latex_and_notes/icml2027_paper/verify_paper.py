@@ -121,7 +121,7 @@ def check_receipt_numbers() -> None:
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
     assert "145" in full and "13" in full
     assert not re.search(r"(?<![,{}])\b136\b(?!\.\d)", full), "Stale 136 Lean declaration count found in manuscript!"
-    # Exp 18 exact receipts
+    # Exp 18 exact receipts + cell-by-cell Table 5 assertions (C2 closure)
     g18_11 = s18["p11"]["models"]["gemini4_neon_med"]
     g18_13b = s18["p13b"]["models"]["gemini4_neon_med"]["witness"]
     c18_13b = s18["p13b"]["models"]["gpt6_astra"]["witness"]
@@ -131,6 +131,16 @@ def check_receipt_numbers() -> None:
     assert f"{g18_13b['wall_savings_vs_noisy_9776_cp95_lo']:.2f}" in full
     assert str(s18["p13b"]["total_theorems"]) in full
     assert "0/13" in full and "0/52" in full
+    # Exact Table 5 (tab:witness) Exp 18 cell assertions (both eps=10% and eps=1% with-replacement)
+    f11 = g18_11["fleet_10k_eps1"]
+    assert f"{f11['q_wr_eps10_cp95_lo']:,} / {f11['q_wr_eps10_pt']:,}" in body, "Missing exact Table 5 P11 eps=10% cell"
+    assert f"{f11['q_wr_cp95_lo']:,} / {f11['q_wr_pt']:,}" in body, "Missing exact Table 5 P11 eps=1% cell"
+    assert f"\\textbf{{{g18_13b['q_wr_eps10_cp95_lo']:,}}} / {g18_13b['q_wr_eps10_pt']:,}" in body, "Missing exact Table 5 P13b Gem4 eps=10% cell"
+    assert f"\\textbf{{{g18_13b['q_wr_eps1_cp95_lo']:,}}} / {g18_13b['q_wr_eps1_pt']:,}" in body, "Missing exact Table 5 P13b Gem4 eps=1% cell"
+    assert f"{c18_13b['q_wr_eps10_cp95_lo']:,} / {c18_13b['q_wr_eps10_pt']:,}" in body, "Missing exact Table 5 P13b Astra eps=10% cell"
+    assert f"{c18_13b['q_wr_eps1_cp95_lo']:,} / {c18_13b['q_wr_eps1_pt']:,}" in body, "Missing exact Table 5 P13b Astra eps=1% cell"
+    for stale18 in ("284 / 118", "843 / 486", "2,884 / 972", "51,644", "3--34"):
+        assert stale18 not in full, f"Stale Exp 18 number found in manuscript: {stale18}"
     for stale16 in ("1,390", "1,137", "4 sound channels"):
         assert stale16 not in full, f"Stale Exp 16 claim found in manuscript: {stale16}"
     # Verify preprint Fig 4 legend uses VeriBench while main.pdf has 0 VeriBench leaks

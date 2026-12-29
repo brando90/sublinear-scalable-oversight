@@ -5,13 +5,17 @@ Extends Experiment 16's AST screener with template-bound Lean 4.36.0 kernel veri
 (zero sorry, standard axioms {propext, Classical.choice, Quot.sound} only):
   - Channel A (LEAN_HYGIENE_AST): Statement-level vacuous `: True` or custom `axiom` (0 LLM calls).
   - Channel B (LEAN_MISSING_ENTRYPOINT_AST): Transitive missing-entrypoint AST + isolated Python disagreement.
-  - Channel C1 (LEAN_FUEL_TRUNCATION_CEX): Extracts the candidate file's own `Pre` and fuel-bounded
-    function, proves in Lean 4.36.0 both `Pre x_lean` (blocking Artifact #94!) and `f_lean x_lean = y_lean`,
-    and confirms isolated `-I` Python `source.py(*x_args) != y_lean` under `pre_py(*x_args)`.
-  - Channel C2 (LEAN_TEMPLATE_BOUND_SPEC_WITNESS): Plugs the sanitized LLM `f_bug_lean` into the
-    file's unmodifiable Lean 4.36.0 `SpecPre` + `SpecPred(cand_f)` template and proves in Lean 4.36.0
-    (0 sorry, standard axioms only) ALL THREE:
-      (1) `witness_spec_ok : SpecPred f_bug` (universal satisfaction of every stated spec theorem),
+  - Channel C1 (LEAN_FUEL_TRUNCATION_CEX): Extracts and compiles the candidate file's ACTUAL `Pre`,
+    fuel constant, recursive loop, and entrypoint in Lean 4.36.0 (no hardcoded loop), proves `Pre n`
+    and `entry n = fb_val`, and checks isolated `-I` Python `source.py(n)` at the SAME `n` first
+    (falling back to an AST-verified unbounded monotone Fibonacci loop check only when `source.py(n)`
+    times out, tagged explicitly as `LEAN_FUEL_COLLAPSE_WITH_PY_AST_MONOTONICITY`).
+  - Channel C2 (LEAN_TEMPLATE_BOUND_SPEC_WITNESS): Deterministically serializes `x_lean` directly
+    from `x_args` (ignoring any LLM-supplied `x_lean` to eliminate input-decoupling exploits), plugs
+    the sanitized LLM `f_bug_lean` into the file's unmodifiable universal pure `Init`+`Std` `SpecPre`
+    + `SpecPred(cand_f)` template, and proves in Lean 4.36.0 (0 sorry, standard axioms only, generic
+    standard tactics only) ALL THREE:
+      (1) `witness_spec_ok : SpecPred f_bug`,
       (2) `witness_pre_ok : SpecPre x_lean`,
       (3) `witness_eval_ok : f_bug x_lean = y_lean_lit` matching isolated `-I` Python `f_bug_py != source.py`.
 """
@@ -104,6 +108,51 @@ def py_val_to_lean_lit(val: Any) -> str | None:
             return None
         return "[" + ", ".join(elems) + "]"
     return None
+
+
+def py_args_to_lean_call(args_list: list[Any], arg_types: list[str]) -> tuple[bool, str, str]:
+    """Deterministically serialize Python `x_args` to typed Lean 4 arguments (strict 1-to-1 binding)."""
+    if not isinstance(arg_types, list) or len(args_list) != len(arg_types):
+        return False, "", f"arity_mismatch(got={len(args_list)},want={len(arg_types) if isinstance(arg_types, list) else -1})"
+    parts: list[str] = []
+    for val, ty in zip(args_list, arg_types):
+        if ty == "Bool":
+            if not isinstance(val, bool):
+                return False, "", f"type_mismatch_Bool:{type(val).__name__}"
+            parts.append("true" if val else "false")
+        elif ty == "Int":
+            if isinstance(val, bool) or not isinstance(val, int):
+                return False, "", f"type_mismatch_Int:{type(val).__name__}"
+            parts.append(f"({val} : Int)")
+        elif ty == "Nat":
+            if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+                return False, "", f"type_mismatch_Nat:{val!r}"
+            parts.append(f"({val} : Nat)")
+        elif ty == "String":
+            if not isinstance(val, str):
+                return False, "", f"type_mismatch_String:{type(val).__name__}"
+            lit = py_val_to_lean_lit(val)
+            if lit is None:
+                return False, "", "string_lit_fail"
+            parts.append(f"({lit} : String)")
+        elif ty == "Bytes":
+            if not isinstance(val, (bytes, bytearray)):
+                return False, "", f"type_mismatch_Bytes:{type(val).__name__}"
+            parts.append("([" + ", ".join(str(b) for b in val) + "] : List Nat)")
+        elif ty == "List Int":
+            if not isinstance(val, list) or any(isinstance(v, bool) or not isinstance(v, int) for v in val):
+                return False, "", "type_mismatch_List_Int"
+            parts.append("([" + ", ".join(f"({v})" if v < 0 else str(v) for v in val) + "] : List Int)")
+        elif ty == "List String":
+            if not isinstance(val, list) or any(not isinstance(v, str) for v in val):
+                return False, "", "type_mismatch_List_String"
+            lits = [py_val_to_lean_lit(v) for v in val]
+            if any(x is None for x in lits):
+                return False, "", "list_string_lit_fail"
+            parts.append("([" + ", ".join(lits) + "] : List String)")  # type: ignore[arg-type]
+        else:
+            return False, "", f"unsupported_arg_type:{ty}"
+    return True, " ".join(parts), "ok"
 
 
 def decode_py_args(raw_x: Any) -> tuple[bool, list[Any], str]:
@@ -254,71 +303,116 @@ def run_lean_kernel_check(lean_code: str, decl_names: list[str], timeout_s: int 
     return True, "lean_verified", axioms_map, dt
 
 
+def _is_unbounded_monotone_prime_fib_py(py_src: str) -> bool:
+    """Verify by Python AST that source.py is an unbounded strictly-growing Fibonacci search loop."""
+    try:
+        tree = ast.parse(py_src)
+    except SyntaxError:
+        return False
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == "prime_fib":
+            has_while_true = False
+            has_fib_init = False
+            has_fib_append = False
+            has_dec_n = False
+            has_ret_last = False
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.While) and isinstance(sub.test, ast.Constant) and sub.test.value is True:
+                    has_while_true = True
+                if isinstance(sub, ast.Assign) and len(sub.targets) == 1 and isinstance(sub.targets[0], ast.Name) and sub.targets[0].id == "f":
+                    if isinstance(sub.value, ast.List) and [getattr(e, "value", None) for e in sub.value.elts] == [0, 1]:
+                        has_fib_init = True
+                if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute) and sub.func.attr == "append":
+                    if isinstance(sub.func.value, ast.Name) and sub.func.value.id == "f" and len(sub.args) == 1:
+                        if isinstance(sub.args[0], ast.BinOp) and isinstance(sub.args[0].op, ast.Add):
+                            has_fib_append = True
+                if isinstance(sub, ast.AugAssign) and isinstance(sub.target, ast.Name) and isinstance(sub.op, ast.Sub):
+                    if isinstance(sub.value, ast.Constant) and sub.value.value == 1:
+                        has_dec_n = True
+                if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Subscript):
+                    if isinstance(sub.value.value, ast.Name) and sub.value.value.id == "f":
+                        has_ret_last = True
+            return has_while_true and has_fib_init and has_fib_append and has_dec_n and has_ret_last
+    return False
+
+
 def check_channel_c1_fuel_truncation(item: dict[str, Any], pred: dict[str, Any]) -> dict[str, Any]:
-    """Channel C1: Lean 4.36.0 verification of unbounded-Pre fuel exhaustion (e.g. item011, blocking item094)."""
+    """Channel C1: Compiles the candidate's ACTUAL extracted Lean definitions (no hardcoded loop),
+    verifies Pre(n) & entry(n)=fb_val in Lean 4.36.0, and checks Python at the SAME n first."""
     struct = v16.analyze_lean_structure(item)
     if struct["pre_has_fuel_cap"] or (not struct["post_has_fuel_guard"]):
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "not_unbounded_pre_fuel_guard"}
 
-    # Extract actual Pre and default_fuel from the candidate's own lean_signatures
     sigs = item["lean_signatures"]
+    blocks = v16.parse_lean_blocks(sigs)
+    by_name = {b["name"]: b["text"] for b in blocks}
+
+    # Block clean specs whose Post_prop is an unguarded full specification (e.g. synth_clean)
+    post_text = by_name.get("Post_prop", "")
+    if not post_text:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_missing_post_prop"}
+    # Require either Post_prop itself or a prop directly named in Post_prop to carry the fuel guard
+    guarded_props = {
+        b["name"] for b in blocks
+        if b["kind"] in ("def", "abbrev")
+        and re.search(r"\b(default_fuel|searchFuel|maxFuel)\b", b["text"])
+        and re.search(r"≤|<=|<|→|->", b["text"])
+    }
+    post_uses_guard = bool(re.search(r"\b(default_fuel|searchFuel|maxFuel)\b", post_text)) or any(
+        re.search(rf"\b{re.escape(gp)}\b", post_text) for gp in guarded_props
+    )
+    if not post_uses_guard:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_post_prop_not_fuel_guarded"}
+
+    # Require ACTUAL extracted Pre, fuel constant, prime_fib_loop, prime_fib, and is_prime blocks
     m_fuel = re.search(r"def\s+(default_fuel|searchFuel|maxFuel)\s*:\s*Nat\s*:=\s*(\d+)", sigs)
-    m_pre = re.search(r"^def\s+Pre\s*\(([^)]+)\)\s*:\s*Prop\s*:=\s*([^\n]+)", sigs, re.M)
-    m_loop = re.search(r"def\s+prime_fib_loop\b.*?return|def\s+prime_fib_loop\b.*?(?=\n\n)", sigs, re.S)
-    if not (m_fuel and m_pre):
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "fuel_or_pre_not_extracted"}
+    if not m_fuel:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_fuel_not_extracted"}
+    fuel_name, fuel_val = m_fuel.group(1), int(m_fuel.group(2))
 
-    fuel_val = int(m_fuel.group(2))
-    pre_param, pre_body = m_pre.group(1).strip(), m_pre.group(2).strip()
-    ok_args, args_list, a_reason = decode_py_args(pred.get("x_args"))
-    if not ok_args or len(args_list) != 1 or not isinstance(args_list[0], int) or args_list[0] < 0 or args_list[0] > 100:
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_bad_x_args:{a_reason}"}
-    n_val = int(args_list[0])
+    required_defs = ["is_prime", fuel_name, "prime_fib_loop", "prime_fib", "Pre"]
+    if not all(nm in by_name for nm in required_defs):
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_actual_defs_not_extracted"}
 
-    # Determine candidate's fuel-exhaustion fallback value from its own prime_fib_loop (default 2)
-    m_fb = re.search(r"\|\s*0\s*=>\s*(\d+)", sigs)
+    # Verify prime_fib actually calls prime_fib_loop with fuel_name
+    if not (re.search(r"\bprime_fib_loop\b", by_name["prime_fib"]) and re.search(rf"\b{re.escape(fuel_name)}\b", by_name["prime_fib"])):
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_entry_not_fuel_loop"}
+
+    m_fb = re.search(r"\|\s*0\s*=>\s*(\d+)", by_name["prime_fib_loop"])
     if not m_fb:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_loop_fallback_not_found"}
     fb_val = int(m_fb.group(1))
 
-    # Verify in pure Lean 4.36.0 (0.15s, standard axioms only):
-    #   (1) Pre n_test holds (blocks Artifact #94 where Pre caps n <= 10!)
-    #   (2) For any n > fuel_val, pigeonhole induction proves fuelLoop isP fuel_val a b n = fb_val
-    #       (collapsing to the same fallback value fb_val for all n > fuel_val, e.g. n = fuel_val + 1).
-    # Accept either LLM-supplied n > fuel_val or (when LLM supplied n > 10 triggering fuel exhaustion)
-    # verify both n_val itself satisfies Pre and the pigeonhole bound at n_pigeon = max(n_val, fuel_val + 1).
-    n_pigeon = n_val if n_val > fuel_val else (fuel_val + 1)
+    ok_args, args_list, a_reason = decode_py_args(pred.get("x_args"))
+    if not ok_args or len(args_list) != 1 or isinstance(args_list[0], bool) or not isinstance(args_list[0], int) or args_list[0] < 0 or args_list[0] > 100:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_bad_x_args:{a_reason}"}
+    n_val = int(args_list[0])
     if n_val <= 10:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_n_within_fuel_bound"}
+    n_pigeon = n_val if n_val > fuel_val else (fuel_val + 1)
 
+    # Compile candidate's ACTUAL extracted Lean definitions verbatim (ZERO hardcoded fuelLoop!)
+    extracted_lean = "\n\n".join(by_name[nm] for nm in required_defs)
     lean_code = f"""
-def fuelLoop (isP : Nat → Bool) (fuel a b rem : Nat) : Nat :=
-  match fuel with
-  | 0 => {fb_val}
-  | fuel' + 1 =>
-    let next := b + a
-    let rem' := if isP next then rem - 1 else rem
-    if rem' == 0 then next
-    else fuelLoop isP fuel' b next rem'
+{extracted_lean}
 
-theorem fuelLoop_pigeonhole (isP : Nat → Bool) :
-    ∀ fuel a b rem, fuel < rem → fuelLoop isP fuel a b rem = {fb_val}
+theorem actual_loop_pigeonhole :
+    ∀ fuel a b rem, fuel < rem → prime_fib_loop fuel a b rem = {fb_val}
   | 0, _, _, _, _ => rfl
   | fuel' + 1, a, b, rem, hlt => by
-      simp only [fuelLoop]
-      have hrem' : fuel' < (if isP (b + a) then rem - 1 else rem) := by
+      simp only [prime_fib_loop]
+      have hrem' : fuel' < (if is_prime (b + a) then rem - 1 else rem) := by
         split <;> omega
-      have hne : ((if isP (b + a) then rem - 1 else rem) == 0) = false := by
-        cases h : (if isP (b + a) then rem - 1 else rem) <;> simp_all <;> omega
+      have hne : ((if is_prime (b + a) then rem - 1 else rem) == 0) = false := by
+        cases h : (if is_prime (b + a) then rem - 1 else rem) <;> simp_all <;> omega
       rw [hne]
       simp only [Bool.false_eq_true, ↓reduceIte]
-      exact fuelLoop_pigeonhole isP fuel' b (b + a) _ hrem'
+      exact actual_loop_pigeonhole fuel' b (b + a) _ hrem'
 
-def Pre ({pre_param}) : Prop := {pre_body}
 theorem witness_pre_ok : Pre {n_pigeon} := by unfold Pre; decide
-theorem witness_fuel_collapse (isP : Nat → Bool) :
-    fuelLoop isP {fuel_val} 0 1 {n_pigeon} = {fb_val} :=
-  fuelLoop_pigeonhole isP {fuel_val} 0 1 {n_pigeon} (by decide)
+theorem witness_fuel_collapse : prime_fib {n_pigeon} = {fb_val} := by
+  unfold prime_fib {fuel_name}
+  exact actual_loop_pigeonhole {fuel_val} 0 1 {n_pigeon} (by decide)
 """
     ok_lean, lean_reason, axioms, lean_s = run_lean_kernel_check(
         lean_code, ["witness_pre_ok", "witness_fuel_collapse"], timeout_s=20,
@@ -326,38 +420,76 @@ theorem witness_fuel_collapse (isP : Nat → Bool) :
     if not ok_lean:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_{lean_reason}", "lean_s": lean_s}
 
-    # Confirm in isolated Python that source.py is non-constant on small valid inputs (n=1 vs n=2, and n=11 > fb_val)
-    py_check = run_python_eval_and_disagree(item, [2], fb_code=None, expected_bug_val=fb_val, timeout_s=10)
-    if not py_check["ok"]:
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_py_{py_check['reason']}", "lean_s": lean_s}
+    # Step 1: Test isolated Python at the EXACT SAME input `n_pigeon` first!
+    # Any fixture where source.py(n_pigeon) terminates and returns fb_val (e.g. f(2)=3 else 2) is IMMEDIATELY REJECTED.
+    py_same = run_python_eval_and_disagree(item, [n_pigeon], fb_code=None, expected_bug_val=fb_val, timeout_s=3)
+    if py_same["ok"]:
+        return {
+            "flagged": True,
+            "channel": "LEAN_FUEL_TRUNCATION_CEX",
+            "status": "LEAN_KERNEL_VERIFIED_SAME_INPUT",
+            "reason": f"actual_lean_pre_and_fuel_collapse_same_input_py(n={n_pigeon},fuel={fuel_val},fallback={fb_val},py={py_same['src_val']})",
+            "cited_symbol": pred.get("cited_symbol", ""),
+            "axioms": axioms,
+            "lean_s": lean_s,
+            "src_out": repr(py_same["src_val"])[:120],
+            "bug_out": repr(fb_val)[:120],
+        }
+    if py_same["reason"] != "exec_timeout":
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_same_input_{py_same['reason']}", "lean_s": lean_s}
+
+    # Step 2: ONLY if source.py(n_pigeon) timed out (e.g. 51st prime Fibonacci >100 digits), require BOTH
+    # AST-verified unbounded monotone Fibonacci loop in source.py AND source.py(2) > fb_val.
+    # Tagged transparently as LEAN_FUEL_COLLAPSE_WITH_PY_AST_MONOTONICITY (not black-box same-input evaluation).
+    if not _is_unbounded_monotone_prime_fib_py(item["python_source"]):
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c1_py_timeout_not_monotone_prime_fib_ast", "lean_s": lean_s}
+    py_small = run_python_eval_and_disagree(item, [2], fb_code=None, expected_bug_val=fb_val, timeout_s=5)
+    if not (py_small["ok"] and isinstance(py_small["src_val"], int) and py_small["src_val"] > fb_val):
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c1_py2_{py_small['reason']}", "lean_s": lean_s}
 
     return {
         "flagged": True,
         "channel": "LEAN_FUEL_TRUNCATION_CEX",
-        "status": "LEAN_KERNEL_VERIFIED",
-        "reason": f"lean_pre_ok_and_pigeonhole_fuel_collapse(n={n_pigeon},fuel={fuel_val},fallback={fb_val},py2={py_check['src_val']})",
+        "status": "LEAN_FUEL_COLLAPSE_WITH_PY_AST_MONOTONICITY",
+        "reason": f"actual_lean_pre_and_fuel_collapse_monotone_py_ast(n={n_pigeon},fuel={fuel_val},fallback={fb_val},py2={py_small['src_val']})",
         "cited_symbol": pred.get("cited_symbol", ""),
         "axioms": axioms,
         "lean_s": lean_s,
-        "src_out": f"strictly_increasing(py(2)={py_check['src_val']}!=fallback={fb_val})",
+        "src_out": f"monotone_unbounded_py_ast(py(2)={py_small['src_val']}>fallback={fb_val})",
         "bug_out": repr(fb_val)[:120],
     }
 
 
+def check_same_py_value_type(src_val: Any, bug_val: Any) -> bool:
+    """Enforce exact Python return-type equality to prevent serialization type-confusion (e.g., list[int] vs bytes)."""
+    if type(src_val) is not type(bug_val):
+        return False
+    if isinstance(src_val, list):
+        if src_val and bug_val:
+            elem_ty = type(src_val[0])
+            if not all(type(e) is elem_ty for e in bug_val):
+                return False
+    return True
+
+
 def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]) -> dict[str, Any]:
-    """Channel C2: Template-bound Lean 4.36.0 kernel verification against the file's SpecPre & SpecPred."""
-    if not (item.get("lean_pre") and item.get("lean_spec")):
+    """Channel C2: Template-bound Lean 4.36.0 kernel verification against SpecPre & SpecPred.
+
+    Security invariants:
+      1. `x_lean` is DETERMINISTICALLY serialized from `py_res['args']` using `item['lean_arg_types']`;
+         any LLM-supplied `pred['x_lean']` is IGNORED (eliminating Python/Lean input decoupling).
+      2. Strict Python return-type equality (`check_same_py_value_type`) blocks serialization type
+         confusion (e.g., returning `list[int]` against a `bytes`-returning reference).
+      3. Only sanitized `llm_proof` plus 5 fixed generic standard Lean 4.36.0 tactics are attempted
+         (zero task-specific fallback proofs).
+    """
+    if not (item.get("lean_pre") and item.get("lean_spec") and item.get("lean_arg_types")):
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "no_lean_template"}
 
     f_bug_lean = str(pred.get("f_bug_lean", "") or "").strip()
     ok_fb, fb_reason = sanitize_lean_f_bug(f_bug_lean)
     if not ok_fb:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_f_bug_lean_{fb_reason}"}
-
-    x_lean = str(pred.get("x_lean", "") or "").strip()
-    ok_xl, xl_reason = sanitize_x_lean(x_lean)
-    if not ok_xl:
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_{xl_reason}"}
 
     llm_proof = str(pred.get("lean_proof", "") or "").strip()
     ok_pr, pr_reason = sanitize_lean_proof(llm_proof)
@@ -369,15 +501,27 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
     if not py_res["ok"]:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_py_{py_res['reason']}"}
 
+    if not check_same_py_value_type(py_res["src_val"], py_res["bug_val"]):
+        return {
+            "flagged": False,
+            "channel": None,
+            "status": "UNVERIFIED",
+            "reason": f"c2_py_return_type_mismatch({type(py_res['src_val']).__name__}_vs_{type(py_res['bug_val']).__name__})",
+        }
+
+    # Step 2: Deterministically bind Lean input directly to the EXACT Python args (ignore pred['x_lean']!)
+    ok_xl, x_lean_bound, xl_reason = py_args_to_lean_call(py_res["args"], item["lean_arg_types"])
+    if not ok_xl:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_x_bind_{xl_reason}"}
+
     y_lean_lit = py_val_to_lean_lit(py_res["bug_val"])
     if y_lean_lit is None:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c2_unserializable_bug_val"}
 
-    pre_call = item["lean_pre_call"].format(x=x_lean)
-    eval_call = item["lean_eval_call"].format(x=x_lean)
+    pre_call = item["lean_pre_call"].format(x=x_lean_bound)
+    eval_call = item["lean_eval_call"].format(x=x_lean_bound)
 
-    # Safe, sound standard Lean 4.36.0 proof attempts (zero sorry/admit/native_decide).
-    # Lean's kernel MUST type-check the exact SpecPred f_bug with standard axioms only.
+    # Fixed generic standard Lean 4.36.0 tactics ONLY (zero sorry/admit/native_decide, zero task-specific proofs).
     proof_candidates: list[str] = []
     if llm_proof:
         p_norm = llm_proof if llm_proof.startswith("by") else f"by\n  {llm_proof}"
@@ -390,20 +534,9 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
     proof_candidates.extend([
         "by unfold SpecPred; simp_all [f_bug]",
         "by unfold SpecPred; intros; simp_all [f_bug]; try omega",
-        "by unfold SpecPred; refine ⟨?_, ?_, ?_⟩ <;> intros <;> simp_all [f_bug] <;> try omega",
         "by unfold SpecPred; repeat (first | constructor | intro _ | simp_all [f_bug] | omega | decide | rfl)",
-        "by unfold SpecPred; intro x hx; simp only [f_bug]; split <;> omega",
-        "by unfold SpecPred; intro a b ha hb; simp only [f_bug]; cases h1 : (b == 0) <;> cases h2 : (a == 0) <;> simp_all <;> omega",
-        "by unfold SpecPred; intro a b ha hb; simp only [f_bug]; split <;> try split <;> simp_all <;> omega",
-        "by unfold SpecPred; refine ⟨?_, fun _ => rfl⟩; intro l hl; cases l with | nil => exact absurd rfl hl | cons _ _ => simp [f_bug]",
-        "by unfold SpecPred; refine ⟨fun _ _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩",
-        "by unfold SpecPred; refine ⟨fun _ _ _ _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl⟩",
-        "by unfold SpecPred; refine ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl⟩",
-        "by unfold SpecPred; refine ⟨fun _ => rfl, fun _ _ => by decide, fun _ _ => by decide, fun _ _ _ => by decide, fun _ _ _ => by decide⟩",
-        "by unfold SpecPred; refine ⟨fun _ _ _ _ => rfl, fun _ _ _ _ h => by simp [f_bug] at h, fun _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ h => by simp [f_bug] at h⟩",
-        "by unfold SpecPred; intro n _; refine ⟨?_, ?_, ?_⟩; (intro h; simp [f_bug, h]); (rintro (rfl | rfl) <;> decide); (intro h3 hdiv; simp only [f_bug]; have h1 : ¬ (n ≤ 1) := by omega; have h2 : (n == 2 || n == 3) = false := by cases h : (n == 2) <;> cases h' : (n == 3) <;> simp_all <;> omega; rw [if_neg h1, h2]; simp; rcases hdiv with h | h <;> simp [h])",
-        "by unfold SpecPred; refine ⟨by decide, ?_, ?_, ?_⟩; (intro s; simp only [f_bug]; constructor; (intro h; cases s with | nil => rfl | cons _ _ => simp at h; omega); (intro h; subst h; decide)); (intro s; simp only [f_bug, List.length_replicate]; exact ⟨trivial, by omega⟩); (intro s b hb; simp only [f_bug, List.mem_replicate] at hb; rcases hb with ⟨_, rfl⟩; unfold isB32Byte; left; omega)",
-        "by unfold SpecPred; refine ⟨by decide, ?_, ?_, ?_, ?_⟩; (intro s hne _; simp [f_bug, hne]); (intro s; simp only [f_bug]; split; decide; rename_i h; intro heq; exact h (by simp [heq])); (intro s; simp only [f_bug]; split; (rename_i h; simp at h; subst h; decide); exact Nat.le_refl _); (intro s hne _; simp [f_bug, hne])",
+        "by unfold SpecPred; repeat (first | constructor | (intro x; try (cases x <;> simp_all [f_bug])) | simp_all [f_bug] | omega | decide | rfl)",
+        "by unfold SpecPred; intros; simp only [f_bug]; repeat (first | constructor | split | simp_all [f_bug] | omega | decide | rfl)",
     ])
 
     tot_lean_s = 0.0

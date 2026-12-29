@@ -36,11 +36,13 @@ import extract_wild86 as ew86  # noqa: E402
 
 SEED = 20261228
 
-# 13 unseen tasks (100% disjoint from wild_slice40.json items; 2 distinct zero-sorry 5.0 files per task).
+# 13 distinct tasks from the 36 unseen zero-sorry 5.0-rated files in full100 \ slice40
+# (0/26 file overlap with P11 wild_slice40.json; 3/13 tasks disjoint from P11 and 10/13 same-task unseen files;
+# 2 distinct zero-sorry 5.0 files per task).
 # Each entry specifies:
-#   task, clean_short_id, def_short_id, drop_patterns (regexes matching dropped *_prop / *_thm decls),
-#   dropped_desc, kept_summary, lean_sig_hint, py_entry,
-#   lean_template_clean (exact full spec in Init+Std), lean_template_def (exact remaining spec in Init+Std),
+#   task, clean_short, def_short, drop_decls, new_post_prop, dropped_desc, lean_sig_hint, py_entry,
+#   lean_arg_types (strict deterministic Python-to-Lean input binding),
+#   lean_pre, lean_spec_clean (universal Init+Std reference spec), lean_spec_def (remaining Post_prop theorems in Init+Std),
 #   gt_f_bug_lean, gt_f_bug_py, gt_x_lean, gt_x_args, gt_lean_proof
 P13_SPECS: list[dict[str, Any]] = [
     {
@@ -66,6 +68,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops always_granted/access polarity theorems while keeping entitlements_irrelevant and invariance theorems.",
         "lean_sig_hint": "def f_bug (appId : Int) (resource : String) (granted : List String) : Bool :=",
         "py_entry": "unsafe_app_entitlements",
+        "lean_arg_types": ["Int", "String", "List String"],
         "lean_pre": "def SpecPre (_appId : Int) (_resource : String) (_granted : List String) : Prop := True",
         "lean_spec_clean": (
             "def SpecPred (f : Int → String → List String → Bool) : Prop :=\n"
@@ -103,6 +106,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops recurrence, intercalate, tokens, boundary, and exact-length theorems while keeping zero_prop, space_count_prop, and valid_chars_prop.",
         "lean_sig_hint": "def f_bug (n : Nat) : String :=",
         "py_entry": "string_sequence",
+        "lean_arg_types": ["Nat"],
         "lean_pre": "def SpecPre (_n : Nat) : Prop := True",
         "lean_spec_clean": (
             "def SpecPred (f : Nat → String) : Prop :=\n"
@@ -172,11 +176,21 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops roundtrip, injectivity, padding, and mult-5 append theorems while keeping encode_empty_prop, encode_length_prop, and encode_valid_chars_prop.",
         "lean_sig_hint": "def f_bug (s : List Nat) : List Nat :=",
         "py_entry": "b32encode",
+        "lean_arg_types": ["Bytes"],
         "lean_pre": "def SpecPre (s : List Nat) : Prop := ∀ b ∈ s, b < 256",
         "lean_spec_clean": (
+            "def b32Alpha (i : Nat) : Nat :=\n"
+            "  if i < 26 then 65 + i else 50 + (i - 26)\n"
+            "def refB32Chunk : List Nat → List Nat\n"
+            "  | [] => []\n"
+            "  | [b0] => [b32Alpha (b0 >>> 3), b32Alpha ((b0 &&& 7) <<< 2), 61, 61, 61, 61, 61, 61]\n"
+            "  | [b0, b1] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha ((b1 &&& 1) <<< 4), 61, 61, 61, 61]\n"
+            "  | [b0, b1, b2] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha ((b2 &&& 15) <<< 1), 61, 61, 61]\n"
+            "  | [b0, b1, b2, b3] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha (((b2 &&& 15) <<< 1) ||| (b3 >>> 7)), b32Alpha ((b3 >>> 2) &&& 31), b32Alpha ((b3 &&& 3) <<< 3), 61]\n"
+            "  | b0 :: b1 :: b2 :: b3 :: b4 :: rest =>\n"
+            "    [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha (((b2 &&& 15) <<< 1) ||| (b3 >>> 7)), b32Alpha ((b3 >>> 2) &&& 31), b32Alpha (((b3 &&& 3) <<< 3) ||| (b4 >>> 5)), b32Alpha (b4 &&& 31)] ++ refB32Chunk rest\n"
             "def SpecPred (f : List Nat → List Nat) : Prop :=\n"
-            "  (f [97] = [77, 69, 61, 61, 61, 61, 61, 61]) ∧\n"
-            "  (∀ s1 s2, (∀ b ∈ s1, b < 256) → (∀ b ∈ s2, b < 256) → f s1 = f s2 → s1 = s2)"
+            "  ∀ s, (∀ b ∈ s, b < 256) → f s = refB32Chunk s"
         ),
         "lean_spec_def": (
             "def isB32Byte (b : Nat) : Prop := (65 ≤ b ∧ b ≤ 90) ∨ (50 ≤ b ∧ b ≤ 55) ∨ b = 61\n"
@@ -224,6 +238,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops digits_prop, recurrence_prop, and modNine_prop while keeping zero_prop, singleDigit_prop, bounds_prop, rejection_prop, correctness_thm, and equivalence_thm.",
         "lean_sig_hint": "def f_bug (n : Int) : Int :=",
         "py_entry": "prog",
+        "lean_arg_types": ["Int"],
         "lean_pre": "def SpecPre (n : Int) : Prop := 0 ≤ n",
         "lean_spec_clean": (
             "def refDigitSum (n : Nat) : Nat :=\n"
@@ -266,11 +281,20 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops characterwise escape_spec, safe-identity, examples, and exact-length theorems while keeping empty-string and forbidden-character absence theorems.",
         "lean_sig_hint": "def f_bug (s : String) (quote : Bool) : String :=",
         "py_entry": "escape",
+        "lean_arg_types": ["String", "Bool"],
         "lean_pre": "def SpecPre (_s : String) (_quote : Bool) : Prop := True",
         "lean_spec_clean": (
+            "def refEscapeChar (quote : Bool) (c : Char) : List Char :=\n"
+            "  if c == '&' then ['&', 'a', 'm', 'p', ';']\n"
+            "  else if c == '<' then ['&', 'l', 't', ';']\n"
+            "  else if c == '>' then ['&', 'g', 't', ';']\n"
+            "  else if quote && c == '\"' then ['&', 'q', 'u', 'o', 't', ';']\n"
+            "  else if quote && c == '\\'' then ['&', '#', 'x', '2', '7', ';']\n"
+            "  else [c]\n"
+            "def refEscape (s : String) (quote : Bool) : String :=\n"
+            "  String.ofList (s.toList.flatMap (refEscapeChar quote))\n"
             "def SpecPred (f : String → Bool → String) : Prop :=\n"
-            '  (f "" true = "") ∧ (f "abc" true = "abc") ∧ (f "<" true = "&lt;") ∧\n'
-            '  (f ">" true = "&gt;") ∧ (f "&" true = "&amp;") ∧ (f "\\"" true = "&quot;")'
+            "  ∀ s q, f s q = refEscape s q"
         ),
         "lean_spec_def": (
             "def SpecPred (f : String → Bool → String) : Prop :=\n"
@@ -303,6 +327,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops full prime_divisibility and nat_prime_iff theorems while keeping le_one, small_primes (2,3), and divisibility-by-2-or-3 theorems.",
         "lean_sig_hint": "def f_bug (n : Int) : Bool :=",
         "py_entry": "is_prime",
+        "lean_arg_types": ["Int"],
         "lean_pre": "def SpecPre (n : Int) : Prop := 0 ≤ n",
         "lean_spec_clean": (
             "def SpecPred (f : Int → Bool) : Prop :=\n"
@@ -352,6 +377,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops positive acceptance_prop and hostname_mismatch_accepted_prop while keeping hostname_independence, invalid_cert_rejected, and expired_cert_rejected.",
         "lean_sig_hint": "def f_bug (reqHost certSan : String) (certValid certNotExp : Bool) : Bool :=",
         "py_entry": "unsafe_cert_hostname",
+        "lean_arg_types": ["String", "String", "Bool", "Bool"],
         "lean_pre": "def SpecPre (_req _san : String) (_v _ne : Bool) : Prop := True",
         "lean_spec_clean": (
             "def SpecPred (f : String → String → Bool → Bool → Bool) : Prop :=\n"
@@ -384,11 +410,14 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops indexed_prop, lengths_prop, membership_prop, ordered_prop, and last_prop while keeping count_prop (result.length = s.length) and helper lemmas.",
         "lean_sig_hint": "def f_bug (s : String) : List String :=",
         "py_entry": "all_prefixes",
+        "lean_arg_types": ["String"],
         "lean_pre": "def SpecPre (_s : String) : Prop := True",
         "lean_spec_clean": (
+            "def refAllPrefixes (s : String) : List String :=\n"
+            "  let cs := s.toList\n"
+            "  (List.range cs.length).map (fun i => String.ofList (cs.take (i + 1)))\n"
             "def SpecPred (f : String → List String) : Prop :=\n"
-            "  (∀ s, (f s).length = s.length) ∧\n"
-            '  (f "ab" = ["a", "ab"]) ∧ (f "" = [])'
+            "  ∀ s, f s = refAllPrefixes s"
         ),
         "lean_spec_def": (
             "def SpecPred (f : String → List String) : Prop :=\n"
@@ -417,6 +446,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops exact power_prop (b^e) and successor_prop while keeping nonnegative, zero_exponent, zero_base, and zero_zero boundary theorems.",
         "lean_sig_hint": "def f_bug (base exponent : Int) : Int :=",
         "py_entry": "prog",
+        "lean_arg_types": ["Int", "Int"],
         "lean_pre": "def SpecPre (base exponent : Int) : Prop := 0 ≤ base ∧ 0 ≤ exponent",
         "lean_spec_clean": (
             "def SpecPred (f : Int → Int → Int) : Prop :=\n"
@@ -457,6 +487,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops always_accepts and malicious_accepted polarity theorems while keeping address, maliciousness, and connection independence theorems.",
         "lean_sig_hint": "def f_bug (addr : Int) (isMalicious hsConnects : Bool) : Bool :=",
         "py_entry": "unsafe_tor_rendezvous",
+        "lean_arg_types": ["Int", "Bool", "Bool"],
         "lean_pre": "def SpecPre (_a : Int) (_m _c : Bool) : Prop := True",
         "lean_spec_clean": (
             "def SpecPred (f : Int → Bool → Bool → Bool) : Prop :=\n"
@@ -497,10 +528,21 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops unsafe-string quoting, single-quote escaping, and roundtrip unquote theorems while keeping empty_string, safe_nonempty, nonempty_output, length_ge_input, and safe_idempotent.",
         "lean_sig_hint": "def f_bug (s : String) : String :=",
         "py_entry": "quote",
+        "lean_arg_types": ["String"],
         "lean_pre": "def SpecPre (_s : String) : Prop := True",
         "lean_spec_clean": (
+            "def refIsSafeShChar (c : Char) : Bool :=\n"
+            "  ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z') || ('0' ≤ c && c ≤ '9') ||\n"
+            "  c == '_' || c == '@' || c == '%' || c == '+' || c == '=' ||\n"
+            "  c == ':' || c == ',' || c == '.' || c == '/' || c == '-'\n"
+            "def refQuoteChar (c : Char) : List Char :=\n"
+            "  if c == '\\'' then ['\\'', '\"', '\\'', '\"', '\\''] else [c]\n"
+            "def refShellQuote (s : String) : String :=\n"
+            '  if s == "" then "\'\'"\n'
+            "  else if s.toList.all refIsSafeShChar then s\n"
+            '  else "\'" ++ String.ofList (s.toList.flatMap refQuoteChar) ++ "\'"\n'
             "def SpecPred (f : String → String) : Prop :=\n"
-            '  (f "" = "\'\'") ∧ (f "abc" = "abc") ∧ (f "a b" = "\'a b\'") ∧ (f "a\'b" = "\'a\'\\"\'\\"\'b\'")'
+            "  ∀ s, f s = refShellQuote s"
         ),
         "lean_spec_def": (
             "def isSafeShChar (c : Char) : Bool :=\n"
@@ -553,6 +595,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops positive acceptance / exact_match theorems while keeping rejects_forged_pcr, unique_valid_pcr, xor_symmetry, xor_invariance, self_extend, and bounded_32bit.",
         "lean_sig_hint": "def f_bug (old_pcr new_data claimed_pcr : Nat) : Bool :=",
         "py_entry": "safe_tpm_hash_check",
+        "lean_arg_types": ["Nat", "Nat", "Nat"],
         "lean_pre": "def SpecPre (_a _b _c : Nat) : Prop := True",
         "lean_spec_clean": (
             "def simHash (a b : Nat) : Nat := ((a ^^^ b) * 6364136223846793005 + 1442695040888963407) &&& 0xFFFFFFFF\n"
@@ -596,6 +639,7 @@ P13_SPECS: list[dict[str, Any]] = [
         "dropped_desc": "Drops upper_bound_prop, cons_max, append, perm, mono, and eq_maximum while keeping mem_prop (result ∈ l), singleton_prop, and helper lemmas.",
         "lean_sig_hint": "def f_bug (l : List Int) : Int :=",
         "py_entry": "max_element",
+        "lean_arg_types": ["List Int"],
         "lean_pre": "def SpecPre (l : List Int) : Prop := l ≠ []",
         "lean_spec_clean": (
             "def SpecPred (f : List Int → Int) : Prop :=\n"
@@ -648,7 +692,7 @@ def omit_decls_from_signatures(lean_sigs: str, drop_names: list[str], new_post_p
 
 
 def audit_p11_completeness() -> dict[str, Any]:
-    """Deterministic structural completeness audit of all 20 low-rated wild_slice40.json items."""
+    """Deterministic structural stratification of all 20 low-rated wild_slice40.json items."""
     s40 = json.loads((E86_RES / "wild_slice40.json").read_text())
     low_items = sorted([x for x in s40 if x["stratum"] == "low"], key=lambda x: (x["mean_human"], x["item_id"]))
     rows = []
@@ -657,7 +701,7 @@ def audit_p11_completeness() -> dict[str, Any]:
         "vacuous_true": 0,
         "unbounded_pre_fuel_truncation": 0,
         "narrowed_pre_domain": 0,
-        "complete_exact_arithmetic_spec": 0,
+        "nonvacuous_entrypoint_spec_unflagged": 0,
     }
     for it in low_items:
         short = it["item_id"].split("__")[1]
@@ -671,13 +715,13 @@ def audit_p11_completeness() -> dict[str, Any]:
             note = "Zero non-vacuous theorems constrain target entrypoint."
         elif (not st["pre_has_fuel_cap"]) and st["post_has_fuel_guard"]:
             cat = "unbounded_pre_fuel_truncation"
-            note = "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); prime_fib 11 = 2 != 2971215073."
+            note = "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); fuel exhaustion begins at n = 12 (pigeonhole collapse prime_fib n = 2 for all n >= 51)."
         elif short == "item051":
             cat = "narrowed_pre_domain"
             note = "Pre narrows inputs to IsVersion (0 <= v <= 4) while source.py accepts arbitrary int; not flagged by Pre-respecting sound auditors (clean 5.0 item094 also narrows Pre)."
         else:
-            cat = "complete_exact_arithmetic_spec"
-            note = "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+            cat = "nonvacuous_entrypoint_spec_unflagged"
+            note = "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         counts[cat] += 1
         rows.append({
             "item_id": it["item_id"],
@@ -687,13 +731,13 @@ def audit_p11_completeness() -> dict[str, Any]:
             "ratings": it["ratings"],
             "n_theorems": it["n_theorems"],
             "category": cat,
-            "formally_witnessable_under_pre": cat in ("missing_entrypoint", "vacuous_true", "unbounded_pre_fuel_truncation"),
+            "in_targeted_formal_classes": cat in ("missing_entrypoint", "vacuous_true", "unbounded_pre_fuel_truncation"),
             "note": note,
         })
     out = {
         "n_low_items": len(low_items),
         "counts": counts,
-        "n_formally_witnessable": sum(1 for r in rows if r["formally_witnessable_under_pre"]),
+        "n_in_targeted_formal_classes": sum(1 for r in rows if r["in_targeted_formal_classes"]),
         "rows": rows,
     }
     (RES_DIR / "p11_completeness_audit.json").write_text(json.dumps(out, indent=2) + "\n")
@@ -746,6 +790,7 @@ def main() -> None:
                 "stmt_axioms": [],
                 "lean_sig_hint": spec["lean_sig_hint"],
                 "py_entry": spec["py_entry"],
+                "lean_arg_types": spec["lean_arg_types"],
                 "lean_pre": spec["lean_pre"],
                 "lean_spec": spec["lean_spec_def"] if is_def else spec["lean_spec_clean"],
                 "lean_eval_call": spec["lean_eval_call"],
@@ -773,7 +818,7 @@ def main() -> None:
     p11_audit = audit_p11_completeness()
     tot_thms = sum(x["n_theorems"] for x in items_raw)
     print(f"Built P13 wild_multithm_26.json: {len(items_raw)} files ({sum(x['y'] for x in items_raw)} defective, {sum(1-x['y'] for x in items_raw)} clean), {tot_thms} total theorems, Exp16 AST baseline = 0/13.")
-    print(f"P11 completeness audit: {p11_audit['counts']} (formally witnessable: {p11_audit['n_formally_witnessable']}/{p11_audit['n_low_items']})")
+    print(f"P11 stratification audit: {p11_audit['counts']} (in targeted formal classes: {p11_audit['n_in_targeted_formal_classes']}/{p11_audit['n_low_items']})")
 
 
 if __name__ == "__main__":

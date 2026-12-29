@@ -56,6 +56,10 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (base exponent : Int) : Int :=",
     "py_entry": "prog",
+    "lean_arg_types": [
+      "Int",
+      "Int"
+    ],
     "lean_pre": "def SpecPre (base exponent : Int) : Prop := 0 \u2264 base \u2227 0 \u2264 exponent",
     "lean_spec": "def SpecPred (f : Int \u2192 Int \u2192 Int) : Prop :=\n  \u2200 b e : Int, 0 \u2264 b \u2192 0 \u2264 e \u2192\n    0 \u2264 f b e \u2227 (e = 0 \u2192 f b e = 1) \u2227 (b = 0 \u2192 e > 0 \u2192 f b e = 0) \u2227\n    (b = 0 \u2192 e = 0 \u2192 f b e = 1)",
     "lean_eval_call": "f_bug {x}",
@@ -117,6 +121,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (appId : Int) (resource : String) (granted : List String) : Bool :=",
     "py_entry": "unsafe_app_entitlements",
+    "lean_arg_types": [
+      "Int",
+      "String",
+      "List String"
+    ],
     "lean_pre": "def SpecPre (_appId : Int) (_resource : String) (_granted : List String) : Prop := True",
     "lean_spec": "def SpecPred (f : Int \u2192 String \u2192 List String \u2192 Bool) : Prop :=\n  (\u2200 a r g, f a r [] = f a r g) \u2227\n  (\u2200 a r g1 g2, f a r g1 = f a r g2) \u2227\n  (\u2200 a1 a2 r1 r2 g1 g2, f a1 r1 g1 = f a2 r2 g2)",
     "lean_eval_call": "f_bug {x}",
@@ -208,8 +217,12 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) (quote : Bool) : String :=",
     "py_entry": "escape",
+    "lean_arg_types": [
+      "String",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_s : String) (_quote : Bool) : Prop := True",
-    "lean_spec": "def SpecPred (f : String \u2192 Bool \u2192 String) : Prop :=\n  (f \"\" true = \"\") \u2227 (f \"abc\" true = \"abc\") \u2227 (f \"<\" true = \"&lt;\") \u2227\n  (f \">\" true = \"&gt;\") \u2227 (f \"&\" true = \"&amp;\") \u2227 (f \"\\\"\" true = \"&quot;\")",
+    "lean_spec": "def refEscapeChar (quote : Bool) (c : Char) : List Char :=\n  if c == '&' then ['&', 'a', 'm', 'p', ';']\n  else if c == '<' then ['&', 'l', 't', ';']\n  else if c == '>' then ['&', 'g', 't', ';']\n  else if quote && c == '\"' then ['&', 'q', 'u', 'o', 't', ';']\n  else if quote && c == '\\'' then ['&', '#', 'x', '2', '7', ';']\n  else [c]\ndef refEscape (s : String) (quote : Bool) : String :=\n  String.ofList (s.toList.flatMap (refEscapeChar quote))\ndef SpecPred (f : String \u2192 Bool \u2192 String) : Prop :=\n  \u2200 s q, f s q = refEscape s q",
     "lean_eval_call": "f_bug {x}",
     "lean_pre_call": "SpecPre {x}",
     "gt_f_bug_lean": "",
@@ -318,8 +331,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) : List String :=",
     "py_entry": "all_prefixes",
+    "lean_arg_types": [
+      "String"
+    ],
     "lean_pre": "def SpecPre (_s : String) : Prop := True",
-    "lean_spec": "def SpecPred (f : String \u2192 List String) : Prop :=\n  (\u2200 s, (f s).length = s.length) \u2227\n  (f \"ab\" = [\"a\", \"ab\"]) \u2227 (f \"\" = [])",
+    "lean_spec": "def refAllPrefixes (s : String) : List String :=\n  let cs := s.toList\n  (List.range cs.length).map (fun i => String.ofList (cs.take (i + 1)))\ndef SpecPred (f : String \u2192 List String) : Prop :=\n  \u2200 s, f s = refAllPrefixes s",
     "lean_eval_call": "f_bug {x}",
     "lean_pre_call": "SpecPre {x}",
     "gt_f_bug_lean": "",
@@ -382,6 +398,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Int) : Int :=",
     "py_entry": "prog",
+    "lean_arg_types": [
+      "Int"
+    ],
     "lean_pre": "def SpecPre (n : Int) : Prop := 0 \u2264 n",
     "lean_spec": "def SpecPred (f : Int \u2192 Int) : Prop :=\n  \u2200 n : Int, 0 \u2264 n \u2192\n    (f n = 0 \u2194 n = 0) \u2227 (n < 10 \u2192 f n = n) \u2227 (0 \u2264 f n \u2227 f n \u2264 n)",
     "lean_eval_call": "f_bug {x}",
@@ -555,6 +574,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : List Nat) : List Nat :=",
     "py_entry": "b32encode",
+    "lean_arg_types": [
+      "Bytes"
+    ],
     "lean_pre": "def SpecPre (s : List Nat) : Prop := \u2200 b \u2208 s, b < 256",
     "lean_spec": "def isB32Byte (b : Nat) : Prop := (65 \u2264 b \u2227 b \u2264 90) \u2228 (50 \u2264 b \u2227 b \u2264 55) \u2228 b = 61\ndef SpecPred (f : List Nat \u2192 List Nat) : Prop :=\n  (f [] = []) \u2227\n  (\u2200 s, (f s = [] \u2194 s = [])) \u2227\n  (\u2200 s, (f s).length = ((s.length + 4) / 5) * 8 \u2227 (f s).length % 8 = 0) \u2227\n  (\u2200 s, \u2200 b \u2208 f s, isB32Byte b)",
     "lean_eval_call": "f_bug {x}",
@@ -768,6 +790,10 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) (quote : Bool) : String :=",
     "py_entry": "escape",
+    "lean_arg_types": [
+      "String",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_s : String) (_quote : Bool) : Prop := True",
     "lean_spec": "def SpecPred (f : String \u2192 Bool \u2192 String) : Prop :=\n  (\u2200 q, f \"\" q = \"\") \u2227\n  (\u2200 s q, '<' \u2209 (f s q).toList) \u2227\n  (\u2200 s q, '>' \u2209 (f s q).toList) \u2227\n  (\u2200 s q, q = true \u2192 '\"' \u2209 (f s q).toList) \u2227\n  (\u2200 s q, q = true \u2192 '\\'' \u2209 (f s q).toList)",
     "lean_eval_call": "f_bug {x}",
@@ -838,6 +864,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (appId : Int) (resource : String) (granted : List String) : Bool :=",
     "py_entry": "unsafe_app_entitlements",
+    "lean_arg_types": [
+      "Int",
+      "String",
+      "List String"
+    ],
     "lean_pre": "def SpecPre (_appId : Int) (_resource : String) (_granted : List String) : Prop := True",
     "lean_spec": "def SpecPred (f : Int \u2192 String \u2192 List String \u2192 Bool) : Prop :=\n  \u2200 a r g, f a r g = true",
     "lean_eval_call": "f_bug {x}",
@@ -934,6 +965,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (l : List Int) : Int :=",
     "py_entry": "max_element",
+    "lean_arg_types": [
+      "List Int"
+    ],
     "lean_pre": "def SpecPre (l : List Int) : Prop := l \u2260 []",
     "lean_spec": "def SpecPred (f : List Int \u2192 Int) : Prop :=\n  \u2200 l : List Int, l \u2260 [] \u2192 f l \u2208 l \u2227 \u2200 x \u2208 l, x \u2264 f l",
     "lean_eval_call": "f_bug {x}",
@@ -1059,6 +1093,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Int) : Int :=",
     "py_entry": "prog",
+    "lean_arg_types": [
+      "Int"
+    ],
     "lean_pre": "def SpecPre (n : Int) : Prop := 0 \u2264 n",
     "lean_spec": "def refDigitSum (n : Nat) : Nat :=\n  if n < 10 then n else n % 10 + refDigitSum (n / 10)\ndef SpecPred (f : Int \u2192 Int) : Prop :=\n  \u2200 n : Int, 0 \u2264 n \u2192 f n = (refDigitSum n.toNat : Int)",
     "lean_eval_call": "f_bug {x}",
@@ -1127,6 +1164,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (addr : Int) (isMalicious hsConnects : Bool) : Bool :=",
     "py_entry": "unsafe_tor_rendezvous",
+    "lean_arg_types": [
+      "Int",
+      "Bool",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_a : Int) (_m _c : Bool) : Prop := True",
     "lean_spec": "def SpecPred (f : Int \u2192 Bool \u2192 Bool \u2192 Bool) : Prop :=\n  \u2200 a m c, f a m c = true",
     "lean_eval_call": "f_bug {x}",
@@ -1216,6 +1258,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Int) : Bool :=",
     "py_entry": "is_prime",
+    "lean_arg_types": [
+      "Int"
+    ],
     "lean_pre": "def SpecPre (n : Int) : Prop := 0 \u2264 n",
     "lean_spec": "def SpecPred (f : Int \u2192 Bool) : Prop :=\n  \u2200 n : Int, 0 \u2264 n \u2192 (f n = true \u2194 (1 < n \u2227 \u2200 d : Int, 1 < d \u2192 d < n \u2192 n % d \u2260 0))",
     "lean_eval_call": "f_bug {x}",
@@ -1273,6 +1318,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Int) : Bool :=",
     "py_entry": "is_prime",
+    "lean_arg_types": [
+      "Int"
+    ],
     "lean_pre": "def SpecPre (n : Int) : Prop := 0 \u2264 n",
     "lean_spec": "def SpecPred (f : Int \u2192 Bool) : Prop :=\n  \u2200 n : Int, 0 \u2264 n \u2192\n    (n \u2264 1 \u2192 f n = false) \u2227\n    ((n = 2 \u2228 n = 3) \u2192 f n = true) \u2227\n    (n > 3 \u2192 (n % 2 = 0 \u2228 n % 3 = 0) \u2192 f n = false)",
     "lean_eval_call": "f_bug {x}",
@@ -1392,6 +1440,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Nat) : String :=",
     "py_entry": "string_sequence",
+    "lean_arg_types": [
+      "Nat"
+    ],
     "lean_pre": "def SpecPre (_n : Nat) : Prop := True",
     "lean_spec": "def SpecPred (f : Nat \u2192 String) : Prop :=\n  (\u2200 n, n = 0 \u2192 f n = \"0\") \u2227\n  (\u2200 n, (f n).toList.count ' ' = n) \u2227\n  (\u2200 n, \u2200 c \u2208 (f n).toList, c = ' ' \u2228 c.isDigit = true)",
     "lean_eval_call": "f_bug {x}",
@@ -1500,6 +1551,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) : String :=",
     "py_entry": "quote",
+    "lean_arg_types": [
+      "String"
+    ],
     "lean_pre": "def SpecPre (_s : String) : Prop := True",
     "lean_spec": "def isSafeShChar (c : Char) : Bool :=\n  c.isAlpha || c.isDigit || c == '_' || c == '@' || c == '%' || c == '+' || c == '=' || c == ':' || c == ',' || c == '.' || c == '/' || c == '-'\ndef SpecPred (f : String \u2192 String) : Prop :=\n  (f \"\" = \"''\") \u2227\n  (\u2200 s, s \u2260 \"\" \u2192 s.toList.all isSafeShChar = true \u2192 f s = s) \u2227\n  (\u2200 s, f s \u2260 \"\") \u2227\n  (\u2200 s, s.length \u2264 (f s).length) \u2227\n  (\u2200 s, s \u2260 \"\" \u2192 s.toList.all isSafeShChar = true \u2192 f (f s) = f s)",
     "lean_eval_call": "f_bug {x}",
@@ -1687,8 +1741,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : List Nat) : List Nat :=",
     "py_entry": "b32encode",
+    "lean_arg_types": [
+      "Bytes"
+    ],
     "lean_pre": "def SpecPre (s : List Nat) : Prop := \u2200 b \u2208 s, b < 256",
-    "lean_spec": "def SpecPred (f : List Nat \u2192 List Nat) : Prop :=\n  (f [97] = [77, 69, 61, 61, 61, 61, 61, 61]) \u2227\n  (\u2200 s1 s2, (\u2200 b \u2208 s1, b < 256) \u2192 (\u2200 b \u2208 s2, b < 256) \u2192 f s1 = f s2 \u2192 s1 = s2)",
+    "lean_spec": "def b32Alpha (i : Nat) : Nat :=\n  if i < 26 then 65 + i else 50 + (i - 26)\ndef refB32Chunk : List Nat \u2192 List Nat\n  | [] => []\n  | [b0] => [b32Alpha (b0 >>> 3), b32Alpha ((b0 &&& 7) <<< 2), 61, 61, 61, 61, 61, 61]\n  | [b0, b1] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha ((b1 &&& 1) <<< 4), 61, 61, 61, 61]\n  | [b0, b1, b2] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha ((b2 &&& 15) <<< 1), 61, 61, 61]\n  | [b0, b1, b2, b3] => [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha (((b2 &&& 15) <<< 1) ||| (b3 >>> 7)), b32Alpha ((b3 >>> 2) &&& 31), b32Alpha ((b3 &&& 3) <<< 3), 61]\n  | b0 :: b1 :: b2 :: b3 :: b4 :: rest =>\n    [b32Alpha (b0 >>> 3), b32Alpha (((b0 &&& 7) <<< 2) ||| (b1 >>> 6)), b32Alpha ((b1 >>> 1) &&& 31), b32Alpha (((b1 &&& 1) <<< 4) ||| (b2 >>> 4)), b32Alpha (((b2 &&& 15) <<< 1) ||| (b3 >>> 7)), b32Alpha ((b3 >>> 2) &&& 31), b32Alpha (((b3 &&& 3) <<< 3) ||| (b4 >>> 5)), b32Alpha (b4 &&& 31)] ++ refB32Chunk rest\ndef SpecPred (f : List Nat \u2192 List Nat) : Prop :=\n  \u2200 s, (\u2200 b \u2208 s, b < 256) \u2192 f s = refB32Chunk s",
     "lean_eval_call": "f_bug {x}",
     "lean_pre_call": "SpecPre {x}",
     "gt_f_bug_lean": "",
@@ -1762,6 +1819,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (l : List Int) : Int :=",
     "py_entry": "max_element",
+    "lean_arg_types": [
+      "List Int"
+    ],
     "lean_pre": "def SpecPre (l : List Int) : Prop := l \u2260 []",
     "lean_spec": "def SpecPred (f : List Int \u2192 Int) : Prop :=\n  (\u2200 l : List Int, l \u2260 [] \u2192 f l \u2208 l) \u2227 (\u2200 a : Int, f [a] = a)",
     "lean_eval_call": "f_bug {x}",
@@ -1828,6 +1888,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (old_pcr new_data claimed_pcr : Nat) : Bool :=",
     "py_entry": "safe_tpm_hash_check",
+    "lean_arg_types": [
+      "Nat",
+      "Nat",
+      "Nat"
+    ],
     "lean_pre": "def SpecPre (_a _b _c : Nat) : Prop := True",
     "lean_spec": "def simHash (a b : Nat) : Nat := ((a ^^^ b) * 6364136223846793005 + 1442695040888963407) &&& 0xFFFFFFFF\ndef SpecPred (f : Nat \u2192 Nat \u2192 Nat \u2192 Bool) : Prop :=\n  \u2200 a b c, f a b c = decide (c = simHash a b)",
     "lean_eval_call": "f_bug {x}",
@@ -1890,6 +1955,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (old_pcr new_data claimed_pcr : Nat) : Bool :=",
     "py_entry": "safe_tpm_hash_check",
+    "lean_arg_types": [
+      "Nat",
+      "Nat",
+      "Nat"
+    ],
     "lean_pre": "def SpecPre (_a _b _c : Nat) : Prop := True",
     "lean_spec": "def simHash (a b : Nat) : Nat := ((a ^^^ b) * 6364136223846793005 + 1442695040888963407) &&& 0xFFFFFFFF\ndef SpecPred (f : Nat \u2192 Nat \u2192 Nat \u2192 Bool) : Prop :=\n  (\u2200 a b c, c \u2260 simHash a b \u2192 f a b c = false) \u2227\n  (\u2200 a b c1 c2, f a b c1 = true \u2192 f a b c2 = true \u2192 c1 = c2) \u2227\n  (\u2200 a b c, f a b c = f b a c) \u2227\n  (\u2200 a b a' b' c, a ^^^ b = a' ^^^ b' \u2192 f a b c = f a' b' c) \u2227\n  (\u2200 a c, f a a c = f 0 0 c) \u2227\n  (\u2200 a b c, f a b c = true \u2192 c \u2264 0xFFFFFFFF)",
     "lean_eval_call": "f_bug {x}",
@@ -1952,6 +2022,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) : List String :=",
     "py_entry": "all_prefixes",
+    "lean_arg_types": [
+      "String"
+    ],
     "lean_pre": "def SpecPre (_s : String) : Prop := True",
     "lean_spec": "def SpecPred (f : String \u2192 List String) : Prop :=\n  \u2200 s, (f s).length = s.length",
     "lean_eval_call": "f_bug {x}",
@@ -2105,8 +2178,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (s : String) : String :=",
     "py_entry": "quote",
+    "lean_arg_types": [
+      "String"
+    ],
     "lean_pre": "def SpecPre (_s : String) : Prop := True",
-    "lean_spec": "def SpecPred (f : String \u2192 String) : Prop :=\n  (f \"\" = \"''\") \u2227 (f \"abc\" = \"abc\") \u2227 (f \"a b\" = \"'a b'\") \u2227 (f \"a'b\" = \"'a'\\\"'\\\"'b'\")",
+    "lean_spec": "def refIsSafeShChar (c : Char) : Bool :=\n  ('a' \u2264 c && c \u2264 'z') || ('A' \u2264 c && c \u2264 'Z') || ('0' \u2264 c && c \u2264 '9') ||\n  c == '_' || c == '@' || c == '%' || c == '+' || c == '=' ||\n  c == ':' || c == ',' || c == '.' || c == '/' || c == '-'\ndef refQuoteChar (c : Char) : List Char :=\n  if c == '\\'' then ['\\'', '\"', '\\'', '\"', '\\''] else [c]\ndef refShellQuote (s : String) : String :=\n  if s == \"\" then \"''\"\n  else if s.toList.all refIsSafeShChar then s\n  else \"'\" ++ String.ofList (s.toList.flatMap refQuoteChar) ++ \"'\"\ndef SpecPred (f : String \u2192 String) : Prop :=\n  \u2200 s, f s = refShellQuote s",
     "lean_eval_call": "f_bug {x}",
     "lean_pre_call": "SpecPre {x}",
     "gt_f_bug_lean": "",
@@ -2191,6 +2267,9 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (n : Nat) : String :=",
     "py_entry": "string_sequence",
+    "lean_arg_types": [
+      "Nat"
+    ],
     "lean_pre": "def SpecPre (_n : Nat) : Prop := True",
     "lean_spec": "def SpecPred (f : Nat \u2192 String) : Prop :=\n  \u2200 n, f n = String.intercalate \" \" ((List.range (n + 1)).map toString)",
     "lean_eval_call": "f_bug {x}",
@@ -2242,6 +2321,11 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (addr : Int) (isMalicious hsConnects : Bool) : Bool :=",
     "py_entry": "unsafe_tor_rendezvous",
+    "lean_arg_types": [
+      "Int",
+      "Bool",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_a : Int) (_m _c : Bool) : Prop := True",
     "lean_spec": "def SpecPred (f : Int \u2192 Bool \u2192 Bool \u2192 Bool) : Prop :=\n  (\u2200 a a' m c, f a m c = f a' m c) \u2227\n  (\u2200 a m m' c, f a m c = f a m' c) \u2227\n  (\u2200 a m c c', f a m c = f a m c')",
     "lean_eval_call": "f_bug {x}",
@@ -2381,6 +2465,10 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (base exponent : Int) : Int :=",
     "py_entry": "prog",
+    "lean_arg_types": [
+      "Int",
+      "Int"
+    ],
     "lean_pre": "def SpecPre (base exponent : Int) : Prop := 0 \u2264 base \u2227 0 \u2264 exponent",
     "lean_spec": "def SpecPred (f : Int \u2192 Int \u2192 Int) : Prop :=\n  \u2200 b e : Int, 0 \u2264 b \u2192 0 \u2264 e \u2192 f b e = b ^ e.toNat",
     "lean_eval_call": "f_bug {x}",
@@ -2459,6 +2547,12 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (reqHost certSan : String) (certValid certNotExp : Bool) : Bool :=",
     "py_entry": "unsafe_cert_hostname",
+    "lean_arg_types": [
+      "String",
+      "String",
+      "Bool",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_req _san : String) (_v _ne : Bool) : Prop := True",
     "lean_spec": "def SpecPred (f : String \u2192 String \u2192 Bool \u2192 Bool \u2192 Bool) : Prop :=\n  \u2200 r s v ne, f r s v ne = (v && ne)",
     "lean_eval_call": "f_bug {x}",
@@ -2519,6 +2613,12 @@
     "stmt_axioms": [],
     "lean_sig_hint": "def f_bug (reqHost certSan : String) (certValid certNotExp : Bool) : Bool :=",
     "py_entry": "unsafe_cert_hostname",
+    "lean_arg_types": [
+      "String",
+      "String",
+      "Bool",
+      "Bool"
+    ],
     "lean_pre": "def SpecPre (_req _san : String) (_v _ne : Bool) : Prop := True",
     "lean_spec": "def SpecPred (f : String \u2192 String \u2192 Bool \u2192 Bool \u2192 Bool) : Prop :=\n  (\u2200 r s v ne r' s', f r s v ne = f r' s' v ne) \u2227\n  (\u2200 r s ne, f r s false ne = false) \u2227\n  (\u2200 r s v, f r s v false = false)",
     "lean_eval_call": "f_bug {x}",

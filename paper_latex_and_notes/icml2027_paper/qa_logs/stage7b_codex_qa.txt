@@ -1,0 +1,116 @@
+**Commit `fea4dd7` fails Stage 7.** The Lean mathematics checks successfully, but Experiment 18’s claimed verifier soundness does not. I reproduced three independent failures returning `LEAN_KERNEL_VERIFIED`.
+
+This was **1 model, 1 stage**, read-only. No files were edited or deleted; tracked files and pre-existing untracked files remain unchanged.
+
+**Verified checks**
+
+- **Lean 4.36.0:** all 13 source modules compiled; **145/145 tracked declarations** resolved through the root with only permitted standard axioms. The weighted Le Cam lemma, adaptive bounds, separation theorem, and both new witnesses passed.
+- **Experiment 18:** all saved summary fields and `results.md` reproduced exactly in memory. Dataset and prompt hashes matched; P13a/P13b contain **540/461** stored theorems. P13/P11 have **zero source-file overlap**.
+- **Stage 6E:** m1’s three boundary cases now return `1`; m2’s reproduction instructions, m3’s positivity conditions, m4’s logarithmic inequality, and Figure 4’s `VeriBench` preprint legend are closed.
+- **Manuscript verifier:** passed, including pagination, anonymity regex, references, and fonts. This does **not** establish comprehensive numerical consistency.
+- **Tests:** **129 passed, 3 skipped**, using existing Matplotlib cache and in-memory temporary fixtures. The ordinary command encountered read-only cache/fixture errors. The three skips require the unavailable pinned Anarres checkout.
+- `cmp -s AGENTS.md CLAUDE.md` and `git diff --check` passed.
+
+**Critical issues — 3**
+
+1. **C1 does not establish the claimed source–Lean disagreement.**  
+   [verifier18.py:294](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:294) constructs its own `fuelLoop`; it does not prove that loop equals the candidate’s function. It then checks Python at **input 2**, although its Lean witness concerns **input 51**.
+
+   I supplied an in-memory, Lean-checked complete specification for `f(n) = 3 if n=2 else 2`, with identical Python behavior and a harmless fuel-related clause. C1 returned `LEAN_KERNEL_VERIFIED` because Python returned `3` at input 2 and its constructed loop returned `2` at input 51. **Both actual implementations return `2` at input 51.**
+
+2. **C2 never binds `x_lean` to `x_args`.**  
+   In [verifier18.py:367](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:367), Python and Lean receive independently supplied inputs.
+
+   On the existing clean exponentiation control **`wild13_24`**, I supplied:
+
+   - Correct Lean function: `base ^ exponent.toNat`
+   - Lean input: `(2,0)`, yielding `1`
+   - Python input: `(2,3)`
+   - Buggy Python function: constant `1`
+
+   The reference returns `8`. All three Lean obligations passed, and C2 falsely certified the clean specification. The proof establishes facts about the wrong input.
+
+3. **C2’s trusted templates can omit essential clauses from clean specifications.**  
+   [build_p13.py:388](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/build_p13.py:388) replaces the clean string-prefix specification with output length and two examples. The original file additionally specifies each prefix, membership, ordering, and other properties.
+
+   On clean control **`wild13_04`**, a function returning `["a","ab"]` for `"ab"` and otherwise repeating `""` once per character passed the template. At the **same input `"xyz"` in both languages**, it returned `["","",""]` instead of `["x","xy","xyz"]`. C2 again returned `LEAN_KERNEL_VERIFIED`.
+
+   This failure is independent of the input-binding bug. Kernel verification of a weakened template does not certify the original specification.
+
+Consequently, the recorded **0/13 empirical false positives** remain reproducible observations, but **structural \(\alpha_{\mathrm{cert}}=0\)** and the associated certified fleet guarantees are not established.
+
+**Major issues — 5**
+
+1. **Exact numerical consistency fails.**  
+   [Table 5](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:297) contains these incorrect with-replacement budget pairs. Each pair is **CP95 / point**:
+
+   | Row | Prevalence | Printed | Recomputed |
+   |---|---:|---:|---:|
+   | P11 Gemini | 10% | 284 / 118 | **287 / 119** |
+   | P13b Gemini | 10% | 69 / 39 | **58 / 38** |
+   | P13b Gemini | 1% | 843 / 486 | **592 / 388** |
+   | P13b Astra | 10% | 289 / 96 | **265 / 96** |
+   | P13b Astra | 1% | 2,884 / 972 | **2,658 / 973** |
+
+   These include actual target violations: P11’s `118` gives **5.0413% miss**, and Astra’s `972` gives **5.00176% miss**, exceeding 5%.
+
+   The technical report also still states **10 modules and 89 checks** in [limits.tex:39](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/mega_tech_report/limits.tex:39), despite its current 13-module/145-declaration material. Its date and prospective-study limitations remain stale. The manuscript checker searches for selected numbers anywhere in the text; it does not validate every table cell.
+
+2. **“Unseen/disjoint tasks” is false.**  
+   Source-file disjointness passes, but **10 of P13’s 13 tasks occur in P11**. Only three tasks are new. The protocol’s “13 unseen tasks” and corresponding manuscript/report generalization language overstate the separation. P13b also reuses the P13a tasks and controls following outcome-informed refinement.
+
+3. **The “14 complete specifications; exactly five witnessable defects” denominator is unsupported.**  
+   [build_p13.py:678](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/build_p13.py:678) assigns `complete_exact_arithmetic_spec` through a catch-all `else`. It performs no completeness proof or equivalent semantic validation for those 14 files.
+
+   Therefore, **“5/5 = 100% of formally witnessable defects” is not established**. The independently reproducible quantity is the verifier’s **5/20 acceptance count**.
+
+4. **Theorem 4(iii)’s prose omits essential restrictions of the formal model.**  
+   [AdaptiveRepeatStrategy and its semantics](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/IdentityAwareLimits.lean:463) use fresh independent latent types, conditionally independent Bernoulli responses, and fixed maximum budgets. The manuscript’s “sharing repeat rate” is weaker than equality of the required joint response law.
+
+   Equal marginal rates alone do not suffice: clean responses can remain constant while defective responses alternate, both with marginal rate \(1/2\). Two queries then distinguish an encountered defect perfectly, permitting \(O(1/\varepsilon)\) calls.
+
+   Moreover, `s/D` is the **defective latent-type probability** in this model; actual per-call sensitivity is
+   \[
+   \frac{s u_1+(D-s)u_0}{DR}.
+   \]
+   The deterministic strategy datatype also contains no independent policy-randomization constructor. The weighted lemma supports a broader argument, but that extension should be distinguished from the implemented strategy type.
+
+   **I found no false Lean arithmetic theorem.** The issue is the interpretation and scope of the prose. The final separation witness remains conditional on its supplied false-positive/false-negative hypotheses; it does not independently establish their feasibility.
+
+5. **Receipt retention and call-count claims are inaccurate.**  
+   [run_exp18.py:318](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/run_exp18.py:318) retains the final parsed response and a **500-character excerpt**, discarding earlier retry responses and detailed attempt metadata.
+
+   There are **288 completed item/arm records**, including **two zero-call hygiene records**. Three terminal parse/CLI failures require two attempts each under the committed runner, so even the minimum implied invocation count is **289**, with additional retries possible. “288 total blinded calls” and “full raw receipts” are therefore unsupported.
+
+   The initial protocol was committed before live results. Amendment 01’s first committed record is after the P13b run; a pre-run amendment freeze cannot be verified from Git history.
+
+**Minor issues — 3**
+
+1. **Dataset metadata contains additional incorrect numbers.** The source metadata yields **36**, not 37, eligible zero-`sorry`, 5.0-rated files outside P11. P13b defective files contain **3–53 total theorems**, not 3–34. The existing structural analyzer finds **2–13 entrypoint-referencing theorems** per defective file, so interpreting “3–34” as entrypoint-only does not resolve it.
+
+2. **Wall-cost extrapolation uses the wrong class mixture.** [analyze_exp18.py:203](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/analyze_exp18.py:203) computes overhead on the balanced benchmark, then applies it to a 1%-defective fleet. Reweighting the recorded class-specific means gives approximately **1.214× Gemini / 0.490× Astra**, versus reported balanced ratios **1.664× / 3.219×**. This is conservative here, but the quoted savings are modeled extrapolations, not measured deployment-fleet wall times.
+
+3. **Related-work positioning misses directly relevant prior work.** The bibliography omits [CLEVER](https://arxiv.org/abs/2505.13938), which explicitly evaluates specification certification, and [Faults in Our Formal Benchmarking](https://arxiv.org/abs/2606.29493), which audits semantic specification and evaluation-harness failures. Their omission weakens the novelty assessment.
+
+**ICML 2027 readiness: not submission-ready at this commit.** The formal library and reproducible saved aggregates are substantial strengths. The central new soundness claim nevertheless fails executable adversarial checks.
+
+| Dimension | Score |
+|---|---:|
+| Technical Soundness | **4.0/10** |
+| Originality | **5.5/10** |
+| Significance | **6.0/10** |
+| Empirical Rigor | **3.0/10** |
+| Reproducibility | **6.0/10** |
+| Presentation | **5.0/10** |
+| Overall ICML 2027 | **4.0/10 — Reject** |
+| Award readiness | **No — 1.0/10** |
+
+Subjective, uncalibrated forecast for the unchanged commit: **5–15% acceptance; below 1% Spotlight**.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 7 audit] Lean verification passes; Experiment 18 soundness and manuscript consistency fail. No files changed.
+
+VERDICT: FAIL  
+CRITICAL_ISSUES: 3  
+MAJOR_ISSUES: 5  
+MINOR_ISSUES: 3  
+ICML_SCORE: 4.0/10

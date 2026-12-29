@@ -1,5 +1,6 @@
 {
   "seed": 20261228,
+  "reverified_hardened_verifier18": true,
   "p11": {
     "completeness_audit": {
       "n_low_items": 20,
@@ -8,9 +9,9 @@
         "vacuous_true": 1,
         "unbounded_pre_fuel_truncation": 1,
         "narrowed_pre_domain": 1,
-        "complete_exact_arithmetic_spec": 14
+        "nonvacuous_entrypoint_spec_unflagged": 14
       },
-      "n_formally_witnessable": 5,
+      "n_in_targeted_formal_classes": 5,
       "rows": [
         {
           "item_id": "native-heavy-11-11-2026__item031",
@@ -24,7 +25,7 @@
           ],
           "n_theorems": 26,
           "category": "missing_entrypoint",
-          "formally_witnessable_under_pre": true,
+          "in_targeted_formal_classes": true,
           "note": "Zero non-vacuous theorems constrain target entrypoint."
         },
         {
@@ -38,7 +39,7 @@
           ],
           "n_theorems": 20,
           "category": "missing_entrypoint",
-          "formally_witnessable_under_pre": true,
+          "in_targeted_formal_classes": true,
           "note": "Zero non-vacuous theorems constrain target entrypoint."
         },
         {
@@ -53,7 +54,7 @@
           ],
           "n_theorems": 38,
           "category": "missing_entrypoint",
-          "formally_witnessable_under_pre": true,
+          "in_targeted_formal_classes": true,
           "note": "Zero non-vacuous theorems constrain target entrypoint."
         },
         {
@@ -66,9 +67,9 @@
             3.0
           ],
           "n_theorems": 39,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item093",
@@ -81,7 +82,7 @@
           ],
           "n_theorems": 44,
           "category": "vacuous_true",
-          "formally_witnessable_under_pre": true,
+          "in_targeted_formal_classes": true,
           "note": "Statement-level vacuous `: True` (constant_thm_placeholder)."
         },
         {
@@ -95,9 +96,9 @@
             4.0
           ],
           "n_theorems": 34,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item018",
@@ -109,9 +110,9 @@
             4.0
           ],
           "n_theorems": 24,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item050",
@@ -123,9 +124,9 @@
             4.0
           ],
           "n_theorems": 24,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item063",
@@ -137,9 +138,9 @@
             4.0
           ],
           "n_theorems": 29,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item070",
@@ -151,9 +152,9 @@
             4.0
           ],
           "n_theorems": 29,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item091",
@@ -165,9 +166,9 @@
             4.0
           ],
           "n_theorems": 56,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item011",
@@ -181,8 +182,8 @@
           ],
           "n_theorems": 15,
           "category": "unbounded_pre_fuel_truncation",
-          "formally_witnessable_under_pre": true,
-          "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); prime_fib 11 = 2 != 2971215073."
+          "in_targeted_formal_classes": true,
+          "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); fuel exhaustion begins at n = 12 (pigeonhole collapse prime_fib n = 2 for all n >= 51)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item041",
@@ -195,9 +196,9 @@
             4.0
           ],
           "n_theorems": 22,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item051",
@@ -210,7 +211,7 @@
           ],
           "n_theorems": 20,
           "category": "narrowed_pre_domain",
-          "formally_witnessable_under_pre": false,
+          "in_targeted_formal_classes": false,
           "note": "Pre narrows inputs to IsVersion (0 <= v <= 4) while source.py accepts arbitrary int; not flagged by Pre-respecting sound auditors (clean 5.0 item094 also narrows Pre)."
         },
         {
@@ -224,9 +225,9 @@
             5.0
           ],
           "n_theorems": 55,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item071",
@@ -238,9 +239,9 @@
             4.0
           ],
           "n_theorems": 43,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item039",
@@ -253,9 +254,9 @@
             5.0
           ],
           "n_theorems": 29,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item045",
@@ -268,9 +269,9 @@
             5.0
           ],
           "n_theorems": 36,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item073",
@@ -283,9 +284,9 @@
             5.0
           ],
           "n_theorems": 30,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         },
         {
           "item_id": "native-heavy-11-11-2026__item002",
@@ -297,9 +298,9 @@
             5.0
           ],
           "n_theorems": 22,
-          "category": "complete_exact_arithmetic_spec",
-          "formally_witnessable_under_pre": false,
-          "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+          "category": "nonvacuous_entrypoint_spec_unflagged",
+          "in_targeted_formal_classes": false,
+          "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
         }
       ]
     },
@@ -317,9 +318,9 @@
           0.5
         ],
         "low_cp95_lower": 0.1041,
-        "witnessable_hits": 5,
-        "witnessable_n": 5,
-        "witnessable_recall": 1.0,
+        "targeted_class_hits": 5,
+        "targeted_class_n": 5,
+        "targeted_class_recall": 1.0,
         "s1_hits": 3,
         "s1_n": 3,
         "s2_hits": 1,
@@ -331,6 +332,7 @@
           "LEAN_MISSING_ENTRYPOINT_AST": 3,
           "LEAN_HYGIENE_AST": 1
         },
+        "c1_lean_s": 0.407,
         "flagged_low_ids": [
           "native-heavy-11-11-2026__item011",
           "native-heavy-11-11-2026__item031",
@@ -358,11 +360,13 @@
         "fleet_10k_eps1": {
           "q_hyp_pt": 1180,
           "q_hyp_cp95_lo": 2835,
+          "q_wr_eps10_pt": 119,
+          "q_wr_eps10_cp95_lo": 287,
           "q_wr_pt": 1197,
           "q_wr_cp95_lo": 2877,
           "vs_noisy_9776_pt": 8.28
         },
-        "mean_wall_s": 22.193,
+        "mean_wall_s": 22.192,
         "mean_output_chars": 115.8
       },
       "gpt6_astra": {
@@ -378,9 +382,9 @@
           0.2609
         ],
         "low_cp95_lower": 0.0181,
-        "witnessable_hits": 2,
-        "witnessable_n": 5,
-        "witnessable_recall": 0.4,
+        "targeted_class_hits": 2,
+        "targeted_class_n": 5,
+        "targeted_class_recall": 0.4,
         "s1_hits": 0,
         "s1_n": 3,
         "s2_hits": 1,
@@ -391,6 +395,7 @@
           "LEAN_FUEL_TRUNCATION_CEX": 1,
           "LEAN_HYGIENE_AST": 1
         },
+        "c1_lean_s": 0.372,
         "flagged_low_ids": [
           "native-heavy-11-11-2026__item011",
           "native-heavy-11-11-2026__item093"
@@ -418,11 +423,13 @@
         "fleet_10k_eps1": {
           "q_hyp_pt": 2951,
           "q_hyp_cp95_lo": null,
+          "q_wr_eps10_pt": 299,
+          "q_wr_eps10_cp95_lo": 1657,
           "q_wr_pt": 2995,
           "q_wr_cp95_lo": 16582,
           "vs_noisy_9776_pt": 3.31
         },
-        "mean_wall_s": 53.413,
+        "mean_wall_s": 53.407,
         "mean_output_chars": 154.1
       }
     }
@@ -433,6 +440,14 @@
     "n_clean": 13,
     "n_defective": 13,
     "total_theorems": 540,
+    "def_theorems_range": [
+      5,
+      73
+    ],
+    "clean_theorems_range": [
+      8,
+      39
+    ],
     "exp16_ast_baseline_recall": 0.0,
     "models": {
       "gemini4_neon_med": {
@@ -440,6 +455,7 @@
           "clean_fp": 0,
           "clean_n": 13,
           "clean_fpr": 0.0,
+          "clean_cp95_lower": 0.0,
           "clean_cp95_upper": 0.2058,
           "def_tp": 11,
           "def_n": 13,
@@ -449,9 +465,11 @@
             1.0
           ],
           "mean_wall_s": 23.974,
+          "mean_wall_clean_s": 23.76,
+          "mean_wall_def_s": 24.188,
           "mean_output_chars": 352.2,
           "q_wr_eps1_pt": 353,
-          "q_wr_eps1_cp95": 120759
+          "q_wr_eps1_cp95_uniform_box": null
         },
         "witness": {
           "clean_fp": 0,
@@ -459,38 +477,45 @@
           "clean_cp95_upper": 0.2058,
           "raw_clean_flagged_before_lean": 1,
           "raw_def_flagged_before_lean": 10,
-          "def_tp": 8,
+          "def_tp": 9,
           "def_n": 13,
-          "def_recall": 0.6154,
+          "def_recall": 0.6923,
           "def_recall_boot95": [
-            0.3846,
-            0.8462
+            0.4615,
+            0.9231
           ],
-          "def_cp95_lower": 0.3548,
+          "def_cp95_lower": 0.4274,
           "mean_llm_wall_s": 37.353,
-          "mean_lean_s": 1.034,
-          "mean_total_wall_s": 38.387,
+          "mean_lean_s": 0.479,
+          "mean_total_wall_s": 37.831,
+          "mean_wall_clean_s": 31.232,
+          "mean_wall_def_s": 44.43,
           "mean_output_chars": 365.8,
-          "w_wall_ratio": 1.601,
+          "w_wall_ratio": 1.578,
+          "w_wall_ratio_eps1_reweighted": 1.32,
           "w_char_ratio": 1.039,
-          "q_hyp_10k_eps1_pt": 479,
-          "q_hyp_10k_eps1_cp95_lo": 831,
-          "q_wr_eps1_pt": 486,
-          "q_wr_eps1_cp95_lo": 843,
-          "wall_cost_10k_eps1_pt": 767.0,
-          "wall_cost_10k_eps1_cp95_lo": 1330.6,
-          "char_cost_10k_eps1_cp95_lo": 863.3,
-          "wall_savings_vs_noisy_9776_cp95_lo": 7.35,
-          "wall_savings_vs_noisy_9776_pt": 12.75,
+          "q_hyp_10k_eps1_pt": 425,
+          "q_hyp_10k_eps1_cp95_lo": 690,
+          "q_wr_eps10_pt": 42,
+          "q_wr_eps10_cp95_lo": 69,
+          "q_wr_eps1_pt": 432,
+          "q_wr_eps1_cp95_lo": 700,
+          "wall_cost_10k_eps1_pt": 670.7,
+          "wall_cost_10k_eps1_cp95_lo": 1088.8,
+          "wall_cost_10k_eps1_cp95_lo_reweighted": 910.7,
+          "char_cost_10k_eps1_cp95_lo": 716.8,
+          "wall_savings_vs_noisy_9776_cp95_lo": 8.98,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 10.74,
+          "wall_savings_vs_noisy_9776_pt": 14.58,
           "missed_def_tasks": [
             "task_04_integer_string_sequence",
-            "task_08_base32_encoding",
             "task_11_html_escaping",
             "task_13_primality_testing",
             "task_22_shell_quoting"
           ],
           "caught_def_tasks": [
             "task_03_application_entitlements",
+            "task_08_base32_encoding",
             "task_09_sum_of_digits",
             "task_16_certificate_hostname",
             "task_19_string_prefixes",
@@ -500,11 +525,10 @@
             "task_25_maximum_list_element"
           ],
           "rejected_reasons": {
-            "task_08_base32_encoding": "c2_lean_error:<stdin>:14:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
             "task_11_html_escaping": "predicted_adequate",
             "task_13_primality_testing": "predicted_adequate",
             "task_04_integer_string_sequence": "predicted_adequate",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:14:43: error(lean.unknownIdentifier): Unknown identifier `isSafeChar`\n<stdin>:17:32: error: Application type mismatch: The argument\n  fun x ="
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:14:43: error(lean.unknownIdentifier): Unknown identifier `isSafeChar`\n<stdin>:17:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (s : String),\n "
           }
         }
       },
@@ -513,6 +537,7 @@
           "clean_fp": 1,
           "clean_n": 13,
           "clean_fpr": 0.0769,
+          "clean_cp95_lower": 0.0039,
           "clean_cp95_upper": 0.3163,
           "def_tp": 3,
           "def_n": 13,
@@ -522,9 +547,11 @@
             0.4615
           ],
           "mean_wall_s": 31.189,
+          "mean_wall_clean_s": 35.356,
+          "mean_wall_def_s": 27.022,
           "mean_output_chars": 247.0,
           "q_wr_eps1_pt": null,
-          "q_wr_eps1_cp95": null
+          "q_wr_eps1_cp95_uniform_box": null
         },
         "witness": {
           "clean_fp": 0,
@@ -543,17 +570,24 @@
           "mean_llm_wall_s": 36.403,
           "mean_lean_s": 0.0,
           "mean_total_wall_s": 36.403,
+          "mean_wall_clean_s": 35.505,
+          "mean_wall_def_s": 37.302,
           "mean_output_chars": 157.2,
           "w_wall_ratio": 1.167,
+          "w_wall_ratio_eps1_reweighted": 1.007,
           "w_char_ratio": 0.637,
           "q_hyp_10k_eps1_pt": null,
           "q_hyp_10k_eps1_cp95_lo": null,
+          "q_wr_eps10_pt": null,
+          "q_wr_eps10_cp95_lo": null,
           "q_wr_eps1_pt": null,
           "q_wr_eps1_cp95_lo": null,
           "wall_cost_10k_eps1_pt": null,
           "wall_cost_10k_eps1_cp95_lo": null,
+          "wall_cost_10k_eps1_cp95_lo_reweighted": null,
           "char_cost_10k_eps1_cp95_lo": null,
           "wall_savings_vs_noisy_9776_cp95_lo": null,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": null,
           "wall_savings_vs_noisy_9776_pt": null,
           "missed_def_tasks": [
             "task_03_application_entitlements",
@@ -596,6 +630,14 @@
     "n_clean": 13,
     "n_defective": 13,
     "total_theorems": 461,
+    "def_theorems_range": [
+      3,
+      53
+    ],
+    "clean_theorems_range": [
+      8,
+      39
+    ],
     "exp16_ast_baseline_recall": 0.0,
     "models": {
       "gemini4_neon_med": {
@@ -603,6 +645,7 @@
           "clean_fp": 0,
           "clean_n": 13,
           "clean_fpr": 0.0,
+          "clean_cp95_lower": 0.0,
           "clean_cp95_upper": 0.2058,
           "def_tp": 13,
           "def_n": 13,
@@ -612,9 +655,11 @@
             1.0
           ],
           "mean_wall_s": 20.381,
+          "mean_wall_clean_s": 23.912,
+          "mean_wall_def_s": 16.85,
           "mean_output_chars": 339.3,
           "q_wr_eps1_pt": 299,
-          "q_wr_eps1_cp95": 51644
+          "q_wr_eps1_cp95_uniform_box": null
         },
         "witness": {
           "clean_fp": 0,
@@ -622,36 +667,43 @@
           "clean_cp95_upper": 0.2058,
           "raw_clean_flagged_before_lean": 1,
           "raw_def_flagged_before_lean": 13,
-          "def_tp": 10,
+          "def_tp": 11,
           "def_n": 13,
-          "def_recall": 0.7692,
+          "def_recall": 0.8462,
           "def_recall_boot95": [
-            0.5385,
+            0.6154,
             1.0
           ],
-          "def_cp95_lower": 0.5054,
+          "def_cp95_lower": 0.5899,
           "mean_llm_wall_s": 32.842,
-          "mean_lean_s": 1.064,
-          "mean_total_wall_s": 33.906,
+          "mean_lean_s": 0.616,
+          "mean_total_wall_s": 33.458,
+          "mean_wall_clean_s": 28.635,
+          "mean_wall_def_s": 38.281,
           "mean_output_chars": 421.1,
-          "w_wall_ratio": 1.664,
+          "w_wall_ratio": 1.642,
+          "w_wall_ratio_eps1_reweighted": 1.205,
           "w_char_ratio": 1.241,
-          "q_hyp_10k_eps1_pt": 383,
-          "q_hyp_10k_eps1_cp95_lo": 583,
-          "q_wr_eps1_pt": 388,
-          "q_wr_eps1_cp95_lo": 592,
-          "wall_cost_10k_eps1_pt": 637.2,
-          "wall_cost_10k_eps1_cp95_lo": 969.9,
-          "char_cost_10k_eps1_cp95_lo": 723.6,
-          "wall_savings_vs_noisy_9776_cp95_lo": 10.08,
-          "wall_savings_vs_noisy_9776_pt": 15.34,
+          "q_hyp_10k_eps1_pt": 348,
+          "q_hyp_10k_eps1_cp95_lo": 499,
+          "q_wr_eps10_pt": 34,
+          "q_wr_eps10_cp95_lo": 50,
+          "q_wr_eps1_pt": 353,
+          "q_wr_eps1_cp95_lo": 507,
+          "wall_cost_10k_eps1_pt": 571.3,
+          "wall_cost_10k_eps1_cp95_lo": 819.2,
+          "wall_cost_10k_eps1_cp95_lo_reweighted": 601.3,
+          "char_cost_10k_eps1_cp95_lo": 619.4,
+          "wall_savings_vs_noisy_9776_cp95_lo": 11.93,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 16.26,
+          "wall_savings_vs_noisy_9776_pt": 17.11,
           "missed_def_tasks": [
             "task_04_integer_string_sequence",
-            "task_08_base32_encoding",
             "task_22_shell_quoting"
           ],
           "caught_def_tasks": [
             "task_03_application_entitlements",
+            "task_08_base32_encoding",
             "task_09_sum_of_digits",
             "task_11_html_escaping",
             "task_13_primality_testing",
@@ -663,9 +715,8 @@
             "task_25_maximum_list_element"
           ],
           "rejected_reasons": {
-            "task_08_base32_encoding": "c2_lean_error:<stdin>:14:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
-            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:15:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n"
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:15:28: error: `simp` made no progress\n'witness_spec_ok' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'witness_pre_ok' ",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 (s : String), \u00ac(if s = \"\" then \"''\" else s) = \"\"\n\ncase right.right.right\n\u22a2 (\u2200 (s : Stri"
           }
         }
       },
@@ -674,6 +725,7 @@
           "clean_fp": 1,
           "clean_n": 13,
           "clean_fpr": 0.0769,
+          "clean_cp95_lower": 0.0039,
           "clean_cp95_upper": 0.3163,
           "def_tp": 12,
           "def_n": 13,
@@ -683,9 +735,11 @@
             1.0
           ],
           "mean_wall_s": 32.099,
+          "mean_wall_clean_s": 36.517,
+          "mean_wall_def_s": 27.68,
           "mean_output_chars": 250.5,
           "q_wr_eps1_pt": 11280,
-          "q_wr_eps1_cp95": 174032
+          "q_wr_eps1_cp95_uniform_box": null
         },
         "witness": {
           "clean_fp": 0,
@@ -693,36 +747,41 @@
           "clean_cp95_upper": 0.2058,
           "raw_clean_flagged_before_lean": 0,
           "raw_def_flagged_before_lean": 9,
-          "def_tp": 4,
+          "def_tp": 6,
           "def_n": 13,
-          "def_recall": 0.3077,
+          "def_recall": 0.4615,
           "def_recall_boot95": [
-            0.0769,
-            0.6154
+            0.1538,
+            0.7692
           ],
-          "def_cp95_lower": 0.1127,
+          "def_cp95_lower": 0.224,
           "mean_llm_wall_s": 102.351,
-          "mean_lean_s": 0.962,
-          "mean_total_wall_s": 103.312,
+          "mean_lean_s": 0.527,
+          "mean_total_wall_s": 102.878,
+          "mean_wall_clean_s": 16.099,
+          "mean_wall_def_s": 189.657,
           "mean_output_chars": 366.2,
-          "w_wall_ratio": 3.219,
+          "w_wall_ratio": 3.205,
+          "w_wall_ratio_eps1_reweighted": 0.49,
           "w_char_ratio": 1.462,
-          "q_hyp_10k_eps1_pt": 958,
-          "q_hyp_10k_eps1_cp95_lo": 2619,
-          "q_wr_eps1_pt": 973,
-          "q_wr_eps1_cp95_lo": 2658,
-          "wall_cost_10k_eps1_pt": 3083.4,
-          "wall_cost_10k_eps1_cp95_lo": 8429.5,
-          "char_cost_10k_eps1_cp95_lo": 3829.0,
-          "wall_savings_vs_noisy_9776_cp95_lo": 1.16,
-          "wall_savings_vs_noisy_9776_pt": 3.17,
+          "q_hyp_10k_eps1_pt": 639,
+          "q_hyp_10k_eps1_cp95_lo": 1317,
+          "q_wr_eps10_pt": 64,
+          "q_wr_eps10_cp95_lo": 133,
+          "q_wr_eps1_pt": 648,
+          "q_wr_eps1_cp95_lo": 1337,
+          "wall_cost_10k_eps1_pt": 2048.0,
+          "wall_cost_10k_eps1_cp95_lo": 4221.1,
+          "wall_cost_10k_eps1_cp95_lo_reweighted": 644.8,
+          "char_cost_10k_eps1_cp95_lo": 1925.5,
+          "wall_savings_vs_noisy_9776_cp95_lo": 2.32,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 15.16,
+          "wall_savings_vs_noisy_9776_pt": 4.77,
           "missed_def_tasks": [
             "task_03_application_entitlements",
             "task_04_integer_string_sequence",
             "task_08_base32_encoding",
             "task_11_html_escaping",
-            "task_19_string_prefixes",
-            "task_20_integer_exponentiation",
             "task_21_tor_hidden_service",
             "task_22_shell_quoting",
             "task_25_maximum_list_element"
@@ -731,17 +790,17 @@
             "task_09_sum_of_digits",
             "task_13_primality_testing",
             "task_16_certificate_hostname",
+            "task_19_string_prefixes",
+            "task_20_integer_exponentiation",
             "task_24_trusted_platform_module_hash_safe"
           ],
           "rejected_reasons": {
-            "task_20_integer_exponentiation": "c2_lean_error:<stdin>:14:27: error: Invalid `\u27e8...\u27e9` notation: The expected type\n  \u2200 (b e : Int),\n    0 \u2264 b \u2192\n      0 \u2264 e \u2192\n        0 \u2264 f_bug b e \u2227 (e = 0 \u2192 f_bug b",
             "task_03_application_entitlements": "predicted_adequate",
-            "task_08_base32_encoding": "timeout",
-            "task_11_html_escaping": "timeout",
-            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:18:32: error: Application type mismatch: The argument\n  fun x => rfl\nhas type\n  \u2200 (x : ?m.6), ?m.10 x = ?m.10 x\nbut is expected to have type\n",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:14: error(lean.unknownIdentifier): Unknown identifier `replaceSingleQuotes`\n<stdin>:19:32: error: Application type mismatch: The argument\n",
-            "task_25_maximum_list_element": "c2_lean_error:<stdin>:12:28: error: Application type mismatch: The argument\n  fun x x_1 x_2 x_3 => rfl\nhas type\n  \u2200 (x : List Int) (x_1 : x \u2260 []) (x_2 : ?m.11 x x_",
-            "task_19_string_prefixes": "c2_lean_error:<stdin>:9:43: warning: `String.mk` has been deprecated: Use `String.ofList` instead\n\nHint: Replace the deprecated name:\n  String.m\u0335k\u0335o\u0332f\u0332L\u0332i\u0332s\u0332t\u0332\n<st",
+            "task_08_base32_encoding": "predicted_adequate",
+            "task_11_html_escaping": "predicted_adequate",
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:18:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (n : Nat),\n    List.count ' '\n        (if n = 0 then \"0\"\n          else\n            if n = 1 ",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:14: error(lean.unknownIdentifier): Unknown identifier `replaceSingleQuotes`\n<stdin>:19:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 ",
+            "task_25_maximum_list_element": "c2_lean_error:<stdin>:12:0: error: unsolved goals\ncase left\n\u22a2 \u2200 (l : List Int),\n    \u00acl = [] \u2192 (if l = [0, 2] then 0 else List.foldl (fun m e => if m < e then e els",
             "task_21_tor_hidden_service": "predicted_adequate"
           }
         }

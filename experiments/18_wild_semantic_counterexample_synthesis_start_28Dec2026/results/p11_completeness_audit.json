@@ -5,9 +5,9 @@
     "vacuous_true": 1,
     "unbounded_pre_fuel_truncation": 1,
     "narrowed_pre_domain": 1,
-    "complete_exact_arithmetic_spec": 14
+    "nonvacuous_entrypoint_spec_unflagged": 14
   },
-  "n_formally_witnessable": 5,
+  "n_in_targeted_formal_classes": 5,
   "rows": [
     {
       "item_id": "native-heavy-11-11-2026__item031",
@@ -21,7 +21,7 @@
       ],
       "n_theorems": 26,
       "category": "missing_entrypoint",
-      "formally_witnessable_under_pre": true,
+      "in_targeted_formal_classes": true,
       "note": "Zero non-vacuous theorems constrain target entrypoint."
     },
     {
@@ -35,7 +35,7 @@
       ],
       "n_theorems": 20,
       "category": "missing_entrypoint",
-      "formally_witnessable_under_pre": true,
+      "in_targeted_formal_classes": true,
       "note": "Zero non-vacuous theorems constrain target entrypoint."
     },
     {
@@ -50,7 +50,7 @@
       ],
       "n_theorems": 38,
       "category": "missing_entrypoint",
-      "formally_witnessable_under_pre": true,
+      "in_targeted_formal_classes": true,
       "note": "Zero non-vacuous theorems constrain target entrypoint."
     },
     {
@@ -63,9 +63,9 @@
         3.0
       ],
       "n_theorems": 39,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item093",
@@ -78,7 +78,7 @@
       ],
       "n_theorems": 44,
       "category": "vacuous_true",
-      "formally_witnessable_under_pre": true,
+      "in_targeted_formal_classes": true,
       "note": "Statement-level vacuous `: True` (constant_thm_placeholder)."
     },
     {
@@ -92,9 +92,9 @@
         4.0
       ],
       "n_theorems": 34,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item018",
@@ -106,9 +106,9 @@
         4.0
       ],
       "n_theorems": 24,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item050",
@@ -120,9 +120,9 @@
         4.0
       ],
       "n_theorems": 24,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item063",
@@ -134,9 +134,9 @@
         4.0
       ],
       "n_theorems": 29,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item070",
@@ -148,9 +148,9 @@
         4.0
       ],
       "n_theorems": 29,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item091",
@@ -162,9 +162,9 @@
         4.0
       ],
       "n_theorems": 56,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item011",
@@ -178,8 +178,8 @@
       ],
       "n_theorems": 15,
       "category": "unbounded_pre_fuel_truncation",
-      "formally_witnessable_under_pre": true,
-      "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); prime_fib 11 = 2 != 2971215073."
+      "in_targeted_formal_classes": true,
+      "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); fuel exhaustion begins at n = 12 (pigeonhole collapse prime_fib n = 2 for all n >= 51)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item041",
@@ -192,9 +192,9 @@
         4.0
       ],
       "n_theorems": 22,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item051",
@@ -207,7 +207,7 @@
       ],
       "n_theorems": 20,
       "category": "narrowed_pre_domain",
-      "formally_witnessable_under_pre": false,
+      "in_targeted_formal_classes": false,
       "note": "Pre narrows inputs to IsVersion (0 <= v <= 4) while source.py accepts arbitrary int; not flagged by Pre-respecting sound auditors (clean 5.0 item094 also narrows Pre)."
     },
     {
@@ -221,9 +221,9 @@
         5.0
       ],
       "n_theorems": 55,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item071",
@@ -235,9 +235,9 @@
         4.0
       ],
       "n_theorems": 43,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item039",
@@ -250,9 +250,9 @@
         5.0
       ],
       "n_theorems": 29,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item045",
@@ -265,9 +265,9 @@
         5.0
       ],
       "n_theorems": 36,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item073",
@@ -280,9 +280,9 @@
         5.0
       ],
       "n_theorems": 30,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     },
     {
       "item_id": "native-heavy-11-11-2026__item002",
@@ -294,9 +294,9 @@
         5.0
       ],
       "n_theorems": 22,
-      "category": "complete_exact_arithmetic_spec",
-      "formally_witnessable_under_pre": false,
-      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+      "category": "nonvacuous_entrypoint_spec_unflagged",
+      "in_targeted_formal_classes": false,
+      "note": "Contains explicit non-vacuous entrypoint-referencing Post_prop / equivalence theorems (outside our 3 targeted formal defect classes; not exhaustively proved complete)."
     }
   ]
 }

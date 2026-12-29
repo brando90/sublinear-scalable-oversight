@@ -28,16 +28,14 @@ A variance bound alone cannot predict majority accuracy.\\
 
 \subsection*{What would change the conclusion?}
 \textbf{Specification coverage.}
-\study{11} closed A4, A5, and A6 across 7 Lean-verified panels ($n = 826$ unique items on Opus) and verified constructive dual-witness zero-FP recovery (0/94 unique clean items; 0/282 clean model--item evaluations; 31.5x--47.6x query savings) on structured benchmarks, while \study{12} established non-replicated $O(1/M)$ corpus read scaling (slope $-0.9935$) and valid 95\%/5\% asymmetric cost Pareto frontiers.
-Remaining open gates: prospective live unseen-benchmark deployment and closing the wild multi-theorem witness recall bottleneck (15.0\% on TTJ86).
+Studies 11--18 closed A4, A5, and A6 across 13 frontier-judge panels, verified constructive dual-witness zero-FP recovery on frozen structured benchmarks (0/94 unique clean FP, 0/282 evals; 31.5x--47.6x query savings), blinded live pure-Lean \texttt{P12} (0/10 FP, 20/20 sens.; 23.2x--26.9x wall-clock and 4.38x--4.44x token-proxy savings), non-replicated modular scaling ($-0.9935$ / $-0.9888$) vs.\ kernel \texttt{Init}+\texttt{Std} hub growth ($-0.3259$) and bounded-ball decay ($-0.7443$), $r=5$ persistent-FP repeat barriers (ICC 0.78--0.87), and hardened wild semantic counterexample synthesis (\texttt{P11} 5/20 = 25.0\% at 0/20 empirical FP; unseen 461-theorem \texttt{P13b} 11/13 = 84.6\% Gemini 4 and 6/13 = 46.2\% GPT-6 Astra at 0/13 clean FP).
+Remaining open gates: automating Mathlib-level \texttt{SpecPred} extraction directly from arbitrary wild files without hand-projected pure \texttt{Init}+\texttt{Std} templates, closing the cross-family wild synthesis gap (84.6\% vs.\ 46.2\%), and empirically timing human review costs ($h = 100\times$ is currently parameterized).
 
 \textbf{Training decisions.} Freeze a predictor before collecting independent blends. Compare with fixed HL under matched training seeds and reserve new prompts. In the released panel, 350 of 1,024 prompts at 14B also appeared at 8B. No evaluation IDs matched training IDs exactly, but 14/1,000 evaluation prompts reached word five-gram Jaccard similarity of at least 0.7. \negative{New-run generalization\enspace NOT\_ESTABLISHED.}
 
 \subsection*{Reproduction and proof scope}
-The Python replays use archived observations with no new inference or training.
-\study{9} uses seed 20261220 for task resampling, following the earlier simulations with seed 20261214.
-The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports ten modules.
-The 89 checks cover 86 theorems and witnesses plus three definitions across all ten modules.
-They establish conditional statements.
-The labels, parser, sampling assumptions and numerical fits remain outside the proofs.
+Experiments 01--14 use archived observations with no new inference or training; Experiments 15--18 execute blinded zero-spend local CLI evaluations with saved parsed-JSON + 500-char excerpt receipts (and deterministic hardened re-verification receipts for Experiment 18).
+The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports thirteen modules.
+All 145 tracked declarations (100 general theorems, 42 numeric/conditional instances, and 3 tracked definitions) compile cleanly with standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only.
+They establish conditional mathematical statements; empirical labels, parsers, sampling assumptions, and numerical fits remain outside the Lean proofs.
 See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.

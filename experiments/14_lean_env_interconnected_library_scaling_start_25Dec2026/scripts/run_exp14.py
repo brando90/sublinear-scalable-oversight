@@ -553,7 +553,9 @@ def run_part_b_veribench(rng: np.random.Generator) -> tuple[dict[str, Any], list
     return summary, rows
 
 
-def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) -> None:
+def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]],
+                corpus_label: str = "SpecBench modular (fixed)",
+                out_name: str = "exp14_interconnected_vs_modular.pdf") -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8))
 
     # Panel A: Per-query cone size (declarations) vs Library size M
@@ -567,7 +569,7 @@ def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) 
     for mode, label, fmt, col in styles:
         sub = [r for r in init_rows if r["mode"] == mode]
         ax.plot([r["mean_decls"] for r in sub], [r["mean_cone_decls"] for r in sub], fmt, color=col, linewidth=2, label=label)
-    ax.plot([r["mean_decls"] for r in vb_rows], [r["mean_cone_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed)")
+    ax.plot([r["mean_decls"] for r in vb_rows], [r["mean_cone_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label=corpus_label)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("Corpus Size $N$ (Declarations, log scale)")
@@ -581,7 +583,7 @@ def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) 
     for mode, label, fmt, col in styles:
         sub = [r for r in init_rows if r["mode"] == mode]
         ax2.plot([r["mean_decls"] for r in sub], [100.0 * r["cached_q30_frac"] for r in sub], fmt, color=col, linewidth=2, label=label)
-    ax2.plot([r["mean_decls"] for r in vb_rows], [100.0 * r["cached_q30_decls"] / r["mean_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label="SpecBench modular (fixed)")
+    ax2.plot([r["mean_decls"] for r in vb_rows], [100.0 * r["cached_q30_decls"] / r["mean_decls"] for r in vb_rows], "d--", color="#7f7f7f", linewidth=2, label=corpus_label)
     ax2.set_xscale("log")
     ax2.set_yscale("log")
     ax2.set_xlabel("Corpus Size $N$ (Declarations, log scale)")
@@ -591,7 +593,7 @@ def make_figure(init_rows: list[dict[str, Any]], vb_rows: list[dict[str, Any]]) 
     ax2.legend(fontsize=7.3, loc="lower left")
 
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "exp14_interconnected_vs_modular.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / out_name, bbox_inches="tight")
     plt.close(fig)
 
 

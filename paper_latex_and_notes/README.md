@@ -40,20 +40,15 @@ For Experiment 09 the [isolated replay](exp09_integration_20Dec2026/replay09.sh)
 bash paper_latex_and_notes/exp09_integration_20Dec2026/replay09.sh
 ```
 
-### Rebuild the report from committed tables
+### Rebuild the technical report
 
-TeX Live 2024 with latexmk and pdfLaTeX, plus Poppler for rendering, suffices with the Python dependencies above. The four figures also ship as vector PDFs. The [offline checker](exp09_integration_20Dec2026/check_report.py) verifies input hashes, chart data, decision thresholds, study metadata and links against local records. The generated study list is committed. If changing fragment headers, regenerate it first with the [project builder](https://github.com/brando90/agents-config/blob/main/skills/mega-tech-report/scripts/build_mega_report.py) using `--check`, then `--date 12-20-2026 --no-compile` for this edition.
+To rebuild the current combined technical report ([mega_tech_report.pdf](mega_tech_report/mega_tech_report.pdf)) from committed tables and experiment fragments:
 
 ```bash
-M=paper_latex_and_notes/mega_tech_report
-I=paper_latex_and_notes/exp09_integration_20Dec2026
-shasum -a 256 -c "$M/source_sha256.txt"
-python3 "$M/plots.py"
-bash "$I/build.sh"
-python3 "$I/check_report.py"
+(cd paper_latex_and_notes/mega_tech_report && pdflatex -interaction=nonstopmode mega_tech_report.tex && pdflatex -interaction=nonstopmode mega_tech_report.tex)
 ```
 
-The [build script](exp09_integration_20Dec2026/build.sh) runs latexmk with pdfLaTeX, checks the final log and renders every page with pdftoppm under `exp09_integration_20Dec2026/logs/.cache/`. Figure 4 redraws [Experiment 09’s figure](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/figures/audit.png) with a within-source shuffle and the grouped full-pass cost.
+*(Historical 9-study edition)* The archived 12-20-2026 9-study checksum manifest (`mega_tech_report/source_sha256.txt`) and `exp09_integration_20Dec2026/check_report.py` target commit `a6226a5` before Lean Modules 10–13 were imported through `lean/SublinearOversight.lean`; for full current Lean verification use `python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py` above.
 
 ## Earlier records
 

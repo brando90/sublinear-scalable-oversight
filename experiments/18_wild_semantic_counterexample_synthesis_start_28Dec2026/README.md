@@ -1,0 +1,15 @@
+# Experiment 18 — Wild-Domain Semantic Counterexample Synthesis (`P11` + Held-Out Multi-Theorem `P13`)
+
+**Date:** 12-28-2026 | **Seed:** `20261228` | **Spend:** `$0.00` (blinded local CLI subscriptions, API keys stripped)
+
+## Research Question
+Experiment 16's AST-only wild screener (`verifier16.py`) achieved `0/20` empirical clean FP on `P11` (`wild_slice40.json`), but stopped at `4/20 (20.0%)` low-stratum recall (`3/3` severe missing-entrypoint + `1/8` vacuous `: True`, `0/9` borderline) and could not verify partial-coverage semantic omissions on wild multi-theorem files. Can **Lean 4.36.0 template-bound semantic counterexample synthesis** (`verifier18.py`):
+1. Lift verified recall on `P11` above `20%` (catching unbounded-`Pre` fuel truncation such as `item011` via Lean 4.36.0 kernel verification of `Pre x` + `f_lean x ≠ source.py(x)`, while maintaining `0/20` clean FP and blocking Artifact `#94`) and rigorously stratify `P11`'s `20` low-rated items into formally counterexample-witnessable defects vs. mathematically complete exact-arithmetic specs with non-semantic human rubric deductions?
+2. Generalize mechanically verified $\alpha_{\mathrm{cert}} = 0$ witness recovery from 1-theorem benchmarks (`P8`–`P10`, `P12`) to a **held-out wild multi-theorem benchmark `P13` (`WildMultiThm-26`)** drawn strictly from the `37` unseen zero-`sorry` `5.0`-rated wild files (`full100 \ slice40`, `13` distinct tasks $\times$ `2` distinct files/task, `7–83` theorems/file, zero overlap with `P8`–`P12` and `P11`), where every defective file retains `5–45` non-vacuous theorems constraining the target entrypoint (so Exp 16's AST screener scores `0/13 = 0.0%`)?
+
+## Pre-Registered Hypotheses & Decision Criteria
+- **H18a (`P11` Soundness):** `0/20 (0.0%)` clean FP on `P11` unanimous-`5.0` controls across both frontier families (`gemini4_neon_med`, `gpt6_astra`), blocking Artifact `#94` via Lean 4.36.0 `Pre` check and blocking `18/18` Lean injection + `20/20` tautology attacks.
+- **H18b (`P11` Recall & Stratification):** Verified `P11` recall strictly exceeds Experiment 16's `4/20 (20.0%)` (`>= 5/20 = 25.0%`), capturing `100%` of formally counterexample-witnessable `P11` defects (`5/5`) while documenting the exact completeness audit of the remaining human-deducted items.
+- **H18c (`P13` Kernel Soundness):** `0/13 (0.0%)` clean FP on `P13` intact unseen wild multi-theorem controls across both frontier families (`0/26` clean evaluations) via Lean 4.36.0 template-bound kernel verification (`0 sorry`, `{propext, Classical.choice, Quot.sound}` only).
+- **H18d (`P13` Multi-Theorem Semantic Recall):** Verified semantic recall **`>= 60%` (`>= 8/13`)** on `P13` partial-coverage multi-theorem omissions (where Exp 16's AST screener gets `0/13 = 0.0%`), pushing held-out wild multi-theorem verified recall far above `20%`.
+- **H18e (`P13` Finite-Fleet Advantage vs. Plain Scalar):** Compare blinded plain scalar vs. Lean-verified semantic counterexample synthesis on the exact same `26` wild multi-theorem files (`N = 10,000, eps = 1%`, 95%/5% exact finite-fleet hypergeometric query budget and measured wall-clock overhead).

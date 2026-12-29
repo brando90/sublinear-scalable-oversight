@@ -20,15 +20,26 @@ import SublinearOversight.VilleAndAdaptive
        `persistent_mixture_fp_le_denom`, `persistent_fp_any_unanimous_aggregator_floor`,
        `identity_aware_1strike_persistent_collapse`): proves any aggregator accepting
        unanimous positive transcripts keeps clean FPR `>= a_p / D`, causing 1-strike collapse.
-    3. Persistent-FP Information-Theoretic Lower Bound & Certified Witness Separation
-       (`identity_aware_persistent_le_cam_lower_bound_95`,
-        `identity_aware_persistent_repeat_penalty`,
-        `identity_aware_persistent_vs_witness_certified_95`): proves every 95%/5%
-       fixed-`r` binary-aggregated i.i.d. fleet rule `T : {0,1}^m -> {0,1}` with
-       `0 < a_eff < D` obeys `q_tot = r * m = Omega(r / eps^2)`, strictly beaten by
-       `alpha_cert = 0` dual-witness auditing under coverage (`D*N <= m_w*s_w*B`) and
-       crossover (`20*c_w*m_w*B^2*(s_eff - a_eff)^2 <= 3*r*a_eff*(D - a_eff)*N^2`).
-    4. Four concrete numeric/certified witnesses.
+    3. Persistent-FP Information-Theoretic Lower Bound & Certified Witness Separation:
+       (a) Fixed-`r` binary-aggregated i.i.d. fleet rules `T : {0,1}^m -> {0,1}`
+           (`identity_aware_persistent_le_cam_lower_bound_95`,
+            `identity_aware_persistent_repeat_penalty`,
+            `identity_aware_persistent_vs_witness_certified_95`): proves
+           `q_tot = r * m = Omega(r / eps^2)` for `0 < a_eff < D`.
+       (b) General Adaptive Full-Transcript Repeat Strategies
+           (`AdaptiveRepeatStrategy`, `le_cam_two_point_weighted`,
+            `noisy_two_sided_weighted_it_lower_bound_95`,
+            `adaptAcceptMass_bounds`, `adaptFalsePos_complement_identity`,
+            `identity_aware_adaptive_distinct_items_lower_bound_95`,
+            `identity_aware_adaptive_total_calls_lower_bound_95`,
+            `identity_aware_adaptive_vs_witness_certified_95`): proves that under a
+           latent persistent-FP mixture (`a_p / D` clean items sharing repeat law
+           `u1 / R` with persistent defects, transient clean items using `u0 / R`),
+           NO adaptive full-transcript strategy with arbitrary early stopping,
+           adaptive repeat allocation, and unaggregated repeat histories can beat
+           `Omega(a_p * (D - a_p) / (eps^2 * (s - a_p)^2))` distinct items or total
+           calls — strictly beaten by `alpha_cert = 0` dual-witness auditing.
+    4. Concrete numeric/certified satisfiability and adaptive-semantics witnesses.
 -/
 
 namespace SublinearOversight.IdentityAwareLimits
@@ -115,8 +126,8 @@ theorem identity_aware_indep_clean_fp_bound (a0 D : Int) (m r : Nat)
     D ^ r * ((D ^ r) ^ m - (D ^ r - a0 ^ r) ^ m) ≤ (m : Int) * a0 ^ r * (D ^ r) ^ m :=
   bernoulli_union_int (D ^ r) (a0 ^ r) m (int_pow_nonneg_local ha0 r) (int_pow_le_pow ha0 ha0D r)
 
-/-- When `20 * m * a0^r <= D^r` (i.e. `r = O(log(m))`), independent `r`-unanimity over `m`
-    items satisfies the exact `<= 5%` clean-fleet false-alarm gate. -/
+/-- When `20 * m * a0^r <= D^r` (equivalently `r >= log(20 * m) / log(D / a0)` for `0 < a0 < D`),
+    independent `r`-unanimity over `m` items satisfies the exact `<= 5%` clean-fleet gate. -/
 theorem identity_aware_indep_95_clean_gate (a0 D : Int) (m r : Nat)
     (ha0 : 0 ≤ a0) (ha0D : a0 ≤ D) (hD : 0 < D)
     (hGate : 20 * (m : Int) * a0 ^ r ≤ D ^ r) :
@@ -448,5 +459,540 @@ theorem witness_persistent_vs_certified_95 (m : Nat) (T : List Bool → Bool)
   identity_aware_persistent_vs_witness_certified_95 10000 100 25 100 100 2 100 100 m 5 T
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide) hFP hFN (by decide)
+
+/-!
+  Section 5: General Adaptive Full-Transcript Identity-Aware Repeat Strategies.
+
+  Models ANY adaptive auditor with total query budget `Q` and distinct-item budget `M`:
+  at every decision node (implicitly conditioning on the full unaggregated repeat transcript
+  of all items queried so far), the strategy may stop early with a Boolean verdict, draw a
+  fresh i.i.d. item (`queryNew`), or re-query any previously drawn item `idx : Fin k`
+  (`repeatItem idx`) as many times and in any interleaved order as desired.
+
+  Under the latent persistent-FP mixture model:
+    - Each freshly drawn item has latent type `z_i : Bool` drawn i.i.d.:
+      `Pr_{H0}[z_i = true] = a_p / D` (persistent clean-FP item),
+      `Pr_{H1}[z_i = true] = (N * a_p + B * (s - a_p)) / (N * D)`.
+    - Conditioned on `z_i = true`, each repeat query returns `true` with probability `u1 / R`
+      (e.g., `u1 = R` deterministic flagging, or any shared persistent repeat law).
+    - Conditioned on `z_i = false`, each repeat query returns `true` with probability `u0 / R`
+      (arbitrary transient noise `0 <= u0 <= R`).
+-/
+
+/-- General adaptive full-transcript identity-aware repeat strategy with remaining total
+    query budget `q`, remaining distinct-item draw budget `m`, and `k` items drawn so far. -/
+inductive AdaptiveRepeatStrategy : Nat → Nat → Nat → Type
+  | stop (verdict : Bool) : AdaptiveRepeatStrategy q m k
+  | queryNew (onTrue onFalse : AdaptiveRepeatStrategy q m (k + 1)) :
+      AdaptiveRepeatStrategy (q + 1) (m + 1) k
+  | repeatItem (idx : Fin k) (onTrue onFalse : AdaptiveRepeatStrategy q m k) :
+      AdaptiveRepeatStrategy (q + 1) m k
+
+/-- Exact conditional rejection (alarm) mass of an adaptive full-transcript strategy given
+    latent item types `zs`, scaled by `R^q` (integer numerator over `R^q`). -/
+def adaptAcceptMass (u0 u1 R : Int) (zs : List Bool) :
+    {q m k : Nat} → AdaptiveRepeatStrategy q m k → Int
+  | q, _, _, .stop true => R ^ q
+  | _, _, _, .stop false => 0
+  | _, _, k, .queryNew onT onF =>
+      let u := if zs.getD k false then u1 else u0
+      u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF
+  | _, _, _, .repeatItem idx onT onF =>
+      let u := if zs.getD idx.val false then u1 else u0
+      u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF
+
+/-- Exact unnormalized clean-fleet false-positive mass over denominator `D^M * R^Q`. -/
+def adaptFalsePosMass (a0 D u0 u1 R : Int) {Q M : Nat}
+    (strat : AdaptiveRepeatStrategy Q M 0) : Int :=
+  sumBits M (fun zs => pmf a0 D zs * adaptAcceptMass u0 u1 R zs strat)
+
+/-- Exact unnormalized defective-fleet false-negative mass over denominator `D^M * R^Q`. -/
+def adaptFalseNegMass (a1 D u0 u1 R : Int) {Q M : Nat}
+    (strat : AdaptiveRepeatStrategy Q M 0) : Int :=
+  sumBits M (fun zs => pmf a1 D zs * (R ^ Q - adaptAcceptMass u0 u1 R zs strat))
+
+private theorem sumBits_add_local (q : Nat) (f g : List Bool → Int) :
+    sumBits q (fun xs => f xs + g xs) = sumBits q f + sumBits q g := by
+  induction q generalizing f g with
+  | zero => simp [sumBits]
+  | succ n ih =>
+    simp only [sumBits]
+    rw [ih (fun xs => f (true :: xs)) (fun xs => g (true :: xs)),
+        ih (fun xs => f (false :: xs)) (fun xs => g (false :: xs))]
+    omega
+
+private theorem sumBits_mul_const_local (q : Nat) (c : Int) (f : List Bool → Int) :
+    sumBits q (fun xs => c * f xs) = c * sumBits q f := by
+  induction q generalizing f with
+  | zero => simp [sumBits]
+  | succ n ih =>
+    simp only [sumBits]
+    rw [ih (fun xs => f (true :: xs)), ih (fun xs => f (false :: xs)), Int.mul_add]
+
+private theorem sumBits_mono_len_local (q : Nat) {f g : List Bool → Int}
+    (h : ∀ xs, xs.length = q → f xs ≤ g xs) :
+    sumBits q f ≤ sumBits q g := by
+  induction q generalizing f g with
+  | zero =>
+    simp only [sumBits]
+    exact h [] rfl
+  | succ n ih =>
+    simp only [sumBits]
+    have h1 := ih (fun xs hlen => h (true :: xs) (by simp [hlen]))
+    have h2 := ih (fun xs hlen => h (false :: xs) (by simp [hlen]))
+    omega
+
+private theorem sumBits_nonneg_len_local (q : Nat) {f : List Bool → Int}
+    (h : ∀ xs, xs.length = q → 0 ≤ f xs) :
+    0 ≤ sumBits q f := by
+  induction q generalizing f with
+  | zero =>
+    simp only [sumBits]
+    exact h [] rfl
+  | succ n ih =>
+    simp only [sumBits]
+    have h1 := ih (fun xs hlen => h (true :: xs) (by simp [hlen]))
+    have h2 := ih (fun xs hlen => h (false :: xs) (by simp [hlen]))
+    omega
+
+private theorem pmf_nonneg_local (a D : Int) (ha : 0 ≤ a) (haD : a ≤ D) (xs : List Bool) :
+    0 ≤ pmf a D xs := by
+  induction xs with
+  | nil => simp [pmf]
+  | cons b tl ih =>
+    cases b with
+    | true =>
+      simp only [pmf]
+      exact Int.mul_nonneg ha ih
+    | false =>
+      simp only [pmf]
+      exact Int.mul_nonneg (by omega) ih
+
+private theorem absInt_nonneg_local (x : Int) : 0 ≤ absInt x := by
+  unfold absInt
+  split <;> omega
+
+private theorem int_sq_nonneg_local (x : Int) : 0 ≤ x * x := by
+  by_cases hx : 0 ≤ x
+  · exact Int.mul_nonneg hx hx
+  · have hneg : 0 ≤ -x := by omega
+    have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
+    rw [Int.neg_mul_neg] at hmul
+    exact hmul
+
+/-- Conditional mass conservation and bounds: for every adaptive full-transcript strategy,
+    `0 <= adaptAcceptMass u0 u1 R zs strat <= R^q`. -/
+theorem adaptAcceptMass_bounds (u0 u1 R : Int) (zs : List Bool)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) :
+    ∀ {q m k : Nat} (strat : AdaptiveRepeatStrategy q m k),
+      0 ≤ adaptAcceptMass u0 u1 R zs strat ∧ adaptAcceptMass u0 u1 R zs strat ≤ R ^ q
+  | q, _, _, .stop true => by
+    simp only [adaptAcceptMass]
+    exact ⟨int_pow_nonneg_local (by omega) q, Int.le_refl _⟩
+  | q, _, _, .stop false => by
+    simp only [adaptAcceptMass]
+    exact ⟨Int.le_refl _, int_pow_nonneg_local (by omega) q⟩
+  | q + 1, _, k, .queryNew onT onF => by
+    simp only [adaptAcceptMass]
+    have hT := adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R onT
+    have hF := adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R onF
+    have hu : 0 ≤ (if zs.getD k false then u1 else u0) ∧
+        (if zs.getD k false then u1 else u0) ≤ R := by
+      split <;> exact ⟨by omega, by omega⟩
+    let u := if zs.getD k false then u1 else u0
+    change 0 ≤ u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF ∧
+      u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF ≤ R ^ (q + 1)
+    have hnn1 : 0 ≤ u * adaptAcceptMass u0 u1 R zs onT := Int.mul_nonneg hu.1 hT.1
+    have hnn2 : 0 ≤ (R - u) * adaptAcceptMass u0 u1 R zs onF := Int.mul_nonneg (by omega) hF.1
+    have hub1 : u * adaptAcceptMass u0 u1 R zs onT ≤ u * R ^ q :=
+      Int.mul_le_mul_of_nonneg_left hT.2 hu.1
+    have hub2 : (R - u) * adaptAcceptMass u0 u1 R zs onF ≤ (R - u) * R ^ q :=
+      Int.mul_le_mul_of_nonneg_left hF.2 (by omega)
+    have hsum : u * R ^ q + (R - u) * R ^ q = R ^ (q + 1) := by
+      rw [← Int.add_mul, Int.pow_succ]
+      have hR : u + (R - u) = R := by omega
+      rw [hR, Int.mul_comm]
+    exact ⟨by omega, by omega⟩
+  | q + 1, _, _, .repeatItem idx onT onF => by
+    simp only [adaptAcceptMass]
+    have hT := adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R onT
+    have hF := adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R onF
+    have hu : 0 ≤ (if zs.getD idx.val false then u1 else u0) ∧
+        (if zs.getD idx.val false then u1 else u0) ≤ R := by
+      split <;> exact ⟨by omega, by omega⟩
+    let u := if zs.getD idx.val false then u1 else u0
+    change 0 ≤ u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF ∧
+      u * adaptAcceptMass u0 u1 R zs onT + (R - u) * adaptAcceptMass u0 u1 R zs onF ≤ R ^ (q + 1)
+    have hnn1 : 0 ≤ u * adaptAcceptMass u0 u1 R zs onT := Int.mul_nonneg hu.1 hT.1
+    have hnn2 : 0 ≤ (R - u) * adaptAcceptMass u0 u1 R zs onF := Int.mul_nonneg (by omega) hF.1
+    have hub1 : u * adaptAcceptMass u0 u1 R zs onT ≤ u * R ^ q :=
+      Int.mul_le_mul_of_nonneg_left hT.2 hu.1
+    have hub2 : (R - u) * adaptAcceptMass u0 u1 R zs onF ≤ (R - u) * R ^ q :=
+      Int.mul_le_mul_of_nonneg_left hF.2 (by omega)
+    have hsum : u * R ^ q + (R - u) * R ^ q = R ^ (q + 1) := by
+      rw [← Int.add_mul, Int.pow_succ]
+      have hR : u + (R - u) = R := by omega
+      rw [hR, Int.mul_comm]
+    exact ⟨by omega, by omega⟩
+
+/-- Exact total probability conservation for any adaptive strategy under `a0 / D`. -/
+theorem adaptFalsePos_complement_identity (a0 D u0 u1 R : Int) {Q M : Nat}
+    (strat : AdaptiveRepeatStrategy Q M 0) :
+    adaptFalsePosMass a0 D u0 u1 R strat +
+      sumBits M (fun zs => pmf a0 D zs * (R ^ Q - adaptAcceptMass u0 u1 R zs strat)) =
+      D ^ M * R ^ Q := by
+  unfold adaptFalsePosMass
+  rw [← sumBits_add_local]
+  have hcongr :
+      sumBits M (fun zs =>
+        pmf a0 D zs * adaptAcceptMass u0 u1 R zs strat +
+        pmf a0 D zs * (R ^ Q - adaptAcceptMass u0 u1 R zs strat)) =
+      sumBits M (fun zs => R ^ Q * pmf a0 D zs) := by
+    have step : ∀ q, ∀ f g : List Bool → Int, (∀ xs, f xs = g xs) → sumBits q f = sumBits q g := by
+      intro q
+      induction q with
+      | zero => intro f g h; simp [sumBits, h]
+      | succ n ih =>
+        intro f g h
+        simp only [sumBits]
+        rw [ih _ _ (fun xs => h (true :: xs)), ih _ _ (fun xs => h (false :: xs))]
+    apply step
+    intro zs
+    rw [← Int.mul_add]
+    have h1 : adaptAcceptMass u0 u1 R zs strat + (R ^ Q - adaptAcceptMass u0 u1 R zs strat) = R ^ Q := by
+      omega
+    rw [h1, Int.mul_comm]
+  rw [hcongr, sumBits_mul_const_local, sumBits_pmf, Int.mul_comm]
+
+/--
+  Generalized Randomized / Weighted Le Cam Two-Point Lemma:
+  For ANY bounded soft test `f : List Bool -> Int` satisfying `0 <= f xs <= W` on transcripts
+  of length `M` (covering arbitrary randomized rules and conditional adaptive repeat trees),
+    `2 * W * D^M <= 2 * (FP_f + FN_f) + W * L1(P0^M, P1^M)`.
+-/
+theorem le_cam_two_point_weighted (a0 a1 D W : Int) (M : Nat) (f : List Bool → Int)
+    (hf : ∀ xs, xs.length = M → 0 ≤ f xs ∧ f xs ≤ W) :
+    2 * W * D ^ M ≤
+      2 * (sumBits M (fun xs => pmf a0 D xs * f xs) +
+           sumBits M (fun xs => pmf a1 D xs * (W - f xs))) +
+      W * l1Dist a0 a1 D M := by
+  have hsum : sumBits M (fun xs => W * (pmf a0 D xs + pmf a1 D xs)) = 2 * W * D ^ M := by
+    rw [sumBits_mul_const_local, sumBits_add_local, sumBits_pmf, sumBits_pmf]
+    have h2 : W * (D ^ M + D ^ M) = 2 * W * D ^ M := by
+      have : (2 : Int) = 1 + 1 := by decide
+      calc
+        W * (D ^ M + D ^ M) = (1 + 1) * (W * D ^ M) := by
+          rw [Int.add_mul, Int.one_mul, Int.mul_add]
+        _ = 2 * (W * D ^ M) := by rw [← this]
+        _ = 2 * W * D ^ M := by ac_rfl
+    exact h2
+  have hrhs :
+      2 * (sumBits M (fun xs => pmf a0 D xs * f xs) +
+           sumBits M (fun xs => pmf a1 D xs * (W - f xs))) +
+      W * l1Dist a0 a1 D M =
+      sumBits M (fun xs =>
+        2 * (pmf a0 D xs * f xs + pmf a1 D xs * (W - f xs)) +
+        W * absInt (pmf a1 D xs - pmf a0 D xs)) := by
+    unfold l1Dist
+    rw [← sumBits_add_local, ← sumBits_mul_const_local, ← sumBits_mul_const_local, ← sumBits_add_local]
+  rw [← hsum, hrhs]
+  apply sumBits_mono_len_local
+  intro xs hlen
+  have hfb := hf xs hlen
+  let p0 := pmf a0 D xs
+  let p1 := pmf a1 D xs
+  let v := f xs
+  change W * (p0 + p1) ≤ 2 * (p0 * v + p1 * (W - v)) + W * absInt (p1 - p0)
+  unfold absInt
+  by_cases hle : 0 ≤ p1 - p0
+  · simp only [hle, ↓reduceIte]
+    have hdiff : 0 ≤ (p1 - p0) * (W - v) := Int.mul_nonneg hle (by omega)
+    have hid : 2 * (p0 * v + p1 * (W - v)) + W * (p1 - p0) - W * (p0 + p1) =
+        2 * ((p1 - p0) * (W - v)) := by
+      have e1 : p1 * (W - v) = p1 * W - p1 * v := Int.mul_sub p1 W v
+      have e2 : (p1 - p0) * (W - v) = p1 * W - p1 * v - (p0 * W - p0 * v) := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+      have e3 : W * (p1 - p0) = W * p1 - W * p0 := Int.mul_sub W p1 p0
+      have e4 : W * (p0 + p1) = W * p0 + W * p1 := Int.mul_add W p0 p1
+      have c1 : p0 * W = W * p0 := Int.mul_comm p0 W
+      have c2 : p1 * W = W * p1 := Int.mul_comm p1 W
+      rw [e1, e2, e3, e4, c1, c2]
+      omega
+    omega
+  · simp only [hle, ↓reduceIte]
+    have hdiff : 0 ≤ (p0 - p1) * v := Int.mul_nonneg (by omega) hfb.1
+    have hid : 2 * (p0 * v + p1 * (W - v)) + W * -(p1 - p0) - W * (p0 + p1) =
+        2 * ((p0 - p1) * v) := by
+      have hneg : -(p1 - p0) = p0 - p1 := by omega
+      have e1 : p1 * (W - v) = p1 * W - p1 * v := Int.mul_sub p1 W v
+      have e2 : (p0 - p1) * v = p0 * v - p1 * v := Int.sub_mul p0 p1 v
+      have e3 : W * (p0 - p1) = W * p0 - W * p1 := Int.mul_sub W p0 p1
+      have e4 : W * (p0 + p1) = W * p0 + W * p1 := Int.mul_add W p0 p1
+      have c2 : p1 * W = W * p1 := Int.mul_comm p1 W
+      rw [hneg, e1, e2, e3, e4, c2]
+      omega
+    omega
+
+/--
+  Weighted / Randomized Information-Theoretic Lower Bound at 95%/5%:
+  For ANY bounded soft test `f : List Bool -> Int` (`0 <= f xs <= W`, `0 < W`) on `M`
+  i.i.d. latent draws clearing FPR <= 5% and FNR <= 5% (`0 < a0 < D`, `0 <= a1 <= D`),
+    `3 * a0 * (D - a0) < 4 * M * (a1 - a0)^2`.
+-/
+theorem noisy_two_sided_weighted_it_lower_bound_95
+    (a0 a1 D W : Int) (M : Nat) (f : List Bool → Int)
+    (ha0 : 0 < a0) (ha0D : a0 < D) (hW : 0 < W)
+    (hf : ∀ xs, xs.length = M → 0 ≤ f xs ∧ f xs ≤ W)
+    (hFP : 20 * sumBits M (fun xs => pmf a0 D xs * f xs) ≤ W * D ^ M)
+    (hFN : 20 * sumBits M (fun xs => pmf a1 D xs * (W - f xs)) ≤ W * D ^ M) :
+    3 * a0 * (D - a0) < 4 * (M : Int) * ((a1 - a0) * (a1 - a0)) := by
+  by_cases h : 3 * a0 * (D - a0) < 4 * (M : Int) * ((a1 - a0) * (a1 - a0))
+  · exact h
+  · exfalso
+    let V := a0 * (D - a0)
+    let Δ := (a1 - a0) * (a1 - a0)
+    have hVpos : 0 < V := Int.mul_pos ha0 (by omega)
+    have hΔnn : 0 ≤ Δ := int_sq_nonneg_local (a1 - a0)
+    have hM_le : 4 * ((M : Int) * Δ) ≤ 3 * V := by
+      change ¬ (3 * a0 * (D - a0) < 4 * (M : Int) * Δ) at h
+      have hassoc : 4 * ((M : Int) * Δ) = 4 * (M : Int) * Δ := by ac_rfl
+      have hVdef : 3 * V = 3 * a0 * (D - a0) := by
+        change 3 * (a0 * (D - a0)) = 3 * a0 * (D - a0); ac_rfl
+      omega
+    have hMΔ : (M : Int) * Δ < V := by omega
+    have hbern := bernoulli_upper_int V Δ M hVpos hΔnn hMΔ
+    have hV4 : V ≤ 4 * (V - (M : Int) * Δ) := by omega
+    have hpow_nn : 0 ≤ (V + Δ) ^ M := int_pow_nonneg_local (by omega) M
+    have h1 : (V + Δ) ^ M * V ≤ (V + Δ) ^ M * (4 * (V - (M : Int) * Δ)) :=
+      Int.mul_le_mul_of_nonneg_left hV4 hpow_nn
+    have h2 : (V + Δ) ^ M * (4 * (V - (M : Int) * Δ)) ≤ 4 * V ^ (M + 1) := by
+      have hm := Int.mul_le_mul_of_nonneg_left hbern (by decide : (0 : Int) ≤ 4)
+      have ha : (V + Δ) ^ M * (4 * (V - (M : Int) * Δ)) = 4 * ((V + Δ) ^ M * (V - (M : Int) * Δ)) := by
+        ac_rfl
+      rw [ha]; exact hm
+    have h3 : (V + Δ) ^ M * V ≤ (4 * V ^ M) * V := by
+      rw [Int.pow_succ] at h2
+      have ha : 4 * (V ^ M * V) = (4 * V ^ M) * V := by ac_rfl
+      rw [ha] at h2
+      exact Int.le_trans h1 h2
+    have h4 : (V + Δ) ^ M ≤ 4 * V ^ M := Int.le_of_mul_le_mul_right h3 hVpos
+    have htv := tv_chi2_bound a0 a1 D M (by omega) (by omega)
+    have hDpos : 0 < D ^ M := int_pow_pos_local (by omega) M
+    have hD2pos : 0 < D ^ M * D ^ M := Int.mul_pos hDpos hDpos
+    have htv2 : V ^ M * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) ≤
+        (D ^ M * D ^ M) * (3 * V ^ M) := by
+      have hdiff_le : (V + Δ) ^ M - V ^ M ≤ 3 * V ^ M := by omega
+      exact Int.le_trans htv (Int.mul_le_mul_of_nonneg_left hdiff_le (by omega))
+    have hVM_pos : 0 < V ^ M := int_pow_pos_local hVpos M
+    have hl1_sq_ub : l1Dist a0 a1 D M * l1Dist a0 a1 D M ≤ 3 * (D ^ M * D ^ M) := by
+      have hr : (D ^ M * D ^ M) * (3 * V ^ M) = (3 * (D ^ M * D ^ M)) * V ^ M := by ac_rfl
+      have hl : V ^ M * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) =
+          (l1Dist a0 a1 D M * l1Dist a0 a1 D M) * V ^ M := Int.mul_comm _ _
+      rw [hr, hl] at htv2
+      exact Int.le_of_mul_le_mul_right htv2 hVM_pos
+    have hlecam := le_cam_two_point_weighted a0 a1 D W M f hf
+    have hl1_w : 9 * (W * D ^ M) ≤ 5 * (W * l1Dist a0 a1 D M) := by
+      have h2w : 2 * W * D ^ M = 2 * (W * D ^ M) := by ac_rfl
+      rw [h2w] at hlecam
+      omega
+    have hl1_lb : 9 * D ^ M ≤ 5 * l1Dist a0 a1 D M := by
+      have hL : W * (9 * D ^ M) = 9 * (W * D ^ M) := by ac_rfl
+      have hR : W * (5 * l1Dist a0 a1 D M) = 5 * (W * l1Dist a0 a1 D M) := by ac_rfl
+      have hmul : W * (9 * D ^ M) ≤ W * (5 * l1Dist a0 a1 D M) := by rw [hL, hR]; exact hl1_w
+      by_cases hle : 9 * D ^ M ≤ 5 * l1Dist a0 a1 D M
+      · exact hle
+      · have hgt : 5 * l1Dist a0 a1 D M < 9 * D ^ M := by omega
+        have hlt := Int.mul_lt_mul_of_pos_left hgt hW
+        omega
+    have hl1_nn : 0 ≤ l1Dist a0 a1 D M := sumBits_nonneg_len_local M (fun _ _ => absInt_nonneg_local _)
+    have hl1_sq_lb : (9 * D ^ M) * (9 * D ^ M) ≤ (5 * l1Dist a0 a1 D M) * (5 * l1Dist a0 a1 D M) := by
+      have ha : (9 * D ^ M) * (9 * D ^ M) ≤ (9 * D ^ M) * (5 * l1Dist a0 a1 D M) :=
+        Int.mul_le_mul_of_nonneg_left hl1_lb (by omega)
+      have hb : (9 * D ^ M) * (5 * l1Dist a0 a1 D M) ≤ (5 * l1Dist a0 a1 D M) * (5 * l1Dist a0 a1 D M) :=
+        Int.mul_le_mul_of_nonneg_right hl1_lb (by omega)
+      exact Int.le_trans ha hb
+    have h81 : (9 * D ^ M) * (9 * D ^ M) = 81 * (D ^ M * D ^ M) := by
+      have : (9 : Int) * 9 = 81 := by decide
+      calc
+        (9 * D ^ M) * (9 * D ^ M) = (9 * 9) * (D ^ M * D ^ M) := by ac_rfl
+        _ = 81 * (D ^ M * D ^ M) := by rw [this]
+    have h25 : (5 * l1Dist a0 a1 D M) * (5 * l1Dist a0 a1 D M) = 25 * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) := by
+      have : (5 : Int) * 5 = 25 := by decide
+      calc
+        (5 * l1Dist a0 a1 D M) * (5 * l1Dist a0 a1 D M)
+            = (5 * 5) * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) := by ac_rfl
+        _ = 25 * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) := by rw [this]
+    have h75 : 25 * (l1Dist a0 a1 D M * l1Dist a0 a1 D M) ≤ 75 * (D ^ M * D ^ M) := by
+      have hm := Int.mul_le_mul_of_nonneg_left hl1_sq_ub (by decide : (0 : Int) ≤ 25)
+      have : 25 * (3 * (D ^ M * D ^ M)) = 75 * (D ^ M * D ^ M) := by
+        have h253 : (25 : Int) * 3 = 75 := by decide
+        calc
+          25 * (3 * (D ^ M * D ^ M)) = (25 * 3) * (D ^ M * D ^ M) := by ac_rfl
+          _ = 75 * (D ^ M * D ^ M) := by rw [h253]
+      rw [this] at hm
+      exact hm
+    rw [h81, h25] at hl1_sq_lb
+    omega
+
+/--
+  Adaptive Full-Transcript Distinct-Items Lower Bound at 95%/5% (Unlimited Repeats Per Item):
+  Under the latent persistent-FP mixture (`0 < a_p < D`, `0 <= s <= D`, `0 <= B <= N`, `0 < N`,
+  shared persistent repeat rate `0 <= u1 <= R`, arbitrary transient noise `0 <= u0 <= R`, `0 < R`),
+  ANY adaptive full-transcript repeat strategy `strat : AdaptiveRepeatStrategy Q M 0`
+  (regardless of repeat budget `Q`, adaptive early stopping, or full unaggregated repeat
+  transcripts!) achieving clean FPR <= 5% and defective FNR <= 5% MUST inspect
+    `3 * a_p * (D - a_p) * N^2 < 4 * M * B^2 * (s - a_p)^2`
+  distinct items.
+-/
+theorem identity_aware_adaptive_distinct_items_lower_bound_95
+    (N B a_p s D u0 u1 R : Int) (Q M : Nat) (strat : AdaptiveRepeatStrategy Q M 0)
+    (hN : 0 < N) (hap0 : 0 < a_p) (hapD : a_p < D)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) (hR : 0 < R)
+    (hFP : 20 * adaptFalsePosMass (N * a_p) (N * D) u0 u1 R strat ≤ R ^ Q * (N * D) ^ M)
+    (hFN : 20 * adaptFalseNegMass (N * a_p + B * (s - a_p)) (N * D) u0 u1 R strat ≤
+      R ^ Q * (N * D) ^ M) :
+    3 * a_p * (D - a_p) * (N * N) < 4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+  have h1 := noisy_two_sided_weighted_it_lower_bound_95
+    (N * a_p) (N * a_p + B * (s - a_p)) (N * D) (R ^ Q) M
+    (fun zs => adaptAcceptMass u0 u1 R zs strat)
+    (Int.mul_pos hN hap0) (Int.mul_lt_mul_of_pos_left hapD hN)
+    (int_pow_pos_local hR Q)
+    (fun zs _ => adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R strat)
+    hFP hFN
+  have hL : 3 * (N * a_p) * (N * D - N * a_p) = 3 * a_p * (D - a_p) * (N * N) := by
+    rw [← Int.mul_sub]
+    ac_rfl
+  have hR' : 4 * (M : Int) * ((N * a_p + B * (s - a_p) - N * a_p) * (N * a_p + B * (s - a_p) - N * a_p)) =
+      4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+    have hsub : N * a_p + B * (s - a_p) - N * a_p = B * (s - a_p) := by omega
+    rw [hsub]
+    ac_rfl
+  rw [hL, hR'] at h1
+  exact h1
+
+/--
+  Adaptive Full-Transcript Total-Calls Lower Bound at 95%/5%:
+  Since any strategy with total query budget `Q` can draw at most `M = Q` distinct items,
+  EVERY adaptive full-transcript repeat strategy `strat : AdaptiveRepeatStrategy Q Q 0`
+  clearing 95%/5% under persistent clean FP `0 < a_p < D` MUST obey
+    `3 * a_p * (D - a_p) * N^2 < 4 * Q * B^2 * (s - a_p)^2`,
+  i.e., `Q = Omega(alpha_p * (1 - alpha_p) / (eps^2 * (s/D - alpha_p)^2))`.
+-/
+theorem identity_aware_adaptive_total_calls_lower_bound_95
+    (N B a_p s D u0 u1 R : Int) (Q : Nat) (strat : AdaptiveRepeatStrategy Q Q 0)
+    (hN : 0 < N) (hap0 : 0 < a_p) (hapD : a_p < D)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) (hR : 0 < R)
+    (hFP : 20 * adaptFalsePosMass (N * a_p) (N * D) u0 u1 R strat ≤ R ^ Q * (N * D) ^ Q)
+    (hFN : 20 * adaptFalseNegMass (N * a_p + B * (s - a_p)) (N * D) u0 u1 R strat ≤
+      R ^ Q * (N * D) ^ Q) :
+    3 * a_p * (D - a_p) * (N * N) < 4 * (Q : Int) * (B * B) * ((s - a_p) * (s - a_p)) :=
+  identity_aware_adaptive_distinct_items_lower_bound_95 N B a_p s D u0 u1 R Q Q strat
+    hN hap0 hapD hu0 hu0R hu1 hu1R hR hFP hFN
+
+/--
+  Certified End-to-End Separation Against ALL Adaptive Full-Transcript Repeat Strategies:
+  Under coverage (`D * N <= m_w * s_w * B`) and crossover
+    `20 * c_w * m_w * B^2 * (s - a_p)^2 <= 3 * a_p * (D - a_p) * N^2`,
+  constructive dual-witness auditing (`q_w = 5 * m_w`) simultaneously proves exact `0` FP,
+  `>= 95%` detection (`<= 2^-5 < 5%` miss), AND strictly beats EVERY adaptive full-transcript
+  95%/5% repeat strategy `strat : AdaptiveRepeatStrategy Q Q 0` (`c_w * (5 * m_w) < Q`).
+-/
+theorem identity_aware_adaptive_vs_witness_certified_95
+    (N B a_p s D c_w s_w m_w Q : Nat) (u0 u1 R : Int)
+    (strat : AdaptiveRepeatStrategy Q Q 0)
+    (hB_pos : 0 < B) (hBN : B ≤ N) (hap_pos : 0 < a_p) (hapD : a_p < D)
+    (hswD : s_w ≤ D) (hgap : a_p ≠ s) (hmw : 1 ≤ m_w)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) (hR : 0 < R)
+    (hcov : D * N ≤ m_w * (s_w * B))
+    (hFP : 20 * adaptFalsePosMass ((N : Int) * (a_p : Int)) ((N : Int) * (D : Int)) u0 u1 R strat ≤
+      R ^ Q * ((N : Int) * (D : Int)) ^ Q)
+    (hFN : 20 * adaptFalseNegMass ((N : Int) * (a_p : Int) + (B : Int) * ((s : Int) - (a_p : Int)))
+      ((N : Int) * (D : Int)) u0 u1 R strat ≤ R ^ Q * ((N : Int) * (D : Int)) ^ Q)
+    (h_cross : 20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) ≤
+      3 * (a_p : Int) * ((D : Int) - (a_p : Int)) * ((N : Int) * (N : Int))) :
+    JudgeAwareAudit.upper 0 (D : Int) (5 * m_w) 1 = 0 ∧
+    (D * N - s_w * B) ^ (5 * m_w) * 2 ^ 5 ≤ (D * N) ^ (5 * m_w) ∧
+    (c_w : Int) * ((5 * m_w : Nat) : Int) < (Q : Int) := by
+  have hw := ChernoffAndWitness.witness_zero_fp_sublinear N B D s_w m_w 5 hBN hswD hmw hcov
+  have hlb := identity_aware_adaptive_total_calls_lower_bound_95
+    (N : Int) (B : Int) (a_p : Int) (s : Int) (D : Int) u0 u1 R Q strat
+    (by omega) (by omega) (by omega) hu0 hu0R hu1 hu1R hR hFP hFN
+  have hdiff_sq_pos : 0 < ((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)) := by
+    by_cases hlt : (a_p : Int) < (s : Int)
+    · exact Int.mul_pos (by omega) (by omega)
+    · have hneg : 0 < -((s : Int) - (a_p : Int)) := by omega
+      have hmul := Int.mul_pos hneg hneg
+      rw [Int.neg_mul_neg] at hmul
+      exact hmul
+  have hL : (c_w : Int) * ((5 * m_w : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) =
+      20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by
+    have h5m : ((5 * m_w : Nat) : Int) = 5 * (m_w : Int) := by omega
+    have h20 : (5 : Int) * 4 = 20 := by decide
+    rw [h5m]
+    calc
+      (c_w : Int) * (5 * (m_w : Int)) *
+          (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))))
+          = (5 * 4) * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+              (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by ac_rfl
+      _ = 20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+            (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by rw [h20]
+  have hR' : 4 * (Q : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) =
+      (Q : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) := by
+    ac_rfl
+  have htot : (c_w : Int) * ((5 * m_w : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) <
+      (Q : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) := by
+    rw [hL, ← hR']
+    exact Int.lt_of_le_of_lt h_cross hlb
+  have hsep : (c_w : Int) * ((5 * m_w : Nat) : Int) < (Q : Int) := by
+    by_cases hlt : (c_w : Int) * ((5 * m_w : Nat) : Int) < (Q : Int)
+    · exact hlt
+    · have hge : (Q : Int) ≤ (c_w : Int) * ((5 * m_w : Nat) : Int) := by omega
+      have hfac_nn : 0 ≤ 4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) :=
+        Int.mul_nonneg (Int.mul_nonneg (by decide) (Int.mul_nonneg (by omega) (by omega))) (by omega)
+      have hmul := Int.mul_le_mul_of_nonneg_right hge hfac_nn
+      omega
+  exact ⟨hw.1, hw.2, hsep⟩
+
+/-- Concrete adaptive strategy (early-stopping 2-unanimity on 1 item):
+    query item 0; if `true`, immediately re-query item 0 (`repeatItem 0`) and reject iff
+    the second repeat is also `true`; if the first call is `false`, stop early (`false`). -/
+def earlyStop2Unan : AdaptiveRepeatStrategy 2 1 0 :=
+  .queryNew
+    (.repeatItem ⟨0, by decide⟩ (.stop true) (.stop false))
+    (.stop false)
+
+/-- Witness 5 (Adaptive Semantics Exactness): `earlyStop2Unan` has exact unnormalized
+    clean-fleet FP mass `a_p * u1^2 + (D - a_p) * u0^2` over `D * R^2`. -/
+theorem witness_adaptive_repeat_exact_mass (a_p D u0 u1 R : Int) :
+    adaptFalsePosMass a_p D u0 u1 R earlyStop2Unan =
+      a_p * (u1 * u1) + (D - a_p) * (u0 * u0) := by
+  dsimp [adaptFalsePosMass, earlyStop2Unan, sumBits, pmf, adaptAcceptMass]
+  simp only [Int.pow_zero, Int.mul_one, Int.mul_zero, Int.add_zero]
+
+/-- Witness 6 (Adaptive Full-Transcript Certified Separation):
+    At `eps=1%` (`N=10000, B=100`), persistent clean FP `a_p=25%`, `s=100%`, deterministic
+    persistent repeat rate `u1=100, R=100`, arbitrary transient noise `u0=10`, certified
+    witness auditing (`s_w=100%, c_w=2, m_w=100 -> 1,000` cost units) strictly beats
+    EVERY adaptive full-transcript 95%/5% repeat strategy (`2 * 500 < Q`). -/
+theorem witness_adaptive_vs_certified_95 (Q : Nat) (strat : AdaptiveRepeatStrategy Q Q 0)
+    (hFP : 20 * adaptFalsePosMass ((10000 : Int) * 25) ((10000 : Int) * 100) 10 100 100 strat ≤
+      (100 : Int) ^ Q * ((10000 : Int) * 100) ^ Q)
+    (hFN : 20 * adaptFalseNegMass ((10000 : Int) * 25 + (100 : Int) * (100 - 25))
+      ((10000 : Int) * 100) 10 100 100 strat ≤
+      (100 : Int) ^ Q * ((10000 : Int) * 100) ^ Q) :
+    JudgeAwareAudit.upper 0 100 (5 * 100) 1 = 0 ∧
+    (100 * 10000 - 100 * 100) ^ (5 * 100) * 2 ^ 5 ≤ (100 * 10000) ^ (5 * 100) ∧
+    (2 : Int) * ((5 * 100 : Nat) : Int) < (Q : Int) :=
+  identity_aware_adaptive_vs_witness_certified_95 10000 100 25 100 100 2 100 100 Q 10 100 100 strat
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    hFP hFN (by decide)
 
 end SublinearOversight.IdentityAwareLimits

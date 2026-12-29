@@ -19,7 +19,16 @@
     "SublinearOversight.IdentityAwareLimits.witness_indep_repeat_sublinear_95",
     "SublinearOversight.IdentityAwareLimits.witness_persistent_floor_invariant",
     "SublinearOversight.IdentityAwareLimits.witness_persistent_1strike_collapse",
-    "SublinearOversight.IdentityAwareLimits.witness_persistent_vs_certified_95"
+    "SublinearOversight.IdentityAwareLimits.witness_persistent_vs_certified_95",
+    "SublinearOversight.IdentityAwareLimits.adaptAcceptMass_bounds",
+    "SublinearOversight.IdentityAwareLimits.adaptFalsePos_complement_identity",
+    "SublinearOversight.IdentityAwareLimits.le_cam_two_point_weighted",
+    "SublinearOversight.IdentityAwareLimits.noisy_two_sided_weighted_it_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_distinct_items_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_total_calls_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_vs_witness_certified_95",
+    "SublinearOversight.IdentityAwareLimits.witness_adaptive_repeat_exact_mass",
+    "SublinearOversight.IdentityAwareLimits.witness_adaptive_vs_certified_95"
   ],
   "axioms": {
     "SublinearOversight.IdentityAwareLimits.bernoulli_union_int": [
@@ -90,6 +99,46 @@
       "propext"
     ],
     "SublinearOversight.IdentityAwareLimits.witness_persistent_vs_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.adaptAcceptMass_bounds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.adaptFalsePos_complement_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.le_cam_two_point_weighted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.noisy_two_sided_weighted_it_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_distinct_items_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_total_calls_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_vs_witness_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_adaptive_repeat_exact_mass": [
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_adaptive_vs_certified_95": [
       "Classical.choice",
       "Quot.sound",
       "propext"

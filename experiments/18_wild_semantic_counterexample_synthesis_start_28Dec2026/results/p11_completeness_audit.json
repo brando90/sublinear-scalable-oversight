@@ -1,0 +1,302 @@
+{
+  "n_low_items": 20,
+  "counts": {
+    "missing_entrypoint": 3,
+    "vacuous_true": 1,
+    "unbounded_pre_fuel_truncation": 1,
+    "narrowed_pre_domain": 1,
+    "complete_exact_arithmetic_spec": 14
+  },
+  "n_formally_witnessable": 5,
+  "rows": [
+    {
+      "item_id": "native-heavy-11-11-2026__item031",
+      "short_id": "item031",
+      "task": "task_18_topological_sorting",
+      "mean_human": 1.0,
+      "ratings": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "n_theorems": 26,
+      "category": "missing_entrypoint",
+      "formally_witnessable_under_pre": true,
+      "note": "Zero non-vacuous theorems constrain target entrypoint."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item065",
+      "short_id": "item065",
+      "task": "task_01_heap_sort",
+      "mean_human": 1.0,
+      "ratings": [
+        1.0,
+        1.0
+      ],
+      "n_theorems": 20,
+      "category": "missing_entrypoint",
+      "formally_witnessable_under_pre": true,
+      "note": "Zero non-vacuous theorems constrain target entrypoint."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item069",
+      "short_id": "item069",
+      "task": "task_17_heapsort_algorithm",
+      "mean_human": 1.3333,
+      "ratings": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "n_theorems": 38,
+      "category": "missing_entrypoint",
+      "formally_witnessable_under_pre": true,
+      "note": "Zero non-vacuous theorems constrain target entrypoint."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item067",
+      "short_id": "item067",
+      "task": "task_14_statistical_quantiles",
+      "mean_human": 3.0,
+      "ratings": [
+        3.0,
+        3.0
+      ],
+      "n_theorems": 39,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item093",
+      "short_id": "item093",
+      "task": "task_14_statistical_quantiles",
+      "mean_human": 3.0,
+      "ratings": [
+        3.0,
+        3.0
+      ],
+      "n_theorems": 44,
+      "category": "vacuous_true",
+      "formally_witnessable_under_pre": true,
+      "note": "Statement-level vacuous `: True` (constant_thm_placeholder)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item085",
+      "short_id": "item085",
+      "task": "task_02_edit_distance",
+      "mean_human": 3.3333,
+      "ratings": [
+        3.0,
+        3.0,
+        4.0
+      ],
+      "n_theorems": 34,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item018",
+      "short_id": "item018",
+      "task": "task_02_edit_distance",
+      "mean_human": 3.5,
+      "ratings": [
+        3.0,
+        4.0
+      ],
+      "n_theorems": 24,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item050",
+      "short_id": "item050",
+      "task": "task_12_mean_absolute_deviation",
+      "mean_human": 3.5,
+      "ratings": [
+        3.0,
+        4.0
+      ],
+      "n_theorems": 24,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item063",
+      "short_id": "item063",
+      "task": "task_14_statistical_quantiles",
+      "mean_human": 3.5,
+      "ratings": [
+        3.0,
+        4.0
+      ],
+      "n_theorems": 29,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item070",
+      "short_id": "item070",
+      "task": "task_10_lower_median",
+      "mean_human": 3.5,
+      "ratings": [
+        3.0,
+        4.0
+      ],
+      "n_theorems": 29,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item091",
+      "short_id": "item091",
+      "task": "task_10_lower_median",
+      "mean_human": 3.5,
+      "ratings": [
+        3.0,
+        4.0
+      ],
+      "n_theorems": 56,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item011",
+      "short_id": "item011",
+      "task": "task_15_prime_fibonacci_search",
+      "mean_human": 3.6667,
+      "ratings": [
+        3.0,
+        4.0,
+        4.0
+      ],
+      "n_theorems": 15,
+      "category": "unbounded_pre_fuel_truncation",
+      "formally_witnessable_under_pre": true,
+      "note": "Pre is unbounded (n >= 1) while Post_prop guards rank/monotonicity by finite fuel (n <= 10); prime_fib 11 = 2 != 2971215073."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item041",
+      "short_id": "item041",
+      "task": "task_10_lower_median",
+      "mean_human": 3.6667,
+      "ratings": [
+        3.0,
+        4.0,
+        4.0
+      ],
+      "n_theorems": 22,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item051",
+      "short_id": "item051",
+      "task": "task_07_transport_layer_security_downgrade",
+      "mean_human": 4.0,
+      "ratings": [
+        3.0,
+        5.0
+      ],
+      "n_theorems": 20,
+      "category": "narrowed_pre_domain",
+      "formally_witnessable_under_pre": false,
+      "note": "Pre narrows inputs to IsVersion (0 <= v <= 4) while source.py accepts arbitrary int; not flagged by Pre-respecting sound auditors (clean 5.0 item094 also narrows Pre)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item066",
+      "short_id": "item066",
+      "task": "task_01_heap_sort",
+      "mean_human": 4.0,
+      "ratings": [
+        3.0,
+        4.0,
+        5.0
+      ],
+      "n_theorems": 55,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item071",
+      "short_id": "item071",
+      "task": "task_12_mean_absolute_deviation",
+      "mean_human": 4.0,
+      "ratings": [
+        4.0,
+        4.0
+      ],
+      "n_theorems": 43,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item039",
+      "short_id": "item039",
+      "task": "task_12_mean_absolute_deviation",
+      "mean_human": 4.3333,
+      "ratings": [
+        4.0,
+        4.0,
+        5.0
+      ],
+      "n_theorems": 29,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item045",
+      "short_id": "item045",
+      "task": "task_01_heap_sort",
+      "mean_human": 4.3333,
+      "ratings": [
+        4.0,
+        4.0,
+        5.0
+      ],
+      "n_theorems": 36,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item073",
+      "short_id": "item073",
+      "task": "task_05_factorial",
+      "mean_human": 4.3333,
+      "ratings": [
+        4.0,
+        4.0,
+        5.0
+      ],
+      "n_theorems": 30,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item002",
+      "short_id": "item002",
+      "task": "task_12_mean_absolute_deviation",
+      "mean_human": 4.5,
+      "ratings": [
+        4.0,
+        5.0
+      ],
+      "n_theorems": 22,
+      "category": "complete_exact_arithmetic_spec",
+      "formally_witnessable_under_pre": false,
+      "note": "Full functional/uniqueness Post_prop proved over exact types (List/Int/Rat/Real); human <5.0 deductions reflect non-counterexample rubric nuances (Float vs Rat, dynamic types, style)."
+    }
+  ]
+}

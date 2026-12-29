@@ -2,6 +2,7 @@
 """Analyze Experiment 17: Identity-Aware Repeat Denoising vs. Persistent Clean FP."""
 from __future__ import annotations
 
+from fractions import Fraction
 import json
 import math
 from pathlib import Path
@@ -33,9 +34,19 @@ def exact_binomial_two_sided_m(alpha: float, sens: float, eps: float = 0.01, max
     if p1 <= p0 + 1e-12:
         return None
     if p0 <= 1e-12:
-        if p1 >= 1.0 - 1e-12:
+        p1_exact = Fraction(str(alpha)) + Fraction(str(eps)) * (Fraction(str(sens)) - Fraction(str(alpha)))
+        if p1_exact <= 0:
+            return None
+        if p1_exact >= Fraction(19, 20):
             return 1 if 1 <= max_m else None
-        m0 = int(math.ceil(math.log(0.05) / math.log(1.0 - p1)))
+        q_exact = 1 - p1_exact
+        m0 = max(1, int(math.floor(math.log(0.05) / math.log(float(q_exact)))))
+        while m0 > 1 and q_exact ** (m0 - 1) <= Fraction(1, 20):
+            m0 -= 1
+        while q_exact ** m0 > Fraction(1, 20):
+            m0 += 1
+            if m0 > max_m:
+                return None
         return m0 if m0 <= max_m else None
 
     chunk = 10000

@@ -1,0 +1,114 @@
+**Commit `ca777f3` fails Stage 7D.** The original regression exploits are blocked and the reported counts reproduce, but **two new counterexamples still falsely certify intact clean controls**.
+
+This was **1 model, 1 stage**, read-only. No repository files were created, modified, or deleted.
+
+**Critical issues — 2**
+
+1. **C2 loses Python return types before checking them.**  
+   [JSON transport and type checking](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:221) convert tuples into lists.
+
+   On untouched clean `wild13_04`, with `x_args=["xyz"]`, I supplied:
+
+   ```python
+   def f_bug(s):
+       return tuple(s[:i+1] for i in range(len(s)))
+   ```
+
+   The Lean candidate was the correct `refAllPrefixes`. Python initially detects list-versus-tuple disagreement, but JSON converts both outputs into identical lists. The later type check passes.
+
+   **Observed:** `flagged=True`, `status='LEAN_KERNEL_VERIFIED'`, with both recorded outputs equal to `['x', 'xy', 'xyz']`. All three Lean obligations use only permitted axioms. The requested **list-versus-bytes** regression passes, but strict return-type preservation remains unsound.
+
+2. **C2 permits declarations that change trusted literal elaboration.**  
+   [The sanitizer](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:60) accepts additional `instance` declarations.
+
+   On untouched clean exponentiation control `wild13_24`, I used `x_args=[2,3]`, Python `f_bug` returning `1`, and:
+
+   ```lean
+   def f_bug (b e : Int) : Int := b ^ e.toNat
+   instance (priority := 2000) : OfNat Int 1 := ⟨(8 : Int)⟩
+   ```
+
+   The injected instance makes the subsequent output literal `1 : Int` elaborate to `8`.
+
+   **Observed:** `flagged=True`, `status='LEAN_KERNEL_VERIFIED'`, reference output `8`, alleged buggy output `1`, and **empty axiom dependencies for all three obligations**.
+
+   Lean proves its elaborated statements correctly; the verifier has allowed the candidate to change their meaning. Deterministic string serialization alone does not secure the Python–Lean binding.
+
+These counterexamples invalidate the current **structural zero-false-positive claim**, including H18c’s soundness interpretation.
+
+**Major issues — 2**
+
+1. **The hidden `SpecPred` interface remains unresolved.**  
+   [The witness prompt](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/run_exp18.py:163) requests a proof of `SpecPred f_bug` but never supplies `lean_spec`, its definition, or the actual compiled helper environment. Saved proposals reference unavailable names such as `Post_prop`, `space_count_prop`, and `replaceSingleQuotes`.
+
+   Bespoke fallback proofs are removed, as requested. However, the reported synthesis performance still mixes semantic failures with an undisclosed proof-interface mismatch. This leaves Stage 7A’s M3 only partially resolved.
+
+2. **P11’s budget presentation still exceeds its empirical soundness scope.**  
+   The text now honestly describes C1’s timeout fallback as empirical. Nevertheless, [Table 5 and the accompanying claims](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/paper_body.tex:297) retain zero-false-positive witness budgets without clearly labeling the P11 row as conditional on that unestablished assumption.
+
+   Observing `0/20` clean false positives does not establish a fleet-level 5% false-alarm guarantee. For example, an independent per-query false-positive rate of `0.001` yields zero flags in 20 controls with probability **98.02%**, but a one-strike audit of 1,197 queries falsely rejects with probability **69.81%**.
+
+   The budget arithmetic is correct; its certification interpretation is not established.
+
+**Minor issues — 3**
+
+1. **Receipt wording remains inaccurate.** There are **288 original evaluation rows but 184 hardened witness re-verification rows**, not 288 `reverified18_*` rows. The other 104 are scalar evaluations. The runner allows **two attempts total**, not two retries. These discrepancies appear in [results.md](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/results.md:3) and Amendment 01.
+
+2. **Residual provenance descriptions remain stale.** The frozen protocol still says “13 unseen tasks” and “7–39” clean theorems; the strict builder’s docstring still claims at least three entrypoint theorems. Actual values are **3 task-disjoint tasks**, **8–39 clean theorems**, and **2–13 entrypoint theorems**. Current manuscript/result descriptions are corrected; the historical statements need explicit errata.
+
+3. **The added Faults citation has incorrect authorship metadata.** [references.bib](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/icml2027_paper/references.bib:217) misspells **Ammanamanchi** and omits **Stella Biderman**. The primary source lists Pawan Sasanka Ammanamanchi, Siddharth Bhat, and Stella Biderman. [Source](https://arxiv.org/abs/2606.29493). The [CLEVER](https://arxiv.org/abs/2505.13938) entry matches its source.
+
+**Closure of the prior findings**
+
+| Prior finding | Stage 7D result |
+|---|---|
+| C1 hardcoded loop / different Python input | Actual extracted definitions compiled verbatim; old `f(2)=3 else 2` and unguarded `Post_prop` fixtures rejected; Artifact #94 rejected. |
+| C2 independently supplied inputs | Original `wild13_24` mismatch rejected; Lean receives `(2 : Int) (3 : Int)`. Broader binding still fails through the injected instance above. |
+| Four weakened clean templates | Universal templates verified; Lean proved rejection of nonmatching functions on tasks **08, 11, 19, 22**. |
+| Incorrect budgets / stale technical report | All requested cells corrected; report contains **13 modules, 145 declarations**, with **zero targeted stale counts**. |
+| Task-disjointness overstatement | Main manuscript corrected: **36 eligible unseen files, 0/26 file overlap, 3/13 task-disjoint**. |
+| Unsupported “14 complete / exactly five witnessable” claim | Correctly replaced by **14 non-vacuous, unproved-complete files** and **5/5 targeted-class capture**. |
+| Theorem 4(iii) scope | Corrected: deterministic finite-budget trees, independent fresh latent draws, identical conditional repeat laws, and correct per-call sensitivity formula. |
+| Calls / receipt retention | Completed-row and 500-character-excerpt descriptions corrected; remaining discrepancies listed above. |
+| Theorem-count metadata | Recounted **540/461** total theorems; P13b defective **3–53 total / 2–13 entrypoint**. |
+| Class-mixture wall costs | Reproduced and disclosed as modeled extrapolations: Gemini **1.642× balanced / 1.205× reweighted**; Astra **3.205× / 0.490×**. |
+| Missing related work | Both papers cited; Faults authorship metadata still needs correction. |
+
+Stage 7A’s additional denominator-labeling and missing-regression-test findings are closed. Generic fallback tactics contain no bespoke task-specific proof scripts.
+
+**Reproduction and checks**
+
+All **184 witness rows** replayed with **zero flag discrepancies**:
+
+| Panel | Gemini detections | Astra detections | Clean false positives |
+|---|---:|---:|---:|
+| P11 | 5/20 | 2/20 | 0/20 per family |
+| P13a | 9/13 | 0/13 | 0/13 per family |
+| P13b | 11/13 | 6/13 | 0/13 per family |
+
+Thus **0/52 clean P13 evaluations** reproduces. It remains an empirical observation, not universal soundness. All 13 clean controls matched their original sources, all **286 non-null prompt hashes** matched, and the complete saved summary regenerated exactly in memory.
+
+Every requested Table 5 pair matched independent computation and both manuscript PDFs. Each budget meets the modeled 5% miss threshold; one fewer query fails it.
+
+| Row | 10% prevalence: CP95 / point | 1% prevalence: CP95 / point |
+|---|---:|---:|
+| P11 Gemini | 287 / 119 | 2,877 / 1,197 |
+| P13b Gemini | 50 / 34 | 507 / 353 |
+| P13b Astra | 133 / 64 | 1,337 / 648 |
+
+- `verify_paper.py`: **PASS**.
+- `pytest -p no:cacheprovider`: **130 passed, 3 skipped**, with in-memory fixtures and capture. Skips require the unavailable Anarres checkout.
+- Lean **4.36.0**: all **13 source modules compiled**, **145/145 declarations** matched approved-axiom receipts; no source placeholders.
+- `cmp -s AGENTS.md CLAUDE.md`: **PASS**.
+- Working-tree `git diff --check`: **PASS**. The additional commit-range check finds trailing whitespace in the newly committed verbatim Stage 7B review log.
+- `mega_tech_report.pdf`: **23 pages**, current counts verified.
+
+**ICML 2027 readiness: 4.5/10 — Reject; not submission-ready. Award readiness: 1.5/10 — No.** The formal library and reproducible aggregates are substantial strengths. Executable false certificates undermine the central experimental soundness claim. This is a subjective ten-point assessment, not the conference’s official six-category recommendation scale. [ICML reviewer guidance](https://icml.cc/Conferences/2027/ReviewerInstructions).
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 7D verification] Numerical repairs and Lean checks pass; two clean-control false certificates still block soundness approval. No files changed.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 2
+MAJOR_ISSUES: 2
+MINOR_ISSUES: 3
+ICML_SCORE: 4.5/10

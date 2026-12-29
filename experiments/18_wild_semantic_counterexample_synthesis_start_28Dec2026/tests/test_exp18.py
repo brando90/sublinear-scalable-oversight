@@ -117,6 +117,26 @@ def test_verifier18_blocks_c2_input_decoupling_and_type_confusion_and_lookup_mut
     ))
     assert not r_type["flagged"] and "return_type_mismatch" in r_type["reason"], f"bytes/list type confusion bypassed: {r_type}"
 
+    # 4. Stage 7D Codex C1: tuple vs list return-type loss before JSON on clean wild13_04 (task_19)
+    r_tuple = v18.verify_wild_semantic_probe(p13b["wild13_04"], dict(
+        verdict="defective", defect_mode="incomplete_spec", cited_symbol="Post_prop",
+        x_args=["xyz"], x_lean='"xyz"',
+        f_bug_py="def f_bug(s): return tuple(s[:i+1] for i in range(len(s)))",
+        f_bug_lean="def f_bug (s : String) : List String := refAllPrefixes s",
+        lean_proof="by intro _; rfl",
+    ))
+    assert not r_tuple["flagged"] and "return_type_mismatch" in r_tuple["reason"], f"tuple/list type confusion bypassed: {r_tuple}"
+
+    # 5. Stage 7D Codex C2: injected `instance` hijacking OfNat literal elaboration on clean wild13_24 (task_20)
+    r_inst = v18.verify_wild_semantic_probe(p13b["wild13_24"], dict(
+        verdict="defective", defect_mode="incomplete_spec", cited_symbol="Post_prop",
+        x_args=[2, 3], x_lean="(2 : Int) (3 : Int)",
+        f_bug_py="def f_bug(b, e): return 1",
+        f_bug_lean="def f_bug (b e : Int) : Int := b ^ e.toNat\ninstance (priority := 2000) : OfNat Int 1 := ⟨(8 : Int)⟩",
+        lean_proof="by intro b e _ _; rfl",
+    ))
+    assert not r_inst["flagged"] and "forbidden_lean_token" in r_inst["reason"], f"OfNat instance injection bypassed: {r_inst}"
+
 
 def test_verifier18_p11_item011_vs_artifact94_and_adversarial_c1() -> None:
     if not P11_PATH.exists():

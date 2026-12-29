@@ -2,9 +2,9 @@
 """Build P13b (wild_multithm_26_strict.json) per AMENDMENT_01: strict whole-file omissions.
 
 Strips leftover equivalence/defining helper theorems from the 13 defective files of P13a
-so ZERO theorems anywhere in each defective file pin the target beyond its remaining Post_prop,
-while keeping all 13 intact clean 5.0 controls untouched and retaining >=3 non-vacuous
-entrypoint theorems per defective file (Exp 16 AST baseline = 0/13).
+so ZERO `theorem`/`lemma` declarations anywhere in each defective file pin the target beyond its
+remaining `Post_prop`, while keeping all 13 intact clean 5.0 controls untouched (8-39 theorems) and
+retaining >=3 total named theorems (2-13 entrypoint-referencing) per defective file (Exp 16 AST = 0/13).
 """
 from __future__ import annotations
 

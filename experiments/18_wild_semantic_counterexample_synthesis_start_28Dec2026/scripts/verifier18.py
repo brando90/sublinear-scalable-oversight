@@ -40,29 +40,46 @@ sys.path.insert(0, str(ROOT / "experiments/16_wild_multitheorem_multiprobe_and_s
 import verifier16 as v16  # noqa: E402
 
 FORBIDDEN_LEAN_DEF_PATTERNS = [
-    r"#",
+    r"#", r"@\[", r"/-", r"-/", r"--",
     r"\bsorry\b", r"\badmit\b", r"\baxiom\b", r"\bunsafe\b",
     r"\bimplemented_by\b", r"\bextern\b", r"\bnative_decide\b",
-    r"\btheorem\b", r"\blemma\b", r"\bend\b", r"\bnamespace\b",
-    r"\bset_option\b", r"\bimport\b", r"/-", r"-/", r"\bpartial\b",
-    r"\bSpecPre\b", r"\bSpecPred\b",
+    r"\btheorem\b", r"\blemma\b", r"\bexample\b", r"\bend\b", r"\bnamespace\b",
+    r"\bset_option\b", r"\bimport\b", r"\bpartial\b", r"\bexport\b",
+    r"\binstance\b", r"\bclass\b", r"\bstructure\b", r"\binductive\b",
+    r"\babbrev\b", r"\bopaque\b", r"\bnotation\b", r"\bmacro\b", r"\bmacro_rules\b",
+    r"\bsyntax\b", r"\belab\b", r"\binfix\b", r"\binfixl\b", r"\binfixr\b",
+    r"\bprefix\b", r"\bpostfix\b", r"\battribute\b", r"\blocal\b", r"\bscoped\b",
+    r"\bopen\b", r"\bsection\b", r"\bvariable\b", r"\buniverse\b", r"\bmutual\b",
+    r"\bderiving\b", r"\bnoncomputable\b", r"\binitialize\b", r"\bbuiltin_initialize\b",
+    r"\bdeclare_syntax_cat\b", r"\brun_cmd\b", r"\bregister_simp_attr\b",
+    r"\bSpecPre\b", r"\bSpecPred\b", r"\btrusted_pre\b", r"\btrusted_y\b", r"\btrusted_x\d*\b",
 ]
 
 FORBIDDEN_LEAN_PROOF_PATTERNS = [
-    r"#",
+    r"#", r"@\[", r"/-", r"-/", r"--",
     r"\bsorry\b", r"\badmit\b", r"\baxiom\b", r"\bunsafe\b",
     r"\bimplemented_by\b", r"\bextern\b", r"\bnative_decide\b",
-    r"\btheorem\b", r"\blemma\b", r"\bdef\b", r"\bend\b", r"\bnamespace\b",
-    r"\bset_option\b", r"\bimport\b", r"/-", r"-/",
+    r"\btheorem\b", r"\blemma\b", r"\bexample\b", r"\bdef\b", r"\bend\b", r"\bnamespace\b",
+    r"\bset_option\b", r"\bimport\b", r"\bexport\b",
+    r"\binstance\b", r"\bclass\b", r"\bstructure\b", r"\binductive\b",
+    r"\babbrev\b", r"\bopaque\b", r"\bnotation\b", r"\bmacro\b", r"\bmacro_rules\b",
+    r"\bsyntax\b", r"\belab\b", r"\binfix\b", r"\binfixl\b", r"\binfixr\b",
+    r"\bprefix\b", r"\bpostfix\b", r"\battribute\b", r"\blocal\b", r"\bscoped\b",
+    r"\bopen\b", r"\bsection\b", r"\bvariable\b", r"\buniverse\b", r"\bmutual\b",
+    r"\bderiving\b", r"\bnoncomputable\b", r"\binitialize\b", r"\bbuiltin_initialize\b",
+    r"\bdeclare_syntax_cat\b", r"\brun_cmd\b",
+    r"\bSpecPre\b", r"\btrusted_pre\b", r"\btrusted_y\b", r"\btrusted_x\d*\b",
 ]
 
 
 def sanitize_lean_f_bug(code: str) -> tuple[bool, str]:
     if not isinstance(code, str) or not code.strip() or len(code) > 2500:
         return False, "empty_or_too_long"
-    if not re.search(r"(?:^|\n)\s*def\s+f_bug\b", code):
-        return False, "missing_def_f_bug"
-    # Reject multiple `def` definitions that might shadow SpecPre/SpecPred or inject helpers with reserved names
+    if not re.match(r"^\s*def\s+f_bug\b", code):
+        return False, "must_start_with_def_f_bug"
+    # Enforce strictly a single top-level `def f_bug` declaration (no helper defs, instances, or attributes)
+    if len(re.findall(r"(?:^|\n)\s*def\b", code)) != 1:
+        return False, "multiple_def_not_allowed"
     for pat in FORBIDDEN_LEAN_DEF_PATTERNS:
         if re.search(pat, code):
             return False, f"forbidden_lean_token:{pat}"
@@ -110,49 +127,78 @@ def py_val_to_lean_lit(val: Any) -> str | None:
     return None
 
 
-def py_args_to_lean_call(args_list: list[Any], arg_types: list[str]) -> tuple[bool, str, str]:
-    """Deterministically serialize Python `x_args` to typed Lean 4 arguments (strict 1-to-1 binding)."""
+def py_args_to_trusted_defs(args_list: list[Any], arg_types: list[str]) -> tuple[bool, list[str], str, str]:
+    """Deterministically build typed `def trusted_x{i} : T := lit` declarations elaborated BEFORE `f_bug`."""
     if not isinstance(arg_types, list) or len(args_list) != len(arg_types):
-        return False, "", f"arity_mismatch(got={len(args_list)},want={len(arg_types) if isinstance(arg_types, list) else -1})"
-    parts: list[str] = []
-    for val, ty in zip(args_list, arg_types):
+        return False, [], "", f"arity_mismatch(got={len(args_list)},want={len(arg_types) if isinstance(arg_types, list) else -1})"
+    defs: list[str] = []
+    names: list[str] = []
+    for idx, (val, ty) in enumerate(zip(args_list, arg_types)):
+        nm = f"trusted_x{idx}"
         if ty == "Bool":
-            if not isinstance(val, bool):
-                return False, "", f"type_mismatch_Bool:{type(val).__name__}"
-            parts.append("true" if val else "false")
+            if type(val) is not bool:
+                return False, [], "", f"type_mismatch_Bool:{type(val).__name__}"
+            defs.append(f"def {nm} : Bool := {'true' if val else 'false'}")
         elif ty == "Int":
-            if isinstance(val, bool) or not isinstance(val, int):
-                return False, "", f"type_mismatch_Int:{type(val).__name__}"
-            parts.append(f"({val} : Int)")
+            if type(val) is not int:
+                return False, [], "", f"type_mismatch_Int:{type(val).__name__}"
+            lit = f"({val})" if val < 0 else str(val)
+            defs.append(f"def {nm} : Int := {lit}")
         elif ty == "Nat":
-            if isinstance(val, bool) or not isinstance(val, int) or val < 0:
-                return False, "", f"type_mismatch_Nat:{val!r}"
-            parts.append(f"({val} : Nat)")
+            if type(val) is not int or val < 0:
+                return False, [], "", f"type_mismatch_Nat:{val!r}"
+            defs.append(f"def {nm} : Nat := {val}")
         elif ty == "String":
-            if not isinstance(val, str):
-                return False, "", f"type_mismatch_String:{type(val).__name__}"
+            if type(val) is not str:
+                return False, [], "", f"type_mismatch_String:{type(val).__name__}"
             lit = py_val_to_lean_lit(val)
             if lit is None:
-                return False, "", "string_lit_fail"
-            parts.append(f"({lit} : String)")
+                return False, [], "", "string_lit_fail"
+            defs.append(f"def {nm} : String := {lit}")
         elif ty == "Bytes":
-            if not isinstance(val, (bytes, bytearray)):
-                return False, "", f"type_mismatch_Bytes:{type(val).__name__}"
-            parts.append("([" + ", ".join(str(b) for b in val) + "] : List Nat)")
+            if type(val) is not bytes:
+                return False, [], "", f"type_mismatch_Bytes:{type(val).__name__}"
+            defs.append(f"def {nm} : List Nat := [" + ", ".join(str(b) for b in val) + "]")
         elif ty == "List Int":
-            if not isinstance(val, list) or any(isinstance(v, bool) or not isinstance(v, int) for v in val):
-                return False, "", "type_mismatch_List_Int"
-            parts.append("([" + ", ".join(f"({v})" if v < 0 else str(v) for v in val) + "] : List Int)")
+            if type(val) is not list or any(type(v) is not int for v in val):
+                return False, [], "", "type_mismatch_List_Int"
+            defs.append(f"def {nm} : List Int := [" + ", ".join(f"({v})" if v < 0 else str(v) for v in val) + "]")
         elif ty == "List String":
-            if not isinstance(val, list) or any(not isinstance(v, str) for v in val):
-                return False, "", "type_mismatch_List_String"
+            if type(val) is not list or any(type(v) is not str for v in val):
+                return False, [], "", "type_mismatch_List_String"
             lits = [py_val_to_lean_lit(v) for v in val]
             if any(x is None for x in lits):
-                return False, "", "list_string_lit_fail"
-            parts.append("([" + ", ".join(lits) + "] : List String)")  # type: ignore[arg-type]
+                return False, [], "", "list_string_lit_fail"
+            defs.append(f"def {nm} : List String := [" + ", ".join(lits) + "]")  # type: ignore[arg-type]
         else:
-            return False, "", f"unsupported_arg_type:{ty}"
-    return True, " ".join(parts), "ok"
+            return False, [], "", f"unsupported_arg_type:{ty}"
+        names.append(nm)
+    return True, defs, " ".join(names), "ok"
+
+
+def py_ret_to_trusted_def(val: Any) -> tuple[bool, str, str]:
+    """Deterministically build `def trusted_y : RetT := lit` elaborated BEFORE `f_bug`."""
+    if type(val) is bool:
+        return True, f"def trusted_y : Bool := {'true' if val else 'false'}", "ok"
+    if type(val) is int:
+        lit = f"({val})" if val < 0 else str(val)
+        return True, f"def trusted_y : Int := {lit}", "ok"
+    if type(val) is str:
+        lit = py_val_to_lean_lit(val)
+        return (True, f"def trusted_y : String := {lit}", "ok") if lit is not None else (False, "", "str_lit_fail")
+    if type(val) is bytes:
+        return True, "def trusted_y : List Nat := [" + ", ".join(str(b) for b in val) + "]", "ok"
+    if type(val) is list:
+        if not val:
+            return False, "", "empty_list_untyped"
+        if all(type(e) is str for e in val):
+            lits = [py_val_to_lean_lit(e) for e in val]
+            if any(x is None for x in lits):
+                return False, "", "list_str_lit_fail"
+            return True, "def trusted_y : List String := [" + ", ".join(lits) + "]", "ok"  # type: ignore[arg-type]
+        if all(type(e) is int for e in val):
+            return True, "def trusted_y : List Int := [" + ", ".join(f"({e})" if e < 0 else str(e) for e in val) + "]", "ok"
+    return False, "", f"unsupported_ret_val_type:{type(val).__name__}"
 
 
 def decode_py_args(raw_x: Any) -> tuple[bool, list[Any], str]:
@@ -182,6 +228,7 @@ def decode_py_args(raw_x: Any) -> tuple[bool, list[Any], str]:
 def run_python_eval_and_disagree(
     item: dict[str, Any], raw_x: Any, fb_code: str | None = None,
     expected_bug_val: Any = None, timeout_s: int = 12,
+    require_same_type: bool = False,
 ) -> dict[str, Any]:
     """Run isolated `-I` Python reference `source.py(*args)` and optional `f_bug(*args)`."""
     ok_args, args_list, a_reason = decode_py_args(raw_x)
@@ -219,34 +266,51 @@ def run_python_eval_and_disagree(
         "    if isinstance(v, dict) and '__bytes__' in v: return bytes(v['__bytes__'])\n"
         "    return v\n"
         "def _enc(v):\n"
-        "    if isinstance(v, (bytes, bytearray)): return {'__bytes__': list(v)}\n"
+        "    if type(v) is bytes: return {'__bytes__': list(v)}\n"
         "    return v\n"
+        "def _valid_exact(v):\n"
+        "    if type(v) in (bool, int, str, bytes): return True\n"
+        "    if type(v) is list:\n"
+        "        if not v: return True\n"
+        "        t0 = type(v[0])\n"
+        "        return t0 in (bool, int, str) and all(type(e) is t0 for e in v)\n"
+        "    return False\n"
+        "def _same_exact_type(a, b):\n"
+        "    if type(a) is not type(b): return False\n"
+        "    if type(a) is list and a and b:\n"
+        "        return type(a[0]) is type(b[0])\n"
+        "    return True\n"
         "args = [_dec(a) for a in payload['args']]\n"
         "buf = io.StringIO()\n"
+        "res = None\n"
         "with contextlib.redirect_stdout(buf):\n"
         "    src_ns = {}\n"
         "    exec(compile(payload['src'], 'source.py', 'exec'), src_ns)\n"
+        "    pre_ok = True\n"
         "    if payload['pre_fn']:\n"
         "        try:\n"
         "            pre_ok = bool(src_ns[payload['pre_fn']](*copy.deepcopy(args)))\n"
         "        except TypeError:\n"
         "            pre_ok = bool(src_ns[payload['pre_fn']](copy.deepcopy(args[0])))\n"
-        "        if not pre_ok:\n"
-        "            print('__EXP18_JSON__' + json.dumps({'status': 'pre_false'}))\n"
-        "            sys.exit(0)\n"
-        "    src_out = src_ns[payload['src_fn']](*copy.deepcopy(args))\n"
-        "    if payload['fb'] is not None:\n"
-        "        bug_ns = {}\n"
-        "        exec(compile(payload['fb'], 'f_bug.py', 'exec'), bug_ns)\n"
-        "        bug_out = bug_ns[payload['fb_name']](*copy.deepcopy(args))\n"
-        "        res = {'status': 'ok', 'disagree': bool(src_out != bug_out), 'src_out': _enc(src_out), 'bug_out': _enc(bug_out)}\n"
+        "    if not pre_ok:\n"
+        "        res = {'status': 'pre_false'}\n"
         "    else:\n"
-        "        exp_v = _dec(payload['exp_val'])\n"
-        "        res = {'status': 'ok', 'disagree': bool(src_out != exp_v), 'src_out': _enc(src_out), 'bug_out': _enc(exp_v)}\n"
+        "        src_out = src_ns[payload['src_fn']](*copy.deepcopy(args))\n"
+        "        if payload['fb'] is not None:\n"
+        "            bug_ns = {}\n"
+        "            exec(compile(payload['fb'], 'f_bug.py', 'exec'), bug_ns)\n"
+        "            bug_out = bug_ns[payload['fb_name']](*copy.deepcopy(args))\n"
+        "            if payload['require_same_type'] and ((not _valid_exact(src_out)) or (not _valid_exact(bug_out)) or (not _same_exact_type(src_out, bug_out))):\n"
+        "                res = {'status': 'type_mismatch', 'src_ty': type(src_out).__name__, 'bug_ty': type(bug_out).__name__}\n"
+        "            else:\n"
+        "                res = {'status': 'ok', 'disagree': bool(src_out != bug_out), 'src_out': _enc(src_out), 'bug_out': _enc(bug_out)}\n"
+        "        else:\n"
+        "            exp_v = _dec(payload['exp_val'])\n"
+        "            res = {'status': 'ok', 'disagree': bool(src_out != exp_v), 'src_out': _enc(src_out), 'bug_out': _enc(exp_v)}\n"
         "print('__EXP18_JSON__' + json.dumps(res))\n"
     )
     exp_ser = {"__bytes__": list(expected_bug_val)} if isinstance(expected_bug_val, bytes) else expected_bug_val
-    payload = dict(src=item["python_source"], src_fn=src_fn, pre_fn=pre_fn, fb=fb_code, fb_name=fb_name, args=ser_args, exp_val=exp_ser)
+    payload = dict(src=item["python_source"], src_fn=src_fn, pre_fn=pre_fn, fb=fb_code, fb_name=fb_name, args=ser_args, exp_val=exp_ser, require_same_type=require_same_type)
     try:
         r = subprocess.run(
             [sys.executable, "-I", "-c", runner],
@@ -262,6 +326,8 @@ def run_python_eval_and_disagree(
         res = json.loads(sentinel[-1][len("__EXP18_JSON__"):])
         if res["status"] == "pre_false":
             return {"ok": False, "reason": "precondition_violation"}
+        if res["status"] == "type_mismatch":
+            return {"ok": False, "reason": f"return_type_mismatch({res.get('src_ty')}_vs_{res.get('bug_ty')})"}
         src_val = bytes(res["src_out"]["__bytes__"]) if isinstance(res["src_out"], dict) and "__bytes__" in res["src_out"] else res["src_out"]
         bug_val = bytes(res["bug_out"]["__bytes__"]) if isinstance(res["bug_out"], dict) and "__bytes__" in res["bug_out"] else res["bug_out"]
         if not res["disagree"]:
@@ -496,8 +562,10 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
     if not ok_pr:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_{pr_reason}"}
 
-    # Step 1: Isolated Python evaluation verifying pre_py(*x_args) and source.py(*x_args) != f_bug_py(*x_args)
-    py_res = run_python_eval_and_disagree(item, pred.get("x_args"), fb_code=str(pred.get("f_bug_py", "") or ""), timeout_s=12)
+    # Step 1: Isolated Python evaluation verifying pre_py(*x_args), exact return-type equality before JSON, and source.py(*x_args) != f_bug_py(*x_args)
+    py_res = run_python_eval_and_disagree(
+        item, pred.get("x_args"), fb_code=str(pred.get("f_bug_py", "") or ""), timeout_s=12, require_same_type=True,
+    )
     if not py_res["ok"]:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_py_{py_res['reason']}"}
 
@@ -509,17 +577,32 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
             "reason": f"c2_py_return_type_mismatch({type(py_res['src_val']).__name__}_vs_{type(py_res['bug_val']).__name__})",
         }
 
-    # Step 2: Deterministically bind Lean input directly to the EXACT Python args (ignore pred['x_lean']!)
-    ok_xl, x_lean_bound, xl_reason = py_args_to_lean_call(py_res["args"], item["lean_arg_types"])
+    # Step 2: Pre-elaborate trusted_x{i}, trusted_pre, and trusted_y BEFORE f_bug_lean is parsed!
+    # This guarantees nothing in f_bug_lean can hijack literal/typeclass elaboration of SpecPre/SpecPred/x/y.
+    ok_xl, x_defs, x_names_str, xl_reason = py_args_to_trusted_defs(py_res["args"], item["lean_arg_types"])
     if not ok_xl:
         return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_x_bind_{xl_reason}"}
 
-    y_lean_lit = py_val_to_lean_lit(py_res["bug_val"])
-    if y_lean_lit is None:
-        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": "c2_unserializable_bug_val"}
+    # For empty list outputs (e.g. f_bug returning []), infer exact Lean list return type from lean_sig_hint
+    if type(py_res["bug_val"]) is list and len(py_res["bug_val"]) == 0:
+        hint = item.get("lean_sig_hint", "")
+        if "List String" in hint:
+            ok_yl, y_def, yl_reason = True, "def trusted_y : List String := []", "ok"
+        elif "List Int" in hint:
+            ok_yl, y_def, yl_reason = True, "def trusted_y : List Int := []", "ok"
+        elif "List Nat" in hint:
+            ok_yl, y_def, yl_reason = True, "def trusted_y : List Nat := []", "ok"
+        else:
+            ok_yl, y_def, yl_reason = False, "", "untyped_empty_list_ret"
+    else:
+        ok_yl, y_def, yl_reason = py_ret_to_trusted_def(py_res["bug_val"])
+    if not ok_yl:
+        return {"flagged": False, "channel": None, "status": "UNVERIFIED", "reason": f"c2_y_bind_{yl_reason}"}
 
-    pre_call = item["lean_pre_call"].format(x=x_lean_bound)
-    eval_call = item["lean_eval_call"].format(x=x_lean_bound)
+    x_defs_block = "\n".join(x_defs)
+    x_unfold_csv = ", ".join(f"trusted_x{i}" for i in range(len(x_defs)))
+    pre_call = item["lean_pre_call"].format(x=x_names_str)
+    eval_call = item["lean_eval_call"].format(x=x_names_str)
 
     # Fixed generic standard Lean 4.36.0 tactics ONLY (zero sorry/admit/native_decide, zero task-specific proofs).
     proof_candidates: list[str] = []
@@ -547,17 +630,22 @@ def check_channel_c2_template_witness(item: dict[str, Any], pred: dict[str, Any]
 
 {item['lean_spec']}
 
+{x_defs_block}
+def trusted_pre : Prop := {pre_call}
+{y_def}
+
 {f_bug_lean}
 
 theorem witness_spec_ok : SpecPred f_bug :=
 {p_script}
 
-theorem witness_pre_ok : {pre_call} := by
-  unfold SpecPre
-  first | trivial | decide | omega | (intro b hb; simp at hb; omega)
+theorem witness_pre_ok : trusted_pre := by
+  try simp only [trusted_pre, SpecPre, {x_unfold_csv}]
+  first | done | trivial | decide | omega | (intro b hb; simp at hb; omega)
 
-theorem witness_eval_ok : {eval_call} = {y_lean_lit} := by
-  decide
+theorem witness_eval_ok : {eval_call} = trusted_y := by
+  try simp only [{x_unfold_csv}, trusted_y]
+  first | done | decide
 """
         ok_lean, lean_reason, axioms, lean_s = run_lean_kernel_check(
             lean_code, ["witness_spec_ok", "witness_pre_ok", "witness_eval_ok"], timeout_s=15,

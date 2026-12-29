@@ -332,7 +332,7 @@
           "LEAN_MISSING_ENTRYPOINT_AST": 3,
           "LEAN_HYGIENE_AST": 1
         },
-        "c1_lean_s": 0.407,
+        "c1_lean_s": 0.338,
         "flagged_low_ids": [
           "native-heavy-11-11-2026__item011",
           "native-heavy-11-11-2026__item031",
@@ -366,7 +366,7 @@
           "q_wr_cp95_lo": 2877,
           "vs_noisy_9776_pt": 8.28
         },
-        "mean_wall_s": 22.192,
+        "mean_wall_s": 22.19,
         "mean_output_chars": 115.8
       },
       "gpt6_astra": {
@@ -395,7 +395,7 @@
           "LEAN_FUEL_TRUNCATION_CEX": 1,
           "LEAN_HYGIENE_AST": 1
         },
-        "c1_lean_s": 0.372,
+        "c1_lean_s": 0.358,
         "flagged_low_ids": [
           "native-heavy-11-11-2026__item011",
           "native-heavy-11-11-2026__item093"
@@ -429,7 +429,7 @@
           "q_wr_cp95_lo": 16582,
           "vs_noisy_9776_pt": 3.31
         },
-        "mean_wall_s": 53.407,
+        "mean_wall_s": 53.406,
         "mean_output_chars": 154.1
       }
     }
@@ -486,10 +486,10 @@
           ],
           "def_cp95_lower": 0.4274,
           "mean_llm_wall_s": 37.353,
-          "mean_lean_s": 0.479,
-          "mean_total_wall_s": 37.831,
-          "mean_wall_clean_s": 31.232,
-          "mean_wall_def_s": 44.43,
+          "mean_lean_s": 0.485,
+          "mean_total_wall_s": 37.838,
+          "mean_wall_clean_s": 31.234,
+          "mean_wall_def_s": 44.442,
           "mean_output_chars": 365.8,
           "w_wall_ratio": 1.578,
           "w_wall_ratio_eps1_reweighted": 1.32,
@@ -500,13 +500,13 @@
           "q_wr_eps10_cp95_lo": 69,
           "q_wr_eps1_pt": 432,
           "q_wr_eps1_cp95_lo": 700,
-          "wall_cost_10k_eps1_pt": 670.7,
-          "wall_cost_10k_eps1_cp95_lo": 1088.8,
+          "wall_cost_10k_eps1_pt": 670.8,
+          "wall_cost_10k_eps1_cp95_lo": 1089.0,
           "wall_cost_10k_eps1_cp95_lo_reweighted": 910.7,
           "char_cost_10k_eps1_cp95_lo": 716.8,
           "wall_savings_vs_noisy_9776_cp95_lo": 8.98,
-          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 10.74,
-          "wall_savings_vs_noisy_9776_pt": 14.58,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 10.73,
+          "wall_savings_vs_noisy_9776_pt": 14.57,
           "missed_def_tasks": [
             "task_04_integer_string_sequence",
             "task_11_html_escaping",
@@ -528,7 +528,7 @@
             "task_11_html_escaping": "predicted_adequate",
             "task_13_primality_testing": "predicted_adequate",
             "task_04_integer_string_sequence": "predicted_adequate",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:14:43: error(lean.unknownIdentifier): Unknown identifier `isSafeChar`\n<stdin>:17:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (s : String),\n "
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:18:43: error(lean.unknownIdentifier): Unknown identifier `isSafeChar`\n<stdin>:21:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (s : String),\n "
           }
         }
       },
@@ -676,10 +676,10 @@
           ],
           "def_cp95_lower": 0.5899,
           "mean_llm_wall_s": 32.842,
-          "mean_lean_s": 0.616,
-          "mean_total_wall_s": 33.458,
-          "mean_wall_clean_s": 28.635,
-          "mean_wall_def_s": 38.281,
+          "mean_lean_s": 0.628,
+          "mean_total_wall_s": 33.47,
+          "mean_wall_clean_s": 28.64,
+          "mean_wall_def_s": 38.299,
           "mean_output_chars": 421.1,
           "w_wall_ratio": 1.642,
           "w_wall_ratio_eps1_reweighted": 1.205,
@@ -690,12 +690,12 @@
           "q_wr_eps10_cp95_lo": 50,
           "q_wr_eps1_pt": 353,
           "q_wr_eps1_cp95_lo": 507,
-          "wall_cost_10k_eps1_pt": 571.3,
-          "wall_cost_10k_eps1_cp95_lo": 819.2,
-          "wall_cost_10k_eps1_cp95_lo_reweighted": 601.3,
+          "wall_cost_10k_eps1_pt": 571.5,
+          "wall_cost_10k_eps1_cp95_lo": 819.5,
+          "wall_cost_10k_eps1_cp95_lo_reweighted": 601.5,
           "char_cost_10k_eps1_cp95_lo": 619.4,
           "wall_savings_vs_noisy_9776_cp95_lo": 11.93,
-          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 16.26,
+          "wall_savings_vs_noisy_9776_cp95_lo_reweighted": 16.25,
           "wall_savings_vs_noisy_9776_pt": 17.11,
           "missed_def_tasks": [
             "task_04_integer_string_sequence",
@@ -715,8 +715,8 @@
             "task_25_maximum_list_element"
           ],
           "rejected_reasons": {
-            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:15:28: error: `simp` made no progress\n'witness_spec_ok' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'witness_pre_ok' ",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 (s : String), \u00ac(if s = \"\" then \"''\" else s) = \"\"\n\ncase right.right.right\n\u22a2 (\u2200 (s : Stri"
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:19:28: error: `simp` made no progress\n<stdin>:22:39: warning: This simp argument is unused:\n  trusted_x0\n\nHint: Omit it from the simp argumen",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:20:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 (s : String), \u00ac(if s = \"\" then \"''\" else s) = \"\"\n\ncase right.right.right\n\u22a2 (\u2200 (s : Stri"
           }
         }
       },
@@ -756,10 +756,10 @@
           ],
           "def_cp95_lower": 0.224,
           "mean_llm_wall_s": 102.351,
-          "mean_lean_s": 0.527,
-          "mean_total_wall_s": 102.878,
+          "mean_lean_s": 0.536,
+          "mean_total_wall_s": 102.887,
           "mean_wall_clean_s": 16.099,
-          "mean_wall_def_s": 189.657,
+          "mean_wall_def_s": 189.675,
           "mean_output_chars": 366.2,
           "w_wall_ratio": 3.205,
           "w_wall_ratio_eps1_reweighted": 0.49,
@@ -770,8 +770,8 @@
           "q_wr_eps10_cp95_lo": 133,
           "q_wr_eps1_pt": 648,
           "q_wr_eps1_cp95_lo": 1337,
-          "wall_cost_10k_eps1_pt": 2048.0,
-          "wall_cost_10k_eps1_cp95_lo": 4221.1,
+          "wall_cost_10k_eps1_pt": 2048.2,
+          "wall_cost_10k_eps1_cp95_lo": 4221.4,
           "wall_cost_10k_eps1_cp95_lo_reweighted": 644.8,
           "char_cost_10k_eps1_cp95_lo": 1925.5,
           "wall_savings_vs_noisy_9776_cp95_lo": 2.32,
@@ -798,9 +798,9 @@
             "task_03_application_entitlements": "predicted_adequate",
             "task_08_base32_encoding": "predicted_adequate",
             "task_11_html_escaping": "predicted_adequate",
-            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:18:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (n : Nat),\n    List.count ' '\n        (if n = 0 then \"0\"\n          else\n            if n = 1 ",
-            "task_22_shell_quoting": "c2_lean_error:<stdin>:16:14: error(lean.unknownIdentifier): Unknown identifier `replaceSingleQuotes`\n<stdin>:19:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 ",
-            "task_25_maximum_list_element": "c2_lean_error:<stdin>:12:0: error: unsolved goals\ncase left\n\u22a2 \u2200 (l : List Int),\n    \u00acl = [] \u2192 (if l = [0, 2] then 0 else List.foldl (fun m e => if m < e then e els",
+            "task_04_integer_string_sequence": "c2_lean_error:<stdin>:22:0: error: unsolved goals\ncase right.left\n\u22a2 \u2200 (n : Nat),\n    List.count ' '\n        (if n = 0 then \"0\"\n          else\n            if n = 1 ",
+            "task_22_shell_quoting": "c2_lean_error:<stdin>:20:14: error(lean.unknownIdentifier): Unknown identifier `replaceSingleQuotes`\n<stdin>:23:0: error: unsolved goals\ncase right.right.left\n\u22a2 \u2200 ",
+            "task_25_maximum_list_element": "c2_lean_error:<stdin>:16:0: error: unsolved goals\ncase left\n\u22a2 \u2200 (l : List Int),\n    \u00acl = [] \u2192 (if l = [0, 2] then 0 else List.foldl (fun m e => if m < e then e els",
             "task_21_tor_hidden_service": "predicted_adequate"
           }
         }

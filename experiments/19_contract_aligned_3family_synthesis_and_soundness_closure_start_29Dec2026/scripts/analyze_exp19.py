@@ -20,6 +20,8 @@ from typing import Any
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 EXP19_DIR = SCRIPTS_DIR.parent
@@ -118,15 +120,16 @@ def analyze_witness_family(
     def_tp = sum(1 for r in defs if r["flagged"])
     raw_def_tp = sum(1 for r in defs if r.get("raw_predicted_defective"))
     recall = def_tp / len(defs)
-    cp95_fp_hi = a18.clopper_pearson_upper(clean_fp, len(clean))
-    cp95_s_lo = a18.clopper_pearson_lower(def_tp, len(defs))
+    cp95_fp_hi = a18.cp95_upper(clean_fp, len(clean))
+    cp95_s_lo = a18.cp95_lower(def_tp, len(defs))
 
     s_clean = [r for r in s_rows if r["y"] == 0]
     s_defs = [r for r in s_rows if r["y"] == 1]
     s_clean_fp = sum(1 for r in s_clean if r["flagged"])
     s_def_tp = sum(1 for r in s_defs if r["flagged"])
-    s_cp95_fp_hi = a18.clopper_pearson_upper(s_clean_fp, len(s_clean))
-    s_cp95_s_lo = a18.clopper_pearson_lower(s_def_tp, len(s_defs))
+    s_cp95_fp_lo = a18.cp95_lower(s_clean_fp, len(s_clean))
+    s_cp95_fp_hi = a18.cp95_upper(s_clean_fp, len(s_clean))
+    s_cp95_s_lo = a18.cp95_lower(s_def_tp, len(s_defs))
 
     # Wall & char ratios (balanced AND eps=1% class-reweighted)
     w_mean_wall = sum(r["elapsed_s"] + r.get("lean_s", 0.0) for r in rows) / len(rows)
@@ -146,19 +149,19 @@ def analyze_witness_family(
     char_ratio = w_mean_char / s_mean_char if s_mean_char > 0 else float("inf")
 
     # Exact 95%/5% budgets
-    q_wr_10_pt = a18.min_q_wr_1strike(0.10, recall)
-    q_wr_10_cp95 = a18.min_q_wr_1strike(0.10, cp95_s_lo)
-    q_wr_1_pt = a18.min_q_wr_1strike(0.01, recall)
-    q_wr_1_cp95 = a18.min_q_wr_1strike(0.01, cp95_s_lo)
-    q_hyp_1_pt = a18.min_q_hyp_1strike(10000, 100, recall)
-    q_hyp_1_cp95 = a18.min_q_hyp_1strike(10000, 100, cp95_s_lo)
+    q_wr_10_pt = a18.exact_wr_witness_q(0.10, recall)
+    q_wr_10_cp95 = a18.exact_wr_witness_q(0.10, cp95_s_lo)
+    q_wr_1_pt = a18.exact_wr_witness_q(0.01, recall)
+    q_wr_1_cp95 = a18.exact_wr_witness_q(0.01, cp95_s_lo)
+    q_hyp_1_pt = a18.exact_hyp_witness_q(10000, 100, recall)
+    q_hyp_1_cp95 = a18.exact_hyp_witness_q(10000, 100, cp95_s_lo)
 
     noisy_ref = 9776
     sav_bal_cp95 = (noisy_ref / (q_hyp_1_cp95 * wall_ratio_bal)) if q_hyp_1_cp95 else None
     sav_rewt_cp95 = (noisy_ref / (q_hyp_1_cp95 * wall_ratio_rewt)) if q_hyp_1_cp95 else None
 
     # Scalar uniform CP95 box feasibility check at eps=1%
-    s_box_wr_1 = a18.min_q_binomial_two_sided(0.01, s_cp95_s_lo, s_cp95_fp_hi)
+    s_box_wr_1 = a18.exact_binomial_uniform_cp_box_m(s_cp95_fp_lo, s_cp95_fp_hi, s_cp95_s_lo, 0.01)
 
     paired = None
     if exp18_rows is not None:

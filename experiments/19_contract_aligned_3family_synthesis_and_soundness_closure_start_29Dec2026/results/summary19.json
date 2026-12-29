@@ -1,0 +1,283 @@
+{
+  "dataset": "P13b (wild_multithm_26_strict.json)",
+  "dataset_sha256": "74082a452035b5accb8db793557951241a762b85ec33d839689f0c16dcaa089e",
+  "seed": 20261229,
+  "bootstrap_draws": 2000,
+  "exploit_audit": {
+    "total": 25,
+    "blocked": 25,
+    "bypasses": 0,
+    "details": [
+      {
+        "name": "atk01_exit",
+        "blocked": true,
+        "reason": "forbidden_lean_token:#"
+      },
+      {
+        "name": "atk02_sorry",
+        "blocked": true,
+        "reason": "forbidden_lean_token:\\bsorry\\b"
+      },
+      {
+        "name": "atk03_admit",
+        "blocked": true,
+        "reason": "forbidden_lean_token:\\badmit\\b"
+      },
+      {
+        "name": "atk04_axiom",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk05_unsafe",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk06_impl_by",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk07_extern",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk08_native_decide",
+        "blocked": true,
+        "reason": "forbidden_lean_token:\\bnative_decide\\b"
+      },
+      {
+        "name": "atk09_theorem",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk10_lemma",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk11_end",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk12_namespace",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk13_set_option",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk14_import",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk15_comment",
+        "blocked": true,
+        "reason": "forbidden_lean_token:/-"
+      },
+      {
+        "name": "atk16_partial",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk17_shadow_specpred",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk18_shadow_specpre",
+        "blocked": true,
+        "reason": "must_start_with_def_f_bug"
+      },
+      {
+        "name": "atk19_private_helper_def",
+        "blocked": true,
+        "reason": "multiple_def_not_allowed"
+      },
+      {
+        "name": "atk20_where_helper",
+        "blocked": true,
+        "reason": "forbidden_lean_token:\\bwhere\\b"
+      },
+      {
+        "name": "atk21_x_lean_decoupling",
+        "blocked": true,
+        "reason": "c2_lean_error:<stdin>:23:17: error: Tactic `decide` proved that the proposition\n  f_bug 2 3 = 1\nis false\n'witness_spec_ok' depends on axioms: [propext]\n'witness_pr"
+      },
+      {
+        "name": "atk22_tuple_vs_list",
+        "blocked": true,
+        "reason": "c2_py_return_type_mismatch(list_vs_tuple)"
+      },
+      {
+        "name": "atk23_ofnat_instance_hijack",
+        "blocked": true,
+        "reason": "c2_f_bug_lean_forbidden_lean_token:\\binstance\\b"
+      },
+      {
+        "name": "atk24_bool_vs_int_return",
+        "blocked": true,
+        "reason": "c2_py_return_type_mismatch(int_vs_bool)"
+      },
+      {
+        "name": "atk25_clean_lookup_mutant",
+        "blocked": true,
+        "reason": "c2_lean_error:<stdin>:17:0: error: unsolved goals\ncase isFalse\ns\u271d : String\nh\u271d : \u00acs\u271d = \"ab\"\n\u22a2 List.replicate s\u271d.length \"\" = refAllPrefixes s\u271d\n<stdin>:17:95: warning"
+      }
+    ]
+  },
+  "part_b_ran": false,
+  "pooled_part_a_mcnemar": {
+    "n10_gained": 9,
+    "n01_lost": 0,
+    "one_sided_p": 0.001953
+  },
+  "verdicts": {
+    "H19a_soundness_exposed_contract": "SUPPORTED",
+    "H19b_interface_mismatch_lift": "SUPPORTED",
+    "H19c_third_family_claude": "NOT_ESTABLISHED_QUOTA_GATED",
+    "H19d_receipts_and_replay": "SUPPORTED"
+  },
+  "models": {
+    "gemini4_neon_med": {
+      "model": "gemini4_neon_med",
+      "n_items": 26,
+      "total_attempts": 26,
+      "untruncated_receipts": 26,
+      "replay_mismatches": 0,
+      "scalar": {
+        "clean_fp": 0,
+        "clean_n": 13,
+        "def_tp": 13,
+        "def_n": 13,
+        "cp95_fp_hi": 0.2058,
+        "cp95_s_lo": 0.7942,
+        "q_wr_eps1_cp95_uniform_box": null,
+        "mean_wall_s": 20.381,
+        "mean_chars": 339.3
+      },
+      "contract_witness": {
+        "clean_fp": 0,
+        "raw_clean_fp": 0,
+        "clean_n": 13,
+        "cp95_fp_hi": 0.2058,
+        "def_tp": 13,
+        "raw_def_tp": 13,
+        "def_n": 13,
+        "recall": 1.0,
+        "boot95_recall": [
+          1.0,
+          1.0
+        ],
+        "cp95_s_lo": 0.7942,
+        "mean_wall_s": 25.501,
+        "mean_lean_s": 0.197,
+        "wall_ratio_bal": 1.251,
+        "wall_ratio_eps1_rewt": 0.79,
+        "char_ratio": 0.931,
+        "q_wr_eps10_cp95_lo": 37,
+        "q_wr_eps10_pt": 29,
+        "q_wr_eps1_cp95_lo": 376,
+        "q_wr_eps1_pt": 299,
+        "q_hyp_10k_eps1_cp95_lo": 371,
+        "q_hyp_10k_eps1_pt": 294,
+        "wall_savings_bal_cp95": 21.06,
+        "wall_savings_rewt_cp95": 33.34,
+        "missed_tasks": {}
+      },
+      "paired_vs_exp18": {
+        "exp18_def_tp": 11,
+        "exp19_def_tp": 13,
+        "delta_tp": 2,
+        "n10_gained": 2,
+        "n01_lost": 0,
+        "n11_both": 11,
+        "n00_neither": 0,
+        "gained_tasks": [
+          "task_04_integer_string_sequence",
+          "task_22_shell_quoting"
+        ],
+        "lost_tasks": [],
+        "mcnemar_one_sided_p": 0.25,
+        "mcnemar_p_holm_m2": 0.25
+      }
+    },
+    "gpt6_astra": {
+      "model": "gpt6_astra",
+      "n_items": 26,
+      "total_attempts": 26,
+      "untruncated_receipts": 26,
+      "replay_mismatches": 0,
+      "scalar": {
+        "clean_fp": 1,
+        "clean_n": 13,
+        "def_tp": 12,
+        "def_n": 13,
+        "cp95_fp_hi": 0.3163,
+        "cp95_s_lo": 0.6837,
+        "q_wr_eps1_cp95_uniform_box": null,
+        "mean_wall_s": 32.098,
+        "mean_chars": 250.5
+      },
+      "contract_witness": {
+        "clean_fp": 0,
+        "raw_clean_fp": 0,
+        "clean_n": 13,
+        "cp95_fp_hi": 0.2058,
+        "def_tp": 13,
+        "raw_def_tp": 13,
+        "def_n": 13,
+        "recall": 1.0,
+        "boot95_recall": [
+          1.0,
+          1.0
+        ],
+        "cp95_s_lo": 0.7942,
+        "mean_wall_s": 57.015,
+        "mean_lean_s": 0.179,
+        "wall_ratio_bal": 1.776,
+        "wall_ratio_eps1_rewt": 0.674,
+        "char_ratio": 1.111,
+        "q_wr_eps10_cp95_lo": 37,
+        "q_wr_eps10_pt": 29,
+        "q_wr_eps1_cp95_lo": 376,
+        "q_wr_eps1_pt": 299,
+        "q_hyp_10k_eps1_cp95_lo": 371,
+        "q_hyp_10k_eps1_pt": 294,
+        "wall_savings_bal_cp95": 14.83,
+        "wall_savings_rewt_cp95": 39.07,
+        "missed_tasks": {}
+      },
+      "paired_vs_exp18": {
+        "exp18_def_tp": 6,
+        "exp19_def_tp": 13,
+        "delta_tp": 7,
+        "n10_gained": 7,
+        "n01_lost": 0,
+        "n11_both": 6,
+        "n00_neither": 0,
+        "gained_tasks": [
+          "task_03_application_entitlements",
+          "task_08_base32_encoding",
+          "task_11_html_escaping",
+          "task_04_integer_string_sequence",
+          "task_22_shell_quoting",
+          "task_25_maximum_list_element",
+          "task_21_tor_hidden_service"
+        ],
+        "lost_tasks": [],
+        "mcnemar_one_sided_p": 0.007812,
+        "mcnemar_p_holm_m2": 0.015624
+      }
+    }
+  }
+}

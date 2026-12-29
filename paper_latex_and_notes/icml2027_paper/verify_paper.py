@@ -143,11 +143,14 @@ def check_receipt_numbers() -> None:
     assert f"{c18_13b['q_wr_eps1_cp95_lo']:,} / {c18_13b['q_wr_eps1_pt']:,}" in body, "Missing exact Table 5 P13b Astra eps=1% cell"
     g19 = s19["models"]["gemini4_neon_med"]["contract_witness"]
     c19 = s19["models"]["gpt6_astra"]["contract_witness"]
+    o19 = s19["models"]["claude_opus_5_5"]["contract_witness"]
     assert f"\\textbf{{{g19['q_wr_eps10_cp95_lo']:,}}} / {g19['q_wr_eps10_pt']:,}" in body, "Missing exact Table 5 Exp 19 eps=10% cell"
     assert f"\\textbf{{{g19['q_wr_eps1_cp95_lo']:,}}} / {g19['q_wr_eps1_pt']:,}" in body, "Missing exact Table 5 Exp 19 eps=1% cell"
     assert f"{g19['wall_savings_bal_cp95']:.2f}" in full and f"{g19['wall_savings_rewt_cp95']:.2f}" in full
     assert f"{c19['wall_savings_bal_cp95']:.2f}" in full and f"{c19['wall_savings_rewt_cp95']:.2f}" in full
-    assert "0.0156" in full and "25/25" in full and "13/13" in full
+    assert f"{o19['wall_savings_bal_cp95']:.2f}" in full and f"{o19['wall_savings_rewt_cp95']:.2f}" in full
+    assert "0.0156" in full and "26/26" in full and "13/13" in full and "0/39" in full
+    assert "0.015624" not in full, "Prematurely rounded 0.015624 found!"
     for stale18 in ("284 / 118", "843 / 486", "2,884 / 972", "51,644", "3--34"):
         assert stale18 not in full, f"Stale Exp 18 number found in manuscript: {stale18}"
     for stale16 in ("1,390", "1,137", "4 sound channels"):

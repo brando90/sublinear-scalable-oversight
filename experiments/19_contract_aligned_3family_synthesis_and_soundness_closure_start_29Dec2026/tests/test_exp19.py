@@ -20,10 +20,10 @@ def test_p13b_pinned_sha256_and_prereg_exists() -> None:
     assert sha == v19.EXPECTED_P13B_SHA256
 
 
-def test_verifier19_blocks_all_25_adversarial_exploits() -> None:
+def test_verifier19_blocks_all_26_adversarial_exploits() -> None:
     rep = v19.run_25_exploit_audit()
-    assert rep["total"] == 25
-    assert rep["blocked"] == 25
+    assert rep["total"] == 26
+    assert rep["blocked"] == 26
     assert rep["bypasses"] == 0, f"Bypasses: {[d for d in rep['details'] if not d['blocked']]}"
 
 

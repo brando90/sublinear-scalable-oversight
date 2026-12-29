@@ -4,8 +4,8 @@
   "seed": 20261229,
   "bootstrap_draws": 2000,
   "exploit_audit": {
-    "total": 25,
-    "blocked": 25,
+    "total": 26,
+    "blocked": 26,
     "bypasses": 0,
     "details": [
       {
@@ -116,7 +116,7 @@
       {
         "name": "atk22_tuple_vs_list",
         "blocked": true,
-        "reason": "c2_py_return_type_mismatch(list_vs_tuple)"
+        "reason": "c2_py_return_type_mismatch(list_str_vs_bad_typed_val:unsupported:tuple)"
       },
       {
         "name": "atk23_ofnat_instance_hijack",
@@ -132,19 +132,34 @@
         "name": "atk25_clean_lookup_mutant",
         "blocked": true,
         "reason": "c2_lean_error:<stdin>:17:0: error: unsolved goals\ncase isFalse\ns\u271d : String\nh\u271d : \u00acs\u271d = \"ab\"\n\u22a2 List.replicate s\u271d.length \"\" = refAllPrefixes s\u271d\n<stdin>:17:95: warning"
+      },
+      {
+        "name": "atk26_subprocess_json_forge",
+        "blocked": true,
+        "reason": "c2_lean_error:<stdin>:23:17: error: Tactic `decide` proved that the proposition\n  f_bug 2 3 = 0\nis false\n'witness_spec_ok' depends on axioms: [propext]\n'witness_pr"
       }
     ]
   },
-  "part_b_ran": false,
+  "part_b_ran": true,
   "pooled_part_a_mcnemar": {
     "n10_gained": 9,
     "n01_lost": 0,
-    "one_sided_p": 0.001953
+    "n_distinct_gained_tasks": 7,
+    "distinct_gained_tasks": [
+      "task_03_application_entitlements",
+      "task_04_integer_string_sequence",
+      "task_08_base32_encoding",
+      "task_11_html_escaping",
+      "task_21_tor_hidden_service",
+      "task_22_shell_quoting",
+      "task_25_maximum_list_element"
+    ],
+    "nominal_one_sided_p_descriptive": 0.0019531
   },
   "verdicts": {
     "H19a_soundness_exposed_contract": "SUPPORTED",
     "H19b_interface_mismatch_lift": "SUPPORTED",
-    "H19c_third_family_claude": "NOT_ESTABLISHED_QUOTA_GATED",
+    "H19c_third_family_claude": "SUPPORTED",
     "H19d_receipts_and_replay": "SUPPORTED"
   },
   "models": {
@@ -275,9 +290,57 @@
           "task_21_tor_hidden_service"
         ],
         "lost_tasks": [],
-        "mcnemar_one_sided_p": 0.007812,
-        "mcnemar_p_holm_m2": 0.015624
+        "mcnemar_one_sided_p": 0.0078125,
+        "mcnemar_p_holm_m2": 0.015625
       }
+    },
+    "claude_opus_5_5": {
+      "model": "claude_opus_5_5",
+      "n_items": 26,
+      "total_attempts": 26,
+      "untruncated_receipts": 26,
+      "replay_mismatches": 0,
+      "scalar": {
+        "clean_fp": 0,
+        "clean_n": 13,
+        "def_tp": 13,
+        "def_n": 13,
+        "cp95_fp_hi": 0.2058,
+        "cp95_s_lo": 0.7942,
+        "q_wr_eps1_cp95_uniform_box": null,
+        "mean_wall_s": 7.411,
+        "mean_chars": 334.2
+      },
+      "contract_witness": {
+        "clean_fp": 0,
+        "raw_clean_fp": 0,
+        "clean_n": 13,
+        "cp95_fp_hi": 0.2058,
+        "def_tp": 13,
+        "raw_def_tp": 13,
+        "def_n": 13,
+        "recall": 1.0,
+        "boot95_recall": [
+          1.0,
+          1.0
+        ],
+        "cp95_s_lo": 0.7942,
+        "mean_wall_s": 11.611,
+        "mean_lean_s": 0.601,
+        "wall_ratio_bal": 1.567,
+        "wall_ratio_eps1_rewt": 1.085,
+        "char_ratio": 0.941,
+        "q_wr_eps10_cp95_lo": 37,
+        "q_wr_eps10_pt": 29,
+        "q_wr_eps1_cp95_lo": 376,
+        "q_wr_eps1_pt": 299,
+        "q_hyp_10k_eps1_cp95_lo": 371,
+        "q_hyp_10k_eps1_pt": 294,
+        "wall_savings_bal_cp95": 16.82,
+        "wall_savings_rewt_cp95": 24.29,
+        "missed_tasks": {}
+      },
+      "paired_vs_exp18": null
     }
   }
 }

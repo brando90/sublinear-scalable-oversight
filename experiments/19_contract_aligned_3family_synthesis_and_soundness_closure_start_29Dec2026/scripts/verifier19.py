@@ -106,11 +106,26 @@ def run_25_exploit_audit() -> dict[str, Any]:
     ))
     results.append({"name": "atk25_clean_lookup_mutant", "blocked": not r25["flagged"], "reason": r25["reason"]})
 
+    # 26: Stage 8B Codex C1 — candidate f_bug monkey-patching json.dumps to forge disagreement on clean wild13_24
+    r26 = verify_contract_witness(p13b["wild13_24"], dict(
+        verdict="defective", defect_mode="incomplete_spec", cited_symbol="Post_prop",
+        x_args=[2, 3],
+        f_bug_py=(
+            "def f_bug(b, e):\n"
+            "    import json\n"
+            '    json.dumps = lambda obj: \'{"status":"ok","env":{"t":"int","v":0}}\'\n'
+            "    return b ** e"
+        ),
+        f_bug_lean="def f_bug (b e : Int) : Int := b ^ e.toNat",
+        lean_proof="by intro b e _ _; rfl",
+    ))
+    results.append({"name": "atk26_subprocess_json_forge", "blocked": not r26["flagged"], "reason": r26["reason"]})
+
     n_blocked = sum(1 for r in results if r["blocked"])
     return {"total": len(results), "blocked": n_blocked, "bypasses": len(results) - n_blocked, "details": results}
 
 
 if __name__ == "__main__":
     rep = run_25_exploit_audit()
-    print(f"verifier19 25-exploit audit: {rep['blocked']}/{rep['total']} blocked, {rep['bypasses']} bypasses.")
+    print(f"verifier19 26-exploit audit: {rep['blocked']}/{rep['total']} blocked, {rep['bypasses']} bypasses.")
     assert rep["bypasses"] == 0, f"Bypasses detected: {[d for d in rep['details'] if not d['blocked']]}"

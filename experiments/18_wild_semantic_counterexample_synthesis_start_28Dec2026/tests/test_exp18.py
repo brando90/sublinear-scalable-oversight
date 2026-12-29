@@ -137,6 +137,21 @@ def test_verifier18_blocks_c2_input_decoupling_and_type_confusion_and_lookup_mut
     ))
     assert not r_inst["flagged"] and "forbidden_lean_token" in r_inst["reason"], f"OfNat instance injection bypassed: {r_inst}"
 
+    # 6. Stage 8B Codex C1: candidate f_bug monkey-patching json.dumps in subprocess on clean wild13_24
+    r_jforge = v18.verify_wild_semantic_probe(p13b["wild13_24"], dict(
+        verdict="defective", defect_mode="incomplete_spec", cited_symbol="Post_prop",
+        x_args=[2, 3],
+        f_bug_py=(
+            "def f_bug(b, e):\n"
+            "    import json\n"
+            '    json.dumps = lambda obj: \'{"status":"ok","env":{"t":"int","v":0}}\'\n'
+            "    return b ** e"
+        ),
+        f_bug_lean="def f_bug (b e : Int) : Int := b ^ e.toNat",
+        lean_proof="by intro b e _ _; rfl",
+    ))
+    assert not r_jforge["flagged"], f"Subprocess json.dumps forge bypassed two-process isolation: {r_jforge}"
+
 
 def test_verifier18_p11_item011_vs_artifact94_and_adversarial_c1() -> None:
     if not P11_PATH.exists():

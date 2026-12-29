@@ -192,7 +192,7 @@ def analyze_witness_family(
             "n00_neither": n00,
             "gained_tasks": gained_tasks,
             "lost_tasks": lost_tasks,
-            "mcnemar_one_sided_p": round(exact_one_sided_mcnemar_p(n10, n01), 6),
+            "mcnemar_one_sided_p": exact_one_sided_mcnemar_p(n10, n01),
         }
 
     missed = {r["task"]: r.get("reason", "") for r in defs if not r["flagged"]}
@@ -333,18 +333,23 @@ def main() -> None:
             models_out["claude_opus_5_5"] = analyze_witness_family("claude_opus_5_5", p13b_by_id, rw, rs, exp18_rows=None)
             part_b_ran = True
 
-    # Holm-Bonferroni across Part A families (m=2)
+    # Holm-Bonferroni across Part A families (m=2) using exact unrounded p-values (no premature rounding!)
     raw_ps = {
         mk: models_out[mk]["paired_vs_exp18"]["mcnemar_one_sided_p"]
         for mk in ["gemini4_neon_med", "gpt6_astra"]
     }
     holm_ps = holm_bonferroni(raw_ps)
     for mk in ["gemini4_neon_med", "gpt6_astra"]:
+        models_out[mk]["paired_vs_exp18"]["mcnemar_one_sided_p"] = round(raw_ps[mk], 7)
         models_out[mk]["paired_vs_exp18"]["mcnemar_p_holm_m2"] = holm_ps[mk]
 
     pooled_n10 = sum(models_out[mk]["paired_vs_exp18"]["n10_gained"] for mk in ["gemini4_neon_med", "gpt6_astra"])
     pooled_n01 = sum(models_out[mk]["paired_vs_exp18"]["n01_lost"] for mk in ["gemini4_neon_med", "gpt6_astra"])
-    pooled_p = round(exact_one_sided_mcnemar_p(pooled_n10, pooled_n01), 6)
+    pooled_distinct_tasks = sorted({
+        t for mk in ["gemini4_neon_med", "gpt6_astra"]
+        for t in models_out[mk]["paired_vs_exp18"]["gained_tasks"]
+    })
+    pooled_p = round(exact_one_sided_mcnemar_p(pooled_n10, pooled_n01), 7)
 
     # Pre-registered gate verdicts
     h19a = "SUPPORTED" if (
@@ -392,7 +397,9 @@ def main() -> None:
         "pooled_part_a_mcnemar": {
             "n10_gained": pooled_n10,
             "n01_lost": pooled_n01,
-            "one_sided_p": pooled_p,
+            "n_distinct_gained_tasks": len(pooled_distinct_tasks),
+            "distinct_gained_tasks": pooled_distinct_tasks,
+            "nominal_one_sided_p_descriptive": pooled_p,
         },
         "verdicts": {
             "H19a_soundness_exposed_contract": h19a,

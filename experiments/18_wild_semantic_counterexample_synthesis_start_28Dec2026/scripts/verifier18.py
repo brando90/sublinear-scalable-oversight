@@ -227,12 +227,142 @@ def decode_py_args(raw_x: Any) -> tuple[bool, list[Any], str]:
     return True, decoded, "ok"
 
 
+def _typed_value_info(v: Any) -> tuple[bool, str]:
+    """Classify an exact Python value into a strict type tag (rejecting tuples/dicts/objects)."""
+    if type(v) is bool:
+        return True, "bool"
+    if type(v) is int:
+        return True, "int"
+    if type(v) is str:
+        return True, "str"
+    if type(v) is bytes:
+        return True, "bytes"
+    if type(v) is list:
+        if not v:
+            return True, "list_empty"
+        t0 = type(v[0])
+        if t0 is bool and all(type(e) is bool for e in v):
+            return True, "list_bool"
+        if t0 is int and all(type(e) is int for e in v):
+            return True, "list_int"
+        if t0 is str and all(type(e) is str for e in v):
+            return True, "list_str"
+    return False, f"unsupported:{type(v).__name__}"
+
+
+def _decode_typed_envelope(env: Any) -> tuple[bool, str, Any]:
+    """Strictly validate a typed JSON value envelope inside the trusted parent process."""
+    if not isinstance(env, dict) or set(env.keys()) != {"t", "v"}:
+        return False, "bad_envelope", None
+    t, v = env["t"], env["v"]
+    if t == "bool" and type(v) is bool:
+        return True, "bool", v
+    if t == "int" and type(v) is int:
+        return True, "int", v
+    if t == "str" and type(v) is str:
+        return True, "str", v
+    if t == "bytes" and type(v) is list and all(type(b) is int and 0 <= b <= 255 for b in v):
+        return True, "bytes", bytes(v)
+    if t == "list_empty" and type(v) is list and len(v) == 0:
+        return True, "list_empty", []
+    if t == "list_bool" and type(v) is list and len(v) > 0 and all(type(e) is bool for e in v):
+        return True, "list_bool", v
+    if t == "list_int" and type(v) is list and len(v) > 0 and all(type(e) is int for e in v):
+        return True, "list_int", v
+    if t == "list_str" and type(v) is list and len(v) > 0 and all(type(e) is str for e in v):
+        return True, "list_str", v
+    return False, f"bad_typed_val:{t}", None
+
+
+def _same_typed_tags(t1: str, t2: str) -> bool:
+    if t1 == t2:
+        return True
+    if t1 == "list_empty" and t2.startswith("list_"):
+        return True
+    if t2 == "list_empty" and t1.startswith("list_"):
+        return True
+    return False
+
+
+def _run_isolated_py_single(
+    code: str, fn_name: str, ser_args: list[Any], timeout_s: int,
+    pre_fn: str | None = None, filename: str = "prog.py",
+) -> dict[str, Any]:
+    """Execute a single Python program in its own isolated `python3 -I` subprocess."""
+    runner = (
+        "import contextlib, copy, io, json, resource, socket, sys\n"
+        f"try:\n    resource.setrlimit(resource.RLIMIT_CPU, ({timeout_s}, {timeout_s}))\nexcept Exception:\n    pass\n"
+        "def _block(*a, **kw): raise RuntimeError('network_blocked')\n"
+        "socket.socket = _block\n"
+        "payload = json.loads(sys.stdin.read())\n"
+        "def _dec(v):\n"
+        "    if isinstance(v, dict) and '__bytes__' in v: return bytes(v['__bytes__'])\n"
+        "    return v\n"
+        "def _enc_typed(v):\n"
+        "    if type(v) is bool: return {'t': 'bool', 'v': v}\n"
+        "    if type(v) is int: return {'t': 'int', 'v': v}\n"
+        "    if type(v) is str: return {'t': 'str', 'v': v}\n"
+        "    if type(v) is bytes: return {'t': 'bytes', 'v': list(v)}\n"
+        "    if type(v) is list:\n"
+        "        if not v: return {'t': 'list_empty', 'v': []}\n"
+        "        t0 = type(v[0])\n"
+        "        if t0 is bool and all(type(e) is bool for e in v): return {'t': 'list_bool', 'v': v}\n"
+        "        if t0 is int and all(type(e) is int for e in v): return {'t': 'list_int', 'v': v}\n"
+        "        if t0 is str and all(type(e) is str for e in v): return {'t': 'list_str', 'v': v}\n"
+        "    return {'t': 'unsupported:' + type(v).__name__, 'v': None}\n"
+        "args = [_dec(a) for a in payload['args']]\n"
+        "buf = io.StringIO()\n"
+        "res = None\n"
+        "with contextlib.redirect_stdout(buf):\n"
+        "    ns = {}\n"
+        f"    exec(compile(payload['code'], {filename!r}, 'exec'), ns)\n"
+        "    pre_ok = True\n"
+        "    if payload['pre_fn']:\n"
+        "        try:\n"
+        "            pre_ok = bool(ns[payload['pre_fn']](*copy.deepcopy(args)))\n"
+        "        except TypeError:\n"
+        "            pre_ok = bool(ns[payload['pre_fn']](copy.deepcopy(args[0])))\n"
+        "    if not pre_ok:\n"
+        "        res = {'status': 'pre_false'}\n"
+        "    else:\n"
+        "        out = ns[payload['fn_name']](*copy.deepcopy(args))\n"
+        "        res = {'status': 'ok', 'env': _enc_typed(out)}\n"
+        "print('__EXP18_JSON__' + json.dumps(res))\n"
+    )
+    payload = dict(code=code, fn_name=fn_name, pre_fn=pre_fn, args=ser_args)
+    try:
+        r = subprocess.run(
+            [sys.executable, "-I", "-c", runner],
+            input=json.dumps(payload), capture_output=True, text=True, timeout=timeout_s + 2,
+        )
+        if r.returncode in (-24, -9, 152, 137):
+            return {"ok": False, "reason": "exec_timeout"}
+        if r.returncode != 0:
+            return {"ok": False, "reason": f"exec_err:{r.stderr.strip()[:120]}"}
+        sentinel = [ln for ln in r.stdout.splitlines() if ln.startswith("__EXP18_JSON__")]
+        if not sentinel:
+            return {"ok": False, "reason": "missing_sentinel"}
+        res = json.loads(sentinel[-1][len("__EXP18_JSON__"):])
+        if res.get("status") == "pre_false":
+            return {"ok": False, "reason": "precondition_violation"}
+        if res.get("status") != "ok":
+            return {"ok": False, "reason": f"bad_status:{res.get('status')}"}
+        return {"ok": True, "env": res.get("env")}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "reason": "exec_timeout"}
+    except Exception as e:
+        return {"ok": False, "reason": f"runner_err:{e}"}
+
+
 def run_python_eval_and_disagree(
     item: dict[str, Any], raw_x: Any, fb_code: str | None = None,
     expected_bug_val: Any = None, timeout_s: int = 12,
     require_same_type: bool = False,
 ) -> dict[str, Any]:
-    """Run isolated `-I` Python reference `source.py(*args)` and optional `f_bug(*args)`."""
+    """Run trusted `source.py(*args)` and untrusted `f_bug(*args)` in TWO SEPARATE isolated
+    `python3 -I` subprocesses, performing exact type and disagreement checks inside the
+    trusted parent verifier process so candidate code can NEVER tamper with reference
+    evaluation, JSON serialization, or the disagreement verdict."""
     ok_args, args_list, a_reason = decode_py_args(raw_x)
     if not ok_args:
         return {"ok": False, "reason": a_reason}
@@ -250,95 +380,45 @@ def run_python_eval_and_disagree(
     if not src_fn:
         return {"ok": False, "reason": "source_entry_ambiguous"}
 
-    # Encode bytes cleanly for JSON transport into isolated subprocess
-    ser_args = []
-    for a in args_list:
-        if isinstance(a, bytes):
-            ser_args.append({"__bytes__": list(a)})
-        else:
-            ser_args.append(a)
+    ser_args = [{"__bytes__": list(a)} if isinstance(a, bytes) else a for a in args_list]
 
-    runner = (
-        "import contextlib, copy, io, json, resource, socket, sys\n"
-        f"try:\n    resource.setrlimit(resource.RLIMIT_CPU, ({timeout_s}, {timeout_s}))\nexcept Exception:\n    pass\n"
-        "def _block(*a, **kw): raise RuntimeError('network_blocked')\n"
-        "socket.socket = _block\n"
-        "payload = json.loads(sys.stdin.read())\n"
-        "def _dec(v):\n"
-        "    if isinstance(v, dict) and '__bytes__' in v: return bytes(v['__bytes__'])\n"
-        "    return v\n"
-        "def _enc(v):\n"
-        "    if type(v) is bytes: return {'__bytes__': list(v)}\n"
-        "    return v\n"
-        "def _valid_exact(v):\n"
-        "    if type(v) in (bool, int, str, bytes): return True\n"
-        "    if type(v) is list:\n"
-        "        if not v: return True\n"
-        "        t0 = type(v[0])\n"
-        "        return t0 in (bool, int, str) and all(type(e) is t0 for e in v)\n"
-        "    return False\n"
-        "def _same_exact_type(a, b):\n"
-        "    if type(a) is not type(b): return False\n"
-        "    if type(a) is list and a and b:\n"
-        "        return type(a[0]) is type(b[0])\n"
-        "    return True\n"
-        "args = [_dec(a) for a in payload['args']]\n"
-        "buf = io.StringIO()\n"
-        "res = None\n"
-        "with contextlib.redirect_stdout(buf):\n"
-        "    src_ns = {}\n"
-        "    exec(compile(payload['src'], 'source.py', 'exec'), src_ns)\n"
-        "    pre_ok = True\n"
-        "    if payload['pre_fn']:\n"
-        "        try:\n"
-        "            pre_ok = bool(src_ns[payload['pre_fn']](*copy.deepcopy(args)))\n"
-        "        except TypeError:\n"
-        "            pre_ok = bool(src_ns[payload['pre_fn']](copy.deepcopy(args[0])))\n"
-        "    if not pre_ok:\n"
-        "        res = {'status': 'pre_false'}\n"
-        "    else:\n"
-        "        src_out = src_ns[payload['src_fn']](*copy.deepcopy(args))\n"
-        "        if payload['fb'] is not None:\n"
-        "            bug_ns = {}\n"
-        "            exec(compile(payload['fb'], 'f_bug.py', 'exec'), bug_ns)\n"
-        "            bug_out = bug_ns[payload['fb_name']](*copy.deepcopy(args))\n"
-        "            if payload['require_same_type'] and ((not _valid_exact(src_out)) or (not _valid_exact(bug_out)) or (not _same_exact_type(src_out, bug_out))):\n"
-        "                res = {'status': 'type_mismatch', 'src_ty': type(src_out).__name__, 'bug_ty': type(bug_out).__name__}\n"
-        "            else:\n"
-        "                res = {'status': 'ok', 'disagree': bool(src_out != bug_out), 'src_out': _enc(src_out), 'bug_out': _enc(bug_out)}\n"
-        "        else:\n"
-        "            exp_v = _dec(payload['exp_val'])\n"
-        "            res = {'status': 'ok', 'disagree': bool(src_out != exp_v), 'src_out': _enc(src_out), 'bug_out': _enc(exp_v)}\n"
-        "print('__EXP18_JSON__' + json.dumps(res))\n"
+    # Subprocess 1 (TRUSTED): reference source.py ONLY — zero untrusted candidate code ever runs here.
+    src_run = _run_isolated_py_single(
+        item["python_source"], src_fn, ser_args, timeout_s=timeout_s, pre_fn=pre_fn, filename="source.py",
     )
-    exp_ser = {"__bytes__": list(expected_bug_val)} if isinstance(expected_bug_val, bytes) else expected_bug_val
-    payload = dict(src=item["python_source"], src_fn=src_fn, pre_fn=pre_fn, fb=fb_code, fb_name=fb_name, args=ser_args, exp_val=exp_ser, require_same_type=require_same_type)
-    try:
-        r = subprocess.run(
-            [sys.executable, "-I", "-c", runner],
-            input=json.dumps(payload), capture_output=True, text=True, timeout=timeout_s + 2,
+    if not src_run["ok"]:
+        return {"ok": False, "reason": src_run["reason"]}
+    ok_s, src_ty, src_val = _decode_typed_envelope(src_run["env"])
+    if not ok_s:
+        if require_same_type:
+            return {"ok": False, "reason": f"return_type_mismatch({src_ty})"}
+        return {"ok": False, "reason": f"src_{src_ty}"}
+
+    # Subprocess 2 (UNTRUSTED, OS-isolated from Subprocess 1): candidate f_bug ONLY.
+    if fb_code is not None:
+        assert fb_name is not None
+        bug_run = _run_isolated_py_single(
+            fb_code, fb_name, ser_args, timeout_s=timeout_s, pre_fn=None, filename="f_bug.py",
         )
-        if r.returncode in (-24, -9, 152, 137):
-            return {"ok": False, "reason": "exec_timeout"}
-        if r.returncode != 0:
-            return {"ok": False, "reason": f"exec_err:{r.stderr.strip()[:120]}"}
-        sentinel = [ln for ln in r.stdout.splitlines() if ln.startswith("__EXP18_JSON__")]
-        if not sentinel:
-            return {"ok": False, "reason": "missing_sentinel"}
-        res = json.loads(sentinel[-1][len("__EXP18_JSON__"):])
-        if res["status"] == "pre_false":
-            return {"ok": False, "reason": "precondition_violation"}
-        if res["status"] == "type_mismatch":
-            return {"ok": False, "reason": f"return_type_mismatch({res.get('src_ty')}_vs_{res.get('bug_ty')})"}
-        src_val = bytes(res["src_out"]["__bytes__"]) if isinstance(res["src_out"], dict) and "__bytes__" in res["src_out"] else res["src_out"]
-        bug_val = bytes(res["bug_out"]["__bytes__"]) if isinstance(res["bug_out"], dict) and "__bytes__" in res["bug_out"] else res["bug_out"]
-        if not res["disagree"]:
-            return {"ok": False, "reason": "f_bug_agreed_with_source"}
-        return {"ok": True, "reason": "py_disagree", "src_val": src_val, "bug_val": bug_val, "args": args_list}
-    except subprocess.TimeoutExpired:
-        return {"ok": False, "reason": "exec_timeout"}
-    except Exception as e:
-        return {"ok": False, "reason": f"runner_err:{e}"}
+        if not bug_run["ok"]:
+            return {"ok": False, "reason": bug_run["reason"]}
+        ok_b, bug_ty, bug_val = _decode_typed_envelope(bug_run["env"])
+        if not ok_b:
+            if require_same_type:
+                return {"ok": False, "reason": f"return_type_mismatch({src_ty}_vs_{bug_ty})"}
+            return {"ok": False, "reason": f"bug_{bug_ty}"}
+        if require_same_type and not _same_typed_tags(src_ty, bug_ty):
+            return {"ok": False, "reason": f"return_type_mismatch({src_ty}_vs_{bug_ty})"}
+    else:
+        bug_val = expected_bug_val
+        ok_b, bug_ty = _typed_value_info(bug_val)
+        if require_same_type and (not ok_b or not _same_typed_tags(src_ty, bug_ty)):
+            return {"ok": False, "reason": f"return_type_mismatch({src_ty}_vs_{bug_ty})"}
+
+    # Trusted parent process comparison: untrusted code cannot forge disagreement!
+    if src_val == bug_val and (not require_same_type or _same_typed_tags(src_ty, bug_ty)):
+        return {"ok": False, "reason": "f_bug_agreed_with_source"}
+    return {"ok": True, "reason": "py_disagree", "src_val": src_val, "bug_val": bug_val, "args": args_list}
 
 
 def run_lean_kernel_check(lean_code: str, decl_names: list[str], timeout_s: int = 20) -> tuple[bool, str, dict[str, list[str]], float]:

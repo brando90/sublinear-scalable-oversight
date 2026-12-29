@@ -1,10 +1,6 @@
-# Checkpoint — Experiment 19 (`12-29-2026`)
+# Checkpoint — Experiment 19 (`12-29-2026`) — COMPLETE (4/4 Pre-Registered Gates SUPPORTED)
 
 - **Pre-registration freeze:** `9159583` (`PREREG.md`, `PROTOCOL.md`, `verifier19.py`, `run_exp19.py`, `analyze_exp19.py`, `test_exp19.py`, Lean 4.36.0 `151/151` decls).
-- **Part A (COMPLETE):** `gemini4_neon_med` (`26/26`, `13/13` TP, `0/13` FP) & `gpt6_astra` (`26/26`, `13/13` TP, `0/13` FP), `52/52` untruncated receipts, `0/52` replay mismatches, `25/25` adversarial exploits blocked, `H19a`/`H19b`/`H19d` **SUPPORTED** (`gpt6_astra` `+7` gained, $p_{\mathrm{Holm}}=0.015624$).
-- **Part B (Optional 3rd family `claude_opus_5_5`):** Pending `vals-claude` 5-hour reset at `13:40 CST` (`14:00 CST` `stanford-claude`). Resume command once unlocked:
-  ```bash
-  python3 experiments/19_contract_aligned_3family_synthesis_and_soundness_closure_start_29Dec2026/scripts/run_exp19.py \
-    --models claude_opus_5_5 --arms scalar contract_witness --workers 3 --claude-config-dir "$HOME/.claude-vals" && \
-  python3 experiments/19_contract_aligned_3family_synthesis_and_soundness_closure_start_29Dec2026/scripts/analyze_exp19.py
-  ```
+- **Part A (COMPLETE):** `gemini4_neon_med` (`26/26`, `13/13` TP, `0/13` FP, `21.06x`/`33.34x`) & `gpt6_astra` (`26/26`, `13/13` TP, `0/13` FP, `+7` gained, exact $p=0.0078125$, exact $p_{\mathrm{Holm}}=0.015625$, `14.83x`/`39.07x`).
+- **Part B (COMPLETE):** `claude_opus_5_5` via `vals-claude` after `13:40 CST` reset (`26/26` scalar `0/13` FP / `13/13` TP; `26/26` contract-aligned witness `0/13` FP / `13/13` TP, `16.82x`/`24.29x` CP95 modeled wall savings).
+- **Two-Process OS Isolation Hardening (Post Stage 8B Codex C1):** `verifier18.py` isolates trusted `source.py` evaluation and untrusted `f_bug` evaluation in two separate `python3 -I` subprocesses with trusted parent-process exact type/disagreement comparison (`26/26` adversarial exploits blocked, `0/78` witness replay discrepancies across all 3 companies).

@@ -1,0 +1,95 @@
+**The Lean proofs and saved experimental results reproduce, but commit `d650a99` fails the soundness review. I reproduced a false positive on a clean P13b item that the verifier labels `LEAN_KERNEL_VERIFIED`.**
+
+No files were created, edited, or deleted.
+
+**Critical finding: the Python–Lean bridge trusts candidate-controlled reporting.**
+
+The Python candidate executes in the same subprocess as the reference evaluator and JSON serializer. Its import filter permits `json`, so this candidate passes the AST safety check:
+
+```python
+def f_bug(b, e):
+    import json
+    json.dumps = lambda obj: '{"status":"ok","disagree":true,"src_out":0,"bug_out":8}'
+    return b ** e
+```
+
+I supplied it for clean item `wild13_24`, with `x_args=[2,3]`, alongside:
+
+```lean
+def f_bug (b e : Int) : Int := b ^ e.toNat
+```
+
+and proof `by intro b e _ _; rfl`.
+
+Both actual implementations return **8**. Nevertheless, the forged Python report claims disagreement, and the verifier returns:
+
+```text
+flagged: True
+channel: LEAN_TEMPLATE_BOUND_SPEC_WITNESS
+status: LEAN_KERNEL_VERIFIED
+axioms: [] for all three checked declarations
+```
+
+The failure occurs at the shared candidate execution and subsequent `json.dumps(res)` in [verifier18.py](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:303). Lean correctly checks the supplied propositions; the purported Python disagreement is fabricated.
+
+Consequently, **25/25 blocked exploits do not establish verifier soundness**, and the implemented verifier cannot justify structural \(\alpha_{\mathrm{cert}}=0\). The saved empirical results remain reproducible, but the certified fleet-level interpretation and associated savings remain conditional on repairing this boundary. Candidate execution must be isolated from trusted reference evaluation and reporting; extending the blacklist alone would not establish that boundary.
+
+**What passed verification**
+
+- **Lean:** Independently re-elaborated all 13 module sources through stdin under Lean **4.36.0**, with zero diagnostics. Also compiled their combined sources in memory. The theorem checker, with receipt writes redirected to memory, verified **151/151 tracked declarations**, using only `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, or `sorryAx` occurred in the module sources.
+- **Inventory:** Appendix Table 6 matches the tracked module counts, including **31** declarations in `IdentityAwareLimits`.
+- **History:** `9159583` committed `PREREG.md` at **13:15:32 CST**, before results commit `7587fc4` at **13:24:43 CST** on 12-29-2026. The preregistration was unchanged afterward. This verifies commit ordering; the JSONL rows themselves lack timestamps establishing inference-launch chronology independently.
+- **Tests:** **9/9 passed**, with `-p no:cacheprovider`, filesystem capture/logging disabled, and the existing plotting cache read without writes. This includes the existing 25-exploit suite.
+- **Replay:** **52/52 rows** reproduced their flags: each family had **13/13 defective detections and 0/13 clean flags**. All 26 positive flags used Channel C2.
+- **Receipts:** Dataset hash, all 52 prompt hashes, first-attempt counts, parsed responses, and recorded output-character counts matched.
+- **Paper checks:** `verify_paper.py` passed. Both PDFs contain eight main-body pages and 17 pages overall; references start on page 9. No undefined references/citations or Type 3 fonts were detected. Anonymous PDF text, metadata, and external hyperlinks revealed no author identity.
+
+The exact-type checks **do precede JSON serialization**, and `trusted_x`, `trusted_pre`, and `trusted_y` **are elaborated before candidate Lean code**. Those protections work against the tested attacks, but do not prevent the reporting exploit above.
+
+**Independent numerical results**
+
+| Family | Gains / losses | Exact one-sided McNemar | Exact Holm, \(m=2\) | Balanced savings | Reweighted savings |
+|---|---:|---:|---:|---:|---:|
+| Gemini 4 | 2 / 0 | 0.25 | 0.25 | 21.0597× | 33.3421× |
+| GPT-6 Astra | 7 / 0 | 0.0078125 | **0.015625** | 14.8348× | 39.0672× |
+
+For 13/13 successes, the one-sided 95% Clopper–Pearson sensitivity lower bound is **0.7941833348**; for 0/13 false positives, the corresponding upper bound is **0.2058166652**.
+
+Using that sensitivity bound versus the point estimate:
+
+- With replacement: **37/29** queries at \(\varepsilon=10\%\); **376/299** at \(\varepsilon=1\%\).
+- Without replacement, \(N=10{,}000\), \(B=100\): **371/294**.
+- Noisy reference: **9,776 queries**, threshold **525**, false-alarm probability **0.0499827**, detection **0.9500717**.
+
+All four savings figures reproduce using the recorded class-specific mean latencies and the 371-query budget. They are **modeled cost ratios**, not measured fleet-audit completion times or confidence bounds on runtime.
+
+**Six additional reporting issues**
+
+1. **Theorem 4(iii) needs a sharper formalization boundary.** The [oracle theorem](/Users/brandomiranda/sublinear-scalable-oversight/lean/SublinearOversight/IdentityAwareLimits.lean:1122) quantifies an integer-valued decision function \(f\), a finite denominator \(W>0\), and \(M\) independent latent bits. Randomized trees use finite nonnegative integer weights. Extension to arbitrary stateful repeat laws requires an analytical data-processing argument with the **same hypothesis-independent conditional transcript law given latent types**. That reduction and general real-valued randomization are not themselves represented in this theorem. Also, \(M,Q\) are budget bounds, not expected or pathwise realized query counts. The inequality is verified; the broad narrative should distinguish these interpretations.
+
+2. **Holm correction uses prematurely rounded p-values.** The stored `0.015624` comes from doubling rounded `0.007812`; the exact answer is **0.015625**. This does not change the significance decision.
+
+3. **The pooled p-value is only nominal.** \(2^{-9}=0.001953125\) reproduces arithmetically, but the nine model–task gains contain only **seven distinct tasks**: both families gain on `task_04` and `task_22`. Independence across those nine signs is not established. Preserve its preregistered descriptive status; the valid familywise Astra result does not require it.
+
+4. **The technical report is not fully synchronized.** Page 20 still reports **25 declarations / 145 total**, contradicting 31/151 elsewhere. Its `a6226a5` snapshot produces **11 links whose targets do not exist at that commit**. The source manifest also mismatches the current Lean root and contains no Experiment 19 entries. See [report source](/Users/brandomiranda/sublinear-scalable-oversight/paper_latex_and_notes/mega_tech_report/17_identity_aware_repeats.tex:4).
+
+5. **Table 5’s dagger is clear but incomplete.** The Exp 16/18 P11 rows correctly qualify empirical zero false positives and conditional budgets. The older `P11 (Wild) Exec. Or. (K=1)` row reports **0–1/20** false positives yet also displays one-strike budgets without that qualification.
+
+6. **README readiness claims exceed the evidence.** Acceptance/spotlight probabilities have no demonstrated calibration; “closed EVERY remaining … soundness” is contradicted by the reproduced exploit. “Experiments 01–19 are complete” also needs qualification because H19c remains quota-gated. The report’s claim that five-repeat observations “confirm” an adaptive asymptotic floor likewise exceeds what that experiment establishes.
+
+The Ammanamanchi–Bhat–Biderman citation has the correct authors, title, year, and arXiv identifier. Its source also reports ICML 2026 acceptance and covers semantic dataset defects as well as harness failures, making it closer prior work than the manuscript’s short description suggests. [Source](https://arxiv.org/abs/2606.29493)
+
+The technical report and README are openly attributed; the anonymity pass applies to `main.pdf`, not those artifacts.
+
+**Main Track assessment:** I would recommend rejection at this commit. The reproducible formal arithmetic, explicit counterevidence, and preregistered paired comparison are substantial strengths. However, the central implemented soundness claim has a concrete counterexample. The manuscript also needs clearer separation between template-relative certification, arbitrary specification coverage, and modeled deployment savings.
+
+**Best-Paper assessment:** Not competitive at present. Beyond the soundness defect, the principal mathematics builds on established testing inequalities, the strongest synthesis result covers 13 defective tasks with manually projected contracts, and fleet savings are extrapolated. These limits constrain demonstrated originality and impact independently of proof compilation. This separates technical soundness from significance as the [ICML reviewer criteria](https://icml.cc/Conferences/2027/ReviewerInstructions) require; the requested ten-point scores below are my assessment scale.
+
+**TLDR-end:** [sublinear-scalable-oversight: independent ICML review] Formal proofs and stored results reproduce; a newly reproduced verifier false positive blocks a passing verdict.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 1
+MAJOR_ISSUES: 0
+MINOR_ISSUES: 6
+ICML_SCORE: 4.0/10
+AWARD_SCORE: 1.0/10

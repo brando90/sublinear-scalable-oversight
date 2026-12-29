@@ -28,7 +28,13 @@
     "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_total_calls_lower_bound_95",
     "SublinearOversight.IdentityAwareLimits.identity_aware_adaptive_vs_witness_certified_95",
     "SublinearOversight.IdentityAwareLimits.witness_adaptive_repeat_exact_mass",
-    "SublinearOversight.IdentityAwareLimits.witness_adaptive_vs_certified_95"
+    "SublinearOversight.IdentityAwareLimits.witness_adaptive_vs_certified_95",
+    "SublinearOversight.IdentityAwareLimits.mixAcceptMass_bounds",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_randomized_adaptive_distinct_items_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_randomized_adaptive_total_calls_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_unbounded_repeats_oracle_lower_bound_95",
+    "SublinearOversight.IdentityAwareLimits.identity_aware_unbounded_repeats_vs_witness_certified_95",
+    "SublinearOversight.IdentityAwareLimits.witness_unbounded_repeats_vs_certified_95"
   ],
   "axioms": {
     "SublinearOversight.IdentityAwareLimits.bernoulli_union_int": [
@@ -139,6 +145,36 @@
       "propext"
     ],
     "SublinearOversight.IdentityAwareLimits.witness_adaptive_vs_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.mixAcceptMass_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_randomized_adaptive_distinct_items_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_randomized_adaptive_total_calls_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_unbounded_repeats_oracle_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.identity_aware_unbounded_repeats_vs_witness_certified_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.IdentityAwareLimits.witness_unbounded_repeats_vs_certified_95": [
       "Classical.choice",
       "Quot.sound",
       "propext"

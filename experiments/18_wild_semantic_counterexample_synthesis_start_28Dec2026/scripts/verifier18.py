@@ -52,6 +52,7 @@ FORBIDDEN_LEAN_DEF_PATTERNS = [
     r"\bopen\b", r"\bsection\b", r"\bvariable\b", r"\buniverse\b", r"\bmutual\b",
     r"\bderiving\b", r"\bnoncomputable\b", r"\binitialize\b", r"\bbuiltin_initialize\b",
     r"\bdeclare_syntax_cat\b", r"\brun_cmd\b", r"\bregister_simp_attr\b",
+    r"\bprivate\b", r"\bprotected\b", r"\bwhere\b",
     r"\bSpecPre\b", r"\bSpecPred\b", r"\btrusted_pre\b", r"\btrusted_y\b", r"\btrusted_x\d*\b",
 ]
 
@@ -68,6 +69,7 @@ FORBIDDEN_LEAN_PROOF_PATTERNS = [
     r"\bopen\b", r"\bsection\b", r"\bvariable\b", r"\buniverse\b", r"\bmutual\b",
     r"\bderiving\b", r"\bnoncomputable\b", r"\binitialize\b", r"\bbuiltin_initialize\b",
     r"\bdeclare_syntax_cat\b", r"\brun_cmd\b",
+    r"\bprivate\b", r"\bprotected\b",
     r"\bSpecPre\b", r"\btrusted_pre\b", r"\btrusted_y\b", r"\btrusted_x\d*\b",
 ]
 
@@ -77,8 +79,8 @@ def sanitize_lean_f_bug(code: str) -> tuple[bool, str]:
         return False, "empty_or_too_long"
     if not re.match(r"^\s*def\s+f_bug\b", code):
         return False, "must_start_with_def_f_bug"
-    # Enforce strictly a single top-level `def f_bug` declaration (no helper defs, instances, or attributes)
-    if len(re.findall(r"(?:^|\n)\s*def\b", code)) != 1:
+    # Enforce strictly a single `def` token anywhere in `f_bug_lean` (no helper defs, inline `; def`, or private defs)
+    if len(re.findall(r"\bdef\b", code)) != 1:
         return False, "multiple_def_not_allowed"
     for pat in FORBIDDEN_LEAN_DEF_PATTERNS:
         if re.search(pat, code):

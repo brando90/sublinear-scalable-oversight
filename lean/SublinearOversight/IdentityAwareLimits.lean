@@ -995,4 +995,238 @@ theorem witness_adaptive_vs_certified_95 (Q : Nat) (strat : AdaptiveRepeatStrate
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     hFP hFN (by decide)
 
+/-!
+  Section 6: Randomized Adaptive Mixtures & Infinite-Repeat / Non-i.i.d. Latent-Type Oracle Lower Bound.
+
+  Closes two remaining theoretical scope questions:
+    1. Policy randomization: ANY finite randomized mixture over adaptive full-transcript repeat
+       strategies (`List (Int × AdaptiveRepeatStrategy Q M 0)`) obeys the exact same `Omega(1/eps^2)`
+       distinct-item and total-call lower bounds (`identity_aware_randomized_adaptive_*`).
+    2. Arbitrary non-i.i.d. / stateful per-item repeat laws & unbounded repeats per item (`r = ∞`):
+       by data processing, even an oracle revealing each queried item's exact latent type `z_i`
+       for free (strictly dominating ANY stateful or infinite-repeat transcript on those `M` items)
+       still requires `3 * a_p * (D - a_p) * N^2 < 4 * M * B^2 * (s - a_p)^2` distinct items
+       (`identity_aware_unbounded_repeats_oracle_lower_bound_95`) and is strictly beaten by
+       `alpha_cert = 0` dual-witness auditing (`identity_aware_unbounded_repeats_vs_witness_certified_95`).
+-/
+
+/-- Total non-negative mixture weight over a finite list of randomized adaptive strategies. -/
+def mixWeight {Q M : Nat} : List (Int × AdaptiveRepeatStrategy Q M 0) → Int
+  | [] => 0
+  | (w, _) :: tl => w + mixWeight tl
+
+/-- Exact conditional alarm mass of a finite randomized mixture over adaptive full-transcript
+    repeat strategies given latent item types `zs`, scaled by `mixWeight mix * R^Q`. -/
+def mixAcceptMass (u0 u1 R : Int) (zs : List Bool) {Q M : Nat} :
+    List (Int × AdaptiveRepeatStrategy Q M 0) → Int
+  | [] => 0
+  | (w, s) :: tl => w * adaptAcceptMass u0 u1 R zs s + mixAcceptMass u0 u1 R zs tl
+
+/-- Unnormalized clean-fleet false-positive mass of a randomized adaptive mixture. -/
+def mixFalsePosMass (a0 D u0 u1 R : Int) {Q M : Nat}
+    (mix : List (Int × AdaptiveRepeatStrategy Q M 0)) : Int :=
+  sumBits M (fun zs => pmf a0 D zs * mixAcceptMass u0 u1 R zs mix)
+
+/-- Unnormalized defective-fleet false-negative mass of a randomized adaptive mixture. -/
+def mixFalseNegMass (a1 D u0 u1 R : Int) {Q M : Nat}
+    (mix : List (Int × AdaptiveRepeatStrategy Q M 0)) : Int :=
+  sumBits M (fun zs => pmf a1 D zs * (mixWeight mix * R ^ Q - mixAcceptMass u0 u1 R zs mix))
+
+/-- Conditional alarm mass of every non-negative randomized adaptive mixture lies in
+    `[0, mixWeight mix * R^Q]`. -/
+theorem mixAcceptMass_bounds (u0 u1 R : Int) (zs : List Bool) {Q M : Nat}
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R)
+    (mix : List (Int × AdaptiveRepeatStrategy Q M 0))
+    (hw : ∀ p ∈ mix, 0 ≤ p.1) :
+    0 ≤ mixAcceptMass u0 u1 R zs mix ∧ mixAcceptMass u0 u1 R zs mix ≤ mixWeight mix * R ^ Q := by
+  induction mix with
+  | nil =>
+    simp [mixAcceptMass, mixWeight]
+  | cons hd tl ih =>
+    rcases hd with ⟨w, s⟩
+    have hw_hd : 0 ≤ w := hw (w, s) (by simp)
+    have hw_tl : ∀ p ∈ tl, 0 ≤ p.1 := fun p hp => hw p (by simp [hp])
+    have htl := ih hw_tl
+    have hs := adaptAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R s
+    simp only [mixAcceptMass, mixWeight]
+    have h1 : 0 ≤ w * adaptAcceptMass u0 u1 R zs s := Int.mul_nonneg hw_hd hs.1
+    have h2 : w * adaptAcceptMass u0 u1 R zs s ≤ w * R ^ Q :=
+      Int.mul_le_mul_of_nonneg_left hs.2 hw_hd
+    have hdist : (w + mixWeight tl) * R ^ Q = w * R ^ Q + mixWeight tl * R ^ Q :=
+      Int.add_mul w (mixWeight tl) (R ^ Q)
+    rw [hdist]
+    exact ⟨by omega, by omega⟩
+
+/--
+  Randomized Adaptive Full-Transcript Distinct-Items Lower Bound at 95%/5%:
+  Every finite randomized mixture over adaptive full-transcript repeat strategies
+  (`AdaptiveRepeatStrategy Q M 0`) clearing 95%/5% under persistent clean FP `0 < a_p < D`
+  must inspect `3 * a_p * (D - a_p) * N^2 < 4 * M * B^2 * (s - a_p)^2` distinct items.
+-/
+theorem identity_aware_randomized_adaptive_distinct_items_lower_bound_95
+    (N B a_p s D u0 u1 R : Int) (Q M : Nat)
+    (mix : List (Int × AdaptiveRepeatStrategy Q M 0))
+    (hN : 0 < N) (hap0 : 0 < a_p) (hapD : a_p < D)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) (hR : 0 < R)
+    (hw_nn : ∀ p ∈ mix, 0 ≤ p.1) (hw_pos : 0 < mixWeight mix)
+    (hFP : 20 * mixFalsePosMass (N * a_p) (N * D) u0 u1 R mix ≤
+      (mixWeight mix * R ^ Q) * (N * D) ^ M)
+    (hFN : 20 * mixFalseNegMass (N * a_p + B * (s - a_p)) (N * D) u0 u1 R mix ≤
+      (mixWeight mix * R ^ Q) * (N * D) ^ M) :
+    3 * a_p * (D - a_p) * (N * N) < 4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+  have h1 := noisy_two_sided_weighted_it_lower_bound_95
+    (N * a_p) (N * a_p + B * (s - a_p)) (N * D) (mixWeight mix * R ^ Q) M
+    (fun zs => mixAcceptMass u0 u1 R zs mix)
+    (Int.mul_pos hN hap0) (Int.mul_lt_mul_of_pos_left hapD hN)
+    (Int.mul_pos hw_pos (int_pow_pos_local hR Q))
+    (fun zs _ => mixAcceptMass_bounds u0 u1 R zs hu0 hu0R hu1 hu1R mix hw_nn)
+    hFP hFN
+  have hL : 3 * (N * a_p) * (N * D - N * a_p) = 3 * a_p * (D - a_p) * (N * N) := by
+    rw [← Int.mul_sub]
+    ac_rfl
+  have hR' : 4 * (M : Int) * ((N * a_p + B * (s - a_p) - N * a_p) * (N * a_p + B * (s - a_p) - N * a_p)) =
+      4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+    have hsub : N * a_p + B * (s - a_p) - N * a_p = B * (s - a_p) := by omega
+    rw [hsub]
+    ac_rfl
+  rw [hL, hR'] at h1
+  exact h1
+
+/--
+  Randomized Adaptive Full-Transcript Total-Calls Lower Bound at 95%/5%:
+  Specializing `M = Q` proves every randomized adaptive full-transcript repeat strategy
+  clearing 95%/5% obeys `3 * a_p * (D - a_p) * N^2 < 4 * Q * B^2 * (s - a_p)^2`.
+-/
+theorem identity_aware_randomized_adaptive_total_calls_lower_bound_95
+    (N B a_p s D u0 u1 R : Int) (Q : Nat)
+    (mix : List (Int × AdaptiveRepeatStrategy Q Q 0))
+    (hN : 0 < N) (hap0 : 0 < a_p) (hapD : a_p < D)
+    (hu0 : 0 ≤ u0) (hu0R : u0 ≤ R) (hu1 : 0 ≤ u1) (hu1R : u1 ≤ R) (hR : 0 < R)
+    (hw_nn : ∀ p ∈ mix, 0 ≤ p.1) (hw_pos : 0 < mixWeight mix)
+    (hFP : 20 * mixFalsePosMass (N * a_p) (N * D) u0 u1 R mix ≤
+      (mixWeight mix * R ^ Q) * (N * D) ^ Q)
+    (hFN : 20 * mixFalseNegMass (N * a_p + B * (s - a_p)) (N * D) u0 u1 R mix ≤
+      (mixWeight mix * R ^ Q) * (N * D) ^ Q) :
+    3 * a_p * (D - a_p) * (N * N) < 4 * (Q : Int) * (B * B) * ((s - a_p) * (s - a_p)) :=
+  identity_aware_randomized_adaptive_distinct_items_lower_bound_95 N B a_p s D u0 u1 R Q Q mix
+    hN hap0 hapD hu0 hu0R hu1 hu1R hR hw_nn hw_pos hFP hFN
+
+/--
+  Unbounded-Repeats / Arbitrary Non-i.i.d. Latent-Type Oracle Lower Bound at 95%/5%:
+  Even if per-item repeat responses follow ANY arbitrary non-i.i.d. or stateful conditional
+  law `P(· | z_i)` AND an oracle reveals each drawn item's exact latent type `z_i` for free
+  (equivalent to `r = ∞` repeats per item!), EVERY randomized decision rule `f : List Bool -> Int`
+  (`0 <= f zs <= W`, `0 < W`) over `M` fresh i.i.d. items clearing 95%/5% obeys
+    `3 * a_p * (D - a_p) * N^2 < 4 * M * B^2 * (s - a_p)^2`.
+-/
+theorem identity_aware_unbounded_repeats_oracle_lower_bound_95
+    (N B a_p s D W : Int) (M : Nat) (f : List Bool → Int)
+    (hN : 0 < N) (hap0 : 0 < a_p) (hapD : a_p < D) (hW : 0 < W)
+    (hf : ∀ zs, zs.length = M → 0 ≤ f zs ∧ f zs ≤ W)
+    (hFP : 20 * sumBits M (fun zs => pmf (N * a_p) (N * D) zs * f zs) ≤ W * (N * D) ^ M)
+    (hFN : 20 * sumBits M (fun zs => pmf (N * a_p + B * (s - a_p)) (N * D) zs * (W - f zs)) ≤
+      W * (N * D) ^ M) :
+    3 * a_p * (D - a_p) * (N * N) < 4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+  have h1 := noisy_two_sided_weighted_it_lower_bound_95
+    (N * a_p) (N * a_p + B * (s - a_p)) (N * D) W M f
+    (Int.mul_pos hN hap0) (Int.mul_lt_mul_of_pos_left hapD hN) hW hf hFP hFN
+  have hL : 3 * (N * a_p) * (N * D - N * a_p) = 3 * a_p * (D - a_p) * (N * N) := by
+    rw [← Int.mul_sub]
+    ac_rfl
+  have hR' : 4 * (M : Int) * ((N * a_p + B * (s - a_p) - N * a_p) * (N * a_p + B * (s - a_p) - N * a_p)) =
+      4 * (M : Int) * (B * B) * ((s - a_p) * (s - a_p)) := by
+    have hsub : N * a_p + B * (s - a_p) - N * a_p = B * (s - a_p) := by omega
+    rw [hsub]
+    ac_rfl
+  rw [hL, hR'] at h1
+  exact h1
+
+/--
+  Certified Separation Against Unbounded-Repeat / Infinite-Repeat Oracle Auditors:
+  Under coverage (`D * N <= m_w * s_w * B`) and crossover
+    `20 * c_w * m_w * B^2 * (s - a_p)^2 <= 3 * a_p * (D - a_p) * N^2`,
+  constructive dual-witness auditing (`5 * m_w`) simultaneously proves exact `0` FP,
+  `>= 95%` detection, AND strictly beats EVERY randomized 95%/5% auditor inspecting `M`
+  distinct items even with an infinite-repeat latent-type oracle (`c_w * (5 * m_w) < M`).
+-/
+theorem identity_aware_unbounded_repeats_vs_witness_certified_95
+    (N B a_p s D c_w s_w m_w M : Nat) (W : Int) (f : List Bool → Int)
+    (hB_pos : 0 < B) (hBN : B ≤ N) (hap_pos : 0 < a_p) (hapD : a_p < D)
+    (hswD : s_w ≤ D) (hgap : a_p ≠ s) (hmw : 1 ≤ m_w) (hW : 0 < W)
+    (hf : ∀ zs, zs.length = M → 0 ≤ f zs ∧ f zs ≤ W)
+    (hcov : D * N ≤ m_w * (s_w * B))
+    (hFP : 20 * sumBits M (fun zs => pmf ((N : Int) * (a_p : Int)) ((N : Int) * (D : Int)) zs * f zs) ≤
+      W * ((N : Int) * (D : Int)) ^ M)
+    (hFN : 20 * sumBits M (fun zs => pmf ((N : Int) * (a_p : Int) + (B : Int) * ((s : Int) - (a_p : Int)))
+      ((N : Int) * (D : Int)) zs * (W - f zs)) ≤ W * ((N : Int) * (D : Int)) ^ M)
+    (h_cross : 20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) ≤
+      3 * (a_p : Int) * ((D : Int) - (a_p : Int)) * ((N : Int) * (N : Int))) :
+    JudgeAwareAudit.upper 0 (D : Int) (5 * m_w) 1 = 0 ∧
+    (D * N - s_w * B) ^ (5 * m_w) * 2 ^ 5 ≤ (D * N) ^ (5 * m_w) ∧
+    (c_w : Int) * ((5 * m_w : Nat) : Int) < (M : Int) := by
+  have hw := ChernoffAndWitness.witness_zero_fp_sublinear N B D s_w m_w 5 hBN hswD hmw hcov
+  have hlb := identity_aware_unbounded_repeats_oracle_lower_bound_95
+    (N : Int) (B : Int) (a_p : Int) (s : Int) (D : Int) W M f
+    (by omega) (by omega) (by omega) hW hf hFP hFN
+  have hdiff_sq_pos : 0 < ((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)) := by
+    by_cases hlt : (a_p : Int) < (s : Int)
+    · exact Int.mul_pos (by omega) (by omega)
+    · have hneg : 0 < -((s : Int) - (a_p : Int)) := by omega
+      have hmul := Int.mul_pos hneg hneg
+      rw [Int.neg_mul_neg] at hmul
+      exact hmul
+  have hL : (c_w : Int) * ((5 * m_w : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) =
+      20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by
+    have h5m : ((5 * m_w : Nat) : Int) = 5 * (m_w : Int) := by omega
+    have h20 : (5 : Int) * 4 = 20 := by decide
+    rw [h5m]
+    calc
+      (c_w : Int) * (5 * (m_w : Int)) *
+          (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))))
+          = (5 * 4) * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+              (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by ac_rfl
+      _ = 20 * (c_w : Int) * (m_w : Int) * ((B : Int) * (B : Int)) *
+            (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) := by rw [h20]
+  have hR' : 4 * (M : Int) * ((B : Int) * (B : Int)) *
+      (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) =
+      (M : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) := by
+    ac_rfl
+  have htot : (c_w : Int) * ((5 * m_w : Nat) : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) <
+      (M : Int) *
+      (4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int)))) := by
+    rw [hL, ← hR']
+    exact Int.lt_of_le_of_lt h_cross hlb
+  have hsep : (c_w : Int) * ((5 * m_w : Nat) : Int) < (M : Int) := by
+    by_cases hlt : (c_w : Int) * ((5 * m_w : Nat) : Int) < (M : Int)
+    · exact hlt
+    · have hge : (M : Int) ≤ (c_w : Int) * ((5 * m_w : Nat) : Int) := by omega
+      have hfac_nn : 0 ≤ 4 * ((B : Int) * (B : Int)) * (((s : Int) - (a_p : Int)) * ((s : Int) - (a_p : Int))) :=
+        Int.mul_nonneg (Int.mul_nonneg (by decide) (Int.mul_nonneg (by omega) (by omega))) (by omega)
+      have hmul := Int.mul_le_mul_of_nonneg_right hge hfac_nn
+      omega
+  exact ⟨hw.1, hw.2, hsep⟩
+
+/-- Witness 7 (Infinite-Repeat / Randomized Oracle Certified Separation):
+    At `eps=1%` (`N=10000, B=100`), persistent clean FP `a_p=25%`, `s=100%`, certified
+    witness auditing (`s_w=100%, c_w=2, m_w=100 -> 1,000` cost units) strictly beats EVERY
+    randomized 95%/5% auditor inspecting `M` distinct items even with an infinite-repeat
+    latent-type oracle (`2 * 500 < M`). -/
+theorem witness_unbounded_repeats_vs_certified_95 (M : Nat) (W : Int) (f : List Bool → Int)
+    (hW : 0 < W) (hf : ∀ zs, zs.length = M → 0 ≤ f zs ∧ f zs ≤ W)
+    (hFP : 20 * sumBits M (fun zs => pmf ((10000 : Int) * 25) ((10000 : Int) * 100) zs * f zs) ≤
+      W * ((10000 : Int) * 100) ^ M)
+    (hFN : 20 * sumBits M (fun zs => pmf ((10000 : Int) * 25 + (100 : Int) * (100 - 25))
+      ((10000 : Int) * 100) zs * (W - f zs)) ≤ W * ((10000 : Int) * 100) ^ M) :
+    JudgeAwareAudit.upper 0 100 (5 * 100) 1 = 0 ∧
+    (100 * 10000 - 100 * 100) ^ (5 * 100) * 2 ^ 5 ≤ (100 * 10000) ^ (5 * 100) ∧
+    (2 : Int) * ((5 * 100 : Nat) : Int) < (M : Int) :=
+  identity_aware_unbounded_repeats_vs_witness_certified_95 10000 100 25 100 100 2 100 100 M W f
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hW hf
+    (by decide) hFP hFN (by decide)
+
 end SublinearOversight.IdentityAwareLimits

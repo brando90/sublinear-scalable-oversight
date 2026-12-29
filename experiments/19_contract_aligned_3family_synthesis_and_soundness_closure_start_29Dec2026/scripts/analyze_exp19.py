@@ -289,6 +289,7 @@ def make_figure(summary: dict[str, Any]) -> None:
     for b in list(b1) + list(b2):
         ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.4, f"{b.get_height():.1f}x", ha="center", va="bottom", fontsize=7.5)
     ax2.axhline(1.0, color="gray", linestyle="--", linewidth=0.9)
+    ax2.set_ylim(0, max(max(bal_s), max(rew_s)) * 1.18)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(lbls2, fontsize=8.5)
     ax2.set_ylabel("Modeled Wall Savings vs. Noisy (9,776)", fontsize=8.5)

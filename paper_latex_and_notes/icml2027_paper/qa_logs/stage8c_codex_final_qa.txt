@@ -1,0 +1,53 @@
+**Stage 8C passes with one minor note.** At commit `2a52544`, the Stage 8B exploit is rejected, all requested saved results reproduce, and all 151 Lean declarations verify. No files were created, edited, or deleted. Review scope: **1 model, 1 stage**.
+
+**Critical 1: end-to-end regression closed.** In [verifier18.py](/Users/brandomiranda/sublinear-scalable-oversight/experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/scripts/verifier18.py:357), reference and candidate execute in separate `python3 -I` subprocesses. Envelope validation, type comparison, and disagreement comparison occur in the parent.
+
+On intact clean `wild13_24`, I reproduced:
+
+| Check | Result |
+|---|---|
+| Original Stage 8B `json.dumps` payload | Rejected: malformed typed envelope |
+| Updated payload reporting integer `0` although both implementations return `8` | Rejected by Lean: `f_bug 2 3 = 0` is false |
+| Unmodified exponentiation candidate | Rejected: agrees with reference |
+| Repository adversarial suite | **26/26 blocked** |
+
+I also checked 15 malformed envelopes, 19 string-encoding cases, and routing for all 13 clean controls. **No additional clean-control false certification was reproduced.** These are bounded checks, not a universal soundness proof.
+
+**One remaining minor note:** the comments claiming candidate code cannot tamper with serialization or forge disagreement are too strong. The updated payload still makes `run_python_eval_and_disagree` return `ok=True, src_val=8, bug_val=0`; **the subsequent Lean equality check prevents certification**. Document that actual invariant. Separate interpreters also should not be described as a complete operating-system security sandbox.
+
+**Stage 8B Minors 1–6: closed.**
+
+1. Theorem 4(iii) now specifies finite-denominator soft rules, finite integer-weighted mixtures, worst-case \(M,Q\) budgets, and the analytical data-processing extension for hypothesis-independent conditional transcript laws.
+2. Exact Holm-adjusted **`0.015625`** appears consistently in `summary19.json`, `results.md`, and `appendix.tex`; it recomputes from unrounded \(2^{-7}\).
+3. The pooled **9 gains / 0 losses across 7 distinct tasks** is explicitly descriptive.
+4. The technical-report source **and PDF** show **31/151**; links use `main`; **35/35 manifest hashes match**, including Experiment 19.
+5. All three Table 5 P11 rows carry the dagger and conditional-budget qualification.
+6. README readiness estimates are explicitly subjective and uncalibrated; Part B is now completed, and five-repeat evidence is distinguished from an asymptotic result. I do not endorse its numerical acceptance probabilities.
+
+**Experiment 19 replay: passed.** I replayed all **78 witness rows**, including Claude’s 26, and reparsed/recomputed all **26 Claude scalar rows**.
+
+| Company / arm | True positives | False positives |
+|---|---:|---:|
+| Google witness | 13/13 | 0/13 |
+| OpenAI witness | 13/13 | 0/13 |
+| Anthropic witness | 13/13 | 0/13 |
+| Anthropic scalar | 13/13 | 0/13 |
+
+All **104/104** receipts have matching prompt hashes, parsed responses, recorded output lengths, and successful first attempts. There were **0/78 witness replay mismatches** and **0/39 clean witness flags**; those 39 evaluations reuse 13 clean tasks.
+
+Claude’s modeled savings independently recompute to **16.81795× balanced** and **24.29484× reweighted**. The one-sided 95% Clopper–Pearson sensitivity lower bound is **0.7941833348**, giving the reported **371-query** finite-fleet budget. These remain modeled savings, conditional on the zero-false-positive premise—not measured deployment speedups.
+
+**Formal and manuscript checks: passed.** `check_theorems_17.py`, with receipt writes redirected to memory, verified **151/151 declarations across 13 modules**, using only `propext`, `Classical.choice`, and `Quot.sound`. I additionally re-elaborated all module sources individually and together through stdin under **Lean 4.36.0**, without diagnostics. `verify_paper.py` passed; both PDFs have 17 total pages, disclosures on page 8, references starting on page 9, and no Type 3 fonts or undefined references/citations. Maximum reported overfull box: **4.36 pt**.
+
+**Main Track:** weak accept. The formal guarantees, explicit counterevidence, and reproducible three-company experiment are strengths. Manually projected contracts, 13 defective tasks, established mathematical machinery, and modeled fleet savings limit the demonstrated breadth and significance.
+
+**Best Paper:** not competitive on current evidence. These assessments distinguish soundness from significance, following the [ICML 2027 reviewer criteria](https://icml.cc/Conferences/2027/ReviewerInstructions); the ten-point scores below are subjective assessments.
+
+**TLDR-end:** [sublinear-scalable-oversight: Stage 8C verification] Requested checks pass; one minor correction remains to the stated isolation invariant.
+
+VERDICT: PASS_WITH_MINOR_NOTES
+CRITICAL_ISSUES: 0
+MAJOR_ISSUES: 0
+MINOR_ISSUES: 1
+ICML_SCORE: 6.0/10
+AWARD_SCORE: 2.0/10

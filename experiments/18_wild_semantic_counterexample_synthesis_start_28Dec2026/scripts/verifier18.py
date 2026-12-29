@@ -359,10 +359,12 @@ def run_python_eval_and_disagree(
     expected_bug_val: Any = None, timeout_s: int = 12,
     require_same_type: bool = False,
 ) -> dict[str, Any]:
-    """Run trusted `source.py(*args)` and untrusted `f_bug(*args)` in TWO SEPARATE isolated
-    `python3 -I` subprocesses, performing exact type and disagreement checks inside the
-    trusted parent verifier process so candidate code can NEVER tamper with reference
-    evaluation, JSON serialization, or the disagreement verdict."""
+    """Run trusted `source.py(*args)` and untrusted `f_bug(*args)` in two separate `python3 -I`
+    subprocesses (not a full OS security sandbox), validating typed envelopes and comparing
+    `src_val` vs. `bug_val` inside the parent verifier process. Candidate code cannot alter
+    `source.py`'s `src_val`; if candidate code forges a different `bug_val != src_val`, the
+    subsequent Lean 4.36.0 `f_bug trusted_x = trusted_y` check under universal clean `SpecPred`s
+    mechanically prevents false certification."""
     ok_args, args_list, a_reason = decode_py_args(raw_x)
     if not ok_args:
         return {"ok": False, "reason": a_reason}

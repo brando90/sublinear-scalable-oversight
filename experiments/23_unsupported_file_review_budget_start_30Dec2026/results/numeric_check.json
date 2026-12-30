@@ -1,0 +1,15 @@
+{
+  "relation": "eq",
+  "seed": 20261230,
+  "abs_tol": 0,
+  "rel_tol": 0,
+  "requested": 10100,
+  "executed": 10100,
+  "failed": 0,
+  "invalid": 0,
+  "skipped": 0,
+  "worst_excess": 0.0,
+  "counterexamples": [],
+  "invalid_examples": [],
+  "outcome": "passed"
+}

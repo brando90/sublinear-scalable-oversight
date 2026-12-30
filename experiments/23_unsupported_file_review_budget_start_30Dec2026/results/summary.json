@@ -1,0 +1,12 @@
+{
+  "requested": 10340,
+  "executed": 10340,
+  "budget_cells": 10100,
+  "matrices": 240,
+  "pairs": 86870,
+  "failed": 0,
+  "invalid": 0,
+  "skipped": 0,
+  "max_abs_error": 0,
+  "verdict": "SUPPORTED"
+}

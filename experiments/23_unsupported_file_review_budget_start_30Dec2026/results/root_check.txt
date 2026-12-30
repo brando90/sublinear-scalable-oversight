@@ -1,0 +1,16 @@
+Core.lean: 12 declarations
+TwoSided.lean: 14 declarations
+LocalBall.lean: 9 declarations
+Correlated.lean: 7 declarations
+EnvUtilityAudit.lean: 4 declarations
+Scaling.lean: 4 declarations
+PairedCertify.lean: 3 declarations
+RealDefectAudit.lean: 11 declarations
+JudgeAwareAudit.lean: 8 declarations
+ChernoffAndWitness.lean: 17 declarations
+InformationLowerBound.lean: 16 declarations
+VilleAndAdaptive.lean: 15 declarations
+IdentityAwareLimits.lean: 31 declarations
+TolerantAudit.lean: 12 declarations
+UnsupportedReview.lean: 5 declarations
+PASS: All 168 declarations across 15 modules resolve through SublinearOversight with approved axioms only.

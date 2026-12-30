@@ -1,4 +1,4 @@
-"""Verify all 14 Lean 4.36.0 modules through SublinearOversight root and write receipt."""
+"""Verify all 15 Lean 4.36.0 modules through SublinearOversight root and write receipt."""
 import json
 import re
 import subprocess
@@ -64,12 +64,18 @@ def main() -> None:
         "SublinearOversight.TolerantAudit",
         "tolerant_audit_lean_check.json",
     )
+    review_receipt = generate_module_receipt(
+        "SublinearOversight/UnsupportedReview.lean",
+        "SublinearOversight.UnsupportedReview",
+        "unsupported_review_lean_check.json",
+    )
     receipts = sorted(ROOT.glob("experiments/[01][0-9]_*/results/lean*.json"))
     receipts.append(LEAN / "receipts/chernoff_and_witness_lean_check.json")
     receipts.append(info_receipt)
     receipts.append(ville_receipt)
     receipts.append(id_receipt)
     receipts.append(tol_receipt)
+    receipts.append(review_receipt)
     modules, expected = {}, {}
     for path in receipts:
         record = json.loads(path.read_text())
@@ -89,8 +95,8 @@ def main() -> None:
                 raise ValueError(f"Duplicate name or unapproved axioms: {name} {axioms}")
             expected[name] = axioms
 
-    if len(modules) != 14:
-        raise ValueError(f"Expected 14 modules, got {len(modules)}")
+    if len(modules) != 15:
+        raise ValueError(f"Expected 15 modules, got {len(modules)}")
 
     query = ["import SublinearOversight"]
     query.extend(f"#print axioms {name}" for name in sorted(expected))

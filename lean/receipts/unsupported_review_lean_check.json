@@ -1,0 +1,32 @@
+{
+  "file": "SublinearOversight/UnsupportedReview.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.UnsupportedReview.review_bound_95",
+    "SublinearOversight.UnsupportedReview.review_bound_zero_alarm",
+    "SublinearOversight.UnsupportedReview.singleton_review_95",
+    "SublinearOversight.UnsupportedReview.singleton_review_zero_alarm",
+    "SublinearOversight.UnsupportedReview.singleton_review_examples"
+  ],
+  "axioms": {
+    "SublinearOversight.UnsupportedReview.singleton_review_examples": [],
+    "SublinearOversight.UnsupportedReview.review_bound_95": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.UnsupportedReview.review_bound_zero_alarm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.UnsupportedReview.singleton_review_95": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.UnsupportedReview.singleton_review_zero_alarm": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

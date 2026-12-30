@@ -1,0 +1,7 @@
+E22_OK {"target_type":"Nat → Nat","target":"Native.increment","linked":["Native.hidden"],"levels":1,"inventory":["Native.hidden","Native.generic"],"entry":"Native.prog","direct":[],"axioms":[]}
+'roundTrip22' does not depend on any axioms
+E22_TYPE {"compatible":true,"candidate_type":"Nat → Nat"}
+'expected22' does not depend on any axioms
+'rejects22' does not depend on any axioms
+'accepts22' does not depend on any axioms
+Missing.lean:3:0: error: E21:inventory notInFile

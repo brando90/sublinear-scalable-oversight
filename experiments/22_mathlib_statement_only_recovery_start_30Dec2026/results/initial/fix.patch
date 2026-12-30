@@ -1,0 +1,64 @@
+--- initial/Headers22.lean
++++ scripts/Headers22.lean
+@@ -20,6 +20,22 @@
+   let body := ((st.setArg 2 newSig).setArg 3 templ.raw[1][3])
+   return (c.setArg 0 (c[0].setArg 1 (mkNullNode #[]))).setArg 1 body
+
++/-- A scoped command nests its declaration under the right child.
++    Never pass a nested theorem proof through to the normal elaborator. -/
++partial def prepare (c : Syntax) : CommandElabM (Option Syntax) := do
++  if c.isOfKind ``Parser.Command.«in» then
++    return (← prepare c[2]).map (c.setArg 2 ·)
++  if c.isOfKind ``Parser.Command.mutual then throwError "E22:mutual"
++  let keyword := c[1][0].getAtomVal
++  let decl := c.isOfKind ``Parser.Command.declaration ||
++    c.isOfKind `Batteries.Tactic.Lemma.lemmaCmd
++  if decl && (keyword == "theorem" || keyword == "lemma") then
++    return some (← envelope c)
++  if (decl && keyword == "example") || (firstAtom c).startsWith "#" ||
++      firstAtom c == "run_cmd" then
++    return none
++  return some c
++
+ partial def ingest (input : Parser.InputContext) (ps : Parser.ModuleParserState) : CommandElabM Unit := do
+   let scope ← getScope
+   let ctx := { env := ← getEnv, options := scope.opts, currNamespace := scope.currNamespace,
+@@ -27,16 +43,7 @@
+   let (c, next, msgs) := Parser.parseCommand input ctx ps {}
+   if msgs.hasErrors then throwError "E22:parse {input.fileMap.toPosition ps.pos}"
+   if Parser.isTerminalCommand c then return
+-  let keyword := c[1][0].getAtomVal
+-  let decl := c.isOfKind ``Parser.Command.declaration ||
+-    c.isOfKind `Batteries.Tactic.Lemma.lemmaCmd
+-  if decl && (keyword == "theorem" || keyword == "lemma") then
+-    elabCommand (← envelope c)
+-  else if (decl && keyword == "example") || (firstAtom c).startsWith "#" ||
+-      firstAtom c == "run_cmd" then
+-    pure ()
+-  else
+-    elabCommand c
++  if let some st ← prepare c then elabCommand st
+   ingest input next
+
+ elab "#headers22 " path:str : command => do
+@@ -54,6 +61,10 @@
+     throwError "E22:wrapper"
+   return e.appArg!
+
++partial def wrapped (e : Expr) : Bool :=
++  if e.isForall then wrapped e.bindingBody!
++  else e.isAppOfArity ``Iff 2 && e.appFn!.appArg! == e.appArg!
++
+ def extract (src : String) (names : Array String) : MetaM Json := do
+   let env ← getEnv
+   let cs := env.constants.map₂.toList
+@@ -68,7 +79,8 @@
+   -- Even an indirect use of a rewritten theorem as data invalidates the header.
+   let mut props : NameSet := {}
+   for (n, c) in cs do
+-    if let .thmInfo _ := c then props := props.insert n
++    if let .thmInfo th := c then
++      if wrapped th.type then props := props.insert n
+   let forbidden := closure cs props
+   let mut params : List Name := []
+   let mut types := #[]

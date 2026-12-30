@@ -73,6 +73,8 @@ Each link gives the study design, denominators, uncertainty and limitations. Sim
 
 [Experiment 21](experiments/21_mathlib_contract_extraction_start_30Dec2026/PREREG.md) tests whether a reviewer can automatically recover an implementation contract from the theorem statements in each sampled Mathlib file.
 
+[Experiment 22](experiments/22_mathlib_statement_only_recovery_start_30Dec2026/PREREG.md) tests whether a second compiler can recover a sampled file’s contract when processing the whole file fails.
+
 ## Motivation
 
 As AI agents produce massive formal libraries, specifications, and verified codebases, a human or large language model (LLM) judge cannot realistically review every theorem statement or interface contract. Scalable oversight asks how a weaker overseer can reliably evaluate a stronger system. Sublinear algorithms answer questions about a large object by querying a small, carefully chosen part of it. Their guarantees specify the probability of error and how far the answer can be from the truth.

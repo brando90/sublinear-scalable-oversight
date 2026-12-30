@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/22_mathlib_statement_only_recovery_start_30Dec2026/CKPT_headers.md>
 
 Created: 12-30-2026 17:22 CST
-Last updated: 12-30-2026 17:29 CST
+Last updated: 12-30-2026 17:36 CST
 
 ## Goal
 Test statement-only recovery on the original files Experiment 21 could not process.
@@ -20,3 +20,4 @@ None.
 ## Log
 12-30-2026 17:22 CST -- Recorded failure selection and the recovery protocol.
 12-30-2026 17:29 CST -- Preserved the initial implementation diff and five rows. The corrected single worker is running locally.
+12-30-2026 17:36 CST -- The corrected method recovered 9 of the 25 failures among the first 50 originals. All timeouts remain in the recovery denominator.

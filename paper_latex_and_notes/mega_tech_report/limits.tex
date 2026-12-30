@@ -34,8 +34,8 @@ Remaining open gates: automating Mathlib-level \texttt{SpecPred} extraction dire
 \textbf{Training decisions.} Freeze a predictor before collecting independent blends. Compare with fixed HL under matched training seeds and reserve new prompts. In the released panel, 350 of 1,024 prompts at 14B also appeared at 8B. No evaluation IDs matched training IDs exactly, but 14/1,000 evaluation prompts reached word five-gram Jaccard similarity of at least 0.7. \negative{New-run generalization\enspace NOT\_ESTABLISHED.}
 
 \subsection*{Reproduction and proof scope}
-Experiments 01--14 use archived observations with no new inference or training; Experiments 15--19 execute blinded zero-spend local CLI evaluations with saved receipts (full untruncated per-attempt receipts in Experiment 19).
-The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports thirteen modules.
-All 151 tracked declarations (105 general theorems, 43 numeric/conditional instances, and 3 tracked definitions) compile cleanly with standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only.
+Experiments 01--14 and 20 use archived observations / deterministic exact math with no new inference or training; Experiments 15--19 execute blinded zero-spend local CLI evaluations with saved receipts (full untruncated per-attempt receipts in Experiment 19).
+The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports fourteen modules.
+All 163 tracked declarations (113 general theorems, 47 numeric/conditional instances, and 3 tracked definitions) compile cleanly with standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only.
 They establish conditional mathematical statements; empirical labels, parsers, sampling assumptions, and numerical fits remain outside the Lean proofs.
 See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.

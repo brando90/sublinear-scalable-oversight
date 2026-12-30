@@ -61,6 +61,7 @@ def check_receipt_numbers() -> None:
     s17 = json.loads((ROOT / "experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results/summary.json").read_text())
     s18 = json.loads((ROOT / "experiments/18_wild_semantic_counterexample_synthesis_start_28Dec2026/results/summary.json").read_text())
     s19 = json.loads((ROOT / "experiments/19_contract_aligned_3family_synthesis_and_soundness_closure_start_29Dec2026/results/summary19.json").read_text())
+    s20 = json.loads((ROOT / "experiments/20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026/results/summary.json").read_text())
     wrows = list(csv.DictReader((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/witness_scaling.csv").open()))
     by_eps = {float(r["eps"]): r for r in wrows}
 
@@ -120,9 +121,21 @@ def check_receipt_numbers() -> None:
     assert f"{g17['persistent_5of5_count']}/24" in full
     assert f"{c17['persistent_5of5_count']}/24" in full
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
-    assert "151" in full and "13" in full
+    assert "163" in full and "14" in full
+    assert not re.search(r"(?<![,{}])\b151\b(?!\.\d)", full), "Stale 151 Lean declaration count found in manuscript!"
     assert not re.search(r"(?<![,{}])\b145\b(?!\.\d)", full), "Stale 145 Lean declaration count found in manuscript!"
     assert not re.search(r"(?<![,{}])\b136\b(?!\.\d)", full), "Stale 136 Lean declaration count found in manuscript!"
+    # Exp 20 exact receipts (including stale pre-QA minimum guards)
+    t20_0 = s20["tolerant_grid"][0]
+    t20_1 = s20["tolerant_grid"][1]
+    full_norm = full.replace("{,}", ",")
+    assert str(t20_0["q_wit_p8"]) in full_norm and f"{t20_0['q_scalar_ref']:,}" in full_norm
+    assert str(t20_1["q_wit_p8"]) in full_norm and f"{t20_1['q_scalar_ref']:,}" in full_norm
+    assert f"{t20_0['ratio_ref_over_wit_p8']:.2f}" in full_norm and f"{t20_0['ratio_opus_over_wit_p8']:.2f}" in full_norm
+    assert f"{t20_1['ratio_ref_over_wit_p8']:.2f}" in full_norm and f"{t20_1['q_wit_p13b_cp95_robust']:,}" in full_norm
+    assert "91.7" in full_norm and "95.5" in full_norm and "waingarten2026cis6770" in body
+    for stale20 in ("12,255", "15,683", "18.71", "16.46", "25.9%--77.1%"):
+        assert stale20 not in full_norm, f"Stale pre-QA Exp 20 number found in manuscript: {stale20}"
     # Exp 18 exact receipts + cell-by-cell Table 5 assertions (C2 closure)
     g18_11 = s18["p11"]["models"]["gemini4_neon_med"]
     g18_13b = s18["p13b"]["models"]["gemini4_neon_med"]["witness"]
@@ -168,7 +181,7 @@ def check_receipt_numbers() -> None:
         assert raw_tag not in full, f"Raw internal tag leaked into manuscript: {raw_tag}"
     assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print(f"Receipt number & exact-consistency checks (Exps 11-19 + 13 Lean modules [151 decls], Abstract={len(abs_words)}w): PASS")
+    print(f"Receipt number & exact-consistency checks (Exps 11-20 + 14 Lean modules [163 decls], Abstract={len(abs_words)}w): PASS")
 
 
 def main() -> None:

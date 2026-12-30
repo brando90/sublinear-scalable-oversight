@@ -1,0 +1,78 @@
+{
+  "file": "SublinearOversight/TolerantAudit.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.TolerantAudit.tolerant_one_strike_false_reject_blowup",
+    "SublinearOversight.TolerantAudit.tolerant_witness_it_lower_bound_95",
+    "SublinearOversight.TolerantAudit.tolerant_noisy_scalar_it_lower_bound_95",
+    "SublinearOversight.TolerantAudit.tolerant_witness_block_quarter_error",
+    "SublinearOversight.TolerantAudit.majority_23_blocks_lt_5pct",
+    "SublinearOversight.TolerantAudit.tolerant_witness_unconditional_separation_95",
+    "SublinearOversight.TolerantAudit.witness_distance_lower_cert_chernoff",
+    "SublinearOversight.TolerantAudit.witness_distance_upper_cert_chernoff",
+    "SublinearOversight.TolerantAudit.witness_tolerant_1strike_collapse",
+    "SublinearOversight.TolerantAudit.witness_tolerant_separation_95",
+    "SublinearOversight.TolerantAudit.witness_distance_lower_example",
+    "SublinearOversight.TolerantAudit.witness_distance_upper_example"
+  ],
+  "axioms": {
+    "SublinearOversight.TolerantAudit.tolerant_one_strike_false_reject_blowup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.tolerant_witness_it_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.tolerant_noisy_scalar_it_lower_bound_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.tolerant_witness_block_quarter_error": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.majority_23_blocks_lt_5pct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.tolerant_witness_unconditional_separation_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_distance_lower_cert_chernoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_distance_upper_cert_chernoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_tolerant_1strike_collapse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_tolerant_separation_95": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_distance_lower_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SublinearOversight.TolerantAudit.witness_distance_upper_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

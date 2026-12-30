@@ -1,0 +1,188 @@
+**Light QA — 1 model, 1 pass, read-only.** I found one critical issue and six major issues. The Lean proofs compile cleanly, but the manuscript overstates the separation theorem and the numerical search reports incorrect minimum query budgets.
+
+No files were edited, no subagents were spawned, and no commits or pushes were performed.
+
+## Critical
+
+**C1 — The manuscript attributes numerical speedups to a theorem that does not establish them.**
+
+- `lean/SublinearOversight/TolerantAudit.lean:201–233`
+- `paper_latex_and_notes/icml2027_paper/paper_body.tex:149–150,356`
+- `paper_latex_and_notes/mega_tech_report/20_tolerant_and_distance_cert.tex:7`
+- `paper_latex_and_notes/waingarten_cis6770_sublinear_llm_map.md:17,30`
+- `experiments/20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026/PROTOCOL.md:8`
+
+The separation theorem explicitly requires `h_cross`, both variance-budget hypotheses, and a deterministic fixed-length independent, identically distributed scalar comparator meeting both error targets. The condition \(\varepsilon_1\ll\alpha\) alone is insufficient.
+
+At the two headline settings, the theorem's minimum sufficient block budgets give the following costs, even with unit witness cost.
+
+| \((\varepsilon_0,\varepsilon_1)\) | Minimum \(q_0\) | \(23q_0\) | Feasible scalar queries |
+|---|---:|---:|---:|
+| (0.1%, 1%) | 2,042 | 46,966 | 12,165 |
+| (0.2%, 1%) | 2,584 | 59,432 | 15,495 |
+
+The reported 655 and 953 queries come from a separate optimized binomial threshold procedure. The 23-block construction is actually more expensive than the reference scalar procedure in both cells.
+
+**Minimal fix:** State the exact crossover hypothesis, restrict the comparator class, and describe the optimized threshold results separately. Qualify the \(\Theta(\alpha/\varepsilon_0)\) conclusion with its parameter regime. Reassess H20a against the original protocol.
+
+## Major
+
+For brevity, `E20/` below denotes `experiments/20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026/`.
+
+**M1 — The exact-minimum search is incorrect.**
+
+`E20/scripts/run_exp20.py:31–73,135–139,298–301`  
+`E20/tests/test_exp20_tolerant.py:22–33`  
+`E20/results/summary.json:20–181`
+
+Feasibility is nonmonotone in \(q\) because the integer rejection threshold changes discontinuously. Binary search followed by an 80-query lookback misses earlier feasible budgets.
+
+Independent exhaustive enumeration found **12 incorrect minima across 35 grid comparisons** and **19 incorrect budgets across 28 plotted curve points**.
+
+Corrected budgets for the affected grid rows are below.
+
+| \(\varepsilon_0,\varepsilon_1\) | P8 witness | P13b witness | Reference | Neon | Opus |
+|---|---:|---:|---:|---:|---:|
+| 0.1%, 1% | 655 | 791 | 12,165 | 45,033 | 113,161 |
+| 0.2%, 1% | 953 | 1,150 | 15,495 | 57,057 | 143,243 |
+| 0.2%, 2% | 327 | 395 | 3,252 | 11,392 | 28,324 |
+| 0.5%, 2% | 546 | 743 | 4,774 | 16,428 | 40,805 |
+
+For example, \(q=12{,}165,k=658\) achieves 4.9768% false rejection and 95.0038% detection, contradicting the reported minimum of 12,255.
+
+**Minimal fix:** Enumerate budgets in ascending order using vectorized binomial tails, or implement a provably complete threshold search. Add minimality regressions and regenerate the receipts, figure, paper, report, and README values.
+
+The corrected headline savings are **16.26–18.57× reference**, **13.02–14.87× modeled wall-adjusted**, and **59.87–172.76× P7**. The qualitative H20b ordering survives.
+
+**M2 — A lower sensitivity bound alone cannot calibrate a tolerant two-sided test.**
+
+`E20/scripts/run_exp20.py:107–108,136,299`  
+`E20/results.md:19–24`  
+`paper_latex_and_notes/icml2027_paper/appendix.tex:217`
+
+The P13b calculation substitutes the lower sensitivity confidence limit into both hypotheses. Greater actual sensitivity increases false rejection on acceptable fleets.
+
+For the reported \(q=1{,}241,k=5,\varepsilon_0=0.002\), actual sensitivity \(s_w=1\) produces **10.62% false rejection**, despite satisfying the assumed sensitivity lower bound.
+
+**Minimal fix:** Use \(p_0=\varepsilon_0s_{\mathrm{hi}}\) with \(s_{\mathrm{hi}}=1\) absent stronger evidence, and \(p_1=\varepsilon_1s_{\mathrm{lo}}\). Alternatively, label the existing calculation a fixed-rate sensitivity scenario. Account separately for calibration uncertainty.
+
+**M3 — Figure 10B incorrectly claims simultaneous 95% coverage.**
+
+`E20/scripts/run_exp20.py:76–87,317–321`  
+`paper_latex_and_notes/icml2027_paper/appendix.tex:218,225`
+
+The shaded “Certified 95% band” combines two separate one-sided 95% Clopper–Pearson bounds. Their joint coverage can fall below 95%.
+
+Exact binomial summation at \(q=300,\varepsilon=5\%,s_w=46/48\) gives **91.9367% joint coverage**.
+
+**Minimal fix:** Use 0.025 per tail for a simultaneous 95% band, or label the plotted limits “separate one-sided 95% bounds.” Explicitly distinguish the numerical Clopper–Pearson inversion from Lean's Chernoff inequalities.
+
+**M4 — The prose overgeneralizes one-strike collapse and the lower-bound regime.**
+
+`lean/SublinearOversight/TolerantAudit.lean:13–22,45–69,203–205`  
+`E20/results.md:31`  
+`paper_latex_and_notes/icml2027_paper/paper_body.tex:149,356`
+
+Positive baseline prevalence implies eventual one-strike false-rejection blowup for fixed positive sensitivity. It does not imply failure at every finite detection budget.
+
+For example, with \(\varepsilon_0=0.01\%,\varepsilon_1=1\%,s_w=46/48,q=312\), one-strike achieves **2.95% false rejection and 95.04% detection**.
+
+The simplified quadratic lower bound also requires a nondegenerate variance regime. The exact expression contains \(1-\varepsilon_0\tilde s_w\).
+
+**Minimal fix:** State “as \(q\to\infty\) for fixed positive baseline flag probability,” preserve the exact variance factor, and specify the fixed-length independent sampling assumptions and normalized sensitivity \(\tilde s_w=s_w/D\).
+
+**M5 — Protocol and executable acceptance criteria disagree.**
+
+`E20/PROTOCOL.md:8–11`  
+`E20/scripts/run_exp20.py:102,220,245–257`
+
+- H20c specifies 5% but accepts 5.5% in code.
+- H20a checks receipt status and declaration count without independently checking the promised warning criterion.
+- H20d introduces 90% decision thresholds absent from the protocol.
+
+The recorded four Monte Carlo regimes do satisfy the stricter 5% criterion. I reproduced their reported error counts.
+
+**Minimal fix:** Enforce `DELTA` directly, validate the compilation evidence, and identify the H20d thresholds as post hoc or remove them from the acceptance criterion.
+
+**M6 — The universal preregistration claim lacks supporting evidence.**
+
+`paper_latex_and_notes/icml2027_paper/appendix.tex:232`  
+`E20/PROTOCOL.md:1–4`  
+`AGENTS.md:52` and `CLAUDE.md:52`
+
+The appendix claims all 20 experiments were preregistered. Experiment 20's protocol and results are currently untracked together, with no protocol commit in the available Git history.
+
+**Minimal fix:** Describe Experiment 20 as a deterministic retrospective analysis with a documented protocol unless an independently timestamped pre-execution registration exists. Preserve the original protocol and disclose deviations.
+
+## Minor
+
+**m1 — The CIS 6770 comparison overstates its exact-access assumption.**
+
+`paper_latex_and_notes/icml2027_paper/paper_body.tex:347–348`  
+`paper_latex_and_notes/waingarten_cis6770_sublinear_llm_map.md:15–18,26–40`
+
+The bibliographic details in `references.bib:224–236` are correct. The [Price et al. paper](https://arxiv.org/abs/2607.19510) explicitly studies sampling, exact logits, and **noisy logits**. The locally archived [CIS 6770 course](https://www.engineering.upenn.edu/~ewaingar/cis6770/) notes also discuss sampling, approximate estimation, practical limitations, and certified distance bounds.
+
+The course's 153 pages, 12 projects, instructor, teaching assistant, and quoted cycle/order-swap ranges check out.
+
+**Minimal fix:** Replace “via exact API queries” with “under sampling, probability-query, and noisy-logit access models.” Attribute the consistency-versus-accuracy examples to the specific student projects. Describe Lean certification as relative to projected contracts, without implying automatic certification of human intent.
+
+**m2 — Some Lean descriptions exceed the literal propositions.**
+
+`lean/SublinearOversight/TolerantAudit.lean:51–54,86–89,189–199,212–225,289–293,325–329`  
+`paper_latex_and_notes/icml2027_paper/appendix.tex:5`
+
+The majority theorem concludes \(\le5\%\), although its documentation says strict \(<5\%\). The exact numerical majority error is approximately 0.4647%. The separation theorem returns a binomial tail at block error \(1/4\) without formalizing stochastic domination for all smaller block errors. Several cleared-denominator statements also admit zero denominators or out-of-range inputs that lack probability interpretations.
+
+**Minimal fix:** Document the positive-denominator and probability-domain restrictions, require positive witness cost for the economic interpretation, and label the majority-domination step analytical unless formalized. Describe the two sensitivity-parameterized distance examples as conditional instances.
+
+**m3 — Several numerical summaries contain small transcription errors.**
+
+`E20/results.md:13,31`  
+`E20/scripts/run_exp20.py:107,203–205`  
+`README.md:70`  
+`paper_latex_and_notes/icml2027_paper/appendix.tex:217`  
+`paper_latex_and_notes/mega_tech_report/20_tolerant_and_distance_cert.tex:8`
+
+The minimum one-strike false-rejection rate is **25.723%**, from `summary.json:71`, giving **25.7%–77.1%** across seven cells. The script also uses `0.79425` in simulations instead of the calculated P13b lower limit `0.794183…`.
+
+**Minimal fix:** Derive extrema from the receipt and reuse `sw_p13b_cp95` consistently.
+
+**m4 — The technical report retains stale counts and dates.**
+
+`paper_latex_and_notes/mega_tech_report/limits.tex:37–39`  
+`paper_latex_and_notes/mega_tech_report/mega_meta.tex:1–3`  
+`AGENTS.md:28` and `CLAUDE.md:28`
+
+The rendered report's final page still states 13 modules and 151 declarations. Its header remains dated 12-29-2026. The agent files prematurely describe the uncommitted additions as live on `main`.
+
+**Minimal fix:** Update to 14 modules, 163 tracked declarations, 113 general theorems, 47 instances, three definitions, 20 studies, and 12-30-2026. Reserve the publication claim until verified.
+
+## Verification completed
+
+| Check | Outcome |
+|---|---|
+| Lean 4.36.0 direct source compilation through stdin | PASS, zero warnings |
+| Module 14 public theorem axiom receipts | 12/12 match |
+| Private helper axiom check | PASS |
+| Root declaration inventory and axioms | 163/163 match across 14 modules |
+| Cleared-denominator algebra | Correct |
+| Concrete separation premises | Satisfiable |
+| Experiment 20 pytest | 3/3 passed |
+| Independent minimum-budget enumeration | 12/35 mismatches |
+| Distance-bound numerical table | 6/6 rows reproduced |
+| Seeded Monte Carlo replay | 4/4 regimes reproduced |
+| Frozen P7 consistency counts | Both reproduced |
+| Existing manuscript verifier | PASS, both PDFs |
+| Technical-report source hashes | 39/39 match |
+| `AGENTS.md` and `CLAUDE.md` | Byte-identical |
+
+The existing verifier at `verify_paper.py:128–135` checks selected strings against stored receipts. It cannot detect the incorrect optimization results or coverage interpretation identified above.
+
+**TLDR-end:** [sublinear-scalable-oversight: Experiment 20 Light QA] The Lean arithmetic and axiom inventory pass. The quantitative separation claims, sensitivity calibration, coverage labeling, and exact-minimum search require correction.
+
+VERDICT: FAIL
+CRITICAL_ISSUES: 1
+MAJOR_ISSUES: 6
+MINOR_ISSUES: 4
+SUMMARY: Lean Module 14 compiles cleanly, but the manuscript overstates its separation guarantee and 12 of 35 reported minimum query budgets are incorrect. The qualitative witness advantage survives corrected enumeration under fixed-rate assumptions.

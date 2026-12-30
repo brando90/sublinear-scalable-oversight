@@ -1,0 +1,19 @@
+# Documented Protocol — Experiment 20 (Deterministic Retrospective Analysis, 30Dec2026)
+
+**Study:** `20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026`
+**Study type:** Deterministic retrospective finite-sample analysis, Lean 4.36.0 formalization (`lean/SublinearOversight/TolerantAudit.lean`), and frozen receipt replay (Exps 11, 15, 17, 19); `$0.00` spend, zero new LLM or human data collected. (Not an independently timestamped prospective pre-registration; documented protocol and post-Light-QA refinements are recorded transparently below.)
+
+## Evaluation Criteria
+
+- **H20a (Lean 4.36.0 Tolerant Theory):** `lean/SublinearOversight/TolerantAudit.lean` compiles cleanly under `leanprover/lean4:v4.36.0` (verified by `lake build` and `check_theorems_17.py`) with `0` `sorry` and standard axioms `{propext, Classical.choice, Quot.sound}` only, proving: (i) exponential 1-strike false-reject blowup as $q \to \infty$ for fixed $\varepsilon_0 \tilde{s}_w > 0$, (ii) tolerant witness IT lower bound $q > \frac{3\varepsilon_0(1-\varepsilon_0\tilde{s}_w)}{4(\varepsilon_1-\varepsilon_0)^2\tilde{s}_w}$ for fixed-length i.i.d. deterministic rules, (iii) conditional unconditional separation for the 23-block variance-aware tolerant witness construction under the explicit `h_cross` crossover hypothesis against deterministic 95%/5% fixed-length i.i.d. noisy scalar rules, and (iv) sensitivity-free lower and FPR-free upper Chernoff tail inequalities.
+- **H20b (Tolerant Finite-Sample Separation — Fixed-Rate vs. Interval-Robust):** Across the 7-cell grid $(\varepsilon_0, \varepsilon_1) \in \{(0.1\%, 1\%), (0.2\%, 1\%), (0.2\%, 2\%), (0.5\%, 2\%), (1\%, 5\%), (2\%, 10\%), (5\%, 10\%)\}$ at $\delta = 0.05$, using provably complete ascending enumeration for exact global-minimum single-threshold two-sided binomial budgets:
+  - *Fixed-rate comparison:* `P8` witness ($s_w = 46/48$) and fixed-rate `P13b` CP95 witness ($s_w = 0.794183$) strictly beat the fixed-rate reference scalar judge ($\alpha = 5\%, s = 80\%$) and real `P7` scalar judges (`Neon` $\alpha=25\%$, `Opus` $\alpha=45.83\%$) on all 7 cells, while vanilla 1-strike witness rejection exceeds 5% false-reject on all 7 cells.
+  - *Interval-robust calibration check (added after Codex Light QA M2):* Evaluating a conservative witness test simultaneously valid for all $s_w \in [0.794183, 1.0]$ ($p_0 = \varepsilon_0 \cdot 1.0, p_1 = \varepsilon_1 \cdot 0.794183$) reveals the exact boundary: it beats fixed-rate reference scalar on `6/7` cells (every cell with $\varepsilon_0 < \alpha = 5\%$) and `P7` judges on `7/7` cells, while losing (`763` vs. `728`) once $\varepsilon_0 = \alpha = 5\%$ (`NOT_SUPPORTED` for all-7 domination).
+- **H20c (Separate One-Sided 95% Certified Distance Bounds):** At $q = 300, \delta = 0.05$, separate one-sided 95% exact Clopper–Pearson witness bounds achieve empirical error strictly $\le \delta = 0.05$ on both tails across 10,000 seeded Monte Carlo draws (seed `20261230`) in all 4 test regimes (noting that combining two separate one-sided 95% bounds yields $\ge 90\%$ joint coverage rather than simultaneous 95%).
+- **H20d (Descriptive Judge Self-Consistency $\neq$ Soundness on Frozen `P7` Receipts):** Reading `experiments/17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026/results/summary.json`, report exact 5/5 unanimous self-consistency on the 24 clean `P7` specs and the unanimous false-positive share for Gemini 4 Neon Medium and GPT-6 Astra.
+
+## Reproducibility
+
+- Seed: `20261230` (NumPy `default_rng(20261230)`).
+- Script: `scripts/run_exp20.py`; tests: `tests/test_exp20_tolerant.py` (includes exact minimality and $s_w \in [s_{\mathrm{lo}}, 1.0]$ robustness regressions).
+- Outputs: `results/summary.json`, `results/tolerant_grid.csv`, `results/distance_certs.csv`, `results/exp20_tolerant_and_consistency.pdf`, `results.md`.

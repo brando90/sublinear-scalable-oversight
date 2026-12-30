@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-28-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [18-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–18 and all 13 Lean 4.36.0 modules (145 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
+As of 12-30-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [20-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–20 and all 14 Lean 4.36.0 modules (163 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
 
 The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 
@@ -10,7 +10,7 @@ Uniform search stayed linear for one hidden defect. In the [Anarres allocation s
 
 ## Reproduction
 
-Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean) across all 13 modules through `IdentityAwareLimits` (including adaptive full-transcript repeat strategies). The [Lean checker](exp17_integration_27Dec2026/check_theorems_17.py) resolves all 145 declarations through the root and verifies standard axioms only.
+Run from the repository root. The measured environment used Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, Matplotlib 3.10.7, pytest 9.0.3 and the [pinned Lean toolchain](../lean/lean-toolchain). These checks build the [root module](../lean/SublinearOversight.lean) across all 14 modules through `IdentityAwareLimits` and `TolerantAudit`. The [Lean checker](exp17_integration_27Dec2026/check_theorems_17.py) resolves all 163 declarations through the root and verifies standard axioms only.
 
 ```bash
 (cd lean && lake build)
@@ -56,3 +56,4 @@ To rebuild the current combined technical report ([mega_tech_report.pdf](mega_te
 - [Six-study report and sources at b3fecef](https://github.com/brando90/sublinear-scalable-oversight/tree/b3fecef/paper_latex_and_notes/mega_tech_report) preserve the 12-14-2026 edition. Use the current audit for corrections.
 - [Five-study synthesis](sublinear_spec_oversight_report.md) records the initial 42 Lean checks and draft outline as of 12-14-2026.
 - [Rubinfeld course map](rubinfeld_sublinear_oversight_map.md) links ten algorithm families to sampling, dependency costs and assumption failures.
+- [Waingarten UPenn CIS 6770 map](waingarten_cis6770_sublinear_llm_map.md) contrasts testing the LLM itself against auditing external formal specification corpora and motivates Lean Module 14 (`TolerantAudit`) + Experiment 20.

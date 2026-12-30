@@ -1,7 +1,7 @@
 \begin{abstract}
 When agents generate $N$ theorem statements, Lean 4 checks \emph{proof completion} ($P$) but not \emph{formal specification coverage} ($C$).
-We study certifying $C$ in $o(N)$ queries across 151 Lean 4.36.0 declarations (13 modules, standard axioms) and 19 differential testing (DT) studies (13 panels, 1,264 Lean files, 117,002 \texttt{Init}+\texttt{Std} constants).
-First, we prove finite-sample bounds, a Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville's stopping bound, and an identity-aware repeat dichotomy: independent $r$-unanimity uses $O(\varepsilon^{-(1+\gamma)}\log\frac{1}{\varepsilon})$ calls, whereas under persistent clean-FP mixtures ($\alpha_p > 0$), \emph{every} fixed-$r$, \emph{randomized adaptive}, and \emph{infinite-repeat oracle} rule needs $\Omega(\alpha_p(1-\alpha_p)/\varepsilon^2)$ items.
+We study certifying $C$ in $o(N)$ queries across 163 Lean 4.36.0 decls (14 modules, standard axioms) and 20 differential testing (DT) studies (13 panels, 1,264 files, 117,002 \texttt{Init}+\texttt{Std} constants).
+First, we prove finite-sample bounds, Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville stopping, an identity-aware repeat dichotomy (independent $r$-unanimity uses $O(\varepsilon^{-(1+\gamma)}\log\frac{1}{\varepsilon})$, whereas under persistent clean-FP mixtures $\alpha_p > 0$, fixed-$r$, \emph{randomized adaptive}, and \emph{infinite-repeat} rules need $\Omega(\alpha_p(1-\alpha_p)/\varepsilon^2)$), and tolerant ($\varepsilon_0>0$) separation / distance bounds.
 Second, DT falsifies A1--A6: sensitivity drops 93.75 pp, FPR hits 25\%--91.7\%, $r=5$ repeats leave 16.7\%--87.5\% FP (ICC 0.78--0.87), and \texttt{Init}+\texttt{Std} exhibits hub growth ($-0.3259$) vs.\ bounded-ball decay ($-0.7443$).
 Third, $\delta$-split RCPS, rectifier $t$-tests, and e-values fail 18.8\%--61.8\% of cross-class shifts.
 Fourth, dual-witness auditing enforces $\alpha_{\mathrm{cert}}=0$ (0/94 frozen, 0/10 live, 95.8\%--100\% recall; 23.2$\times$--26.9$\times$ wall savings at $N=10{,}000, \varepsilon=1\%$); hardened synthesis lifts wild \texttt{P11} to 25.0\% (0/20 FP) and on 461-theorem \texttt{P13b} hits 84.6\%/46.2\% file-only and \textbf{100\% (13/13)} contract-aligned across 3 labs (Gemini 4, Astra $p_{\mathrm{Holm}}=0.0156$, Opus 5.5; 0/39 FP, 14.83$\times$--21.06$\times$).
@@ -10,8 +10,8 @@ Fourth, dual-witness auditing enforces $\alpha_{\mathrm{cert}}=0$ (0/94 frozen, 
 \section{Introduction}
 \label{sec:intro}
 
-As autonomous coding and theorem-proving agents scale to thousands of formal specifications, human review costs $\Omega(N)$, while skipping oversight invites silent reward hacking.
-Crucially, formal verification splits into two problems: Lean 4 \citep{demoura2021lean4} mechanically checks \emph{proof completion} ($P$) with zero false positives, whereas scalable oversight \citep{christiano2018supervising,irving2018ai,bowman2022measuring,burns2023weak} is needed for \emph{formal specification coverage} ($C$)---whether $N$ theorem statements and contracts capture human intent (e.g., a sorting spec requiring sortedness while omitting permutation).
+As autonomous coding and theorem-proving agents scale to thousands of formal specs, human review costs $\Omega(N)$, while skipping oversight invites silent reward hacking.
+Crucially, formal verification splits into two problems: Lean 4 \citep{demoura2021lean4} mechanically checks \emph{proof completion} ($P$) with zero false positives, whereas scalable oversight \citep{christiano2018supervising,irving2018ai,bowman2022measuring,burns2023weak} is needed for \emph{formal specification coverage} ($C$)---whether $N$ theorem statements capture human intent (e.g., sortedness without permutation).
 
 Sublinear-time algorithms \citep{blum1993self,goldreich1998property,parnas2007approximating,rubinfeld2011fast,canonne2020survey,rubinfeld2026sublinear} promise $O(1)$ or $o(N)$ query guarantees for distinguishing valid objects from $\varepsilon$-far defective ones.
 However, classical sublinear theorems rely on idealized premises (Assumptions A1--A6): atomic unit-cost access (A1), dense $\varepsilon$-far defects (A2), independent uniform sampling (A3), constant positive sensitivity without blind spots (A4), zero false-positive rate $\alpha = 0$ (A5), and independent parallel judgments (A6).
@@ -21,7 +21,7 @@ We investigate sublinear scalable oversight through a closed \textbf{Differentia
 \begin{enumerate}
 \itemsep0.15em
 \item \textbf{Machine-checked theory (Section~\ref{sec:theory}).}
-Across 13 Lean 4.36.0 modules (151 declarations: 105 general theorems, 43 numeric/conditional instances, 3 defs; standard axioms only), we prove dense/rare regimes, two-sided Chebyshev/Chernoff bounds, Parnas--Ron balls, correlated-judge floors, hypergeometric dominance, signal-reversal impossibility, a Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville optional stopping, multi-probe amplification, and fixed-$r$, \emph{randomized adaptive}, and \emph{infinite-repeat oracle} lower bounds ($\Omega(\alpha_p(1-\alpha_p)/\varepsilon^2)$).
+Across 14 Lean 4.36.0 modules (163 decls: 113 general theorems, 47 instances, 3 defs; standard axioms only), we prove dense/rare regimes, Chebyshev/Chernoff bounds, Parnas--Ron balls, correlated-judge floors, hypergeometric dominance, reversal impossibility, Le Cam / $\chi^2$-TV lower bound $q > \frac{3\alpha(1-\alpha)}{4\varepsilon^2(s/D-\alpha)^2}$, Ville stopping, multi-probe amplification, fixed-$r$/\emph{randomized adaptive}/\emph{infinite-repeat} lower bounds ($\Omega(\alpha_p(1-\alpha_p)/\varepsilon^2)$), and tolerant ($\varepsilon_0>0$) witness separation / distance bounds.
 \item \textbf{Multi-panel, repeat-denoising, and library DT (Section~\ref{sec:dt}).}
 Across 7 Lean-verified panels ($n = 826$ Opus items, 10+ classes), 480 blinded $r=5$ fresh-session repeat calls on \texttt{P7} (Exp 17), human-rated \specbench{} files, 1,264 modular Lean files, and 117,002 \texttt{Init}+\texttt{Std} constants (64,250 user decls, 996 active modules), we falsify A4--A6---showing $r=5$ repeats leave 5/5 clean-FP rates of 16.7\%--87.5\% (ICC 0.78--0.87)---and contrast modular $O(1/M)$ decay ($-0.9888$) against hub growth ($-0.3259$) and bounded-ball decay ($-0.7443$).
 \item \textbf{Modern baselines under shift (Section~\ref{sec:calibration}).}
@@ -56,11 +56,11 @@ A6 & Independent parallel calls & Residual $\hat{\rho} \in [0.33, 0.83]$ on P5/P
 
 Let an agent output consist of $N > 0$ checkable specification units (theorem statements or contracts), of which $B \in \{0,\dots,N\}$ are semantically defective (defect prevalence $\varepsilon = B/N$).
 An auditor queries $q$ units (with or without replacement) using a judge with defect sensitivity $s \in [0,1]$ and clean false-positive rate (FPR) $\alpha \in [0,1]$, aiming to reject defective fleets with detection probability $D \ge 1 - \delta$ (default 95\%) and accept clean fleets ($B = 0$) with false-alarm probability $F \le \delta$ (default 5\%), minimizing balanced error $W = (1 - D + F)/2$.
-All theorems below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 13 modules (full declaration and axiom table in Appendix~\ref{app:lean}).
+All theorems below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 14 modules (full inventory in Appendix~\ref{app:lean}).
 
 \begin{table}[t]
 \centering
-\caption{Summary of the 13 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (151 checked declarations: 105 general theorems, 43 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
+\caption{Summary of the 14 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (163 checked declarations: 113 general theorems, 47 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
 \label{tab:lean_summary}
 \vspace{2pt}
 \scriptsize
@@ -82,6 +82,7 @@ Module & Decls & Core Machine-Checked Guarantee / Barrier \\
 \texttt{InformationLowerBound} & 16 & Le Cam / $\chi^2$-TV LB; certified separation \\
 \texttt{VilleAndAdaptive} & 15 & Ville optional stopping; $K$-probe; $rN$ crossover \\
 \texttt{IdentityAwareLimits} & 31 & Indep.\ $r$-unan.\ vs.\ fixed-$r$, rand.\ adaptive \& $\infty$-repeat $\Omega(1/\varepsilon^2)$ \\
+\texttt{TolerantAudit} & 12 & Tolerant $\varepsilon_0>0$ LB, witness separation, dist.\ certs \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -144,7 +145,11 @@ Titu Cauchy--Schwarz (\texttt{weighted\_titu\_l1\_chi2}) and $\chi^2$ tensorizat
 (iii) \emph{Identity-aware repeats (integer numerators $a_0, a_p, s \le D$, rates $\alpha=a_0/D, \alpha_p=a_p/D, \tilde{s}=s/D$):} Under $0 < B \le N$, $0 < s \le D$, and $a_0 \le D$, independent $r$-unanimity satisfies $200 N a_0^r \le B s^r$ (for $\alpha > 0$: $(\tilde{s}/\alpha)^r \ge 200/\varepsilon$) $\implies$ $k = \lceil D^r N / (s^r B) \rceil \le 2/(\varepsilon \tilde{s}^r)$ and $m=5k$ simultaneously clear $\le 5\%$ FP and $\le 2^{-5}$ miss (\texttt{identity\_aware\_\allowbreak indep\_\allowbreak joint\_\allowbreak 95}; analytically $O(\varepsilon^{-(1+\gamma)}\log\frac{1}{\varepsilon})$ calls with $\gamma=\frac{\log(1/\tilde{s})}{\log(\tilde{s}/\alpha)}$ for $0<\alpha<\tilde{s}\le 1$). Conversely, under persistent clean-item FP $0 < a_p < D$, any unanimous-accepting aggregator keeps FPR $\ge \alpha_p$, every 95\%/5\% fixed-$r$ binary-aggregated i.i.d.\ rule obeys $\Omega(r/\varepsilon^2)$ (\texttt{identity\_aware\_\allowbreak persistent\_\allowbreak le\_cam\_\allowbreak lower\_bound\_95}), and—more generally—when fresh draws sample i.i.d.\ with replacement from a latent persistent-type mixture (clean probability $\alpha_p$, defective probability $\tilde{s}=s/D$, with conditionally i.i.d.\ Bernoulli repeats sharing the identical conditional response law $u_1/R$ on persistent items and $u_0/R$ on transient items, so per-call defect sensitivity is $(su_1+(D-s)u_0)/(DR)$), \emph{every deterministic finite-budget adaptive full-transcript repeat tree} $\mathcal{A} \in \texttt{AdaptiveRepeatStrategy}\, Q\, M\, 0$ (arbitrary early stopping, adaptive repeat allocation, interleaved revisiting, and unaggregated histories) clearing 95\%/5\% obeys $3 a_p(D-a_p) N^2 < 4 M B^2(s-a_p)^2$ distinct items and $3 a_p(D-a_p) N^2 < 4 Q B^2(s-a_p)^2$ total calls (\texttt{identity\_aware\_\allowbreak adaptive\_\allowbreak total\_calls\_\allowbreak lower\_bound\_95}), unconditionally beaten by $\alpha_{\mathrm{cert}}=0$ witness auditing whenever $DN \le m_w s_w B$ and $20 c_w m_w B^2(s-a_p)^2 \le 3 a_p(D-a_p) N^2$ (\texttt{identity\_aware\_\allowbreak adaptive\_vs\_\allowbreak witness\_certified\_95}). The same worst-case budget bound ($M, Q$) and witness separation are proved for finite integer-weighted \emph{randomized mixtures} of adaptive trees (\texttt{identity\_aware\_\allowbreak randomized\_\allowbreak adaptive\_\allowbreak total\_calls\_\allowbreak lower\_bound\_95}) and finite-denominator soft rules $f : \{0,1\}^M \to \{0,\dots,W\}$ over $M$ i.i.d.\ latent bits (\texttt{identity\_aware\_\allowbreak unbounded\_repeats\_\allowbreak vs\_witness\_\allowbreak certified\_95}, extending analytically via data processing to stateful repeat laws sharing a hypothesis-independent conditional law given latent types).
 \end{theorem}
 
-Algorithm~\ref{alg:auditor} summarizes the finite-fleet decision procedure combining witness-certified 1-strike auditing, conservative Clopper--Pearson calibration, and deterministic human or witness-verified census escalation.
+\paragraph{Tolerant auditing ($\varepsilon_0 > 0$) and distance bounds (\texttt{TolerantAudit}).}
+When acceptable fleets allow baseline defects $\varepsilon_0 = B_0/N > 0$ vs.\ $\varepsilon_1 = B_1/N$ \citep{waingarten2026cis6770}, fixed-$\varepsilon_0\tilde{s}_w$ 1-strike acceptance decays exponentially as $q\to\infty$ (\texttt{tolerant\_\allowbreak one\_strike\_\allowbreak false\_reject\_\allowbreak blowup}) and every deterministic 95\%/5\% fixed-length i.i.d.\ witness rule obeys $q > \frac{3\varepsilon_0(1-\varepsilon_0\tilde{s}_w)}{4(\varepsilon_1-\varepsilon_0)^2\tilde{s}_w}$ (\texttt{tolerant\_\allowbreak witness\_it\_\allowbreak lower\_bound\_95}).
+Under explicit crossover/variance bounds (\texttt{tolerant\_\allowbreak witness\_\allowbreak unconditional\_\allowbreak separation\_95}), 23-block variance-aware witness auditing beats every 95\%/5\% fixed-length i.i.d.\ noisy scalar rule; separately, exact single-threshold binomial optimization gives 16.3$\times$--172.8$\times$ fixed-rate savings at $\varepsilon_1=1\%$ (App.~\ref{app:exp20}), and zero-FP witnesses yield sensitivity-free lower / FPR-free upper Chernoff tail bounds (\texttt{witness\_\allowbreak distance\_\allowbreak \{lower,upper\}\_\allowbreak cert\_chernoff}).
+
+Algorithm~\ref{alg:auditor} summarizes the finite-fleet procedure.
 
 \begin{algorithm}[t]
 \caption{Adaptive Finite-Fleet Specification Auditor}
@@ -339,21 +344,21 @@ Auditing RL environment-utility allocation on released \rlbench{} records (256 p
 \label{sec:conclusion}
 
 \paragraph{Related work.}
-Sublinear property/distribution testing \citep{blum1993self,goldreich1998property,parnas2007approximating,rubinfeld2011fast,batu2000testing,canonne2020survey} assumes idealized oracles; scalable oversight \citep{christiano2018supervising,irving2018ai,bowman2022measuring,burns2023weak} and LLM judges \citep{zheng2023judging} study weaker overseers empirically.
-Selective classification \citep{geifman2017selective}, conformal risk control \citep{bates2021distribution,angelopoulos2024conformal}, PPI \citep{angelopoulos2023prediction}, and e-values \citep{waudbysmith2024estimating} require exchangeability, while theorem-proving benchmarks \citep{zheng2022minif2f,azerbayev2023proofnet,yang2023leandojo} target $P$ and recent audits study spec certification \citep{thakur2025clever} and semantic dataset/harness defects \citep{ammanamanchi2026faults} without sublinear query bounds.
+Classical sublinear testing \citep{blum1993self,goldreich1998property,parnas2007approximating,rubinfeld2011fast,batu2000testing,canonne2020survey} assumes idealized oracles; recent LLM property testing \citep{waingarten2026cis6770,price2026tv} tests the \emph{LLM itself} under sampling, probability-query, and noisy-logit access and shows stronger access collapses complexity.
+By contrast, we audit an \emph{external $N$-spec corpus} with a noisy LLM judge (where 91.7\% clean self-consistency on \texttt{P7} hides 18.2\%--95.5\% FP, Exp 20), complementing empirical scalable oversight \citep{christiano2018supervising,irving2018ai,bowman2022measuring,burns2023weak,zheng2023judging}, shift-sensitive calibration \citep{geifman2017selective,bates2021distribution,angelopoulos2023prediction,angelopoulos2024conformal,waudbysmith2024estimating}, $P$-focused provers \citep{zheng2022minif2f,azerbayev2023proofnet,yang2023leandojo}, and spec/dataset audits \citep{thakur2025clever,ammanamanchi2026faults}.
 
 \paragraph{Limitations.}
-(1) Wild \texttt{P11} recall is 25.0\% (5/5 targeted; C1 uses AST monotonicity on Python timeout); Exp 19 hits 100\% across 3 companies, yet certification is template-relative to manually projected \texttt{Init}+\texttt{Std} \texttt{SpecPred}s (excluding \texttt{example}s); automated Mathlib extraction remains open.
-(2) Theorem~\ref{thm:adaptive}(iii) assumes shared persistent latent types (analytical DPI for stateful laws); Exp 17 ($r=5$) falsifies homogeneous independence rather than proving $p_i=1$ as $r\to\infty$.
-(3) Live \texttt{P12} ($n = 30$) covers pure-Lean specs; \texttt{P13b} savings are modeled and $h = 100\times$ is parameterized; \texttt{Init}+\texttt{Std} $r=\infty$ hub growth ($-0.3259$) relies on caching or $r \le 2$; RL uses released \rlbench{} records.
+(1) Wild \texttt{P11} recall is 25.0\% (5/5 targeted; C1 uses AST monotonicity on Python timeout); Exp 19 hits 100\% across 3 labs, yet certification is template-relative to manually projected \texttt{Init}+\texttt{Std} \texttt{SpecPred}s (excluding \texttt{example}s); automated Mathlib extraction remains open.
+(2) Thm.~\ref{thm:adaptive}(iii) assumes shared persistent latent types (analytical DPI for stateful laws); Exp 17 ($r=5$) falsifies homogeneous independence rather than proving $p_i=1$ as $r\to\infty$.
+(3) Live \texttt{P12} ($n=30$) covers pure-Lean specs; \texttt{P13b} savings are modeled and $h=100\times$ is parameterized; \texttt{Init}+\texttt{Std} $r=\infty$ hub growth ($-0.3259$) relies on caching or $r\le 2$; RL uses \rlbench{} records.
 
 \paragraph{Conclusion.}
-Our 151 Lean 4.36.0 declarations prove fixed-length i.i.d., fixed-$r$, \emph{randomized adaptive}, and \emph{infinite-repeat oracle} rules face an $\Omega(\alpha_p(1-\alpha_p)/(\varepsilon^2(\tilde{s}-\alpha_p)^2))$ floor while shifted clean rates break betting supermartingales (Exps 11--13, 17).
-Enforcing $\alpha_{\mathrm{cert}} = 0$ yields 23.2$\times$--26.9$\times$ wall (4.38$\times$--4.44$\times$ token-proxy) savings on live \texttt{P12} and 14.83$\times$--21.06$\times$ bal (24.29$\times$--39.07$\times$ rewt) CP95 modeled savings (100\% recall, 0/39 FP across 3 companies) on 461-theorem \texttt{P13b}.
+Our 163 Lean 4.36.0 declarations prove fixed-length i.i.d., fixed-$r$, \emph{randomized adaptive}, and \emph{infinite-repeat oracle} rules face an $\Omega(\alpha_p(1-\alpha_p)/(\varepsilon^2(\tilde{s}-\alpha_p)^2))$ floor, while tolerant auditing ($\varepsilon_0>0$) breaks large-$q$ 1-strike yet retains large witness variance reductions when $\varepsilon_0 \ll \alpha$ (Exps 11--13, 17, 20).
+Enforcing $\alpha_{\mathrm{cert}} = 0$ yields 23.2$\times$--26.9$\times$ wall (4.38$\times$--4.44$\times$ token-proxy) savings on live \texttt{P12} and 14.83$\times$--21.06$\times$ bal (24.29$\times$--39.07$\times$ rewt) CP95 modeled savings (100\% recall, 0/39 FP across 3 labs) on 461-theorem \texttt{P13b}.
 
 \section*{Impact Statement}
-Exposing silent LLM-judge sampling failures and demonstrating mechanically verified witness auditing prevents overconfident oversight in formal verification while demarcating remaining wild gaps (25.0\% \texttt{P11}, Mathlib extraction).
+Exposing silent LLM-judge sampling failures and demonstrating mechanically verified witness auditing prevents overconfident formal-verification oversight while demarcating open wild gaps (25.0\% \texttt{P11}, Mathlib extraction).
 
 \section*{AI Disclosure Statement}
-AI assistants assisted with scripts, Lean 4 tactics, LaTeX, and automated QA.
-All 151 Lean 4.36.0 declarations were machine-checked (standard axioms only), and all numbers were deterministically verified against receipts.
+AI assistants aided scripts, Lean 4 tactics, LaTeX, and QA.
+All 163 Lean 4.36.0 decls were machine-checked (standard axioms only), and all numbers were deterministically verified against receipts.

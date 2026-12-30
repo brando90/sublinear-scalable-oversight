@@ -1,0 +1,9 @@
+E21_OK {"target_type":"Nat → Nat","target":"Foo.base","linked":["Foo.obligation","Foo.direct"],"inventory":["Foo.obligation","Foo.unrelated","Foo.direct"],"entry":"Foo.prog","direct":["Foo.direct"],"axioms":[]}
+'roundTrip21' does not depend on any axioms
+def AutoSpec21 : (Nat → Nat) → Prop :=
+fun f => (∀ (x : Nat), (fun n => (fun n => f n) n = n + 1) x) ∧ 1 = 1 ∧ f 0 = 1 ∧ True
+E21_TYPE {"compatible":true,"candidate_type":"Nat → Nat"}
+E21_TYPE {"compatible":true,"candidate_type":"Nat → Nat"}
+E21_TYPE {"compatible":false,"candidate_type":"Int → Int"}
+'rejects' does not depend on any axioms
+'accepts' does not depend on any axioms

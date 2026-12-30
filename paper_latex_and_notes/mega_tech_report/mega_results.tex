@@ -11,17 +11,17 @@
 7 & 12-14-2026 & 7 & At 30\% defects the model minimum was 36 draws. One hidden defect still required linear search. \\
 8 & 12-14-2026 & 8 & All five predictors missed the blend. At half cost, every eligible certificate rule abstained. \\
 9 & 12-20-2026 & 9 & No judge passed all folds. A grouped scan used fewer reads than sampling with replacement. \\
-10 & 12-20-2026 & 10 & No plug-in calibrated rule passed both accuracy and cost; selective abstention missed fold 1. \\
-11 & 12-25-2026 & 11 & Multi-class Lean panels falsify A4/A5/A6; dual-witness judges restore zero FP and 31.5x--47.6x savings. \\
-12 & 12-25-2026 & 12 & Non-replicated VeriBench scaling confirms $O(1/M)$ read fraction; hypergeometric witness wins for $N \ge 5{,}000$. \\
+10 & 12-20-2026 & 10 & No plug-in calibrated rule passed both accuracy and cost; selective abstention missed the reversed fold. \\
+11 & 12-25-2026 & 11 & Multi-class Lean panels falsify A4/A5/A6; dual-witness judges restore zero false positives and 31.5x--47.6x query savings. \\
+12 & 12-25-2026 & 12 & Non-replicated VeriBench scaling confirms $O(1/M)$ read fraction ($-0.9935$); hypergeometric witness auditing wins for $N \ge 5{,}000$. \\
 13 & 12-25-2026 & 13 & Modern black-box baselines ($\delta$-split RCPS, $t$-test, e-values) still fail 18.8\%--61.8\% of cross-class shifts. \\
 14 & 12-25-2026 & 14 & Kernel \texttt{Init}+\texttt{Std} (117,002 constants) shows hub growth ($-0.3259$) vs.\ bounded-ball decay ($-0.7443$). \\
-15 & 12-25-2026 & 15 & Blinded live \texttt{P12} (0/10 FP, 20/20 sens.) gives 23.2x--26.9x wall and 4.38x--4.44x token-proxy savings. \\
+15 & 12-26-2026 & 15 & Live checks found 20/20 defects with 0/10 false alarms per model. Modeled savings using measured latencies were 23.2--26.9$\times$. \\
 16 & 12-26-2026 & 16 & Lean-grounded wild AST screener blocks Artifact \#94 (0/20 FP) and lifts \texttt{P11} to 20.0\% ($K=3$ plateaus). \\
 17 & 12-27-2026 & 17 & Blinded $r=5$ repeats leave 16.7\%--87.5\% clean FP (ICC 0.78--0.87), falsifying homogeneous independence ($r=5$). \\
 18 & 12-28-2026 & 18 & Hardened Lean synthesis lifts \texttt{P11} to 25.0\% (0/20 FP) and hits 84.6\%/46.2\% (0/13 FP) on 461-thm \texttt{P13b}. \\
-19 & 12-29-2026 & 19 & Pre-reg.\ contract-aligned \texttt{P13b} lifts 3 companies to 13/13 (100\%, $p_{\mathrm{Holm}}=0.015625$, 0/39 FP, 26/26 exploits blocked). \\
-20 & 12-30-2026 & 20 & Waingarten CIS 6770 audit: Lean Module 14 (\texttt{TolerantAudit}, 163/163 decls), tolerant witness 16.26x--172.76x fixed-rate speedup (6/7 robust vs.\ ref), and 91.7\% self-consistency vs.\ 18.2\%--95.5\% FP on \texttt{P7}. \\
+19 & 12-29-2026 & 19 & All three models found 13/13 omissions under hand-written contracts. The adjusted $p=0.015625$ applies to the Astra comparison. \\
+20 & 12-30-2026 & 20 & With baseline defects, counting witnesses saved queries on 6/7 settings against the reference under uncertain sensitivity. \\
 \bottomrule
 \end{longtable}
 
@@ -71,16 +71,56 @@
 \input{results/09_real_defects}
 
 \clearpage
-\section{Does training-only plug-in calibration transfer?}
+\section{Does training-only calibration transfer?}
 \ResultMeta{10}{10}{12-20-2026 16:41}{10_judge_aware_calibrated_audit_after_heldout_transfer_failure_start_20Dec2026}
 \input{results/10_calibrated_audit}
 
 \clearpage
-\section{Multi-class defect testing, margin calibration, and witness recovery}
+\section{When do checked counterexamples recover sensitivity?}
 \ResultMeta{11}{11}{12-25-2026 20:45}{11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026}
 \input{results/11_multiclass_witness}
 
 \clearpage
-\section{Non-replicated corpus scaling and asymmetric cost Pareto frontier}
+\section{How much of a real library does one query read?}
 \ResultMeta{12}{12}{12-25-2026 20:50}{12_nonreplicated_corpus_scaling_and_cost_pareto_start_25Dec2026}
 \input{results/12_nonreplicated_pareto}
+
+\clearpage
+\section{Statistical calibration under distribution shift}
+\ResultMeta{13}{13}{12-25-2026 22:07}{13_conformal_ppi_evalue_baselines_under_shift_start_25Dec2026}
+\input{results/13_modern_baselines}
+
+\clearpage
+\section{Which library dependencies make queries expensive?}
+\ResultMeta{14}{14}{12-25-2026 22:11}{14_lean_env_interconnected_library_scaling_start_25Dec2026}
+\input{results/14_lean_env_scaling}
+
+\clearpage
+\section{What does a live witness audit cost?}
+\ResultMeta{15}{15}{12-26-2026 09:57}{15_live_prospective_witness_audit_and_measured_costs_start_25Dec2026}
+\input{results/15_live_prospective}
+
+\clearpage
+\section{Auditing files with multiple theorems}
+\ResultMeta{16}{16}{12-26-2026 11:25}{16_wild_multitheorem_multiprobe_and_spec_consistent_audit_start_26Dec2026}
+\input{results/16_wild_multiprobe}
+
+\clearpage
+\section{Do repeated judgments remove false alarms?}
+\ResultMeta{17}{17}{12-27-2026 08:52}{17_identity_aware_repeat_denoising_vs_persistent_fp_start_27Dec2026}
+\input{results/17_identity_aware_repeats}
+
+\clearpage
+\section{Finding semantic counterexamples in wild files}
+\ResultMeta{18}{18}{12-28-2026 17:04}{18_wild_semantic_counterexample_synthesis_start_28Dec2026}
+\input{results/18_wild_semantic_synthesis}
+
+\clearpage
+\section{What changes when the verifier contract is visible?}
+\ResultMeta{19}{19}{12-29-2026 11:24}{19_contract_aligned_3family_synthesis_and_soundness_closure_start_29Dec2026}
+\input{results/19_contract_aligned_synthesis}
+
+\clearpage
+\section{How many defects can a witness audit tolerate?}
+\ResultMeta{20}{20}{12-30-2026 12:25}{20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026}
+\input{results/20_tolerant_and_distance_cert}

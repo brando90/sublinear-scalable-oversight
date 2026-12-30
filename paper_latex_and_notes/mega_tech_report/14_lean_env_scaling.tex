@@ -1,4 +1,3 @@
-\section{Experiment 14: \texttt{Lean.Environment} Interconnected Library Graph Footprints vs.\ Modular VeriBench}
 \label{sec:exp14}
 
 Experiment 14 (\texttt{14\_lean\_env\_interconnected\_library\_scaling\_start\_25Dec2026}) evaluates retained-user-declaration dependency graph footprints on Lean 4.36.0's interconnected \texttt{Init}+\texttt{Std} libraries (\texttt{117,002} raw kernel constants $\to$ \texttt{64,250} retained user declarations: \texttt{47,840} theorems and \texttt{16,410} non-theorem definitions grouping \texttt{def}/\texttt{inductive}/\texttt{opaque}/\texttt{axiom} across \texttt{996} active modules out of \texttt{1,167} total) using \texttt{50} deterministic randomized Kahn topological linearizations over all \texttt{1,167} modules (strictly monotone, 100\% import-closed prefixes).

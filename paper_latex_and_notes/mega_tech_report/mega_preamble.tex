@@ -24,12 +24,12 @@
 \newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\color{sea}\small\MakeUppercase{#1}\par}}
 \newcommand{\ResultMeta}[4]{\label{study:#2}\vspace{-3pt}
-  {\sffamily\small\color{muted}Study 0#2\quad / \quad #3 Pacific\hfill
+  {\sffamily\small\color{muted}Study #2\quad / \quad #3 Pacific\hfill
   \href{\record/experiments/#4/results.md}{Results}\quad
   \href{\record/experiments/#4/PROTOCOL.md}{Protocol}\quad
   \href{\repo/tree/\snapshot/experiments/#4/results}{Data}\par}
   \smallskip{\color{hair}\hrule}\medskip}
-\newcommand{\study}[1]{\hyperref[study:#1]{Study 0#1}}
+\newcommand{\study}[1]{\hyperref[study:#1]{Study #1}}
 \newcommand{\sourcecommit}[1]{\vfill{\small\sffamily\color{muted}First result on main\enspace
   \href{\repo/commit/#1}{\texttt{#1}}\hfill \audit\par}}
 \newenvironment{data}{\par\smallskip\begingroup\small\sffamily\renewcommand{\arraystretch}{1.18}

@@ -1,7 +1,8 @@
+%% title: When do checked counterexamples recover sensitivity?
 %% result-date: 12-25-2026
 %% result-time: 20:45
 %% experiment: 11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026
-%% headline: Multi-class Lean panels falsify A4/A5/A6; dual-witness judges restore zero false positives and 31.9x--47.6x query savings.
+%% headline: Multi-class Lean panels falsify A4/A5/A6; dual-witness judges restore zero false positives and 31.5x--47.6x query savings.
 \kicker{Experiment 11}
 Commit \sourcecommit{cdbadd3}. \textbf{Across 7 independent Lean-verified specification panels ($n = 826$ unique items on Opus, 10+ defect classes, 3+ frontier families), real judges decisively violate A4, A5, and A6, while constructive dual-witness verification mechanically restores $\alpha_{\mathrm{cert}} = 0$.}
 On TTJ68 (hard multi-step), Claude Opus 5.5 sensitivity collapsed from 16/16 (100\%) on H3\_rare\_cex to 1/16 (6.25\% [0.0, 18.8]) on H2\_list\_fold (closing A4).
@@ -9,6 +10,9 @@ On TTJ79 (wrong-program completeness), clean FPR reached 91.7\% (Astra), 45.8\% 
 Conservative Clopper--Pearson margin calibration raised in-distribution 5-fold CV passes from 82/90 to 85/90 (lifting TTJ68 Neon from 1/5 to 4/5, $F$: 12.25\% to 2.43\%), yet still failed 19/76 decided cross-class shifts (14/90 abstentions).
 
 On TTJ80, TTJ81 (40 multi-domain VB256 tasks), and TTJ85 (30 hard non-scalar algorithms), dual-witness certified judges achieved \textbf{0/94 unique clean false positives (0/282 model--item evaluations across all three frontier families)} with 97.9\%--100\% defect sensitivity, cutting required queries at $\varepsilon = 10\%$ from 1,429 (plain scalar CP95) to 30 (47.6x) and at $\varepsilon = 1\%$ from 9,776 (noisy scalar $\alpha=0.05, s=0.80$) to 310 (31.5x).
-On wild multi-theorem VeriBench outputs (TTJ86), executable witness recall dropped to 3/20 (15.0\%, 199 point / 709 CP95 draws at $\varepsilon=10\%$), with one high-rated file (\texttt{item094}) revealing a verified executable discrepancy (2971215073 vs.\ 0) missed by human raters.
+On wild multi-theorem VeriBench outputs (TTJ86), executable witness recall dropped to 3/20 (15.0\%, 199 point / 709 CP95 draws at $\varepsilon=10\%$), with one apparent discrepancy on a high-rated file. Study 16 excluded it because the input fell outside the stated precondition.
 
-\formal{ChernoffAndWitness} proves \thm{binomSumInt_mgf}, \thm{majority_block_amplification}, \thm{witness_zero_fp_sublinear}, \thm{witness_cost_crossover}, and \thm{margin_transfer_sound}.
+\formal{ChernoffAndWitness}
+This module formalizes the majority amplification and witness cost bounds.
+The module includes \thm{binomSumInt_mgf} and \thm{majority_block_amplification}.
+The witness results are \thm{witness_zero_fp_sublinear} and \thm{witness_cost_crossover}. The transfer result is \thm{margin_transfer_sound}.

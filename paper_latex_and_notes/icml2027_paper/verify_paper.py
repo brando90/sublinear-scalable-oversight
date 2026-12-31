@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -95,10 +96,65 @@ def check_native_counts(body, app):
     assert f"from {n1}/{len(p11)} to {n2}/{len(p11)}" in app
 
 
+def check_wave4(body: str, app: str) -> None:
+    def summary(n):
+        path, = (ROOT / "experiments").glob(f"{n}_*/results/summary.json")
+        return json.loads(path.read_text())
+
+    first, costs, replay = map(summary, (24, 25, 26))
+    for study in (first, replay):
+        assert study["n"] == 50
+        assert f"{study['counts']['certified']}/50" in body
+        assert not study["counts"]["flag"]
+        assert study["counts"]["reject"] + study["counts"]["abstain"] == 50
+
+    def fields(study, key):
+        bounds = "--".join(f"{v * 100:.1f}" for v in study["intervals"][key])
+        return f"{study['counts'][key]}/50 & {bounds}"
+
+    for label, key in [("Certified omission", "certified"), ("Clean flag", "flag"),
+                       ("Clean abstention", "abstain")]:
+        assert f"{label} & {fields(first, key)} & {fields(replay, key)} " in app
+    pairs = replay["pairs"]
+    assert f"{pairs['01']} gains and {pairs['10']} losses" in app
+    assert pairs["01"] - pairs["10"] == replay["counts"]["certified"] - first["counts"]["certified"]
+    assert costs["arithmetic"] == "PASS" and costs["budgets"] == len(costs["groups"])*50
+    assert f"{costs['subset_pairs']:,} pairs of subsets in {costs['small_cells']:,} cells" in app
+    assert {r["H"] for r in costs["groups"]} == {8, 50-first["counts"]["certified"]}
+    for row in costs["groups"]:
+        selected = {r["K"]: f"{r['fixed']}/{r['mixed']}" for r in row["examples"]}
+        values = [row["H"], row["c"], f"{row['improved']}/50", row["maximum"], row["first_k"]]
+        assert " & ".join(map(str, values + [selected.get(k, "---") for k in (1, 5, 10)])) in app
+        if row["H"] == 8 and row["c"] == 10:
+            fixed, mixed = selected[5].split("/")
+            assert f"ceiling of {mixed}, versus {fixed} for fixed quotas" in body
+    for n, label in ((27, "Original groups (interrupted)"), (28, "Smaller groups")):
+        result = summary(n)
+        data = result["counts"]
+        assert result["panel"] == 50 and result["eligible"] == 34 and data["slots"] == 382
+        assert sum(result["first_input"].values()) == data["hit"] == data["recovered"] + data["new"]
+        row = [label] + [f"{data[k]}/{den}" for k, den in
+                         (("hit", 34), ("recovered", 5), ("new", 29), ("flag", 34), ("abstain", 34))]
+        assert " & ".join(row) in app
+        assert f"{data['hit']}/34" in body and f"{data['hit']}/50" in app
+    search_dir, = (ROOT / "experiments").glob("27_*")
+    replay_dir, = (ROOT / "experiments").glob("28_*")
+    with (replay_dir / "results/tasks.csv").open() as src:
+        example, = [r for r in csv.DictReader(src) if r["name"] == "removeElement"]
+    choice = json.loads((search_dir / "results/proposals.json").read_text())[example["first"]]
+    assert choice == dict(task="verina_basic_29", index=2, slot=1, alt="#[]")
+    assert "s=[10,20,30,40]" in app and "k=0" in app and "removeElement" in app
+    assert summary(28)["counts"]["previous"] == summary(27)["counts"]["hit"]
+    assert "1247/24990" in app and "2123/41328" in app
+    assert "MixedReview" in app and "mixed\\_review\\_incompatible" in app
+    assert not re.search(r"(?:168 (?:checked|tracked) declarations|15 modules|@@)", body + app)
+
+
 def check_receipt_numbers() -> None:
     body = (PAPER_DIR / "paper_body.tex").read_text()
     app = (PAPER_DIR / "appendix.tex").read_text()
     check_native_counts(body, app)
+    check_wave4(body, app)
     full = body + "\n" + app
 
     s11 = json.loads((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/summary.json").read_text())
@@ -170,8 +226,8 @@ def check_receipt_numbers() -> None:
     assert f"{g17['persistent_5of5_count']}/24" in full
     assert f"{c17['persistent_5of5_count']}/24" in full
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
-    assert "168 checked declarations" in body and "168 tracked declarations" in app
-    assert "15 modules" in body and "15 modules" in app
+    assert "171 checked declarations" in body and "171 tracked declarations" in app
+    assert "16 modules" in body and "16 modules" in app
     review, = (ROOT / "experiments").glob("23_*")
     finite = json.loads((review / "results/summary.json").read_text())
     for field in ("budget_cells", "matrices"):
@@ -250,7 +306,7 @@ def check_receipt_numbers() -> None:
         assert raw_tag not in full, f"Raw internal tag leaked into manuscript: {raw_tag}"
     assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print(f"Receipt number & exact-consistency checks (Exps 11-23 + 15 Lean modules [168 decls], Abstract={len(abs_words)}w): PASS")
+    print(f"Receipt number & exact-consistency checks (Exps 11-28 + 16 Lean modules [171 decls], Abstract={len(abs_words)}w): PASS")
 
 
 def check_final_pass(target: str) -> None:
@@ -269,8 +325,13 @@ def check_final_pass(target: str) -> None:
         return
     with tempfile.TemporaryDirectory(prefix="oversight-paper-") as temp:
         out = Path(temp)
+        # BibTeX can otherwise consume stale auxiliary files in the working tree.
+        for ext in ("tex", "sty", "bst", "bib"):
+            for src in PAPER_DIR.glob("*." + ext):
+                shutil.copy2(src, out)
+        shutil.copytree(PAPER_DIR / "figures", out / "figures")
         result = subprocess.run(["latexmk", "-g", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                                 f"-outdir={out}", f"{target}.tex"], cwd=PAPER_DIR, text=True,
+                                 f"{target}.tex"], cwd=out, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
         assert result.returncode == 0, result.stdout[-1500:]
         check_log_clean(out / f"{target}.log", target)

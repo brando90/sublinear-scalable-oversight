@@ -1,0 +1,32 @@
+%% title: Searching without the published answers
+%% result-date: 12-30-2026
+%% result-time: 22:48
+%% experiment: 27_global_conjunct_search_start_30Dec2026
+%% headline: A group of 298 candidates lost its universal proofs to a timeout. The original search certified 0/34 global deletions.
+\label{sec:exp27}
+Deleting the obligation at one particular input gives the auditor a clue. Instead, we remove the left part of a requirement $L\land R$ for every input. Can the reviewer find a program that always satisfies $R$ but violates $L$ somewhere?
+
+\subsection*{A proposal is cheap. A certificate needs two proofs.}
+We took the 34 confirmed conjunctions from \study{26}. For each task the proposer saw only the signature and up to three published input dictionaries. It tried a fixed list of constants for each output type. For integers these were $-1,0,1,2$. The proposer received no published test answers. Each of the 382 candidates changes the reference on one proposed input.
+
+The checker can use the native reference and its supplied proof to establish the surviving requirement on every valid input. A second check, without the supplied proof, must establish the input domain, a disagreement and a violated original postcondition. Of 382 proposals, 350 produced a verified point violation. This does not establish the other proof.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Original search & Observed & Target \\
+\midrule
+Previously witnessed deletions & 0/5 & $\ge 3$ \\
+Other eligible deletions & 0/29 & $\ge 5$ \\
+Observed flags on intact requirements & 0/34 & 0 \\
+Abstentions on intact requirements & 0/34 & --- \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\negative{H27a NOT\_ESTABLISHED. H27b NOT\_ESTABLISHED.} The original run reached the 18-minute limit before all groups finished.
+The first 298 universal checks hit the 300-second group limit. The remaining 84 did not finish before the overall cap. No candidate had a complete universal replay. We preserved 220 and 41 preliminary logs without crediting unverified results.
+
+Across all 50 tasks, including the 16 outside the search, 0 yielded a certificate. The first successful inputs at indices one, two and three accounted for 0, 0, 0 tasks respectively.
+
+\note{Fixed VERINA test tasks, higher yield and fewer flags and abstentions are better. A redundant conjunct need not create a defect. No sensitivity estimate, sampling intervals or hypothesis tests. Local CPU, Lean 4.18.0, one thread, no inference or charges.}
+\sourcecommit{b0396fd}

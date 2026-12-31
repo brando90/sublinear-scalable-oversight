@@ -1,12 +1,12 @@
 \section{Complete Lean 4.36.0 Formalization Inventory}
 \label{app:lean}
 
-All 15 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 34 jobs, zero warnings, zero placeholders).
-Our automated Lean verification script checks all 168 tracked declarations (117 general theorems, 48 numeric/conditional theorem instances---38 unconditional satisfiability/semantics witnesses and 10 conditional/parameterized instances---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+All 16 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, zero warnings, zero placeholders).
+Our automated Lean verification script checks all 171 tracked declarations (118 general theorems, 49 numeric/conditional theorem instances---39 unconditional satisfiability/semantics witnesses and 10 conditional/parameterized instances---plus 4 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{table*}[t]
 \centering
-\caption{Complete 15-module Lean 4.36.0 declaration inventory (168 checked declarations: 117 general theorems, 48 numeric/conditional instances, 3 tracked definitions).}
+\caption{Complete 16-module Lean 4.36.0 declaration inventory (171 checked declarations: 118 general theorems, 49 numeric/conditional instances, 4 tracked definitions).}
 \label{tab:app_lean}
 \vspace{2pt}
 \scriptsize
@@ -30,6 +30,7 @@ Module & Decls & Key Proved Declarations \\
 \texttt{IdentityAwareLimits} & 31 & \texttt{bernoulli\_union\_int}, \texttt{identity\_aware\_indep\_clean\_fp\_bound}, \texttt{identity\_aware\_indep\_95\_clean\_gate}, \texttt{identity\_aware\_indep\_detect\_bound}, \texttt{identity\_aware\_indep\_joint\_95}, \texttt{persistent\_mixture\_fp\_floor}, \texttt{persistent\_mixture\_fp\_le\_denom}, \texttt{persistent\_fp\_any\_unanimous\_aggregator\_floor}, \texttt{identity\_aware\_1strike\_persistent\_collapse}, \texttt{identity\_aware\_persistent\_le\_cam\_lower\_bound\_95}, \texttt{identity\_aware\_persistent\_repeat\_penalty}, \texttt{identity\_aware\_persistent\_vs\_witness\_certified\_95}, \texttt{adaptAcceptMass\_bounds}, \texttt{adaptFalsePos\_complement\_identity}, \texttt{le\_cam\_two\_point\_weighted}, \texttt{noisy\_two\_sided\_weighted\_it\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_distinct\_items\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_total\_calls\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_vs\_witness\_certified\_95}, \texttt{mixAcceptMass\_bounds}, \texttt{identity\_aware\_randomized\_adaptive\_distinct\_items\_lower\_bound\_95}, \texttt{identity\_aware\_randomized\_adaptive\_total\_calls\_lower\_bound\_95}, \texttt{identity\_aware\_unbounded\_repeats\_oracle\_lower\_bound\_95}, \texttt{identity\_aware\_unbounded\_repeats\_vs\_witness\_certified\_95}, 7 instances \\
 \texttt{TolerantAudit} & 12 & \texttt{tolerant\_one\_strike\_false\_reject\_blowup}, \texttt{tolerant\_witness\_it\_lower\_bound\_95}, \texttt{tolerant\_noisy\_scalar\_it\_lower\_bound\_95}, \texttt{tolerant\_witness\_block\_quarter\_error}, \texttt{majority\_23\_blocks\_lt\_5pct}, \texttt{tolerant\_witness\_unconditional\_separation\_95}, \texttt{witness\_distance\_lower\_cert\_chernoff}, \texttt{witness\_distance\_upper\_cert\_chernoff}, 4 instances \\
 \texttt{UnsupportedReview} & 5 & \texttt{review\_bound\_95}, \texttt{review\_bound\_zero\_alarm}, \texttt{singleton\_review\_95}, \texttt{singleton\_review\_zero\_alarm}, \texttt{singleton\_review\_examples} \\
+\texttt{MixedReview} & 3 & \texttt{weighted}, \texttt{mixed\_review\_incompatible}, \texttt{mixed\_review\_example} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -321,9 +322,222 @@ For the mathematical optimum, reject independently with probability $1-c/20$ and
 \]
 For a sound witness policy take $c=20$, which spends no error budget on blind alarms. With $H=100$, one omission needs 95 inspections for either policy. Five omissions need 44 at $c=19$ and 45 at $c=20$. Across all $1\le B\le H\le100$, the first feasible budgets matched an independent rational product calculation in 10,100/10,100 cells. For $H\le8$, explicit subset enumeration agreed on both margins of 240/240 incidence matrices (86,870 pairs). These are exact checks. The worst-case construction does not assert that unsupported files contain errors.
 
+\section{Can a supplied witness pass the original interface?}
+\label{app:paired}
+
+\paragraph{Experiments 24 and 26.}
+From 189 VERINA tasks \citep{ye2025verina}, we ordered files with a nonempty proof block free of admission tokens first, breaking ties by a fixed hash of the identifier.
+We took the first 50 distinct identifiers and function names (45 basic and five advanced).
+The unit is the task, with one intact and one weakened contract.
+None of the earlier oversight panels used these VERINA identifiers.
+Related functions recur, including several swaps.
+The deliberate preference for available proofs makes this a favorable test of verification.
+
+Let $D(x)$ be the native precondition and $Q(x,y)$ the postcondition, suppressing the proof argument.
+For the first published test input $a$, omit precisely the obligation at $a$.
+Take the original implementation $f$ and change its return at $a$ to the first listed unexpected value.
+For the resulting $g$, require
+\[
+ \forall x,\quad D(x)\land x\ne a \ \Longrightarrow\ Q(x,g(x)).
+\]
+The proof rewrites $g$ off $a$ and applies the original satisfaction theorem.
+A second Lean process without that theorem checks $D(a)$, the expected output of $f$, $g(a)\ne f(a)$ and $\neg Q(a,g(a))$.
+The last condition rules out a different but legal answer.
+All credited declarations must compile again without errors, using only the three allowed axioms.
+No model proposed these witnesses.
+
+\begin{table*}[t]
+\centering\small
+\caption{Same 50 VERINA test tasks in both configurations.
+Counts and two-sided 95\% Clopper--Pearson reference intervals in percent, one binary observation per task per row.
+Higher certification and lower flag and abstention rates are better.
+The intervals illustrate an independent binomial model, without accounting for deliberate selection or related functions.
+No resampling or significance tests.}
+\label{tab:paired}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{First pass} & \multicolumn{2}{c}{Shared imports} \\
+Outcome & Count & Interval & Count & Interval \\
+\midrule
+Certified omission & 32/50 & 49.2--77.1 & 40/50 & 66.3--90.0 \\
+Clean flag & 0/50 & 0.0--7.1 & 0/50 & 0.0--7.1 \\
+Clean abstention & 12/50 & 13.1--38.2 & 4/50 & 2.2--19.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{What a clean result means.}
+We test the same candidate against the intact contract, which includes $a$.
+A flag would require both intact satisfaction and the independent violation.
+These are inconsistent when checking is sound, so zero flags here is a structural check.
+Lean refuted intact satisfaction by specialization on 38 and 46 tasks respectively.
+The rest were abstentions.
+A rejected candidate does not certify that the entire specification captures human intent.
+
+\paragraph{The first pass.}
+On the frozen panel, 34/50 received a proof of retained satisfaction and 38/50 passed the independent point checks.
+Only 32/50 passed both, below the preregistered 40 with zero clean flags.
+Even assuming the reference meets its postcondition away from the challenge yields only 38/50 paired certificates under this configuration.
+That implication cannot replace an unconditional proof.
+For a separate intervention, we removed the left conjunct of an outer conjunction globally.
+We identified 29 such contracts and verified the remaining right conjunct plus the independent violation on 3/50 tasks.
+A removed conjunct can be redundant or the supplied candidate can still violate what remains.
+
+\paragraph{Replay conditions.}
+The first configuration used up to three single-threaded Lean 4.18.0 processes on a local CPU with 90 seconds per invocation.
+Experiment 26 grouped files by import, phase and proof side, starting each from the original imported environment.
+It used one process at a time with 240 seconds per group and accepted integer fields encoded as decimal strings.
+The inputs and tactics stayed fixed.
+Among 9 technical misses (timeouts or extraction failures), 8 became certificates.
+There were 8 gains and 0 losses overall.
+These paired counts cannot separate changes in parsing, compilation, time limits and machine load.
+The replay met both thresholds (40/50 with zero flags and recovery of more than half of technical misses with no losses).
+The first pass missed its threshold.
+Of eight tasks with timeouts, seven recovered, as did the single extraction failure.
+The remaining timeout case used a signature without the expected proof argument.
+Eight other misses had no supplied proof block.
+On the tenth, \texttt{findProduct}, the checker verified that the output on $[2,3,4,5]$ changed from 6 to 8 but failed to prove a violation of the pattern-matched postcondition.
+The replay is a follow-up on the same panel.
+Wall times were 1,228.095 and 126.414 seconds respectively, including toy controls only for the second measurement.
+
+\paragraph{Experiments 27 and 28.}
+In the shared-import run, 34 of the 50 contracts reduced to an outer conjunction $L\land R$.
+Removing $L$ globally and using the supplied candidate yielded five certificates.
+We froze a search after seeing these results.
+For each of the 34 tasks the generator took the signature and up to three public test inputs in order, without the published output labels.
+It proposed two Boolean values or up to four fixed literals per return type.
+For example, the integer menu was $-1,0,1,2$.
+Each proposed program returns the chosen literal at one input and calls the reference elsewhere. The array example below was selected after observing the results.
+The checker needs the reference and available satisfaction proof.
+It requires $R$ on all valid inputs, including the changed one.
+A separate check of the domain, disagreement and violation of the original postcondition uses no satisfaction proof.
+
+\begin{table*}[t]
+\centering\small
+\caption{Global deletions on the same 34 VERINA test tasks, with 382 fixed candidates.
+A task counts once if any candidate qualifies.
+Higher yield and fewer flags and abstentions are better.
+Recovered refers to the five cases with an earlier supplied witness.
+The remaining 29 might include redundant requirements.
+These are fixed counts without inferential intervals or significance tests.}
+\label{tab:global}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & Certified & Recovered & Additional & Intact flags & Intact abstentions \\
+\midrule
+Original groups (interrupted) & 0/34 & 0/5 & 0/29 & 0/34 & 0/34 \\
+Smaller groups & 11/34 & 1/5 & 10/29 & 0/34 & 0/34 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Two deadlines.} The first run used a 300-second limit per group and 18 minutes overall on one CPU thread.
+One group timed out on the universal obligation, costing 298 candidates their entire proof side.
+The overall deadline then interrupted the universal checks for all 84 remaining candidates.
+All 382 point checks finished, with verified violations in 350 cases.
+Each of the 34 intact controls had a refuted candidate, but none of the altered contracts had a complete universal replay.
+Both original criteria were therefore inconclusive.
+The follow-up split the first 298 candidates into ten groups of at most 30 with identical probe hashes, leaving the point results and the other 84 candidates untouched.
+Table~\ref{tab:global} counts every missing certificate as a miss.
+Of all 50 tasks, including 16 outside the eligible set, the yields were 0/50 and 11/50.
+\paragraph{What could still be recovered?} The criteria were at least three recoveries and five additional discoveries, each with zero flags.
+The technical replay finished all 298 slots, but the joint discovery criterion failed.
+Three of five known cases belonged to the eight unfinished tasks, so the maximum possible recovery count was two.
+We retained the original denominator.
+This failure cannot isolate the quality of the proposal rule.
+Three successful tasks were variants of a swap.
+The eight tasks covered by the other 84 candidates remain incomplete and count as misses.
+The follow-up reuses the same tasks and does not identify a causal effect of group size.
+
+\paragraph{A verified omission without a supplied wrong answer.}
+The task \texttt{removeElement} takes an array $s$ and index $k<|s|$.
+The original postcondition requires a result $y$ of length $|s|-1$, unchanged entries before $k$ and a shift by one at all remaining output indices.
+Delete the length requirement.
+The search returned the empty array at $s=[10,20,30,40]$, $k=0$, and used the reference elsewhere.
+There are no indices before zero and no entries in the empty array.
+Both retained requirements therefore hold.
+The missing clause would demand three entries.
+This is one of several candidate programs for a single task, counted once.
+
+\section{Exact cost with two inspection prices}
+\label{app:mixed}
+
+\paragraph{Experiment 25.}
+Consider $S=N-H$ supported files and $H$ files requiring direct review.
+Assume the partition is known for free, a check within either group reveals the defect bit perfectly, and no other information is available.
+A supported check costs one and direct review costs $c$.
+For any $K$ omissions, let $b$ be the number in the direct group.
+Inspecting $s$ and $r$ distinct files uniformly without replacement in the two groups, independently, misses with probability
+\[
+ M_{(s,r),b}=
+ \frac{\binom{S-s}{K-b}}{\binom{S}{K-b}}
+ \frac{\binom{H-r}{b}}{\binom{H}{b}} .
+\]
+Use $\max(0,K-S)\le b\le\min(K,H)$, $0\le s\le S$, $0\le r\le H$.
+The objective is the smallest per-path ceiling $B$ on $s+cr$ giving at least 95\% detection for every placement, at zero clean alarms.
+
+\begin{table*}[t]
+\centering\small
+\caption{Exact hypothetical costs at $N=50$.
+Each row covers $K=1,\ldots,50$.
+Improvements count strictly lower ceilings with randomized quotas.
+Savings are fixed minus randomized cost, followed by the first maximizing $K$.
+The last columns show fixed/randomized costs at the largest assumed price.
+No sampling uncertainty applies to these calculations.}
+\label{tab:mixed}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$H$ & $c$ & Improvements & Max.\ saving & First $K$ & $K=1$ & $K=5$ & $K=10$ \\
+\midrule
+8 & 1 & 10/50 & 1 & 2 & --- & --- & --- \\
+8 & 5 & 15/50 & 2 & 3 & --- & --- & --- \\
+8 & 10 & 15/50 & 4 & 3 & 120/119 & 50/48 & 24/23 \\
+18 & 1 & 8/50 & 1 & 1 & --- & --- & --- \\
+18 & 5 & 21/50 & 5 & 1 & --- & --- & --- \\
+18 & 10 & 21/50 & 9 & 1 & 211/202 & 94/88 & 48/46 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Why a lottery over counts suffices.}
+Couple any adaptive strategy to its clean path with the same seed.
+Until a hit, all observations agree.
+On almost every seed a clean path accepts.
+Among placements chosen uniformly at split $b$, the fraction avoiding the path is the corresponding entry of $M$, regardless of which files it read.
+Hence the distribution $p$ of its distinct counts must satisfy $p^\top M\le \mathbf{1}^\top/20$.
+Conversely, drawing counts from any such $p$, sampling uniformly within each group and rejecting on a hit attains the guarantee on each placement.
+A larger set of omissions contains a $K$-subset so the same policy still works.
+
+\paragraph{Optimality certificates.}
+At $B-1$, a distribution $q$ over splits with $Mq>\mathbf{1}/20$ rules out every affordable lottery.
+Indeed, $p^\top Mq$ cannot be both at most and strictly greater than $1/20$.
+Lean checks this finite weighted contradiction after clearing denominators. It also checks the specific inequalities below.
+The coupling and combinatorial reduction are analytical. Table~\ref{tab:mixed} reports both optima.
+For every cell, a linear program proposed weights where needed.
+A separate verifier checked both inequalities using exact rational products, including dominated actions for the lower bound.
+Explicit enumeration agreed on 165,688 pairs of subsets in 3,696 cells up to $N=7$.
+
+\paragraph{A lottery with 17 tickets.}
+Take $H=8$, $S=42$, $K=5$ and $c=10$.
+Assign six tickets to $(s,r)=(28,2)$, ten to $(18,3)$ and one to $(8,4)$, and draw one ticket uniformly.
+Every plan costs 48.
+The maximum miss probability is $1247/24990<1/20$.
+At cost at most 47, assign probabilities $(2,1,2,1)/6$ to $b=2,3,4,5$.
+Every affordable pair then has mean miss probability at least $2123/41328>1/20$.
+The first feasible fixed pair costs 50.
+Lean verifies the threshold comparisons for both mixtures and the fixed optimum by finite enumeration.
+The remaining 299 cells have exact arithmetic checks in Python.
+
+We set $H$ to eight missing proof blocks or to the 18 first-pass misses, as illustrations only.
+Neither count identifies a fixed blind group in deployment.
+If no direct inspections are allowed, even checking all supported files cannot guarantee a hit unless $K>H$.
+In particular, high pooled coverage can coexist with zero worst-case power on a small defective subset.
+
 \section{Reproducibility and statistical disclosure}
 \label{app:repro}
 
-The paper reports new model outputs, simulations and statistical tests. Experiment 18 includes an outcome-informed revision. Experiment 19 fixed the prompts, models, inputs and Holm correction before inference. Experiment 20 is retrospective. Experiments 21 and 22 have separate pre-run plans on existing data. The second uses selected failures and does not constitute an independent replication. Their engineering decisions compare counts to fixed thresholds, with no hypothesis tests or multiplicity correction. Experiment 23 fixed the bound and enumeration before checking them, after seeing interim extraction failures. There is no claim of external anonymous registration.
+The paper reports new model outputs, simulations and statistical tests. Experiment 18 includes an outcome-informed revision. Experiment 19 fixed the prompts, models, inputs and Holm correction before inference. Experiment 20 is retrospective. Experiments 21 and 22 have separate pre-run plans on existing data. The second uses selected failures and does not constitute an independent replication. Their engineering decisions compare counts to fixed thresholds, with no hypothesis tests or multiplicity correction. Experiment 23 fixed the bound and enumeration before checking them, after seeing interim extraction failures. We fixed Experiment 24 before selection and committed the inventory before generation.
+Interim results motivated separate plans for Experiments 25 and 26, each frozen before its own calculations.
+Experiment 27 used the five known cases from Experiment 26. Experiment 28 followed a timeout. Each plan preceded its respective run. No external anonymous registration is claimed.
 
-The Lean 4.36.0 theorem library has 168 checked declarations in 15 modules. The separate extraction experiments use the packet's Lean and Mathlib 4.22.0 environment on local CPU. No new model calls were used for extraction. The timeout is 120 seconds per compiler invocation. Four workers completed the first six original files with four timeouts. We kept all six outcomes and continued serially, with one additional worker for the follow-up. Timing and extraction rates depend on machine load.
+The Lean 4.36.0 theorem library has 171 checked declarations in 16 modules. The separate extraction experiments use the packet's Lean and Mathlib 4.22.0 environment on local CPU. No new model calls were used for extraction. The timeout is 120 seconds per compiler invocation. Four workers completed the first six original files with four timeouts. We kept all six outcomes and continued serially, with one additional worker for the follow-up. Timing and extraction rates depend on machine load.

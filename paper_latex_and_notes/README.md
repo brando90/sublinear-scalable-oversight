@@ -2,11 +2,13 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-30-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [23-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–23 and all 15 Lean 4.36.0 modules (168 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
+As of 12-30-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [28-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–28 and all 16 Lean 4.36.0 modules (171 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
 
 The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 
 Uniform search stayed linear for one hidden defect. In the [Anarres allocation study](../experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md), low observed regret was easier to achieve than a certificate. The [scaling study](../experiments/07_sublinear_query_scaling_vs_output_size_N_start_14Dec2026/results.md) separates query counts from dependency reads. The [mixture study](../experiments/08_anarres_composition_transfer_diagnosis_and_cheaper_certification_start_14Dec2026/results.md) found no successful transfer or half-cost certificate. Generalization to new training runs remains unestablished.
+
+On 12-30-2026, [native verification](../experiments/24_native_verina_omissions_start_30Dec2026/results.md) certified 32/50 omissions. A [replay](../experiments/26_shared_import_native_replay_start_30Dec2026/results.md) reached 40/50 on the same tasks. A [finite search](../experiments/27_global_conjunct_search_start_30Dec2026/results.md) timed out before any universal certificate finished and [a partitioned replay](../experiments/28_partitioned_search_replay_start_30Dec2026/results.md) found 11/34. [The cost analysis](../experiments/25_mixed_review_budget_start_30Dec2026/results.md) assumes a known partition and perfect recognition within each group.
 
 ## Reproduction
 
@@ -17,6 +19,12 @@ Run from the repository root. The measured environment used Python 3.11.6, NumPy
 python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py
 python3 -m pytest -q
 python3 experiments/22_mathlib_statement_only_recovery_start_30Dec2026/scripts/verify_numbers.py
+python3 experiments/23_unsupported_file_review_budget_start_30Dec2026/scripts/verify_review.py --coverage experiments/22_mathlib_statement_only_recovery_start_30Dec2026/results/census/summary.json
+python3 experiments/24_native_verina_omissions_start_30Dec2026/scripts/verify_numbers.py
+python3 experiments/25_mixed_review_budget_start_30Dec2026/scripts/verify_numbers.py
+python3 experiments/26_shared_import_native_replay_start_30Dec2026/scripts/verify_replay.py
+python3 experiments/27_global_conjunct_search_start_30Dec2026/scripts/verify_search.py
+python3 experiments/28_partitioned_search_replay_start_30Dec2026/scripts/verify_partition.py
 (cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex)
 (cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main_arxiv.tex && bibtex main_arxiv && pdflatex -interaction=nonstopmode main_arxiv.tex && pdflatex -interaction=nonstopmode main_arxiv.tex)
 python3 paper_latex_and_notes/icml2027_paper/verify_paper.py
@@ -27,6 +35,8 @@ git diff --check
 ### Native extraction and direct review
 
 The [full-file extractor](../experiments/21_mathlib_contract_extraction_start_30Dec2026/RESULTS_extraction.md) and [header recovery](../experiments/22_mathlib_statement_only_recovery_start_30Dec2026/RESULTS_headers.md) use the external packet's Lean 4.22.0 and Mathlib checkout. The receipt verifier above works offline. Pass `--ttj PATH` to also check the pinned external inputs. Compiler timeouts can change on other machines. The [review bound](../experiments/23_unsupported_file_review_budget_start_30Dec2026/RESULTS_review.md) uses the library's Lean 4.36.0. Recompute its arithmetic by running `python3 experiments/23_unsupported_file_review_budget_start_30Dec2026/scripts/verify_review.py` and its conditional illustration by adding `--coverage experiments/22_mathlib_statement_only_recovery_start_30Dec2026/results/census/summary.json`.
+
+The new studies support offline receipt checks. For source reconstruction, see [VERINA setup](../experiments/24_native_verina_omissions_start_30Dec2026/README.md#reproduction), [shared imports](../experiments/26_shared_import_native_replay_start_30Dec2026/README.md) and [search](../experiments/27_global_conjunct_search_start_30Dec2026/README.md). These checks use Lean and Mathlib 4.18.0. The theorem library including [MixedReview](../lean/SublinearOversight/MixedReview.lean) uses Lean 4.36.0. Keep those toolchains separate.
 
 When compiling LaTeX out of tree, set `PAPER_LOG_ROOT` to a directory containing `main/main.log` and `main_arxiv/main_arxiv.log`. The verifier reads those final-pass logs and the two PDFs in the paper directory.
 

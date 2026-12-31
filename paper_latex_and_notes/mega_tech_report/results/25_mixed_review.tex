@@ -1,0 +1,35 @@
+%% title: How much does a lottery over inspection counts save?
+%% result-date: 12-30-2026
+%% result-time: 22:26
+%% experiment: 25_mixed_review_budget_start_30Dec2026
+%% headline: With five omissions among 42 cheap and eight expensive files, varying inspection counts cuts the maximum cost from 50 to 48.
+\label{sec:exp25}
+\formal{MixedReview}
+Assume the reviewer knows the groups for free. Each query reveals the defect bit perfectly in its group and nothing else. Cheap checks cost one and direct checks cost $c$. Demand 95\% detection on every placement of $K$ omissions and zero false alarms. We minimize the maximum cost on any path.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}rrXrrrrr@{}}
+\toprule
+$H$ & $c$ & Lower cost & Max.\ gain & First $K$ & $K=1$ & $K=5$ & $K=10$ \\
+\midrule
+8 & 1 & 10/50 & 1 & 2 & --- & --- & --- \\
+8 & 5 & 15/50 & 2 & 3 & --- & --- & --- \\
+8 & 10 & 15/50 & 4 & 3 & 120/119 & 50/48 & 24/23 \\
+18 & 1 & 8/50 & 1 & 1 & --- & --- & --- \\
+18 & 5 & 21/50 & 5 & 1 & --- & --- & --- \\
+18 & 10 & 21/50 & 9 & 1 & 211/202 & 94/88 & 48/46 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Each row includes $K=1,\ldots,50$ at $N=50$. Gains equal fixed minus mixed cost. First $K$ is the earliest maximum. The last three columns give fixed/mixed costs at $c=10$. Lower is better. The two illustrative values of $H$ use missing proof blocks and first-pass misses from \study{24}. Neither counts verified defects.}
+
+\subsection*{An implementable lottery}
+For $H=8$, $c=10$ and $K=5$, draw one of three pairs of cheap and direct counts. Take $(28,2)$ with probability $6/17$, $(18,3)$ with $10/17$ and $(8,4)$ with $1/17$. Each costs 48. Sample uniformly without replacement inside each group. The largest miss probability is $1247/24990<1/20$.
+
+\subsection*{Why 47 cannot work}
+Place two, three, four or five omissions in the expensive group with probabilities $2/6,1/6,2/6,1/6$, uniformly within each split. Every affordable pair at cost 47 has mean miss at least $2123/41328>1/20$. Until detection, adaptive queries follow the corresponding clean path. Averaging over such paths preserves this lower bound. The argument from paths to counts is analytical.
+
+Lean checks the weighted contradiction and this numerical example, including the best fixed cost of 50. With only cheap checks, a complete scan can guarantee detection exactly when $K>H$.
+
+\note{H25a and H25b SUPPORTED. Exact rational checks passed for 300/300 budgets and enumeration agreed for 165,688 subset pairs in 3,696 small cases. The independent verifier rejected an earlier pruning error before the final computation. Local CPU, no sampling uncertainty, models or significance tests.}
+\sourcecommit{63ecf2d}

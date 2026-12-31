@@ -1,8 +1,14 @@
 \begin{abstract}
-A sorting program that always returns an empty list produces sorted output. A proof of sortedness misses this error. Can a reviewer find missing requirements by inspecting a small sample of an agent's specifications?
+A sorting program that discards its input produces sorted output. A proof of sortedness misses the error. Can a reviewer find missing requirements by inspecting a small sample of an agent's specifications?
 We study audits that distinguish a clean collection from one with defect fraction at least $\varepsilon$. At fixed error targets and separated response rates, a noisy binary judge can require $\Omega(1/\varepsilon^2)$ queries. This lower bound survives adaptive repetition in a latent model of persistent mistakes. With independent draws and fixed positive sensitivity, sound verification needs $O(1/\varepsilon)$ queries.
-We formalize the bounds in Lean and test their assumptions in 23 studies. Two judges flagged 4 and 21 of the same 24 clean items, respectively, in all five sessions. On structured tasks, checking proposed counterexamples produced no false alarms on 94 clean items. On less constrained files, the strongest tested method flagged only 5 of 20 low-rated cases.
-With hand-written contracts, each of three models exposed all 13 planted omissions. We therefore test the step that this result assumes. Automatic extraction reconstructed the named requirements on $60/100$ original files and $76/100$ with a second pass. All three archived programs type-checked unchanged on only $9/13$ original interfaces. If a single omission can hide among unsupported files with no other clue, even perfect direct review must inspect at least $18/19$ of them in the worst case at 95\% detection and 5\% false alarms.
+We formalize these bounds in Lean and test their assumptions in 28 studies.
+Two judges repeatedly flagged 4 and 21 of the same 24 clean items across five sessions.
+Three models each exposed 13/13 planted omissions with hand-written contracts.
+Automatic extraction recovered the named requirements on 76/100 original files.
+On 50 further tasks selected for proof availability, we supplied a program and an input. We required proof of every retained obligation and a violation at that input.
+The verifier certified 32/50 omissions initially and 40/50 on the same tasks after changes to parsing and compilation.
+When we removed an entire conjunct, a finite search without test answers certified 11/34 cases after a partial replay.
+If one omission can hide among unsupported files, even perfect direct review must inspect at least $18/19$ of them in the worst case at 95\% detection and 5\% false alarms.
 \end{abstract}
 
 \section{Introduction}
@@ -17,11 +23,12 @@ We study two ways to address noise. A reviewer can ask for repeated judgments or
 \begin{enumerate}
 \itemsep0.15em
 \item \textbf{Bounds (Section~\ref{sec:theory}).}
-We compare noisy judgments and verified witnesses at common detection and false-alarm targets. A persistent latent type can defeat adaptive repetition even if the reviewer sees every response. We also analyze how a nonzero acceptable defect rate changes the decision rule. The library contains 168 checked declarations across 15 Lean 4.36.0 modules.
+We compare noisy judgments and verified witnesses at common detection and false-alarm targets. A persistent latent type can defeat adaptive repetition even if the reviewer sees every response. We also analyze how a nonzero acceptable defect rate changes the decision rule. Our 16 Lean 4.36.0 modules contain 171 checked declarations.
 \item \textbf{Tests of the assumptions (Sections~\ref{sec:dt}--\ref{sec:calibration}).}
 We measure the cost of following dependencies, errors under class shifts and repeat errors over 480 calls. All five calibration baselines fail on some shifts among cases where they decide. Abstentions and errors are counted separately.
 \item \textbf{Where the witness guarantee ends (Sections~\ref{sec:witness}--\ref{sec:crossdomain}).}
-A checker can establish that a proposed implementation satisfies a supplied contract and violates a reference behavior. Translating a file into that contract adds another source of error. We test this step separately with the original files, their exported signatures and the implementations that passed the earlier checks.
+A checker can establish that a proposed implementation satisfies a supplied contract and violates a reference behavior. Translating a file into that contract adds another source of error. We test extraction and native satisfaction separately.
+We also determine exact audit costs when some files require direct inspection.
 \end{enumerate}
 \begin{table*}[t]
 \centering
@@ -49,11 +56,11 @@ A6 & Independent parallel calls & Residual $\hat{\rho} \in [0.33, 0.83]$ on P5/P
 
 Let an agent output consist of $N > 0$ checkable specification units (theorem statements or contracts), of which $B \in \{0,\dots,N\}$ are semantically defective (defect prevalence $\varepsilon = B/N$).
 An auditor queries $q$ units (with or without replacement) using a judge with defect sensitivity $s \in [0,1]$ and clean false-positive rate (FPR) $\alpha \in [0,1]$, aiming to reject defective fleets with detection probability $P_{\mathrm{det}} \ge 1 - \delta$ (default 95\%) and accept clean fleets ($B = 0$) with false-alarm probability $F \le \delta$ (default 5\%), minimizing balanced error $W = (1 - P_{\mathrm{det}} + F)/2$.
-In integer bounds $D$ denotes a common rate denominator. The finite inequalities below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 15 modules (full inventory in Appendix~\ref{app:lean}).
+In integer bounds $D$ denotes a common rate denominator. The finite inequalities below are machine-checked in Lean 4.36.0 in exact integer/natural arithmetic without external libraries; Table~\ref{tab:lean_summary} indexes all 16 modules (full inventory in Appendix~\ref{app:lean}).
 
 \begin{table}[t]
 \centering
-\caption{Summary of the 15 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (168 checked declarations: 117 general theorems, 48 numeric/conditional instances, 3 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
+\caption{Summary of the 16 machine-checked Lean 4.36.0 modules imported through \texttt{SublinearOversight.lean} (171 checked declarations: 118 general theorems, 49 numeric/conditional instances, 4 tracked definitions; zero placeholders, standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only).}
 \label{tab:lean_summary}
 \vspace{2pt}
 \scriptsize
@@ -77,6 +84,7 @@ Module & Decls & Core Machine-Checked Guarantee / Barrier \\
 \texttt{IdentityAwareLimits} & 31 & Indep.\ $r$-unan.\ vs.\ fixed-$r$, rand.\ adaptive \& $\infty$-repeat $\Omega(1/\varepsilon^2)$ \\
 \texttt{TolerantAudit} & 12 & Tolerant auditing and distance bounds \\
 \texttt{UnsupportedReview} & 5 & Hidden placement bounds for direct review \\
+\texttt{MixedReview} & 3 & Incompatible weighted miss bounds \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -310,9 +318,25 @@ On \texttt{P11} (40 \specbench{} files with 1,126 theorems), 20 files received l
 
 On \texttt{P13b}, researchers removed requirements on 13 tasks and paired the resulting files with 13 clean controls (461 named theorems across 26 files). No file overlapped \texttt{P11}, but only 3/13 tasks were new. The syntax screen detected 0/13 omissions. With the projected predicate hidden, Gemini 4 and GPT-6 Astra detected 11/13 and 6/13 respectively (Exp.~18). With the hand-written predicate and precondition visible, both detected 13/13, as did Claude Opus 5.5 (Exp.~19). The paired gains for Gemini and Astra were two and seven tasks (one-sided Holm-adjusted $p=0.25$ and $0.0156$). The models shared 13 clean controls (0/39 flags in Exp.~19 and 0/52 evaluations of the same controls across two panels and two models in Exp.~18). For each model in Exp.~19, the one-sided 95\% exact binomial bounds on recall and false alarms are 79.42\% (lower) and 20.58\% (upper) under independent sampling of tasks. This change supplied both an interface and a summary of the requirements. The comparison cannot isolate their effects (Apps.~\ref{app:exp18}--\ref{app:exp19}).
 
-\paragraph{Can a reviewer dispense with the hand-written contract?}
-We used Lean to replace an implementation with a variable in the conjunction of named statements. Substituting the original back had to reproduce that conjunction by reflexivity. The full-file pass succeeded on $60/100$ originals. Processing theorem headers on failures raised this to $76/100$. Only $12/26$ exported signatures passed directly. These panels overlap. An export can lose a helper definition even when it keeps the theorem that uses it.
-On the 13 tasks with planted omissions, all three archived programs fit the original interface on $9/13$ tasks, both before and after recovery. For example, all three power functions returned an integer where the original interface allowed either a result or an error. The programs that fit still need proofs of the native requirements (Exps.~21--22, App.~\ref{app:native}).
+\paragraph{From an interface to a proof.}
+Substituting a function variable in named requirements and restoring the original by reflexivity worked on $60/100$ files.
+Retrying failures with theorem headers raised this to $76/100$.
+Only $12/26$ exports passed directly.
+All three archived programs fit the original interface on $9/13$ tasks (Exps.~21--22, App.~\ref{app:native}).
+A type match alone says nothing about satisfaction.
+
+On 50 VERINA tasks new to our study \citep{ye2025verina}, we removed one input case and supplied a program intended to differ there.
+Lean had to prove the entire remaining contract and independently verify a violation at the omitted input.
+The first pass fell short of our target at $32/50$. A revised setup reached $40/50$ on the same pairs, recovering eight of nine technical misses.
+Neither flagged an intact contract. This checks consistency because a flag would require contradictory proofs. The two runs abstained on 12 and 4 controls respectively.
+Selection favored tasks with a supplied proof.
+This measures verification given a witness.
+
+We then deleted a whole conjunct across all inputs.
+A search without test answers tried 382 programs on 34 eligible tasks.
+Timeouts blocked both universal proof groups.
+The interrupted search certified 0/34. Rechecking 298 candidates in smaller groups yielded 11/34, counting eight unfinished tasks as misses (App.~\ref{app:paired}).
+Without a length clause, deleting index zero could return an empty array. Both index checks passed vacuously. Some deletions may be redundant, so these counts cannot estimate sensitivity.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/exp12_nonreplicated_and_pareto.pdf}
@@ -326,7 +350,15 @@ Fix $H$ unsupported files. Suppose any $B$ of them could contain omissions, with
 \[
  19\binom{H-r}{B}\le\binom{H}{B}.
 \]
-For zero false alarms the factor is 20. A clean path that accepts leaves at least $\binom{H-r}{B}$ placements undetected. Counting these misses by random seed and by placement yields the bound. The incidence argument is Lean-checked under this premise. Uniform sampling attains the zero-alarm bound (App.~\ref{app:review}). For a single omission the cost remains linear in $H$. With the observed failure count, zero false alarms and one hypothetical omission, a perfect reviewer needs 23 of the 24 unsupported files. With five omissions the minimum is 10.
+With zero false alarms the factor is 20.
+An accepting clean path misses at least $\binom{H-r}{B}$ placements.
+Counting by seed and placement gives the bound, attained by uniform sampling at zero false alarms (App.~\ref{app:review}).
+One hidden omission requires inspecting 23 of the 24 unsupported files.
+With five omissions the minimum is 10.
+
+If omissions can occur in either group, varying the allocation across seeds can help.
+With 42 cheap checks and eight costing ten times as much, five arbitrary omissions require a cost ceiling of 48, versus 50 for fixed quotas.
+This assumes known groups and perfect checks within each (App.~\ref{app:mixed}).
 
 \paragraph{What did verification cost?}
 We measured time per unique item, including retries (Exp.~15, App.~\ref{app:exp15}). On \texttt{P10} the median wall-time ratio was $1.249\times$ and the maximum character ratio was $7.22\times$. On 30 new pure-Lean specifications (\texttt{P12}), both scalar and witness methods detected 20/20 defects with 0/10 clean alarms for each of Gemini 4 and Astra. Their witness time ratios were $1.038\times$ and $1.061\times$. The scalar result still permits a 25.9\% upper bound on the false-alarm rate.
@@ -348,7 +380,7 @@ Property testing studies how the cost of a decision depends on access to the obj
 The 25.0\% rate on \texttt{P11} depends partly on a monotonicity check when Python times out. \texttt{P12} covers only 30 pure-Lean specifications. The \texttt{P13b} savings are modeled and human cost $h=100\times$ is illustrative. Extraction relies on supplied theorem names, excludes anonymous examples and can choose the wrong function. The header pass changes the elaboration context. Five repeats test independence at finite $r$ and cannot establish a permanent latent type. Our adaptive lower bound depends on the conditional response law in Theorem~\ref{thm:adaptive}(iii).
 
 \paragraph{Conclusion.}
-A verified witness can change the dependence on defect prevalence when the verifier is sound, witness sensitivity stays positive and the acceptable defect rate is zero. The large gap between the structured and human-rated results makes contract construction part of the audit cost. A deployable audit must also account for the files on which no contract can be built.
+A verified witness can change the dependence on defect prevalence when the verifier is sound, witness sensitivity stays positive and the acceptable defect rate is zero. A pooled success rate can hide a group on which verification always fails. The cost of reviewing that group belongs in the audit budget.
 \section*{Impact Statement}
 An auditor who silently drops unsupported files could miss exactly the requirements that need review. Reporting abstentions separately gives reviewers a way to identify those files.
 

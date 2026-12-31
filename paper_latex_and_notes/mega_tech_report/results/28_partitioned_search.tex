@@ -1,0 +1,36 @@
+%% title: What did smaller compiler groups recover?
+%% result-date: 12-30-2026
+%% result-time: 23:02
+%% experiment: 28_partitioned_search_replay_start_30Dec2026
+%% headline: The same search yielded 11/34 certificates after rechecking a timed-out group. The original search remains separate.
+\label{sec:exp28}
+We selected the 298 candidate programs whose universal check timed out in \study{27}. We fixed the follow-up before rerunning those checks. Only the size of that group was deliberately changed. The compiler processed up to 30 candidates per group, in the original order.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Same test tasks & Original & After replay \\
+\midrule
+Any certificate among eligible tasks & 0/34 & 11/34 \\
+All tasks including unsupported inputs & 0/50 & 11/50 \\
+Previous supplied witness recovered & 0/5 & 1/5 \\
+Additional deletion witnessed & 0/29 & 10/29 \\
+Observed intact flags & 0/34 & 0/34 \\
+Abstentions on intact requirements & 0/34 & 0/34 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Higher yield and fewer flags and abstentions are better. The two columns share all 382 proposed programs. Each task counts once if any program qualifies. The difference, replay minus original, comprises 11 gains and 0 losses.}
+
+\subsection*{What was rechecked?}
+The replay processed 298/298 designated universal checks, with 0 unresolved after timeouts or interruption. Probe hashes must match before a result can count. The 382 independent point results and the other 84 candidates were frozen. The first successful input was at position one, two or three on 4, 3, 4 tasks respectively.
+
+\textbf{H28a SUPPORTED.} \negative{H28b NOT\_SUPPORTED.} The technical criterion required all 298 checks to escape their group timeout. The discovery criterion required at least three of the five known cases and five of the 29 other cases, with no intact flags.
+
+\subsection*{Where does the evidence end?}
+One example explains the stakes. On \thm{removeElement}, deleting index zero from $[10,20,30,40]$ should leave three entries. Without the length clause, an empty result passes both index checks. No indices precede zero, and an empty array has no output indices.
+
+The 84 programs on eight Mathlib tasks still lack universal checks. These include three of the five known deletions. The required three recoveries were therefore impossible. This failure cannot be attributed to the proposer alone. The remaining 29 deletions could be redundant. The result measures finite search with a reference implementation. It cannot establish the prevalence of genuine omissions or the detection probability on a fresh batch.
+
+\note{The replay added 219.956 seconds of single-thread local CPU execution with Lean 4.18.0. Machine load may have changed. No independent replication, model generation, p-values or sampling uncertainty.}
+\sourcecommit{71fcaad}

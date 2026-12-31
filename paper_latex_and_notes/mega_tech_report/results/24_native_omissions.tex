@@ -1,0 +1,33 @@
+%% title: Can Lean certify a supplied witness?
+%% result-date: 12-30-2026
+%% result-time: 22:21
+%% experiment: 24_native_verina_omissions_start_30Dec2026
+%% headline: On 50 new native contracts, 32 witnesses passed the full check. The target was 40.
+\label{sec:exp24}
+In \study{22}, a proposed program could have the correct type without satisfying a single requirement. Here we ask for a proof of every remaining requirement, then independently check that the omitted case matters.
+
+\subsection*{How to omit one case}
+Choose the first published test input $a$ and first listed unexpected return $b$. Given the original function $f$, construct $g$ by returning $b$ at $a$ and $f(x)$ elsewhere. If the original requirement says $Q(x,g(x))$ whenever $D(x)$ holds, the new requirement says the same for every $x\ne a$ in the domain. A second Lean process checks the domain, the expected value of $f(a)$, disagreement and $\neg Q(a,g(a))$. It cannot use the original satisfaction theorem.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Test outcome & Count & 95\% interval \\
+\midrule
+All retained obligations and the independent checks & 32/50 & 49.2--77.1\% \\
+Intact contract flagged & 0/50 & 0.0--7.1\% \\
+Abstention on intact contract & 12/50 & 13.1--38.2\% \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{One paired test task per row of the underlying ledger. Higher certification and lower alarm and abstention rates are better. The two-sided Clopper--Pearson intervals assume independent binomial observations. These are descriptive references on a selected panel. No resampling or hypothesis tests.}
+
+\subsection*{Why a different answer is insufficient}
+On \thm{findProduct} the supplied mutation changed 6 to 8 on $[2,3,4,5]$. The verifier proved the disagreement but could not derive a violation of the pattern-matched postcondition. A contract can allow several outputs. Counting any difference would admit false witnesses.
+
+Lean established the retained contract on 34/50 and all independent checks on 38/50. Replacing the native proof with an assumption about the reference only gave 38/50 paired results. On intact contracts, 38 candidates were refuted. A flag would require both satisfaction and violation, so zero flags is a structural consistency check.
+
+\negative{H24 NOT\_SUPPORTED.} We required at least 40/50 and zero clean flags. Eight tasks encountered timeouts and one had an input-format failure. All remain in the denominator.
+
+\note{We favored supplied proofs when selecting 50 distinct task IDs and function names from 189 \href{https://arxiv.org/abs/2505.23135}{VERINA} tasks. Only 42 had proof blocks. Related functions recur. Local CPU, Lean and Mathlib 4.18.0, up to three one-thread workers, 90 seconds per invocation, 1,228.095 seconds in total. No model generation.}
+\sourcecommit{9357bcb}

@@ -1,0 +1,45 @@
+%% title: Which native certificates did the first pass miss?
+%% result-date: 12-30-2026
+%% result-time: 22:39
+%% experiment: 26_shared_import_native_replay_start_30Dec2026
+%% headline: Rechecking the same panel recovered eight of nine technical misses. The result reached exactly 40/50 with four clean abstentions.
+\label{sec:exp26}
+The first pass repeatedly loaded the same libraries. Here each task starts with a fresh copy of an imported environment. We accepted two quoted numbers on one task and retained identical probe sources on the other 49. Inputs, candidate programs and proof tactics stayed fixed.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+First pass on 50 paired test tasks & Replay certified & Replay missed \\
+\midrule
+Certificate & 32 & 0 \\
+Timeout on at least one check & 7 & 1 \\
+Quoted integer parsing failure & 1 & 0 \\
+Other miss & 0 & 9 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Replay minus first pass is eight additional certificates. The original 32/50 remains below the threshold. There are 50 distinct tasks across the two configurations.}
+
+\subsection*{What reached the target?}
+Lean proved the retained contract on 41/50, and 46/50 passed all independent point checks. Their intersection was 40/50. Eight of the ten remaining misses lacked a source proof. One used a different convention for passing the precondition proof. The last was the \thm{findProduct} example in \study{24}.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Replay outcome & Count & 95\% interval \\
+\midrule
+Certified omission & 40/50 & 66.3--90.0\% \\
+Intact contract flagged & 0/50 & 0.0--7.1\% \\
+Abstention on intact contract & 4/50 & 2.2--19.2\% \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Higher certificate and lower flag and abstention rates are better. Two-sided Clopper--Pearson reference intervals, one observation per task and rate, under hypothetical independent binomial draws. No resampling or hypothesis tests.}
+
+\subsection*{What remains open?}
+H26a and H26b met their criteria. The panel was chosen for proof availability. The replay followed interim results, and parsing, time limits, load and import reuse can all matter. Clean flags require contradictory proofs. These data cannot estimate the chance that an auditor discovers a missing requirement unaided.
+
+On a separate global intervention, 34/50 tasks had a confirmed outer conjunction. Removing its left member and reusing the supplied candidate gave only five witnesses. A different program might expose further omissions.
+
+\note{Local CPU, Lean 4.18.0 and pinned Mathlib. Eight serial one-thread groups with a 240-second limit per invocation. No timeouts. Wall time including controls was 126.414 seconds. No inference or charges.}
+\sourcecommit{f9ab835}

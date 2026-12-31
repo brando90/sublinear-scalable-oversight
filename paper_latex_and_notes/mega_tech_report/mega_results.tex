@@ -25,6 +25,11 @@
 21 & 12-30-2026 & 21 & 60/100 original files passed the kernel check. All three archived programs fit on 9/13 tasks. \\
 22 & 12-30-2026 & 22 & Reprocessing failures added 16 files. The combined method covered 76/100 originals. \\
 23 & 12-30-2026 & 23 & With one hidden omission and no false alarms, 95\% detection needs 23 inspections among 24 unsupported files. \\
+24 & 12-30-2026 & 24 & On 50 new native contracts, 32 witnesses passed the full check. The target was 40. \\
+25 & 12-30-2026 & 25 & With five omissions among 42 cheap and eight expensive files, varying inspection counts cuts the maximum cost from 50 to 48. \\
+26 & 12-30-2026 & 26 & Rechecking the same panel recovered eight of nine technical misses. The result reached exactly 40/50 with four clean abstentions. \\
+27 & 12-30-2026 & 27 & A group of 298 candidates lost its universal proofs to a timeout. The original search certified 0/34 global deletions. \\
+28 & 12-30-2026 & 28 & The same search yielded 11/34 certificates after rechecking a timed-out group. The original search remains separate. \\
 \bottomrule
 \end{longtable}
 
@@ -142,3 +147,28 @@
 \section{How many unsupported files need inspection?}
 \ResultMeta{23}{23}{12-30-2026 15:41}{23_unsupported_file_review_budget_start_30Dec2026}
 \input{results/23_unsupported_review}
+
+\clearpage
+\section{Can Lean certify a supplied witness?}
+\ResultMeta{24}{24}{12-30-2026 22:21}{24_native_verina_omissions_start_30Dec2026}
+\input{results/24_native_omissions}
+
+\clearpage
+\section{How much does a lottery over inspection counts save?}
+\ResultMeta{25}{25}{12-30-2026 22:26}{25_mixed_review_budget_start_30Dec2026}
+\input{results/25_mixed_review}
+
+\clearpage
+\section{Which native certificates did the first pass miss?}
+\ResultMeta{26}{26}{12-30-2026 22:39}{26_shared_import_native_replay_start_30Dec2026}
+\input{results/26_shared_import_replay}
+
+\clearpage
+\section{Searching without the published answers}
+\ResultMeta{27}{27}{12-30-2026 22:48}{27_global_conjunct_search_start_30Dec2026}
+\input{results/27_global_omissions}
+
+\clearpage
+\section{What did smaller compiler groups recover?}
+\ResultMeta{28}{28}{12-30-2026 23:02}{28_partitioned_search_replay_start_30Dec2026}
+\input{results/28_partitioned_search}

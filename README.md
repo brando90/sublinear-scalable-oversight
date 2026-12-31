@@ -22,6 +22,8 @@
 
 [Experiment 27](experiments/27_global_conjunct_search_start_30Dec2026/PREREG.md) tests whether the auditor can find a witness after a whole requirement is removed, without using the published test answers.
 
+[Experiment 28](experiments/28_partitioned_search_replay_start_30Dec2026/PREREG.md) tests whether small batches let the verifier finish the same search after a group timeout.
+
 **Cost of unsupported files.** If the remaining 24 unsupported files could hide a single omission and other observations give no clue, a perfect reviewer needs a worst-case budget of 23 direct inspections for 95% detection with no clean alarms. With five hidden omissions the budget is 10. This illustrates a worst case. No defect labels are inferred from compiler failures.
 
 ## Evidence ranked by relevance to the paper

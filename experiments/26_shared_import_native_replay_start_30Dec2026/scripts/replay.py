@@ -133,7 +133,7 @@ theorem foo_spec_satisfied (x : Nat) (h : foo_precond x) :
     tasks["admitted"] = ("import Lean\n", {"fake": "theorem w24fake : False := by sorry"})
     tasks["first"] = ("import Lean\ndef checkpoint26 := 17\n",
                       {"first": "theorem w24first : checkpoint26 = 17 := rfl"})
-    tasks["second"] = ("import Lean\n", {"second": "theorem w24second : checkpoint26 = 17 := rfl"})
+    tasks["second"] = ("import Lean\nset_option autoImplicit false\n", {"second": "theorem w24second : checkpoint26 = 17 := rfl"})
     cases, stats = evaluate(build, env, "Lean", tasks, stop)
     dump(out/"controls.json", cases)
     expected = dict(universal={"preserve", "retain", "outer", "drop"},

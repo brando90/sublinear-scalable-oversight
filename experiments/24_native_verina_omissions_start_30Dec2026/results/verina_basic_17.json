@@ -1,0 +1,80 @@
+{
+  "id": "verina_basic_17",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    },
+    "probe": {
+      "code": 1,
+      "seconds": 16.76,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:94:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:94:101: error: `grind` failed\ncase grind.1\nh_1 : ¬\"Hello, world!\".length = \"Hello, World!\".length\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬\"Hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n    [prop] ¬\"Hello, world!\".length = \"Hello, World!\".length\n  [eqc] True propositions\n    [prop] ¬\"Hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n    [prop] ¬\"Hello, world!\".length = \"Hello, World!\".length\n  [eqc] False propositions\n    [prop] \"Hello, world!\".length = \"Hello, World!\".length\n  [cases] Case analyses\n    [cases] [1/2]: ¬\"Hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:116:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:116:101: error: `grind` failed\ncase grind.1\ni : Nat\nh : i + 1 ≤ \"Hello, World!\".length\nleft : isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\nright :\n  ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n      shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] i + 1 ≤ \"Hello, World!\".length\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\n    [prop] ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n            shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] ¬(['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val =\n            (shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')).val\n  [eqc] True propositions\n    [prop] i + 1 ≤ \"Hello, World!\".length\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\n    [prop] ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n            shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n          ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n              shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n  [eqc] False propositions\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false\n    [prop] isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n          ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n              ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] ['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n          shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val =\n          (shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')).val\n  [eqc] Equivalence classes\n    [eqc] {isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'), true}\n  [cases] Case analyses\n    [cases] [1/2]: isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shift32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isUpperCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n  [offset] Assignment satisfying offset contraints\n    [assign] i := 0\n    [assign] 「\"Hello, World!\".length」 := 1\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "sha256": "f17a71bc9bb4203a99b5eb7deb133c38d80fe10de318d69d872714b522fd919b"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 4.085,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "sha256": "3f995fcb011efd3626dff2fe24fc83395f8dc85c979232521fead97aa494922a"
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "code": 0,
+      "seconds": 6.063,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "7df774f5cdf8c3038c4627ea706d05ffdf8bb7c8b7958cae5b804d1b6738e8e6"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 6.356,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "7df774f5cdf8c3038c4627ea706d05ffdf8bb7c8b7958cae5b804d1b6738e8e6"
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

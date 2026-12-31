@@ -1,0 +1,9 @@
+{
+  "start": "2026-12-31T06:15:02.245489+00:00",
+  "seconds": 1228.095,
+  "version": "Lean (version 4.18.0, arm64-apple-darwin23.6.0, commit 11ccbced7964, Release)",
+  "workers": 3,
+  "lean_threads": 1,
+  "timeout": 90,
+  "manifest": "09fe8c190c7c2a1f34c042f1b2748aa5fbe556274b6742f788fd1644672d60d5"
+}

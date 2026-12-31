@@ -1,0 +1,47 @@
+{
+  "id": "verina_basic_6",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [],
+    "proved": {},
+    "probe": {
+      "code": 124,
+      "seconds": 90.145,
+      "log": "",
+      "sha256": "a32d392e38f881d7bf78ce9d7e6fb82014d969001e384b27c8fc75fa48d24ebd"
+    },
+    "replay": null
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [],
+    "proved": {},
+    "probe": {
+      "code": 124,
+      "seconds": 90.47,
+      "log": "",
+      "sha256": "36202201609017d17ae791dea1aef45be75211de6e52ccfa7438f12d687f9ab1"
+    },
+    "replay": null
+  },
+  "outcome": {
+    "independent": false,
+    "certified": false,
+    "flag": false,
+    "reject": false,
+    "conditional": false,
+    "conjunct": false
+  }
+}

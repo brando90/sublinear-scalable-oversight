@@ -2,26 +2,26 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/25_mixed_review_budget_start_30Dec2026/CKPT_mixed.md>
 
-**TLDR:** The first scenario passes the arithmetic checks. Formal verification is pending.
+**TLDR:** All 300 numerical certificates passed.
 
 Created: 12-30-2026 22:18 PST
 
-Last updated: 12-30-2026 22:26 PST
+Last updated: 12-30-2026 22:36 PST
 
 ## Goal
 Compare the minimum worst-case cost of fixed and randomized quotas under exact 95% detection.
 
 ## What ran
-Codex (personal-codex / codexd), sole writer and notifier. Local CPU, no cluster jobs, no model inference for data, zero paid budget. Registered aa1ee28. The independent lower check rejected an incorrect quota deletion. A regression test covers that case.
+Codex (personal-codex / codexd), sole writer and notifier. Local CPU, no cluster jobs, no model inference for data, zero paid budget. Recomputed both scenarios after the first pass.
 
 ## Results
-150/150 budgets at H=8 checked. At relative cost 10, 15/50 strict improvements. Exact finite calculations.
+At ten times the cost, lotteries lower budgets for 15/50 and 21/50 counts.
 
 ## Stuck / blocked
 No active jobs on a cluster.
 
 ## Next steps
-1. After Study 24, run `python3 experiments/25_mixed_review_budget_start_30Dec2026/scripts/budget.py` and independently check every record.
+1. Run the Lean checks with (cd lean && lake build).
 
 ## Brando to-do
 None.
@@ -29,3 +29,4 @@ None.
 ## Log
 12-30-2026 22:18 PST -- Recorded the fixed comparison and prior knowledge.
 12-30-2026 22:26 PST -- Repaired the saturated quota rule before accepting any budgets.
+12-30-2026 22:36 PST -- Checked 300 cells and the exact small enumeration.

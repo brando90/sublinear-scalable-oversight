@@ -1,0 +1,145 @@
+{
+  "n": 50,
+  "counts": {
+    "supplied": 42,
+    "outer_unknown": 7,
+    "domain": 41,
+    "expected": 41,
+    "different": 41,
+    "violation": 38,
+    "preserve": 42,
+    "retain": 34,
+    "intact": 0,
+    "outer": 29,
+    "drop": 3,
+    "independent": 38,
+    "certified": 32,
+    "flag": 0,
+    "reject": 38,
+    "conditional": 38,
+    "conjunct": 3,
+    "abstain": 12,
+    "extraction_failure": 1
+  },
+  "intervals": {
+    "certified": [
+      0.49193135,
+      0.77084293
+    ],
+    "flag": [
+      0.0,
+      0.07112174
+    ],
+    "abstain": [
+      0.13060992,
+      0.38169075
+    ]
+  },
+  "failures": {
+    "verina_basic_99": [
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_45": [
+      "violation"
+    ],
+    "verina_basic_15": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_66": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_68": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_32": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_1": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_48": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_3": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_6": [
+      "retain",
+      "domain",
+      "expected",
+      "different",
+      "violation"
+    ],
+    "verina_basic_65": [
+      "supplied",
+      "retain"
+    ],
+    "verina_advanced_66": [
+      "supplied",
+      "retain"
+    ],
+    "verina_basic_35": [
+      "supplied",
+      "retain"
+    ],
+    "verina_advanced_5": [
+      "supplied",
+      "retain"
+    ],
+    "verina_advanced_68": [
+      "supplied",
+      "retain"
+    ],
+    "verina_advanced_73": [
+      "supplied",
+      "retain"
+    ],
+    "verina_advanced_14": [
+      "supplied",
+      "retain",
+      "violation"
+    ],
+    "verina_basic_56": [
+      "supplied",
+      "retain",
+      "violation"
+    ]
+  },
+  "compiler": {
+    "invocations": 182,
+    "timeout": 15,
+    "clean_replay": 83
+  },
+  "H24": "NOT_SUPPORTED"
+}

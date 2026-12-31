@@ -2,29 +2,30 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/26_shared_import_native_replay_start_30Dec2026/CKPT_replay.md>
 
-**TLDR:** The second configuration has a separate plan.
+**TLDR:** All six controls passed. The full replay is running.
 
 Created: 12-30-2026 22:23 PST
 
-Last updated: 12-30-2026 22:23 PST
+Last updated: 12-30-2026 22:36 PST
 
 ## Goal
-Verify all 50 pairs with shared imports and check recovery of technical failures.
+Replay all 50 native pairs with fresh declaration environments and unchanged tactics.
 
 ## What ran
-Codex personal-codex is the sole writer and notifier. Plan only, local CPU, no cluster, $0.00.
+Codex (personal-codex / codexd), sole writer and notifier. Local CPU, no cluster jobs, no model inference for data, zero paid budget. Repaired the isolation toy to disable implicit binding.
 
 ## Results
-None yet.
+6/6 controls passed.
 
 ## Stuck / blocked
-The first panel is running.
+No active jobs on a cluster.
 
 ## Next steps
-1. Prepare the controls and check the source against `git show 67cd0e3:experiments/24_native_verina_omissions_start_30Dec2026/scripts/certificates.py`.
+1. Read the grouped replay metadata in results/run.json after completion.
 
 ## Brando to-do
 None.
 
 ## Log
 12-30-2026 22:23 PST -- Fixed the replay before collecting its outcomes.
+12-30-2026 22:36 PST -- Started full paired replay.

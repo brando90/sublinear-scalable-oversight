@@ -15,6 +15,8 @@
 | Native checks | DONE | [50 pairs](results/pairs.csv) and per-task compiler logs in [results](results/) |
 | Recount | PASS | [Source hashes, axiom receipts and decision](results/summary.json) |
 
+[Read the worked example](RESULTS_native_checks.md)
+
 ## What the verifier established
 
 | Test outcome | Count, rate and 95% reference interval | Better |

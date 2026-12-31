@@ -25,6 +25,8 @@
 
 Each rate ranges from 0 to 100%. The two-sided Clopper–Pearson intervals illustrate independent binomial sampling with tasks as units. The tasks were selected preferentially for proof availability, and similar functions recur. No resampling, hypothesis tests, p-values or multiplicity adjustment.
 
+[Read the worked example](RESULTS_replay.md)
+
 ## Where the gains came from
 
 | First pass | Replay certificate | Replay miss |

@@ -18,3 +18,5 @@ python3 ../../paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_1
 ~~~
 
 The search uses SciPy linear programming to propose weights. Different solvers may give different valid mixtures for a given optimum. The verifier checks all constraints using fractions.
+
+[Read the worked example](RESULTS_inspection_lottery.md)

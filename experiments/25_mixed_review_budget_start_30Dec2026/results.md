@@ -17,6 +17,8 @@
 | Independent checks | PASS | Enumeration of 165,688 pairs in 3,696 cells for N = 1 through 7. Both orientations agreed. |
 | Formal checks | PASS | [3/3 tracked declarations](../../lean/receipts/mixed_review_lean_check.json) in Lean 4.36.0 |
 
+[Read the worked example](RESULTS_inspection_lottery.md)
+
 ## How much does randomization buy?
 
 Each collection has 50 files and K omissions anywhere, K = 1 through 50 per row. An automatic check costs one and direct review costs c per file. The partition is known for free, both methods are perfect within their respective groups and no other clue is available. H is the size of the direct group. The two illustrations use eight missing proof blocks and [18 first-pass misses](../24_native_verina_omissions_start_30Dec2026/results.md). Neither is an established count of permanent blind spots or defects.

@@ -24,3 +24,5 @@ python3 scripts/verify_numbers.py --out "$OUT" --repo "$VERINA" --write
 ~~~
 
 The [inventory](inventory.json) and [generator](scripts/certificates.py) reproduce the Lean inputs. The run stores the full diagnostics and hashes of all probes and clean replays. Timeouts depend on load. A separate [shared-import replay](../26_shared_import_native_replay_start_30Dec2026/README.md) keeps all 50 pairs.
+
+[Read the worked example](RESULTS_native_checks.md)

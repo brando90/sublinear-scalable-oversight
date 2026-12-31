@@ -4,12 +4,13 @@
 
 **Status:** RUNNING (started 12-30-2026 22:40 PST)
 
-**Last updated:** 12-30-2026 22:43 PST
+**Last updated:** 12-30-2026 22:48 PST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Plan](PREREG.md) |
 | Controls | DONE | Isolation, label stripping and [three deletion toys](results/toys.json) passed |
+| Lean point checks | DONE | 277/298 proved violations in this import group. [Interim logs](results/lean_point_checkpoint.json.gz). Universal checks pending. |
 | Search | IN PROGRESS | [382 proposals](results/proposals.json) fixed before evaluation on 34 eligible tasks |
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:43 PST, search is running.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:48 PST, search is running.

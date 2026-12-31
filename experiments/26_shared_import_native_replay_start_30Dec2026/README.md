@@ -14,3 +14,5 @@ python3 scripts/verify_replay.py --repo "$VERINA"
 python3 scripts/replay.py "$VERINA" "$BUILD" "$OUT"
 python3 scripts/verify_replay.py --repo "$VERINA" --out "$OUT" --write
 ~~~
+
+[Read the worked example](RESULTS_replay.md)

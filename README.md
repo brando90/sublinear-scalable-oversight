@@ -18,6 +18,8 @@
 
 [Experiment 25](experiments/25_mixed_review_budget_start_30Dec2026/PREREG.md) tests how the cost of sublinear review changes when supported files and direct inspections share a budget.
 
+[Experiment 26](experiments/26_shared_import_native_replay_start_30Dec2026/PREREG.md) measures whether a change in compiler setup recovers technical failures on the same 50 tasks.
+
 **Cost of unsupported files.** If the remaining 24 unsupported files could hide a single omission and other observations give no clue, a perfect reviewer needs a worst-case budget of 23 direct inspections for 95% detection with no clean alarms. With five hidden omissions the budget is 10. This illustrates a worst case. No defect labels are inferred from compiler failures.
 
 ## Evidence ranked by relevance to the paper

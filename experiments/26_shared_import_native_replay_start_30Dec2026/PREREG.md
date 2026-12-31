@@ -1,0 +1,22 @@
+# Replaying native certificates with shared imports · 12-30-2026
+
+**Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/26_shared_import_native_replay_start_30Dec2026/PREREG.md>
+
+**TLDR:** Recheck all 50 pairs with the imported Lean environment shared across files, fresh declaration environments per task and decimal-string support. Do technical failures mask valid native certificates? This follow-up cannot reverse the decision on Experiment 24.
+
+## Prior information and panel
+
+As of 12-30-2026 this design responds to interim results. At the 22-pair checkpoint 17 witnesses passed, three tasks had at least one timeout, one task stored natural numbers as decimal strings and one failed at the postcondition. More rows are arriving. We know that only 42/50 have supplied proof blocks. The first-pass threshold is already unreachable. This is a targeted engineering replication on the same test data, without new tasks, labels, alternate witnesses, sampling or training.
+
+Freeze the identical [50 signatures and source hashes](../24_native_verina_omissions_start_30Dec2026/inventory.json) at 17bc2a7 and the identical [native contract and control rules](../24_native_verina_omissions_start_30Dec2026/PREREG.md). Same Lean 4.18.0 and Mathlib revisions, first test row and first unexpected output. Reuse the exact declarations and proof tactics of [67cd0e3](https://github.com/brando90/sublinear-scalable-oversight/commit/67cd0e36b0b5d7bdf60ed77e99f6427d7c5bc86b), except converting signed decimal strings for integer or natural fields to their integer literal, respecting type and sign. Do not change the first pass. Record each conversion. No prompts, inference, decoding, model variant, human labels, solver search over inputs or new benchmark keys.
+
+## Fixed protocol
+
+* Replace one process per file by one per import group (Lean or Mathlib), proof side (universal or point) and phase (probe or clean replay). Initialize each file from the same original imported environment within a group using Lean's front end. No reuse of a previous file's declarations. Run serially on the local CPU. Use one thread per invocation, 240 seconds per group invocation and ≤20 minutes total. No compute charges, external calls or GPUs ($0.00).
+* Keep axiom filtering, source checks, preconditions, negative examples and all omissions as before. Accept each theorem only on a clean replay of its file with named approved axiom output. Require the same five toy controls plus a two-file isolation control in which the second file cannot see the first file's private-to-that-input definition (use an ordinary public definition). Check that processing a known invalid proof produces an actual error. Correct implementation errors without changing the design and disclose them.
+* H26a, standalone feasibility under the second configuration. Require ≥40/50 complete omission certificates and 0/50 clean flags. H26b, recovery of strictly more than half of the first-pass technical misses with no lost primary hits. Technical misses are tasks without a primary hit with either extraction failure or at least one timeout on the first pass. Require at least one such miss. Denominators are all 50 pairs and the stated subset respectively. Count all unsupported cases, errors, timeouts and abstentions as misses on the defective side. Report clean abstentions, the paired two-by-two table and primary gains by original reason. Use SUPPORTED if achieved, NOT_SUPPORTED if missed and NOT_ESTABLISHED if the controls fail or the run is interrupted. Publish both outcomes regardless of direction. Time and count differences cannot isolate import sharing, deadline, parser repair, serialization or machine load.
+* This fixed, selected test panel has no independent replicate. Report descriptive two-sided 95% Clopper–Pearson reference intervals for the standalone certificate, clean flag and abstention fractions under the same hypothetical independent-binomial model as Experiment 24. No resampling, additional statistical tests, p-values or multiplicity adjustment. Keep all 50 rows. Experiment 25 uses only Experiment 24's original measurement.
+
+## ICML 2027 form
+
+**Yes.** The paper analyzes model-generated and synthetic data. This engineering replay has a Git plan frozen before the replay, informed by the first run. It is not a new holdout. Registration across the paper is partial. No anonymous external registration is claimed.

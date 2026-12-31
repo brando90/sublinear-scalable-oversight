@@ -1,0 +1,31 @@
+{
+  "panel": 50,
+  "eligible": 34,
+  "attempts": 150,
+  "counts": {
+    "known": 5,
+    "previous": 0,
+    "hit": 7,
+    "successes": 15,
+    "slots": 382,
+    "flag": 0,
+    "reject": 34,
+    "abstain": 0,
+    "new": 7,
+    "recovered": 0,
+    "unresolved": 148
+  },
+  "pairs": {
+    "00": 27,
+    "01": 7,
+    "10": 0,
+    "11": 0
+  },
+  "first_input": {
+    "1": 2,
+    "2": 2,
+    "3": 3
+  },
+  "H28a": "NOT_ESTABLISHED",
+  "H28b": "NOT_ESTABLISHED"
+}

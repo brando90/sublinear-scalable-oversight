@@ -1,0 +1,102 @@
+{
+  "start": "2026-12-31T06:59:29.469756+00:00",
+  "seconds": 156.233,
+  "version": "Lean (version 4.18.0, arm64-apple-darwin23.6.0, commit 11ccbced7964, Release)",
+  "groups": [
+    {
+      "offset": 0,
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 4.455,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 0,
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 2.559,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 30,
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 14.389,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 30,
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 2.913,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 60,
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 5.909,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 60,
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 11.515,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 90,
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 27.842,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 90,
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 44.696,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 120,
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 30.506,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "offset": 120,
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 30,
+      "seconds": 6.346,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    }
+  ],
+  "workers": 1,
+  "lean_threads": 1,
+  "manifest": "09fe8c190c7c2a1f34c042f1b2748aa5fbe556274b6742f788fd1644672d60d5",
+  "completed": 150,
+  "interrupted": true
+}

@@ -1,0 +1,185 @@
+{
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 57,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' does not depend on any axioms\nCheck.lean:27:93: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:27:93: error: `grind` failed\ncase grind\nhh : foo_precond 2\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] foo_precond 2\n  [eqc] True propositions\n    [prop] foo_precond 2\n'w24intact' depends on axioms: [propext, sorryAx]\n'w24outer' does not depend on any axioms\n'w24drop' does not depend on any axioms",
+      "code": 1,
+      "sha256": "f38af54b44c7f6ee7a0070fb4e677ef3ee18d9f60a50f973a8757f7d4349f0bd"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer",
+      "drop"
+    ],
+    "replay": {
+      "ms": 46,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' does not depend on any axioms\n'w24outer' does not depend on any axioms\n'w24drop' does not depend on any axioms",
+      "code": 0,
+      "sha256": "fef9f5da77a6f9e4ff48654ba92f40a21629613e44ca5dd8794a21bd2c9a8a8b"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [],
+      "outer": [],
+      "drop": []
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 29,
+      "log": "'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "8a013f1eef404363120d6325e0aeb87a625b54a9c2fac429c90a566ec0f7762a"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 28,
+      "log": "'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "8a013f1eef404363120d6325e0aeb87a625b54a9c2fac429c90a566ec0f7762a"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    }
+  },
+  "retained_error": {
+    "attempted": [
+      "preserve",
+      "retain"
+    ],
+    "probe": {
+      "ms": 11,
+      "log": "Check.lean:11:23: warning: unused variable `hh`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:2: error: type mismatch\n  ok\nhas type\n  foo_postcond u0 (foo u0 hh) hh : Prop\nbut is expected to have type\n  foo_postcond u0 22 hh : Prop\n'w24preserve' depends on axioms: [sorryAx]\n'w24retain' depends on axioms: [sorryAx]",
+      "code": 1,
+      "sha256": "f560af965b6cef11b7f3cdbfd56d5365b3c1de722152e5277102bac05dba9c67"
+    },
+    "selected": [],
+    "replay": null,
+    "proved": {}
+  },
+  "outside": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 36,
+      "log": "Check.lean:27:25: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:27:25: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24domain' depends on axioms: [propext, sorryAx]\n'w24expected' depends on axioms: [propext, sorryAx]\n'w24different' depends on axioms: [propext, sorryAx]\n'w24violation' depends on axioms: [propext, sorryAx]\n'w24reject' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "f9e7a3a96591d534d4384ac8bcd52e5fa7414565a5195a84d9c53fd72fa1b433"
+    },
+    "selected": [],
+    "replay": null,
+    "proved": {}
+  },
+  "legal": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 41,
+      "log": "'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\nCheck.lean:65:34: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:65:34: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24violation' depends on axioms: [propext, sorryAx]\n'w24reject' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "c2981d0f2fa2ed0a0720de745f8cc1135216bcef5b9766a99285ae9f1182eb6d"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different"
+    ],
+    "replay": {
+      "ms": 20,
+      "log": "'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms",
+      "code": 0,
+      "sha256": "85bb73f9f5704b04892d4ce1e20931284b17a32e37266bb855ce43055e7717b9"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": []
+    }
+  },
+  "admitted": {
+    "attempted": [
+      "fake"
+    ],
+    "probe": {
+      "ms": 1,
+      "log": "Check.lean:3:8: warning: declaration uses 'sorry'\n'w24fake' depends on axioms: [sorryAx]",
+      "code": 0,
+      "sha256": "b9d9d0dad23cc4fee5eee587a3bbf32e4e50ce2ca2e37ff329db040b16aa149a"
+    },
+    "selected": [],
+    "replay": null,
+    "proved": {}
+  },
+  "first": {
+    "attempted": [
+      "first"
+    ],
+    "probe": {
+      "ms": 1,
+      "log": "'w24first' does not depend on any axioms",
+      "code": 0,
+      "sha256": "7a055f8a2466ba23b2ef91dc83a18a232fc97a1ed34b9a3733c27720dbf76a79"
+    },
+    "selected": [
+      "first"
+    ],
+    "replay": {
+      "ms": 2,
+      "log": "'w24first' does not depend on any axioms",
+      "code": 0,
+      "sha256": "7a055f8a2466ba23b2ef91dc83a18a232fc97a1ed34b9a3733c27720dbf76a79"
+    },
+    "proved": {
+      "first": []
+    }
+  },
+  "second": {
+    "attempted": [
+      "second"
+    ],
+    "probe": {
+      "ms": 3,
+      "log": "Check.lean:4:20: error: unknown identifier 'checkpoint26'\n'w24second' depends on axioms: [sorryAx]",
+      "code": 1,
+      "sha256": "c133979a2c8dc07d8c16c861b632abf4b79f2f24a66f37b52a772acf875f3b86"
+    },
+    "selected": [],
+    "replay": null,
+    "proved": {}
+  }
+}

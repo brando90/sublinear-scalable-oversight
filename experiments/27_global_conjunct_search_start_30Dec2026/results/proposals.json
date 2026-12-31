@@ -1,0 +1,2294 @@
+{
+  "verina_basic_99_i1_c1": {
+    "task": "verina_basic_99",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_99_i1_c2": {
+    "task": "verina_basic_99",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_99_i1_c3": {
+    "task": "verina_basic_99",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_99_i1_c4": {
+    "task": "verina_basic_99",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_99_i2_c1": {
+    "task": "verina_basic_99",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_99_i2_c2": {
+    "task": "verina_basic_99",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_99_i2_c3": {
+    "task": "verina_basic_99",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_99_i2_c4": {
+    "task": "verina_basic_99",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_99_i3_c1": {
+    "task": "verina_basic_99",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_99_i3_c2": {
+    "task": "verina_basic_99",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_99_i3_c3": {
+    "task": "verina_basic_99",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_99_i3_c4": {
+    "task": "verina_basic_99",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_50_i1_c1": {
+    "task": "verina_basic_50",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_50_i1_c2": {
+    "task": "verina_basic_50",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_50_i1_c3": {
+    "task": "verina_basic_50",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_50_i1_c4": {
+    "task": "verina_basic_50",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_50_i2_c1": {
+    "task": "verina_basic_50",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_50_i2_c2": {
+    "task": "verina_basic_50",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_50_i2_c3": {
+    "task": "verina_basic_50",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_50_i2_c4": {
+    "task": "verina_basic_50",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_50_i3_c1": {
+    "task": "verina_basic_50",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_50_i3_c2": {
+    "task": "verina_basic_50",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_50_i3_c3": {
+    "task": "verina_basic_50",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_50_i3_c4": {
+    "task": "verina_basic_50",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_92_i1_c1": {
+    "task": "verina_basic_92",
+    "index": 1,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_92_i1_c2": {
+    "task": "verina_basic_92",
+    "index": 1,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_92_i1_c3": {
+    "task": "verina_basic_92",
+    "index": 1,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_92_i1_c4": {
+    "task": "verina_basic_92",
+    "index": 1,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_92_i2_c1": {
+    "task": "verina_basic_92",
+    "index": 2,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_92_i2_c2": {
+    "task": "verina_basic_92",
+    "index": 2,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_92_i2_c3": {
+    "task": "verina_basic_92",
+    "index": 2,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_92_i2_c4": {
+    "task": "verina_basic_92",
+    "index": 2,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_92_i3_c1": {
+    "task": "verina_basic_92",
+    "index": 3,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_92_i3_c2": {
+    "task": "verina_basic_92",
+    "index": 3,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_92_i3_c3": {
+    "task": "verina_basic_92",
+    "index": 3,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_92_i3_c4": {
+    "task": "verina_basic_92",
+    "index": 3,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_42_i1_c1": {
+    "task": "verina_basic_42",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_42_i1_c2": {
+    "task": "verina_basic_42",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_42_i1_c3": {
+    "task": "verina_basic_42",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_42_i1_c4": {
+    "task": "verina_basic_42",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_42_i2_c1": {
+    "task": "verina_basic_42",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_42_i2_c2": {
+    "task": "verina_basic_42",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_42_i2_c3": {
+    "task": "verina_basic_42",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_42_i2_c4": {
+    "task": "verina_basic_42",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_42_i3_c1": {
+    "task": "verina_basic_42",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_42_i3_c2": {
+    "task": "verina_basic_42",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_42_i3_c3": {
+    "task": "verina_basic_42",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_42_i3_c4": {
+    "task": "verina_basic_42",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_36_i1_c1": {
+    "task": "verina_basic_36",
+    "index": 1,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_36_i1_c2": {
+    "task": "verina_basic_36",
+    "index": 1,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_36_i1_c3": {
+    "task": "verina_basic_36",
+    "index": 1,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_36_i1_c4": {
+    "task": "verina_basic_36",
+    "index": 1,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_36_i2_c1": {
+    "task": "verina_basic_36",
+    "index": 2,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_36_i2_c2": {
+    "task": "verina_basic_36",
+    "index": 2,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_36_i2_c3": {
+    "task": "verina_basic_36",
+    "index": 2,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_36_i2_c4": {
+    "task": "verina_basic_36",
+    "index": 2,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_36_i3_c1": {
+    "task": "verina_basic_36",
+    "index": 3,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_36_i3_c2": {
+    "task": "verina_basic_36",
+    "index": 3,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_36_i3_c3": {
+    "task": "verina_basic_36",
+    "index": 3,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_36_i3_c4": {
+    "task": "verina_basic_36",
+    "index": 3,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_97_i1_c1": {
+    "task": "verina_basic_97",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_97_i1_c2": {
+    "task": "verina_basic_97",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_97_i1_c3": {
+    "task": "verina_basic_97",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_97_i1_c4": {
+    "task": "verina_basic_97",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_97_i2_c1": {
+    "task": "verina_basic_97",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_97_i2_c2": {
+    "task": "verina_basic_97",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_97_i2_c3": {
+    "task": "verina_basic_97",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_97_i2_c4": {
+    "task": "verina_basic_97",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_97_i3_c1": {
+    "task": "verina_basic_97",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_97_i3_c2": {
+    "task": "verina_basic_97",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_97_i3_c3": {
+    "task": "verina_basic_97",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_97_i3_c4": {
+    "task": "verina_basic_97",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_81_i1_c1": {
+    "task": "verina_basic_81",
+    "index": 1,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_81_i1_c2": {
+    "task": "verina_basic_81",
+    "index": 1,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_81_i1_c3": {
+    "task": "verina_basic_81",
+    "index": 1,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_81_i1_c4": {
+    "task": "verina_basic_81",
+    "index": 1,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_81_i2_c1": {
+    "task": "verina_basic_81",
+    "index": 2,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_81_i2_c2": {
+    "task": "verina_basic_81",
+    "index": 2,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_81_i2_c3": {
+    "task": "verina_basic_81",
+    "index": 2,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_81_i2_c4": {
+    "task": "verina_basic_81",
+    "index": 2,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_81_i3_c1": {
+    "task": "verina_basic_81",
+    "index": 3,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_81_i3_c2": {
+    "task": "verina_basic_81",
+    "index": 3,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_81_i3_c3": {
+    "task": "verina_basic_81",
+    "index": 3,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_81_i3_c4": {
+    "task": "verina_basic_81",
+    "index": 3,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_12_i1_c1": {
+    "task": "verina_basic_12",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_12_i1_c2": {
+    "task": "verina_basic_12",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_12_i1_c3": {
+    "task": "verina_basic_12",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_12_i1_c4": {
+    "task": "verina_basic_12",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_12_i2_c1": {
+    "task": "verina_basic_12",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_12_i2_c2": {
+    "task": "verina_basic_12",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_12_i2_c3": {
+    "task": "verina_basic_12",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_12_i2_c4": {
+    "task": "verina_basic_12",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_12_i3_c1": {
+    "task": "verina_basic_12",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_12_i3_c2": {
+    "task": "verina_basic_12",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_12_i3_c3": {
+    "task": "verina_basic_12",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_12_i3_c4": {
+    "task": "verina_basic_12",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_96_i1_c1": {
+    "task": "verina_basic_96",
+    "index": 1,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_96_i1_c2": {
+    "task": "verina_basic_96",
+    "index": 1,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_96_i1_c3": {
+    "task": "verina_basic_96",
+    "index": 1,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_96_i1_c4": {
+    "task": "verina_basic_96",
+    "index": 1,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_96_i2_c1": {
+    "task": "verina_basic_96",
+    "index": 2,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_96_i2_c2": {
+    "task": "verina_basic_96",
+    "index": 2,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_96_i2_c3": {
+    "task": "verina_basic_96",
+    "index": 2,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_96_i2_c4": {
+    "task": "verina_basic_96",
+    "index": 2,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_96_i3_c1": {
+    "task": "verina_basic_96",
+    "index": 3,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_96_i3_c2": {
+    "task": "verina_basic_96",
+    "index": 3,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_96_i3_c3": {
+    "task": "verina_basic_96",
+    "index": 3,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_96_i3_c4": {
+    "task": "verina_basic_96",
+    "index": 3,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_29_i1_c1": {
+    "task": "verina_basic_29",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_29_i1_c2": {
+    "task": "verina_basic_29",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_29_i1_c3": {
+    "task": "verina_basic_29",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_29_i1_c4": {
+    "task": "verina_basic_29",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_29_i2_c1": {
+    "task": "verina_basic_29",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_29_i2_c2": {
+    "task": "verina_basic_29",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_29_i2_c3": {
+    "task": "verina_basic_29",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_29_i2_c4": {
+    "task": "verina_basic_29",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_29_i3_c1": {
+    "task": "verina_basic_29",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_29_i3_c2": {
+    "task": "verina_basic_29",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_29_i3_c3": {
+    "task": "verina_basic_29",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_29_i3_c4": {
+    "task": "verina_basic_29",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_68_i1_c1": {
+    "task": "verina_basic_68",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_68_i1_c2": {
+    "task": "verina_basic_68",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_68_i1_c3": {
+    "task": "verina_basic_68",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_68_i1_c4": {
+    "task": "verina_basic_68",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_68_i2_c1": {
+    "task": "verina_basic_68",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_68_i2_c2": {
+    "task": "verina_basic_68",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_68_i2_c3": {
+    "task": "verina_basic_68",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_68_i2_c4": {
+    "task": "verina_basic_68",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_68_i3_c1": {
+    "task": "verina_basic_68",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_68_i3_c2": {
+    "task": "verina_basic_68",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_68_i3_c3": {
+    "task": "verina_basic_68",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_68_i3_c4": {
+    "task": "verina_basic_68",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_32_i1_c1": {
+    "task": "verina_basic_32",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_32_i1_c2": {
+    "task": "verina_basic_32",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_32_i1_c3": {
+    "task": "verina_basic_32",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_32_i1_c4": {
+    "task": "verina_basic_32",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_32_i2_c1": {
+    "task": "verina_basic_32",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_32_i2_c2": {
+    "task": "verina_basic_32",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_32_i2_c3": {
+    "task": "verina_basic_32",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_32_i2_c4": {
+    "task": "verina_basic_32",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_32_i3_c1": {
+    "task": "verina_basic_32",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_32_i3_c2": {
+    "task": "verina_basic_32",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_32_i3_c3": {
+    "task": "verina_basic_32",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_32_i3_c4": {
+    "task": "verina_basic_32",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_11_i1_c1": {
+    "task": "verina_basic_11",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_11_i1_c2": {
+    "task": "verina_basic_11",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_11_i1_c3": {
+    "task": "verina_basic_11",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_11_i1_c4": {
+    "task": "verina_basic_11",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_11_i2_c1": {
+    "task": "verina_basic_11",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_11_i2_c2": {
+    "task": "verina_basic_11",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_11_i2_c3": {
+    "task": "verina_basic_11",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_11_i2_c4": {
+    "task": "verina_basic_11",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_11_i3_c1": {
+    "task": "verina_basic_11",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_11_i3_c2": {
+    "task": "verina_basic_11",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_11_i3_c3": {
+    "task": "verina_basic_11",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_11_i3_c4": {
+    "task": "verina_basic_11",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_1_i1_c1": {
+    "task": "verina_basic_1",
+    "index": 1,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_1_i1_c2": {
+    "task": "verina_basic_1",
+    "index": 1,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_1_i2_c1": {
+    "task": "verina_basic_1",
+    "index": 2,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_1_i2_c2": {
+    "task": "verina_basic_1",
+    "index": 2,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_1_i3_c1": {
+    "task": "verina_basic_1",
+    "index": 3,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_1_i3_c2": {
+    "task": "verina_basic_1",
+    "index": 3,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_13_i1_c1": {
+    "task": "verina_basic_13",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_13_i1_c2": {
+    "task": "verina_basic_13",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_13_i1_c3": {
+    "task": "verina_basic_13",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_13_i1_c4": {
+    "task": "verina_basic_13",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_13_i2_c1": {
+    "task": "verina_basic_13",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_13_i2_c2": {
+    "task": "verina_basic_13",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_13_i2_c3": {
+    "task": "verina_basic_13",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_13_i2_c4": {
+    "task": "verina_basic_13",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_13_i3_c1": {
+    "task": "verina_basic_13",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_13_i3_c2": {
+    "task": "verina_basic_13",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_13_i3_c3": {
+    "task": "verina_basic_13",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_13_i3_c4": {
+    "task": "verina_basic_13",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_30_i1_c1": {
+    "task": "verina_basic_30",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_30_i1_c2": {
+    "task": "verina_basic_30",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_30_i1_c3": {
+    "task": "verina_basic_30",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_30_i1_c4": {
+    "task": "verina_basic_30",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_30_i2_c1": {
+    "task": "verina_basic_30",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_30_i2_c2": {
+    "task": "verina_basic_30",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_30_i2_c3": {
+    "task": "verina_basic_30",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_30_i2_c4": {
+    "task": "verina_basic_30",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_30_i3_c1": {
+    "task": "verina_basic_30",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_30_i3_c2": {
+    "task": "verina_basic_30",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_30_i3_c3": {
+    "task": "verina_basic_30",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_30_i3_c4": {
+    "task": "verina_basic_30",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_95_i1_c1": {
+    "task": "verina_basic_95",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_95_i1_c2": {
+    "task": "verina_basic_95",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_95_i1_c3": {
+    "task": "verina_basic_95",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_95_i1_c4": {
+    "task": "verina_basic_95",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_95_i2_c1": {
+    "task": "verina_basic_95",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_95_i2_c2": {
+    "task": "verina_basic_95",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_95_i2_c3": {
+    "task": "verina_basic_95",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_95_i2_c4": {
+    "task": "verina_basic_95",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_95_i3_c1": {
+    "task": "verina_basic_95",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_95_i3_c2": {
+    "task": "verina_basic_95",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_95_i3_c3": {
+    "task": "verina_basic_95",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_95_i3_c4": {
+    "task": "verina_basic_95",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_8_i1_c1": {
+    "task": "verina_basic_8",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_8_i1_c2": {
+    "task": "verina_basic_8",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_8_i1_c3": {
+    "task": "verina_basic_8",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_8_i1_c4": {
+    "task": "verina_basic_8",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_8_i2_c1": {
+    "task": "verina_basic_8",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_8_i2_c2": {
+    "task": "verina_basic_8",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_8_i2_c3": {
+    "task": "verina_basic_8",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_8_i2_c4": {
+    "task": "verina_basic_8",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_8_i3_c1": {
+    "task": "verina_basic_8",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_8_i3_c2": {
+    "task": "verina_basic_8",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_8_i3_c3": {
+    "task": "verina_basic_8",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_8_i3_c4": {
+    "task": "verina_basic_8",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_91_i1_c1": {
+    "task": "verina_basic_91",
+    "index": 1,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_91_i1_c2": {
+    "task": "verina_basic_91",
+    "index": 1,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_91_i1_c3": {
+    "task": "verina_basic_91",
+    "index": 1,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_91_i1_c4": {
+    "task": "verina_basic_91",
+    "index": 1,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_91_i2_c1": {
+    "task": "verina_basic_91",
+    "index": 2,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_91_i2_c2": {
+    "task": "verina_basic_91",
+    "index": 2,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_91_i2_c3": {
+    "task": "verina_basic_91",
+    "index": 2,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_91_i2_c4": {
+    "task": "verina_basic_91",
+    "index": 2,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_91_i3_c1": {
+    "task": "verina_basic_91",
+    "index": 3,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_91_i3_c2": {
+    "task": "verina_basic_91",
+    "index": 3,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_91_i3_c3": {
+    "task": "verina_basic_91",
+    "index": 3,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_91_i3_c4": {
+    "task": "verina_basic_91",
+    "index": 3,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_5_i1_c1": {
+    "task": "verina_basic_5",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_5_i1_c2": {
+    "task": "verina_basic_5",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_5_i1_c3": {
+    "task": "verina_basic_5",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_5_i1_c4": {
+    "task": "verina_basic_5",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_5_i2_c1": {
+    "task": "verina_basic_5",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_5_i2_c2": {
+    "task": "verina_basic_5",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_5_i2_c3": {
+    "task": "verina_basic_5",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_5_i2_c4": {
+    "task": "verina_basic_5",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_5_i3_c1": {
+    "task": "verina_basic_5",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_5_i3_c2": {
+    "task": "verina_basic_5",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_5_i3_c3": {
+    "task": "verina_basic_5",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_5_i3_c4": {
+    "task": "verina_basic_5",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_16_i1_c1": {
+    "task": "verina_basic_16",
+    "index": 1,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_16_i1_c2": {
+    "task": "verina_basic_16",
+    "index": 1,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_16_i1_c3": {
+    "task": "verina_basic_16",
+    "index": 1,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_16_i1_c4": {
+    "task": "verina_basic_16",
+    "index": 1,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_16_i2_c1": {
+    "task": "verina_basic_16",
+    "index": 2,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_16_i2_c2": {
+    "task": "verina_basic_16",
+    "index": 2,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_16_i2_c3": {
+    "task": "verina_basic_16",
+    "index": 2,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_16_i2_c4": {
+    "task": "verina_basic_16",
+    "index": 2,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_16_i3_c1": {
+    "task": "verina_basic_16",
+    "index": 3,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_16_i3_c2": {
+    "task": "verina_basic_16",
+    "index": 3,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_16_i3_c3": {
+    "task": "verina_basic_16",
+    "index": 3,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_16_i3_c4": {
+    "task": "verina_basic_16",
+    "index": 3,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_47_i1_c1": {
+    "task": "verina_basic_47",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_47_i1_c2": {
+    "task": "verina_basic_47",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_47_i1_c3": {
+    "task": "verina_basic_47",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_47_i1_c4": {
+    "task": "verina_basic_47",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_47_i2_c1": {
+    "task": "verina_basic_47",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_47_i2_c2": {
+    "task": "verina_basic_47",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_47_i2_c3": {
+    "task": "verina_basic_47",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_47_i2_c4": {
+    "task": "verina_basic_47",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_47_i3_c1": {
+    "task": "verina_basic_47",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_47_i3_c2": {
+    "task": "verina_basic_47",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_47_i3_c3": {
+    "task": "verina_basic_47",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_47_i3_c4": {
+    "task": "verina_basic_47",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_26_i1_c1": {
+    "task": "verina_basic_26",
+    "index": 1,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_26_i1_c2": {
+    "task": "verina_basic_26",
+    "index": 1,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_26_i2_c1": {
+    "task": "verina_basic_26",
+    "index": 2,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_26_i2_c2": {
+    "task": "verina_basic_26",
+    "index": 2,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_26_i3_c1": {
+    "task": "verina_basic_26",
+    "index": 3,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_26_i3_c2": {
+    "task": "verina_basic_26",
+    "index": 3,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_31_i1_c1": {
+    "task": "verina_basic_31",
+    "index": 1,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_31_i1_c2": {
+    "task": "verina_basic_31",
+    "index": 1,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_31_i1_c3": {
+    "task": "verina_basic_31",
+    "index": 1,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_31_i1_c4": {
+    "task": "verina_basic_31",
+    "index": 1,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_31_i2_c1": {
+    "task": "verina_basic_31",
+    "index": 2,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_31_i2_c2": {
+    "task": "verina_basic_31",
+    "index": 2,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_31_i2_c3": {
+    "task": "verina_basic_31",
+    "index": 2,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_31_i2_c4": {
+    "task": "verina_basic_31",
+    "index": 2,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_31_i3_c1": {
+    "task": "verina_basic_31",
+    "index": 3,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_31_i3_c2": {
+    "task": "verina_basic_31",
+    "index": 3,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_31_i3_c3": {
+    "task": "verina_basic_31",
+    "index": 3,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_31_i3_c4": {
+    "task": "verina_basic_31",
+    "index": 3,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_78_i1_c1": {
+    "task": "verina_basic_78",
+    "index": 1,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_78_i1_c2": {
+    "task": "verina_basic_78",
+    "index": 1,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_78_i1_c3": {
+    "task": "verina_basic_78",
+    "index": 1,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_78_i1_c4": {
+    "task": "verina_basic_78",
+    "index": 1,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_78_i2_c1": {
+    "task": "verina_basic_78",
+    "index": 2,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_78_i2_c2": {
+    "task": "verina_basic_78",
+    "index": 2,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_78_i2_c3": {
+    "task": "verina_basic_78",
+    "index": 2,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_78_i2_c4": {
+    "task": "verina_basic_78",
+    "index": 2,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_78_i3_c1": {
+    "task": "verina_basic_78",
+    "index": 3,
+    "slot": 1,
+    "alt": "(0,0)"
+  },
+  "verina_basic_78_i3_c2": {
+    "task": "verina_basic_78",
+    "index": 3,
+    "slot": 2,
+    "alt": "(0,1)"
+  },
+  "verina_basic_78_i3_c3": {
+    "task": "verina_basic_78",
+    "index": 3,
+    "slot": 3,
+    "alt": "(1,0)"
+  },
+  "verina_basic_78_i3_c4": {
+    "task": "verina_basic_78",
+    "index": 3,
+    "slot": 4,
+    "alt": "(1,1)"
+  },
+  "verina_basic_17_i1_c1": {
+    "task": "verina_basic_17",
+    "index": 1,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_17_i1_c2": {
+    "task": "verina_basic_17",
+    "index": 1,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_17_i1_c3": {
+    "task": "verina_basic_17",
+    "index": 1,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_17_i1_c4": {
+    "task": "verina_basic_17",
+    "index": 1,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_17_i2_c1": {
+    "task": "verina_basic_17",
+    "index": 2,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_17_i2_c2": {
+    "task": "verina_basic_17",
+    "index": 2,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_17_i2_c3": {
+    "task": "verina_basic_17",
+    "index": 2,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_17_i2_c4": {
+    "task": "verina_basic_17",
+    "index": 2,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_17_i3_c1": {
+    "task": "verina_basic_17",
+    "index": 3,
+    "slot": 1,
+    "alt": ""
+  },
+  "verina_basic_17_i3_c2": {
+    "task": "verina_basic_17",
+    "index": 3,
+    "slot": 2,
+    "alt": "a"
+  },
+  "verina_basic_17_i3_c3": {
+    "task": "verina_basic_17",
+    "index": 3,
+    "slot": 3,
+    "alt": "0"
+  },
+  "verina_basic_17_i3_c4": {
+    "task": "verina_basic_17",
+    "index": 3,
+    "slot": 4,
+    "alt": " "
+  },
+  "verina_basic_3_i1_c1": {
+    "task": "verina_basic_3",
+    "index": 1,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_3_i1_c2": {
+    "task": "verina_basic_3",
+    "index": 1,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_3_i2_c1": {
+    "task": "verina_basic_3",
+    "index": 2,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_3_i2_c2": {
+    "task": "verina_basic_3",
+    "index": 2,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_3_i3_c1": {
+    "task": "verina_basic_3",
+    "index": 3,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_3_i3_c2": {
+    "task": "verina_basic_3",
+    "index": 3,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_55_i1_c1": {
+    "task": "verina_basic_55",
+    "index": 1,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_55_i1_c2": {
+    "task": "verina_basic_55",
+    "index": 1,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_55_i2_c1": {
+    "task": "verina_basic_55",
+    "index": 2,
+    "slot": 1,
+    "alt": false
+  },
+  "verina_basic_55_i2_c2": {
+    "task": "verina_basic_55",
+    "index": 2,
+    "slot": 2,
+    "alt": true
+  },
+  "verina_basic_6_i1_c1": {
+    "task": "verina_basic_6",
+    "index": 1,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_6_i1_c2": {
+    "task": "verina_basic_6",
+    "index": 1,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_6_i1_c3": {
+    "task": "verina_basic_6",
+    "index": 1,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_6_i1_c4": {
+    "task": "verina_basic_6",
+    "index": 1,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_6_i2_c1": {
+    "task": "verina_basic_6",
+    "index": 2,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_6_i2_c2": {
+    "task": "verina_basic_6",
+    "index": 2,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_6_i2_c3": {
+    "task": "verina_basic_6",
+    "index": 2,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_6_i2_c4": {
+    "task": "verina_basic_6",
+    "index": 2,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_6_i3_c1": {
+    "task": "verina_basic_6",
+    "index": 3,
+    "slot": 1,
+    "alt": -1
+  },
+  "verina_basic_6_i3_c2": {
+    "task": "verina_basic_6",
+    "index": 3,
+    "slot": 2,
+    "alt": 0
+  },
+  "verina_basic_6_i3_c3": {
+    "task": "verina_basic_6",
+    "index": 3,
+    "slot": 3,
+    "alt": 1
+  },
+  "verina_basic_6_i3_c4": {
+    "task": "verina_basic_6",
+    "index": 3,
+    "slot": 4,
+    "alt": 2
+  },
+  "verina_basic_65_i1_c1": {
+    "task": "verina_basic_65",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_65_i1_c2": {
+    "task": "verina_basic_65",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_65_i1_c3": {
+    "task": "verina_basic_65",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_65_i1_c4": {
+    "task": "verina_basic_65",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_65_i2_c1": {
+    "task": "verina_basic_65",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_65_i2_c2": {
+    "task": "verina_basic_65",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_65_i2_c3": {
+    "task": "verina_basic_65",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_65_i2_c4": {
+    "task": "verina_basic_65",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_65_i3_c1": {
+    "task": "verina_basic_65",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_basic_65_i3_c2": {
+    "task": "verina_basic_65",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_basic_65_i3_c3": {
+    "task": "verina_basic_65",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_basic_65_i3_c4": {
+    "task": "verina_basic_65",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_35_i1_c1": {
+    "task": "verina_basic_35",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_35_i1_c2": {
+    "task": "verina_basic_35",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_35_i1_c3": {
+    "task": "verina_basic_35",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_35_i1_c4": {
+    "task": "verina_basic_35",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_35_i2_c1": {
+    "task": "verina_basic_35",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_35_i2_c2": {
+    "task": "verina_basic_35",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_35_i2_c3": {
+    "task": "verina_basic_35",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_35_i2_c4": {
+    "task": "verina_basic_35",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_35_i3_c1": {
+    "task": "verina_basic_35",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_35_i3_c2": {
+    "task": "verina_basic_35",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_35_i3_c3": {
+    "task": "verina_basic_35",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_35_i3_c4": {
+    "task": "verina_basic_35",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_advanced_5_i1_c1": {
+    "task": "verina_advanced_5",
+    "index": 1,
+    "slot": 1,
+    "alt": "[]"
+  },
+  "verina_advanced_5_i1_c2": {
+    "task": "verina_advanced_5",
+    "index": 1,
+    "slot": 2,
+    "alt": "[0]"
+  },
+  "verina_advanced_5_i1_c3": {
+    "task": "verina_advanced_5",
+    "index": 1,
+    "slot": 3,
+    "alt": "[1]"
+  },
+  "verina_advanced_5_i1_c4": {
+    "task": "verina_advanced_5",
+    "index": 1,
+    "slot": 4,
+    "alt": "[0,1]"
+  },
+  "verina_advanced_5_i2_c1": {
+    "task": "verina_advanced_5",
+    "index": 2,
+    "slot": 1,
+    "alt": "[]"
+  },
+  "verina_advanced_5_i2_c2": {
+    "task": "verina_advanced_5",
+    "index": 2,
+    "slot": 2,
+    "alt": "[0]"
+  },
+  "verina_advanced_5_i2_c3": {
+    "task": "verina_advanced_5",
+    "index": 2,
+    "slot": 3,
+    "alt": "[1]"
+  },
+  "verina_advanced_5_i2_c4": {
+    "task": "verina_advanced_5",
+    "index": 2,
+    "slot": 4,
+    "alt": "[0,1]"
+  },
+  "verina_advanced_5_i3_c1": {
+    "task": "verina_advanced_5",
+    "index": 3,
+    "slot": 1,
+    "alt": "[]"
+  },
+  "verina_advanced_5_i3_c2": {
+    "task": "verina_advanced_5",
+    "index": 3,
+    "slot": 2,
+    "alt": "[0]"
+  },
+  "verina_advanced_5_i3_c3": {
+    "task": "verina_advanced_5",
+    "index": 3,
+    "slot": 3,
+    "alt": "[1]"
+  },
+  "verina_advanced_5_i3_c4": {
+    "task": "verina_advanced_5",
+    "index": 3,
+    "slot": 4,
+    "alt": "[0,1]"
+  },
+  "verina_advanced_73_i1_c1": {
+    "task": "verina_advanced_73",
+    "index": 1,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_advanced_73_i1_c2": {
+    "task": "verina_advanced_73",
+    "index": 1,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_advanced_73_i1_c3": {
+    "task": "verina_advanced_73",
+    "index": 1,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_advanced_73_i1_c4": {
+    "task": "verina_advanced_73",
+    "index": 1,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_advanced_73_i2_c1": {
+    "task": "verina_advanced_73",
+    "index": 2,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_advanced_73_i2_c2": {
+    "task": "verina_advanced_73",
+    "index": 2,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_advanced_73_i2_c3": {
+    "task": "verina_advanced_73",
+    "index": 2,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_advanced_73_i2_c4": {
+    "task": "verina_advanced_73",
+    "index": 2,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_advanced_73_i3_c1": {
+    "task": "verina_advanced_73",
+    "index": 3,
+    "slot": 1,
+    "alt": 0
+  },
+  "verina_advanced_73_i3_c2": {
+    "task": "verina_advanced_73",
+    "index": 3,
+    "slot": 2,
+    "alt": 1
+  },
+  "verina_advanced_73_i3_c3": {
+    "task": "verina_advanced_73",
+    "index": 3,
+    "slot": 3,
+    "alt": 2
+  },
+  "verina_advanced_73_i3_c4": {
+    "task": "verina_advanced_73",
+    "index": 3,
+    "slot": 4,
+    "alt": 3
+  },
+  "verina_basic_56_i1_c1": {
+    "task": "verina_basic_56",
+    "index": 1,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_56_i1_c2": {
+    "task": "verina_basic_56",
+    "index": 1,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_56_i1_c3": {
+    "task": "verina_basic_56",
+    "index": 1,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_56_i1_c4": {
+    "task": "verina_basic_56",
+    "index": 1,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_56_i2_c1": {
+    "task": "verina_basic_56",
+    "index": 2,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_56_i2_c2": {
+    "task": "verina_basic_56",
+    "index": 2,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_56_i2_c3": {
+    "task": "verina_basic_56",
+    "index": 2,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_56_i2_c4": {
+    "task": "verina_basic_56",
+    "index": 2,
+    "slot": 4,
+    "alt": "#[0,1]"
+  },
+  "verina_basic_56_i3_c1": {
+    "task": "verina_basic_56",
+    "index": 3,
+    "slot": 1,
+    "alt": "#[]"
+  },
+  "verina_basic_56_i3_c2": {
+    "task": "verina_basic_56",
+    "index": 3,
+    "slot": 2,
+    "alt": "#[0]"
+  },
+  "verina_basic_56_i3_c3": {
+    "task": "verina_basic_56",
+    "index": 3,
+    "slot": 3,
+    "alt": "#[1]"
+  },
+  "verina_basic_56_i3_c4": {
+    "task": "verina_basic_56",
+    "index": 3,
+    "slot": 4,
+    "alt": "#[0,1]"
+  }
+}

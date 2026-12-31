@@ -4,11 +4,12 @@
 
 **Status:** RUNNING (started 12-30-2026 22:40 PST)
 
-**Last updated:** 12-30-2026 22:40 PST
+**Last updated:** 12-30-2026 22:43 PST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Plan](PREREG.md) |
-| Search | PENDING | No data |
+| Controls | DONE | Isolation, label stripping and [three deletion toys](results/toys.json) passed |
+| Search | IN PROGRESS | [382 proposals](results/proposals.json) fixed before evaluation on 34 eligible tasks |
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:40 PST, this search has no outcomes.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:43 PST, search is running.

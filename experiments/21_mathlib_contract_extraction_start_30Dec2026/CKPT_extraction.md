@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/21_mathlib_contract_extraction_start_30Dec2026/CKPT_extraction.md>
 
 Created: 12-30-2026 17:08 CST
-Last updated: 12-30-2026 17:36 CST
+Last updated: 12-30-2026 18:01 CST
 
 ## Goal
 Reconstruct contracts from original Mathlib statements and check witness type portability.
@@ -22,3 +22,4 @@ None.
 12-30-2026 17:08 CST -- Recorded the pre-run plan.
 12-30-2026 17:16 CST -- Controls passed. Reduced concurrency after four 120-second timeouts. Single writer, $0.00 spent.
 12-30-2026 17:36 CST -- The full-file check passed on 25 of the first 50 originals. In 23 of those, unfolding local definitions revealed additional links.
+12-30-2026 18:01 CST -- Full-file reconstruction passed on 60/100 originals. Unfolding added links in 56/100. Separately, 12/26 exports passed. Candidate checks are running.

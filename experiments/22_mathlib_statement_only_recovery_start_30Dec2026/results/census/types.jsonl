@@ -1,0 +1,6 @@
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "claude_opus_5_5", "module": "Headeritem006", "rc": 0, "seconds": 3.596, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "gemini4_neon_med", "module": "Headeritem006", "rc": 0, "seconds": 3.732, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "gpt6_astra", "module": "Headeritem006", "rc": 0, "seconds": 3.761, "status": "type_mismatch"}
+{"candidate_type": "ℕ → String", "compatible": true, "model": "claude_opus_5_5", "module": "Headeritem010", "rc": 0, "seconds": 3.869, "status": "compatible"}
+{"model": "gemini4_neon_med", "module": "Headeritem010", "rc": 1, "seconds": 3.665, "status": "candidate_error"}
+{"model": "gpt6_astra", "module": "Headeritem010", "rc": 1, "seconds": 3.572, "status": "candidate_error"}

@@ -14,6 +14,8 @@
 
 **#1 blocker experiment.** Test a native verifier on at least 50 new, task-disjoint omissions and 50 matched clean controls. Freeze the selection, inventories and native interfaces before generation. Require at least 40/50 omissions with both a kernel-checked proof against all retained native requirements and an independently checked in-domain disagreement, with 0/50 clean flags. Count every extraction failure, abstention and timeout as a miss on the defective side and report clean abstentions separately. This is a proposed target. No such run has taken place.
 
+[Experiment 24](experiments/24_native_verina_omissions_start_30Dec2026/PREREG.md) tests whether a local certificate can justify a sublinear audit by checking supplied witnesses against original Lean postconditions on 50 new tasks and their intact controls.
+
 **Cost of unsupported files.** If the remaining 24 unsupported files could hide a single omission and other observations give no clue, a perfect reviewer needs a worst-case budget of 23 direct inspections for 95% detection with no clean alarms. With five hidden omissions the budget is 10. This illustrates a worst case. No defect labels are inferred from compiler failures.
 
 ## Evidence ranked by relevance to the paper

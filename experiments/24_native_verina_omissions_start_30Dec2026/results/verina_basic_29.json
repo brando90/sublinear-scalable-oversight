@@ -1,0 +1,96 @@
+{
+  "id": "verina_basic_29",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "proved": {
+      "preserve": [
+        "propext",
+        "Quot.sound"
+      ],
+      "retain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outer": []
+    },
+    "probe": {
+      "code": 1,
+      "seconds": 17.775,
+      "log": "Check.lean:26:45: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:74: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Classical.choice, Quot.sound]\nCheck.lean:94:103: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:94:103: error: `grind` failed\ncase intro.grind.1\nhh : 3 ≤ [1, 2, 3, 4, 5].length\nw : Nat\nleft : w ≤ 1\nright : ¬[1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 3 ≤ [1, 2, 3, 4, 5].length\n    [prop] (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n    [prop] w ≤ 1\n    [prop] ¬[1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n  [eqc] True propositions\n    [prop] 3 ≤ [1, 2, 3, 4, 5].length\n    [prop] (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n    [prop] w ≤ 1\n  [eqc] False propositions\n    [prop] [1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n  [cases] Case analyses\n    [cases] [1/2]: (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[1, 2, 3, 4, 5].length」 := 3\n    [assign] w := 1\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:116:103: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:116:103: error: `grind` failed\ncase intro.grind.1\nhh : 3 ≤ [1, 2, 3, 4, 5].length\nw : Nat\nleft : w ≤ 1\nright : ¬[1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 3 ≤ [1, 2, 3, 4, 5].length\n    [prop] (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n    [prop] w ≤ 1\n    [prop] ¬[1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n  [eqc] True propositions\n    [prop] 3 ≤ [1, 2, 3, 4, 5].length\n    [prop] (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n    [prop] w ≤ 1\n  [eqc] False propositions\n    [prop] [1, 2, 3, 5][w]?.getD 0 = [1, 2, 3, 4, 5][w]?.getD 0\n  [cases] Case analyses\n    [cases] [1/2]: (∃ x, x ≤ 1 ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [1, 2, 3, 4, 5][x]?.getD 0) ∨\n          ∃ x, x ≤ 3 ∧ 2 ≤ x ∧ ¬[1, 2, 3, 5][x]?.getD 0 = [2, 3, 4, 5][x]?.getD 0\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[1, 2, 3, 4, 5].length」 := 3\n    [assign] w := 1\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24drop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "sha256": "5c16d99010e9f0854273797ccbe80da66fe135c78ab1d7ea92bf92223cf24994"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 7.773,
+      "log": "Check.lean:26:45: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:74: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "sha256": "b32e73f31c983dea5e81caa6138e5e717da869f519acb51eea3ca845bc76caef"
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "expected": [
+        "propext",
+        "Quot.sound"
+      ],
+      "different": [
+        "propext",
+        "Quot.sound"
+      ],
+      "violation": [
+        "propext",
+        "Quot.sound"
+      ],
+      "reject": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "probe": {
+      "code": 0,
+      "seconds": 8.12,
+      "log": "Check.lean:26:45: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:74: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext, Quot.sound]\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "sha256": "48bd13ac039257eb82f8c09ca6d3dbf904d9979b0b4691c2c058275481138fdd"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 17.165,
+      "log": "Check.lean:26:45: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:74: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext, Quot.sound]\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "sha256": "48bd13ac039257eb82f8c09ca6d3dbf904d9979b0b4691c2c058275481138fdd"
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

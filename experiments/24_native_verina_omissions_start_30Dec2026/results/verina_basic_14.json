@@ -1,0 +1,78 @@
+{
+  "id": "verina_basic_14",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [
+      "preserve",
+      "retain"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "probe": {
+      "code": 1,
+      "seconds": 0.504,
+      "log": "Check.lean:15:23: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:28: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:52: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:75:99: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:75:99: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\nCheck.lean:86:75: error: W24_NO_OUTER_AND\nCheck.lean:88:23: error: type mismatch\n  ok.mpr\nhas type\n  y = true → ∃ x, x ∈ u0.toList ∧ (x = 'z' ∨ x = 'Z') : Prop\nbut is expected to have type\n  w24tail u0 hh y : Prop\n'w24outer' depends on axioms: [sorryAx]\nCheck.lean:96:14: error: failed to rewrite using equation theorems for 'w24mut'.\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "sha256": "5ed6def552c54ef991939e44e3f03e5a025830e45a99e91831514783a75a6329"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.41,
+      "log": "Check.lean:15:23: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:28: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:52: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]",
+      "sha256": "5158f58b0a359f14951dbc0b5e1535b960acd2da3921e520fe8b1fed453c4bcb"
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "code": 0,
+      "seconds": 0.451,
+      "log": "Check.lean:15:23: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:28: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:52: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "67bc6b39b25a87b53395fbd33babfb95db2919336805bf70ba03c5d092cda586"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.44,
+      "log": "Check.lean:15:23: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:28: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:52: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "67bc6b39b25a87b53395fbd33babfb95db2919336805bf70ba03c5d092cda586"
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

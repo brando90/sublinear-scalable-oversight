@@ -1,0 +1,80 @@
+{
+  "id": "verina_basic_36",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    },
+    "probe": {
+      "code": 1,
+      "seconds": 0.695,
+      "log": "Check.lean:19:30: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:35: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:61: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:94:106: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:94:106: error: `grind` failed\ncase grind.1\nh_1 : ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ':') ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A'\n    [prop] ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length\n  [eqc] True propositions\n    [prop] ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ':') ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A'\n    [prop] ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length\n  [eqc] False propositions\n    [prop] \"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length\n  [cases] Case analyses\n    [cases] [1/2]: ¬\"Hello,world,How,are,you?\".length = \"Hello, world. How are you?\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    true ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ':') ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, world. How are you?\".length ∧\n                isSpaceCommaDot\n                      (['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A') =\n                    false ∧\n                  ¬['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',',\n                              'y', 'o', 'u', '?'][x]?.getD\n                        'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '.', ' ', 'H', 'o', 'w', ' ', 'a',\n                              'r', 'e', ' ', 'y', 'o', 'u', '?'][x]?.getD\n                        'A'\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:116:106: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:116:106: error: application type mismatch\n  Eq.mp\n    (Lean.Grind.imp_false_eq\n      ((['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',', 'y', 'o',\n                  'u', '?'][i]?.getD\n            'A').val =\n        58))\n    fun {a} =>\n    Eq.mp\n      (Lean.Grind.eq_false_of_not_eq_true\n        (Eq.trans\n          (Eq.trans (Eq.symm (Lean.Grind.and_eq_of_eq_true_left (eq_true left)))\n            (Eq.symm\n              (Lean.Grind.or_eq_of_eq_false_right\n                (Lean.Grind.and_eq_of_eq_false_left (eq_false fun h => Bool.noConfusion (Eq.trans (Eq.symm left) h))))))\n          (eq_true _fvar.12562)))\n      (Char.ext a)\nargument\n  fun {a} =>\n    Eq.mp\n      (Lean.Grind.eq_false_of_not_eq_true\n        (Eq.trans\n          (Eq.trans (Eq.symm (Lean.Grind.and_eq_of_eq_true_left (eq_true left)))\n            (Eq.symm\n              (Lean.Grind.or_eq_of_eq_false_right\n                (Lean.Grind.and_eq_of_eq_false_left (eq_false fun h => Bool.noConfusion (Eq.trans (Eq.symm left) h))))))\n          (eq_true _fvar.12562)))\n      (Char.ext a)\nhas type\n  ∀\n    {a :\n      (['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',', 'y', 'o',\n                  'u', '?'][i]?.getD\n            'A').val =\n        ':'.val},\n    False : Prop\nbut is expected to have type\n  (['H', 'e', 'l', 'l', 'o', ',', 'w', 'o', 'r', 'l', 'd', ',', 'H', 'o', 'w', ',', 'a', 'r', 'e', ',', 'y', 'o', 'u',\n                '?'][i]?.getD\n          'A').val =\n      58 →\n    False : Prop\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "sha256": "ec54d4a13331d28370527708ed8f5b2952d8ba2c79ba4c98b369d4486de72830"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.489,
+      "log": "Check.lean:19:30: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:35: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:61: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "sha256": "674d9cade56295c387f2d79f57dbea51bf1223d71dab5d961e81173ff77647bd"
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "code": 0,
+      "seconds": 0.458,
+      "log": "Check.lean:19:30: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:35: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:61: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "5067d31f2755b651413112a0c6330b267090e77dc764176e2dccc5516b81f235"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.466,
+      "log": "Check.lean:19:30: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:35: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:61: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "5067d31f2755b651413112a0c6330b267090e77dc764176e2dccc5516b81f235"
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

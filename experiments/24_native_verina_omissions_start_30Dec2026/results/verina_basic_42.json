@@ -1,0 +1,79 @@
+{
+  "id": "verina_basic_42",
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext"
+      ],
+      "outer": []
+    },
+    "probe": {
+      "code": 1,
+      "seconds": 0.488,
+      "log": "Check.lean:16:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:27:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]\nCheck.lean:76:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:76:101: error: `grind` failed\ncase grind.1\nh_1 : ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0 ∨\n          ¬(List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n    [prop] ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0\n  [eqc] True propositions\n    [prop] ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0 ∨\n          ¬(List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n    [prop] ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0\n  [eqc] False propositions\n    [prop] 5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0\n  [cases] Case analyses\n    [cases] [1/2]: ¬5 - (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length = 0 ∨\n          ¬(List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx]\n'w24outer' does not depend on any axioms\nCheck.lean:98:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:98:101: error: `grind` failed\ncase grind\nh : ¬(List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬(List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n  [eqc] False propositions\n    [prop] (List.filter isDigit ['1', '2', '3', 'a', 'b', 'c', '4', '5', '6']).length - 5 = 0\n'w24drop' depends on axioms: [propext, sorryAx]",
+      "sha256": "9ae3fde73d4248d6ad4c3864a84598ef8aed2ae64186f223b6c42dfcf03546ef"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.431,
+      "log": "Check.lean:16:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:27:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]\n'w24outer' does not depend on any axioms",
+      "sha256": "d84ba477c13475833864cdaa62d56202d2d68d7cc13fa1852e39f75945dee91c"
+    }
+  },
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "code": 0,
+      "seconds": 0.429,
+      "log": "Check.lean:16:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:27:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "5681615cccd962d1374144dd0b9c6106e8c3a274abf1c5b663d42ed2f88a30eb"
+    },
+    "replay": {
+      "code": 0,
+      "seconds": 0.428,
+      "log": "Check.lean:16:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:27:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "sha256": "5681615cccd962d1374144dd0b9c6106e8c3a274abf1c5b663d42ed2f88a30eb"
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

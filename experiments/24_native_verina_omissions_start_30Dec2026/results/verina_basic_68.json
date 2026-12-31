@@ -1,0 +1,12 @@
+{
+  "id": "verina_basic_68",
+  "extraction": "AssertionError: ",
+  "outcome": {
+    "independent": false,
+    "certified": false,
+    "flag": false,
+    "reject": false,
+    "conditional": false,
+    "conjunct": false
+  }
+}

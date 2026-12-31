@@ -2,13 +2,15 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/26_shared_import_native_replay_start_30Dec2026/results.md>
 
-**Status:** COMPLETE (started 12-30-2026 22:23 PST)
+**Status:** COMPLETE (planning began 12-30-2026 22:23 PST)
 
-**Last updated:** 12-30-2026 22:39 PST
+**Last updated:** 12-30-2026 23:15 PST
 
 **H26a SUPPORTED.** This configuration reached the threshold exactly. 40/50 certificates, 0/50 clean flags and 4/50 abstentions. Recovered 8/9 technical misses with no losses.
 
 **H26b SUPPORTED.** Seven of the eight timeout cases and the single extraction failure became certificates. The original [32/50 decision](../24_native_verina_omissions_start_30Dec2026/results.md) remains NOT_SUPPORTED. Reuse of the same tasks rules out treating this as independent confirmation.
+
+**Measured run on 12-30-2026.** [22:35:40–22:37:46 PST](results/run.json), after Study 24 ended. Two earlier toy checks ran at 22:34:54–22:34:57 and 22:35:17–22:35:19 PST during the final two first-pass tasks. We reused the supplied satisfaction proof away from the changed input. Only 42/50 tasks supplied one.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -44,4 +46,4 @@ The [driver](scripts/Batch.lean) starts each task from the immutable imported en
 
 The [local CPU run](results/run.json) took 126.414 seconds including controls. Eight one-thread Lean 4.18.0 invocations processed 39 Lean and 11 Mathlib tasks, by side and phase, with a 240-second group cap. No group timed out. Import reuse, parser changes, serialization, time limits and machine load all differ or can differ. Neither the speed difference nor the certificate gain identifies one cause. No judge, GPU or model generation. Cost $0.00.
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:39 PST, 40/50 certificates, 0/50 clean flags and 4/50 abstentions. Recovered 8/9 technical misses with no losses.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:15 PST, 40/50 certificates, 0/50 clean flags and 4/50 abstentions. Recovered 8/9 technical misses with no losses.

@@ -2,11 +2,11 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/25_mixed_review_budget_start_30Dec2026/results.md>
 
-**Status:** COMPLETE (started 12-30-2026 22:18 PST)
+**Status:** COMPLETE (planning began 12-30-2026 22:18 PST)
 
-**Last updated:** 12-30-2026 22:37 PST
+**Last updated:** 12-30-2026 23:15 PST
 
-**H25a SUPPORTED.** All 300 pairs of upper and lower certificates passed independent rational checks. The [Lean proof](../../lean/SublinearOversight/MixedReview.lean) verifies the finite contradiction and a concrete instance. The sampling reduction below is analytical.
+**H25a SUPPORTED.** All 300 pairs of upper and lower certificates passed independent rational checks. The [Lean proof](../../lean/SublinearOversight/MixedReview.lean) checks the general weighted contradiction. Separately, `mixed_review_example` checks scaled inequalities by kernel computation. It does not invoke the general theorem. The connection between the product formula and binomial coefficients, and the reduction from adaptive paths to counts, are analytical.
 
 **H25b SUPPORTED.** At ten times the cost, randomizing quotas strictly reduced the maximum budget for 15/50 and 21/50 omission counts in the two scenarios. The largest gains were 4 and 9 cost units, respectively.
 
@@ -46,4 +46,4 @@ The independent product check rejected an early proposed lower bound at H = 8, K
 
 One local CPU run took 0.847 seconds for 300 certificates and 0.313 seconds for independent verification. Linear programming only proposed weights. All acceptance inequalities used exact arithmetic. No train or validation data, model, judge, GPU, resampling, intervals, p-values or paid calls. Cost $0.00.
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:37 PST, 300/300 exact budgets. With five omissions and eight expensive files, varying the quotas cuts the ceiling from 50 to 48 at price 10.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:15 PST, 300/300 exact budgets. With five omissions and eight expensive files, varying the quotas cuts the ceiling from 50 to 48 at price 10.

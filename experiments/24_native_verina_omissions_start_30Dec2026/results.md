@@ -2,11 +2,13 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/24_native_verina_omissions_start_30Dec2026/results.md>
 
-**Status:** COMPLETE (started 12-30-2026 22:08 PST)
+**Status:** COMPLETE (planning began 12-30-2026 22:08 PST)
 
-**Last updated:** 12-30-2026 22:35 PST
+**Last updated:** 12-30-2026 23:15 PST
 
 **H24 NOT_SUPPORTED.** 32/50 certified omissions, 0/50 clean flags and 12/50 clean abstentions. The [decision](PREREG.md) required at least 40 certificates and zero flags. All 50 pairs finished. A successful certificate proves the entire retained postcondition and a violation at the omitted input. The program and input were supplied.
+
+**Measured run on 12-30-2026.** [22:15:02–22:35:30 PST](results/run.json). On inputs other than the changed one, the program calls the reference. The retained-contract proof rewrites that branch and uses the benchmark satisfaction proof. Only 42/50 tasks supplied one. Two brief toy checks for Study 26 overlapped the last two tasks, after the timeout cases. The measured replay began after this run ended.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -42,4 +44,4 @@ Of 182 Lean invocations, 15 timed out on 8 tasks (basic_99, basic_15, basic_66, 
 
 [Run metadata](results/run.json) records 1228.095 seconds on the local CPU with three one-thread Lean 4.18.0 workers, the pinned Mathlib environment and a 90-second limit per invocation. No judge, GPU or paid inference. Cost $0.00. [Experiment 26](../26_shared_import_native_replay_start_30Dec2026/results.md) reuses these pairs under a second configuration. Its results leave H24 unchanged.
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:35 PST, 32/50 certified omissions, 0/50 clean flags and 12/50 clean abstentions.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:15 PST, 32/50 certified omissions, 0/50 clean flags and 12/50 clean abstentions.

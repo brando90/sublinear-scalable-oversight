@@ -1,12 +1,14 @@
-# Searching for omissions · 12-30-2026
+# Constructing witnesses for known deletions · 12-30-2026
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/27_global_conjunct_search_start_30Dec2026/results.md>
 
-**Status:** INTERRUPTED (started 12-30-2026 22:40 PST)
+**Status:** INTERRUPTED (planning began 12-30-2026 22:40 PST)
 
-**Last updated:** 12-30-2026 23:00 PST
+**Last updated:** 12-30-2026 23:15 PST
 
 **H27a NOT_ESTABLISHED. H27b NOT_ESTABLISHED.** 0/34 eligible, 0/50 on the full panel, 0/5 previously witnessed and 0/29 other deletions. The criteria required at least three of five recoveries and five of 29 additional certificates respectively, each with zero intact flags. The original run hit its 18-minute cap and is incomplete.
+
+**Measured run on 12-30-2026.** Approximately 22:41:26–22:59:27 PST from the console file's creation and last write. The [interrupted record](results/run.json) contains group durations and the limit. We chose the deletion and inspected output types before freezing the menus. Candidates call the reference away from the proposed input. The retained proof requires a source proof, available on 29/34 tasks. This tests witness construction given a known deletion and the reference.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -45,4 +47,4 @@ After the Lean-only timeout, the overall cap interrupted the 84 Mathlib universa
 
 One local CPU thread with Lean and Mathlib 4.18.0. No model, prompts, GPU, resampling or paid calls. Cost $0.00. The test harness initially imported an older experiment's identically named Python module when the entire repository was tested. Running that test in a fresh process fixed the collision without changing measured code. [Experiment 28](../28_partitioned_search_replay_start_30Dec2026/results.md) was planned only after the 298-slot group timed out.
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:00 PST, 0/34 eligible, 0/50 on the full panel, 0/5 previously witnessed and 0/29 other deletions.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:15 PST, 0/34 eligible, 0/50 on the full panel, 0/5 previously witnessed and 0/29 other deletions.

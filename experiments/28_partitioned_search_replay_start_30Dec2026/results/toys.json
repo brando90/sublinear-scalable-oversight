@@ -1,0 +1,211 @@
+{
+  "validuniversal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": [],
+      "drop": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "probe": {
+      "ms": 104,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:27:93: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:27:93: error: `grind` failed\ncase grind\nhh : foo_precond 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] foo_precond 1\n  [eqc] True propositions\n    [prop] foo_precond 1\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\n'w24drop' depends on axioms: [propext, Quot.sound]",
+      "code": 1,
+      "sha256": "29cadb8b06c3a4b6f9a683e44d9e6c634a0ef193b416915175e9fbce06342fec"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer",
+      "drop"
+    ],
+    "replay": {
+      "ms": 76,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms\n'w24drop' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "7e2540168dce415cb048b0624e1759688f7efdbb444ce6f63a07f885d23be806"
+    }
+  },
+  "validpoint": {
+    "attempted": [
+      "domain",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "ms": 32,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "652712fd60a04b0f237de5c0973b217c22fe9f889cfe29a96ade996896e6d40d"
+    },
+    "selected": [
+      "domain",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 27,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "652712fd60a04b0f237de5c0973b217c22fe9f889cfe29a96ade996896e6d40d"
+    }
+  },
+  "baduniversal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    },
+    "probe": {
+      "ms": 103,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:27:93: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:27:93: error: `grind` failed\ncase grind\nhh : foo_precond 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] foo_precond 1\n  [eqc] True propositions\n    [prop] foo_precond 1\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:49:93: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:49:93: error: `grind` failed\ncase grind\nhh : foo_precond 1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] foo_precond 1\n  [eqc] True propositions\n    [prop] foo_precond 1\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "7d3cb1e6bbf46a419e6a8c7b1aaecc57e996c223db84041ade90a22ab77d00fe"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 56,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "code": 0,
+      "sha256": "820be59807f6f40b8b5aab8d6cd58e82cc3c8f6509583f2bf3798e0aae253e6f"
+    }
+  },
+  "badpoint": {
+    "attempted": [
+      "domain",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    },
+    "probe": {
+      "ms": 28,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "863fdd03e27b5be6f90106af5f2547087801f201c619e80543e6771ee6b9bb23"
+    },
+    "selected": [
+      "domain",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 26,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "863fdd03e27b5be6f90106af5f2547087801f201c619e80543e6771ee6b9bb23"
+    }
+  },
+  "legaluniversal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "intact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": [],
+      "drop": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "probe": {
+      "ms": 97,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24intact' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms\n'w24drop' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "7aca0fa78534033ca1a5156e10f49267e45ac896eda999178097d9667cdc6ad2"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "replay": {
+      "ms": 93,
+      "log": "'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24intact' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms\n'w24drop' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "7aca0fa78534033ca1a5156e10f49267e45ac896eda999178097d9667cdc6ad2"
+    }
+  },
+  "legalpoint": {
+    "attempted": [
+      "domain",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "proved": {
+      "domain": [],
+      "different": []
+    },
+    "probe": {
+      "ms": 40,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms\nCheck.lean:53:34: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:53:34: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24violation' depends on axioms: [propext, sorryAx]\n'w24reject' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "fa0b3110de43fc79ab25a2c7dda3d17fe1598dfa774d75ee3c0ee3d68025889f"
+    },
+    "selected": [
+      "domain",
+      "different"
+    ],
+    "replay": {
+      "ms": 17,
+      "log": "'w24domain' does not depend on any axioms\n'w24different' does not depend on any axioms",
+      "code": 0,
+      "sha256": "29c2166eaec23df1a7dd90d30e168b43eb944c4fa7431e7eb59e36650d987f19"
+    }
+  }
+}

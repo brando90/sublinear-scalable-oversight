@@ -1,0 +1,1065 @@
+{
+  "revision": "75c46698739ae00e81c46e973971e1bc61eaf461",
+  "tree": "708c1461a4a6d4fe8b23efef4464d100642b3e09",
+  "population": 189,
+  "tasks": [
+    {
+      "id": "verina_basic_99",
+      "signature": {
+        "name": "Triple",
+        "parameters": [
+          {
+            "param_name": "x",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "9379271003954378285a3301c527e68a3c28d6d03cb1c53d0374541ad29498d9",
+        "task.json": "b62b6f96dd8fe3d45ba2db294aafe1d5891e0d0855df61b8fc8b9b11bf8750e4",
+        "test.json": "5c494b46b95241fc6a9fd37cebb90ed01179f197661cba854ad6b9ebab21f6e2"
+      }
+    },
+    {
+      "id": "verina_basic_14",
+      "signature": {
+        "name": "containsZ",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "d277ab866384bc123de4ddf7e2074fda119fccb5d3fd8f7916c470ef65f7adbf",
+        "task.json": "bf06d3d38c11c6f5a3ad390b1afc143c5625f70083e733a2793d0523146c68ac",
+        "test.json": "3ace80e9201a80a8dbdb06c59064d7aba666a2efa24c41b603498436fec6f266"
+      }
+    },
+    {
+      "id": "verina_basic_4",
+      "signature": {
+        "name": "kthElement",
+        "parameters": [
+          {
+            "param_name": "arr",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "k",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "13efbef9ee212b0abe813fc6574bb3a550080aa10115dc35516f757051b7a093",
+        "task.json": "13b9c448a28345fc2177e559a2644f16b52b9350ecc3a232e80cd60d45c1bfb7",
+        "test.json": "8beacad8cdb39b81f8c639a21ac78af094fbe2d885d6bc310d6031d82ecfebf9"
+      }
+    },
+    {
+      "id": "verina_basic_9",
+      "signature": {
+        "name": "hasCommonElement",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "2a933dc3488a5b40f06fd006233e472b4aa944af3cc0085d7088e207c6c8276e",
+        "task.json": "2f025d7496d54d7a6fa0d8eb62da3993897e2aad99efee7a24f447ad1d5a6dac",
+        "test.json": "b5b72b6234e2cb532b5cdd077d94c3aec9c64251560cb5c772193afa2f837724"
+      }
+    },
+    {
+      "id": "verina_basic_2",
+      "signature": {
+        "name": "findSmallest",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "Array Nat"
+          }
+        ],
+        "return_type": "Option Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "7fe23ac473a44a87de3fcd50d293d65b70fa2fe5f81b00247c82b6c658c93b07",
+        "task.json": "16326e7f4ee4612d8b7c9d680823cac69a0119390ab4e994ae388cd7153cfdc7",
+        "test.json": "fd98aeff939a60f595f3e32f8bef8a35725e6aab777d8468d97a3b372c824ffe"
+      }
+    },
+    {
+      "id": "verina_basic_50",
+      "signature": {
+        "name": "Abs",
+        "parameters": [
+          {
+            "param_name": "x",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "9ee6baa5ae9cfdbaf36bac6cfd7b02d2da3330c47bf6ecce0df88bad42725cd8",
+        "task.json": "cb4c7dc2455cfafe89d2d500f61ffb05c91322b9330c3b5a0ac54bb23432b785",
+        "test.json": "f2d993eec45b378f6af3ff9ff65193223b324d6067bbc4655f23209913251b95"
+      }
+    },
+    {
+      "id": "verina_basic_92",
+      "signature": {
+        "name": "SwapArithmetic",
+        "parameters": [
+          {
+            "param_name": "X",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "Y",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "(Int × Int)"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "20a86de2751ff5d31ffcc69d07600b54901c95e3995ac3941744878ee0ba5335",
+        "task.json": "3e10ecf82868c65e4bca72586cddad36fdf0879057ef8319b9d32b5d5f1913e3",
+        "test.json": "0a69250eb3fc37ec35dd680471de08ceed1857a9b8c0b59b96ee89bc26fae28a"
+      }
+    },
+    {
+      "id": "verina_basic_42",
+      "signature": {
+        "name": "countDigits",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "100a8efbcedba207365cf37f1ae87eda77663c6cdfe0ebe7c6af15254cef40b1",
+        "task.json": "c8aac88ff0699bad88a490ee52ec14ce61d05cd23ad8516db00fdd8b9804ec5d",
+        "test.json": "a3cfd3a66bbf93007cc3c40985c0dce4a3db478afd6df75fa1a5733b73fdc3df"
+      }
+    },
+    {
+      "id": "verina_basic_36",
+      "signature": {
+        "name": "replaceWithColon",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "75a49167816e11d1579cf4ca11cb8834d00fe3092cc88384215cb35fb8fcbe1e",
+        "task.json": "b72d7b9b30f348e1b90a730aeba5aff782fb898725abb3dc3b688f4983c7ee60",
+        "test.json": "0ca27279f5aa3eb93267178026f5cef55b2d9314bf107641a983da3083163f3f"
+      }
+    },
+    {
+      "id": "verina_basic_45",
+      "signature": {
+        "name": "findProduct",
+        "parameters": [
+          {
+            "param_name": "lst",
+            "param_type": "List Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "093b69d47e1ec3971b15adc55358b04562c2e4ba55798269f670a2590446e8f6",
+        "task.json": "92551dc7b393b18946b706ede12449f3b12d8ca3a1c718f44217a8fb7d89b412",
+        "test.json": "6856fea7f5e4daa149a1230ea5d3eb9ef4101ae9b4b0a7a8f9048d1c5d29f009"
+      }
+    },
+    {
+      "id": "verina_basic_10",
+      "signature": {
+        "name": "isGreater",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "3bc8d806ac6191e925296d1862ebc19a5488500dc9581610add400b25b9adfa4",
+        "task.json": "83e3e1e6d8bc2966869d6d77656cec4f9502d13ddcf02165436c655166474642",
+        "test.json": "43267dbda74f7dd6a79215614b735ae1d14bce5d0bc1871e451c91b89fd8fad1"
+      }
+    },
+    {
+      "id": "verina_basic_97",
+      "signature": {
+        "name": "TestArrayElements",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "j",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "68d7775ffce08daee75ce1e0c41d35dd09f9ded50fae6f98e298861c03d13de6",
+        "task.json": "b34f062bae9c167cb5d5a905de6cf71dae5af547c96ee684e17268bcec7cc53d",
+        "test.json": "2930f1a28521039b52b85eeda93e06ec11305e3cc2f75e2a711f13003f187a62"
+      }
+    },
+    {
+      "id": "verina_basic_44",
+      "signature": {
+        "name": "isOddAtIndexOdd",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "928e5f393c058c5bc8cb6ce0a7f99682c6d0df5f63c7c969f5c3cac0266041ce",
+        "task.json": "eea48869b8b7ef5a8e976884a17570ca4612abf05e546b66a12f748df9b6423f",
+        "test.json": "01af962c03add1278074f72a0c690938024c6a6b8982f0483f6b0d3c8a4ea7e1"
+      }
+    },
+    {
+      "id": "verina_basic_81",
+      "signature": {
+        "name": "DivisionFunction",
+        "parameters": [
+          {
+            "param_name": "x",
+            "param_type": "Nat"
+          },
+          {
+            "param_name": "y",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Int × Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "05db390aabb295fe4ee180582c3b71806f61ef8d64faaf434154ff339bcc1e14",
+        "task.json": "4e3d583ddf5fee2ef37df49dedbc4f62c2a054d0a28e7890566f9a150afe5226",
+        "test.json": "43c4bf4f90a3907f2aab36e61e408e4c4812a3e17d8931c1334f531d94399608"
+      }
+    },
+    {
+      "id": "verina_basic_15",
+      "signature": {
+        "name": "containsConsecutiveNumbers",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "6bbd74b94e48e4e955e09eed87f0741963d7fcb7fc95fd6200b854edb9052d73",
+        "task.json": "894fdd47506b012118c972e103c4a2abf644a050261fd56bab59dbbbbb46ba13",
+        "test.json": "a24514ed1e6821e9a1233694af8859ed089f0b4b50642c00cec6c77830d17e48"
+      }
+    },
+    {
+      "id": "verina_basic_12",
+      "signature": {
+        "name": "cubeSurfaceArea",
+        "parameters": [
+          {
+            "param_name": "size",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "51f095baf05cb973c67d109825990445dc12fd635e3a089d8638971cdcfcc4f1",
+        "task.json": "fdbfedb1f0b68261d9c953f9836ca621deab5f27c39f0444a62b2d6d37916e19",
+        "test.json": "34865f961775eae851ab55d5286bd389e43b803c0c3aa59872c6636353e27d3b"
+      }
+    },
+    {
+      "id": "verina_basic_66",
+      "signature": {
+        "name": "ComputeIsEven",
+        "parameters": [
+          {
+            "param_name": "x",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "413bd9d12fee38a4bda6d73a8df3c217de654464a759edccd2cc834a930eb81c",
+        "task.json": "0d30cc70fe00368d98e02c94bdf9656db1a6c30578e9e1139a1d6a75f94b7b84",
+        "test.json": "e1a267786553ff3df993eae9cf4a9a3a0c3a25194875e2f9f9e1493eab1f27a3"
+      }
+    },
+    {
+      "id": "verina_basic_96",
+      "signature": {
+        "name": "SwapSimultaneous",
+        "parameters": [
+          {
+            "param_name": "X",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "Y",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int × Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "2cf1158d98ab52de777b90ebfc657adc64dd4ac0a10e573e89caefe452bde063",
+        "task.json": "d0125f98736df154e1f5be5f364a2234c68601cd19be5fe6bef9ee0873e4574e",
+        "test.json": "6a8aa387717e918df2f06d8d79da224ed33dbbb55212116079796072ee13ff8d"
+      }
+    },
+    {
+      "id": "verina_basic_29",
+      "signature": {
+        "name": "removeElement",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "k",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "86a7e8fc595b00dbd62d21a2dab04ebccf5cc17ba40bac1a938afd6ec0b8f13c",
+        "task.json": "dffc25ec037b90b27b8ace319b7eb6919150a4ac01a14c19d603da825b4124f9",
+        "test.json": "a698269929eb45c821a279ff191f89e788dcb4385c45821711df19f1335303a8"
+      }
+    },
+    {
+      "id": "verina_basic_68",
+      "signature": {
+        "name": "LinearSearch",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "e",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "0a09eb9da58adb9d945c4100706e92921c5bb50eb1ee221b777f983e0275955c",
+        "task.json": "1476a6fde7705a99edec3a0b04aa633aef52eade50dfe5bd3266d78aae609c12",
+        "test.json": "3983b348aacfc5a0b76ab9dc2a5d62743a02cde737c1e59d4908edec4283a35c"
+      }
+    },
+    {
+      "id": "verina_basic_32",
+      "signature": {
+        "name": "swapFirstAndLast",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "86aec32fe231e5b16c53ca5a9f8313d7a26cb06dd228af4a2d37fe5253571950",
+        "task.json": "b30ecee091b397c16cd04a51197334b58753d2103c23456132227d6a8147ad73",
+        "test.json": "0433c6cff42020f9446a53d7b6e2e853b10316647025e4b97788f72efdb91f46"
+      }
+    },
+    {
+      "id": "verina_basic_53",
+      "signature": {
+        "name": "CalSum",
+        "parameters": [
+          {
+            "param_name": "N",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "6190920355ff0364101670ff857893d482d2d8faa76e816d2761d95deb10bd6c",
+        "task.json": "49da7d0048e5adb92be41f0f7fc9bea8c6983178d2670eb4ebb819c1fbef20ee",
+        "test.json": "70edff58445ba878ba09f04aad6fa267db5ac666578ead627138f1577711fbf1"
+      }
+    },
+    {
+      "id": "verina_basic_11",
+      "signature": {
+        "name": "lastDigit",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "d8d2421524ad263f22567dfbc0097b2dfb71ece5292c89e7e972bc91c377e643",
+        "task.json": "acbe267edd8b589ab31b806e9b96bdb1652f8ffba169c8de5940ee514262658d",
+        "test.json": "4a448c914485925b1fc4922d764c1634b338fc42fbb8ec8ac644210970b63223"
+      }
+    },
+    {
+      "id": "verina_basic_49",
+      "signature": {
+        "name": "findFirstOdd",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Option Nat"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "e1fc20e83f3a132ffeeeb3d50a08a6c19e2d27cd48da1fdcda4bb46b64345b55",
+        "task.json": "ec6172bc23fd816b38efc45b81bb219c3f06a843a3728bd09e7ba61175f7ccf8",
+        "test.json": "e8cc3bc39bde50d279cb0d549e912b172dc2a3ac0adb00b29bef7aa99b96c403"
+      }
+    },
+    {
+      "id": "verina_basic_1",
+      "signature": {
+        "name": "hasOppositeSign",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "37565da5c1588e50ec0428102c216611da2c31cf07b404fc744679f21f856d8d",
+        "task.json": "ec603eb26ed4acaef6bf1e5fbbc126b13d1ea74611cda02484dc67f079cf3c7d",
+        "test.json": "bd224a5b57726278cefda6fef9337298e626853e9ef9ac261b637deca0efe435"
+      }
+    },
+    {
+      "id": "verina_basic_13",
+      "signature": {
+        "name": "cubeElements",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "54fd746f44d3e954d4ba58519d2aa751cbfe1665b1dffbdcf9706c1e3079ae9f",
+        "task.json": "55007656d0f2d060254c9e3f52cadd7e1ab351016f6da3eb2fcbe4fb6c50abf4",
+        "test.json": "ec5304f118b216827964fa29e8565fea9e8836999c39eba2a5509c4072c7f593"
+      }
+    },
+    {
+      "id": "verina_basic_19",
+      "signature": {
+        "name": "isSorted",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "6db04721607e6c6397ea317c8474cd463def911e891e744fc2d13d261eec5e6d",
+        "task.json": "67e898be8200fc75a00b629d3c82e56f53aadf3b67eea556266a2ff897b80b25",
+        "test.json": "9abf7c9de6ac21b658f262f15fd55328b83fdf81f1f245212d8e7140fcd87218"
+      }
+    },
+    {
+      "id": "verina_basic_30",
+      "signature": {
+        "name": "elementWiseModulo",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "63788d7a1f4cb3cca010aeb12eaef1fecf8141665bf910ebb9c9c85be356dcde",
+        "task.json": "b8afb0570de9c6cc4144de31f40c92f4348d0672394313bd88059f8f59f4af43",
+        "test.json": "32d418690b83ce0ece8f307fbcd9777f04401e29b32d19596ac7295d6a7e5e21"
+      }
+    },
+    {
+      "id": "verina_basic_95",
+      "signature": {
+        "name": "swap",
+        "parameters": [
+          {
+            "param_name": "arr",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "i",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "j",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "1cca4670637dbd81cf4aa5953de5595a8281ad13779ad7b1d855fd1a43431d8b",
+        "task.json": "3b0da561e5d2533e4fa03a8f69394636713022cbf1ec43ff282037fb155930a8",
+        "test.json": "78757f931ff8c128f4850042d722c6afa86ad4054bd9f096544acef50d5d35c0"
+      }
+    },
+    {
+      "id": "verina_basic_8",
+      "signature": {
+        "name": "myMin",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "18847593f44b41d7edf5c31a58e1922843f64fa42d539ecc276c5e73bc5ae342",
+        "task.json": "27db51890d6c806a8fc7f0e7492944d83ffff583ae2e1601efda018ae270f1ed",
+        "test.json": "c17bc5e15758c73b66f33fe07789dbd905e1cb4574d93ef5a12517b66a9f7033"
+      }
+    },
+    {
+      "id": "verina_basic_91",
+      "signature": {
+        "name": "Swap",
+        "parameters": [
+          {
+            "param_name": "X",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "Y",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int × Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "9ec4bd9dece697615639d88fd1d9e6acccba22293469a03ea6e74439dc987bcd",
+        "task.json": "f4d4596a055681127f5fea0c41fc5061c57cf4c19e3d4a277624e460d7f87487",
+        "test.json": "47c4f4c7864f03aae7b491ad6a2c8d926b304e91c7916977144e55481386e076"
+      }
+    },
+    {
+      "id": "verina_basic_5",
+      "signature": {
+        "name": "multiply",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "6ed4022357a6368b326a4b232ee3d61ba787e6e7da418d27796a95dc8403553b",
+        "task.json": "f0d3957bd0976ddc2548e3a70ecc99f2f1de3899f31191072d31313deef5a0e2",
+        "test.json": "bdf5d86a7e90f8ec20c1cad9a65c9ca6f03dcda3d0a81c7859ba7683cf9184be"
+      }
+    },
+    {
+      "id": "verina_basic_16",
+      "signature": {
+        "name": "replaceChars",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          },
+          {
+            "param_name": "oldChar",
+            "param_type": "Char"
+          },
+          {
+            "param_name": "newChar",
+            "param_type": "Char"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "d1ed7f45ffe3f011525376589b496e23310cb2193e7481694b2763804ecdccea",
+        "task.json": "b972dcb9b9d156971309f234e891b78e0fbc97f62cc55c1376c81062e72a08c7",
+        "test.json": "d5d977917be40262adb30b6cb020ab6b39f837def2bfd55143d97472334adfe5"
+      }
+    },
+    {
+      "id": "verina_basic_47",
+      "signature": {
+        "name": "arraySum",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "7a689390433107db357885a7fbce2a222445b748a5f508c6a4634c8f84a42e1f",
+        "task.json": "de33846a6c864567807c770d622c3828a57a274c8349faee3799bdbd66c1d905",
+        "test.json": "2592bbb1b36bf12b2f6a1cd6f655cd3173f2428140858d0410deece6d876f9cd"
+      }
+    },
+    {
+      "id": "verina_basic_26",
+      "signature": {
+        "name": "isEven",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "8ec92f51ec8486d3c2357ad1832a96d1da3701071b1976b328b44dca1dbeff9c",
+        "task.json": "b30abdf31673f7eade1dd8c7d904abb3515de4520ba3b6a3c61aab7ed82c28a7",
+        "test.json": "95e9d09bc7124f95384758d74ce19b016c2673bac8abeafdf4a7c718351a6a32"
+      }
+    },
+    {
+      "id": "verina_basic_31",
+      "signature": {
+        "name": "toUppercase",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "d741967d3066c243e3cbf54f5b2189d60b3e3669b89850984d8100162ee661b4",
+        "task.json": "abfc9bf04cb6dd992749f9a14321b48015c9e94f8f3143eb26c8acb98ac55a09",
+        "test.json": "7fc559447685ebddd5e089a400df545d6fcd61d2a35e58f4097409d0f3931589"
+      }
+    },
+    {
+      "id": "verina_basic_78",
+      "signature": {
+        "name": "MultipleReturns",
+        "parameters": [
+          {
+            "param_name": "x",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "y",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "(Int × Int)"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "c1e93444512a9307721ed5f1be4a2bacb94fa49001e6cc9f93f34d5dbaf26996",
+        "task.json": "b8cc60cb65306bf39e30354e9e49de14e7fd46e1e7dfc361e8d2954f186684ca",
+        "test.json": "54f8b39d60b55f608a18804fdb4590c8a75a60ca4f0b13db82f051520addcaba"
+      }
+    },
+    {
+      "id": "verina_basic_48",
+      "signature": {
+        "name": "isPerfectSquare",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "e28a0c37412a3a35b8862b69983aa8b5e890ca1374177a3085ae26b4331923ac",
+        "task.json": "13341b26d6fc5d479d01d3f1779ccaa547b35776f795352a8104db142bd30c32",
+        "test.json": "33d4d577509e2fbf55d3c35e7fea334bebd8591951d6da3031458b00d9136550"
+      }
+    },
+    {
+      "id": "verina_basic_17",
+      "signature": {
+        "name": "toLowercase",
+        "parameters": [
+          {
+            "param_name": "s",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "15715f224503be36af4ae126924e9144a8ebb2ee3cf848fe5684845ed7a30a94",
+        "task.json": "84c34b45fc3902a60151b67be07972f3f61aa65caa85116a6525cc34a053b719",
+        "test.json": "3b40788309ee91b7eed5f6aadac0f406130d86c41d953f028d4b689004ff0524"
+      }
+    },
+    {
+      "id": "verina_basic_3",
+      "signature": {
+        "name": "isDivisibleBy11",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "590dda87e3df8727e825c365a6dc50197b85b77f87276a607bce205ad6fd93e6",
+        "task.json": "5d3def2c7d457e447f42655d17a3fe619269c59e7fef6751ae70c698cff9ec1f",
+        "test.json": "9983cc1e6514fd060f54c5787771e7f93eb6e7ecff7190b9ec25af35dd8a73cd"
+      }
+    },
+    {
+      "id": "verina_basic_55",
+      "signature": {
+        "name": "Compare",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "951809664fee202134c552fca1f6fd3a997ce35ef8fda1a63ce34faad1762836",
+        "task.json": "56f844a551ee584d64ca6b1f049fd63d0e31ea8258fd49a0bf60a2cd75a7d257",
+        "test.json": "b7c08bb1010c7caf8888d58e8e8c23e45e61fcb2cc4bf8a21726824fe23f7007"
+      }
+    },
+    {
+      "id": "verina_basic_6",
+      "signature": {
+        "name": "minOfThree",
+        "parameters": [
+          {
+            "param_name": "a",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "b",
+            "param_type": "Int"
+          },
+          {
+            "param_name": "c",
+            "param_type": "Int"
+          }
+        ],
+        "return_type": "Int"
+      },
+      "supplied": true,
+      "sha256": {
+        "task.lean": "435c5689996c63cc96ebb9385c27fb572b75229f810dba4ec716f52d51258cd7",
+        "task.json": "01753d99d36ea726dd3d0c577252b848b2b8903dd1421088fc4bbc10536a8249",
+        "test.json": "8527fb26eba8ed7d106c08799051b384ba13c10b8e6005ac6cdf334d524f1438"
+      }
+    },
+    {
+      "id": "verina_basic_65",
+      "signature": {
+        "name": "SquareRoot",
+        "parameters": [
+          {
+            "param_name": "N",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "6819f776362c7e263d70743462e3a3c6e16f24bc4ce1bb95658570b9255b467a",
+        "task.json": "3aa9160ab7000438cb44838f81e94b225426535124d438064c7e7e4a6370b9b4",
+        "test.json": "22597f89bd98a7724ec44d0a21559095327757a026f9b4a5717e3bbf4439a177"
+      }
+    },
+    {
+      "id": "verina_advanced_66",
+      "signature": {
+        "name": "reverseWords",
+        "parameters": [
+          {
+            "param_name": "words_str",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "17d985df7eb8f53e503d12d7f7c7f083853ac5280aec5061e8c3a48a1818f528",
+        "task.json": "2e4ff5e6be6999fb41918d078feafe9ca0d01a879345ff8bef50c3de66b07eb1",
+        "test.json": "503f00b9f07d4f652215f52f348017824463ce81a943fe7229dfceff1ab6be2e"
+      }
+    },
+    {
+      "id": "verina_basic_35",
+      "signature": {
+        "name": "MoveZeroesToEnd",
+        "parameters": [
+          {
+            "param_name": "arr",
+            "param_type": "Array Int"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "7bdbe092202556182f9351b51f32011c80f55bcce9eb69b0dc4f07731c941d3b",
+        "task.json": "78532bee1c5a26e975f76bfc0d98e8a9c0954c4e4a1a8a58c69cb34d1a7111d0",
+        "test.json": "667e52102f67f96161de5ffdf68e8e11695f1dc822a0672761ea585606d644fd"
+      }
+    },
+    {
+      "id": "verina_advanced_5",
+      "signature": {
+        "name": "addTwoNumbers",
+        "parameters": [
+          {
+            "param_name": "l1",
+            "param_type": "List Nat"
+          },
+          {
+            "param_name": "l2",
+            "param_type": "List Nat"
+          }
+        ],
+        "return_type": "List Nat"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "7842816e257b36d551630ea2376ef25ea8077eb7f301b5e0657d8c40b6253112",
+        "task.json": "95ebc19468b0eb627a12b7f7715186be6a3d3efb80fb4392cafbf6aa66007517",
+        "test.json": "5e424e07601f5ac7c189c5cdd3dd537127eb87a116ca1e10880187d6bc81b755"
+      }
+    },
+    {
+      "id": "verina_advanced_68",
+      "signature": {
+        "name": "runLengthEncoder",
+        "parameters": [
+          {
+            "param_name": "input",
+            "param_type": "String"
+          }
+        ],
+        "return_type": "String"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "7b1c249a41410ac23b653d4128b9b405be5970393e0de78d6bddacded6951ed1",
+        "task.json": "86e39475e56cae325b0e1ee6ad7bb3100da7e9db3572d067557a37666b4ea9b8",
+        "test.json": "c3444ff32128c9702d0b786db180288438211c2ced9098057f4bff9d61116013"
+      }
+    },
+    {
+      "id": "verina_advanced_73",
+      "signature": {
+        "name": "smallestMissing",
+        "parameters": [
+          {
+            "param_name": "l",
+            "param_type": "List Nat"
+          }
+        ],
+        "return_type": "Nat"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "29c5dcd611ed0dc4c5072dc10c03080b70b7c4b4e3d33c61aad8dc924b055c47",
+        "task.json": "dfcd7fea1d45a2f137a4250de4bb861c43ea32f104a78abbc20392885dfe9b8d",
+        "test.json": "2b0f3a66667146b7090ce17109b8962ca0a8734f9a45f1f4efaa94f2163d26d3"
+      }
+    },
+    {
+      "id": "verina_advanced_14",
+      "signature": {
+        "name": "ifPowerOfFour",
+        "parameters": [
+          {
+            "param_name": "n",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Bool"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "216d6254186c607299bbbe1be009a477f9e87bc8a526988d244ce9848b1d299d",
+        "task.json": "ddc9fa223cb47e0203b19dc02600c04b7c3b6b0aa4f2a2ac57e200293be4a275",
+        "test.json": "81ac5635145f2c241bf94c1bfeab139008f36f4eab0a325da974b124963edf3f"
+      }
+    },
+    {
+      "id": "verina_basic_56",
+      "signature": {
+        "name": "copy",
+        "parameters": [
+          {
+            "param_name": "src",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "sStart",
+            "param_type": "Nat"
+          },
+          {
+            "param_name": "dest",
+            "param_type": "Array Int"
+          },
+          {
+            "param_name": "dStart",
+            "param_type": "Nat"
+          },
+          {
+            "param_name": "len",
+            "param_type": "Nat"
+          }
+        ],
+        "return_type": "Array Int"
+      },
+      "supplied": false,
+      "sha256": {
+        "task.lean": "9a1dbea56e1d2d8803e6d0ceeb9e34b04bd2e06f71d1add234fa07b314867ede",
+        "task.json": "45742a6eb6897978b757dd67bbec8d4e10c1dbf8dd1c63bf74146222c2d337b9",
+        "test.json": "fa0d517e75b27fab10d91b2593a863f01cb306ec963608963719991fdf7210d9"
+      }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def frontier(n, h, c, budget):
     """Maximal affordable pairs in ascending direct count, no dominated ties."""
     s = n-h
     return [(min(s, budget-c*r), r) for r in range(min(h, budget//c)+1)
-            if r == 0 or budget-c*r < s]
+            if r == h or budget-c*(r+1) < s]
 
 
 @lru_cache(None)

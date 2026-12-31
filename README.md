@@ -16,6 +16,8 @@
 
 [Experiment 24](experiments/24_native_verina_omissions_start_30Dec2026/PREREG.md) tests whether a local certificate can justify a sublinear audit by checking supplied witnesses against original Lean postconditions on 50 new tasks and their intact controls.
 
+[Experiment 25](experiments/25_mixed_review_budget_start_30Dec2026/PREREG.md) tests how the cost of sublinear review changes when supported files and direct inspections share a budget.
+
 **Cost of unsupported files.** If the remaining 24 unsupported files could hide a single omission and other observations give no clue, a perfect reviewer needs a worst-case budget of 23 direct inspections for 95% detection with no clean alarms. With five hidden omissions the budget is 10. This illustrates a worst case. No defect labels are inferred from compiler failures.
 
 ## Evidence ranked by relevance to the paper

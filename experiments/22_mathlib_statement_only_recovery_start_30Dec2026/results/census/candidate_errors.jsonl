@@ -1,0 +1,2 @@
+{"first_error": "ApplyHeaderitem010gemini4_neon_med.lean:3:25: error: unknown constant 'String.ofList'", "model": "gemini4_neon_med", "module": "Headeritem010"}
+{"first_error": "ApplyHeaderitem010gpt6_astra.lean:2:32: error: unknown constant 'String.ofList'", "model": "gpt6_astra", "module": "Headeritem010"}

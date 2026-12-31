@@ -32,3 +32,8 @@ def test_boundaries():
     for args in [(0, 0, 19), (10, 0, 20), (3, 4, 20), (3, 2, 18)]:
         with pytest.raises(ValueError):
             review.minimum(*args)
+
+
+def test_illustration_uses_final_coverage():
+    ledger, = EXP.parent.glob("22_*/results/census/summary.json")
+    assert review.illustrate(ledger) == json.loads((EXP / "results/illustration.json").read_text())

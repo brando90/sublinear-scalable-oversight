@@ -1,0 +1,78 @@
+{"candidate_type": "String → List String", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem003", "rc": 0, "seconds": 3.535, "status": "compatible"}
+{"candidate_type": "String → List String", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem003", "rc": 0, "seconds": 3.498, "status": "compatible"}
+{"candidate_type": "String → List String", "compatible": true, "model": "gpt6_astra", "module": "Originalitem003", "rc": 0, "seconds": 3.562, "status": "compatible"}
+{"model": "claude_opus_5_5", "module": "Originalitem006", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Originalitem006", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Originalitem006", "status": "extraction_failed"}
+{"model": "claude_opus_5_5", "module": "Originalitem010", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Originalitem010", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Originalitem010", "status": "extraction_failed"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "claude_opus_5_5", "module": "Originalitem028", "rc": 0, "seconds": 3.438, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "gemini4_neon_med", "module": "Originalitem028", "rc": 0, "seconds": 3.54, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "gpt6_astra", "module": "Originalitem028", "rc": 0, "seconds": 3.465, "status": "type_mismatch"}
+{"candidate_type": "String → String", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem032", "rc": 0, "seconds": 3.409, "status": "compatible"}
+{"candidate_type": "String → String", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem032", "rc": 0, "seconds": 3.502, "status": "compatible"}
+{"candidate_type": "String → String", "compatible": true, "model": "gpt6_astra", "module": "Originalitem032", "rc": 0, "seconds": 3.507, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem044", "rc": 0, "seconds": 3.623, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem044", "rc": 0, "seconds": 3.543, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "gpt6_astra", "module": "Originalitem044", "rc": 0, "seconds": 3.542, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem048", "rc": 0, "seconds": 3.683, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem048", "rc": 0, "seconds": 3.513, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "gpt6_astra", "module": "Originalitem048", "rc": 0, "seconds": 3.511, "status": "compatible"}
+{"model": "claude_opus_5_5", "module": "Originalitem056", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Originalitem056", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Originalitem056", "status": "extraction_failed"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem064", "rc": 0, "seconds": 3.399, "status": "compatible"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem064", "rc": 0, "seconds": 3.466, "status": "compatible"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "gpt6_astra", "module": "Originalitem064", "rc": 0, "seconds": 3.46, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem072", "rc": 0, "seconds": 3.562, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem072", "rc": 0, "seconds": 12.579, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "gpt6_astra", "module": "Originalitem072", "rc": 0, "seconds": 3.448, "status": "compatible"}
+{"candidate_type": "String → String → Bool → Bool → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem074", "rc": 0, "seconds": 3.486, "status": "compatible"}
+{"candidate_type": "String → String → Bool → Bool → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem074", "rc": 0, "seconds": 3.479, "status": "compatible"}
+{"candidate_type": "String → String → Bool → Bool → Bool", "compatible": true, "model": "gpt6_astra", "module": "Originalitem074", "rc": 0, "seconds": 3.477, "status": "compatible"}
+{"candidate_type": "String → Bool → String", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem092", "rc": 0, "seconds": 3.467, "status": "compatible"}
+{"candidate_type": "String → Bool → String", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem092", "rc": 0, "seconds": 3.425, "status": "compatible"}
+{"candidate_type": "String → Bool → String", "compatible": true, "model": "gpt6_astra", "module": "Originalitem092", "rc": 0, "seconds": 3.483, "status": "compatible"}
+{"candidate_type": "List ℤ → ℤ", "compatible": true, "model": "claude_opus_5_5", "module": "Originalitem100", "rc": 0, "seconds": 3.422, "status": "compatible"}
+{"candidate_type": "List ℤ → ℤ", "compatible": true, "model": "gemini4_neon_med", "module": "Originalitem100", "rc": 0, "seconds": 3.458, "status": "compatible"}
+{"candidate_type": "List ℤ → ℤ", "compatible": true, "model": "gpt6_astra", "module": "Originalitem100", "rc": 0, "seconds": 3.547, "status": "compatible"}
+{"candidate_type": "String → List String", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem003", "rc": 0, "seconds": 3.449, "status": "compatible"}
+{"candidate_type": "String → List String", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem003", "rc": 0, "seconds": 3.448, "status": "compatible"}
+{"candidate_type": "String → List String", "compatible": true, "model": "gpt6_astra", "module": "Exportitem003", "rc": 0, "seconds": 3.464, "status": "compatible"}
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "claude_opus_5_5", "module": "Exportitem006", "rc": 0, "seconds": 3.528, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "gemini4_neon_med", "module": "Exportitem006", "rc": 0, "seconds": 3.481, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ", "compatible": false, "model": "gpt6_astra", "module": "Exportitem006", "rc": 0, "seconds": 20.151, "status": "type_mismatch"}
+{"model": "claude_opus_5_5", "module": "Exportitem010", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Exportitem010", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Exportitem010", "status": "extraction_failed"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "claude_opus_5_5", "module": "Exportitem028", "rc": 0, "seconds": 3.418, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "gemini4_neon_med", "module": "Exportitem028", "rc": 0, "seconds": 3.378, "status": "type_mismatch"}
+{"candidate_type": "ℤ → ℤ → ℤ", "compatible": false, "model": "gpt6_astra", "module": "Exportitem028", "rc": 0, "seconds": 3.432, "status": "type_mismatch"}
+{"candidate_type": "String → String", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem032", "rc": 0, "seconds": 3.444, "status": "compatible"}
+{"candidate_type": "String → String", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem032", "rc": 0, "seconds": 3.412, "status": "compatible"}
+{"candidate_type": "String → String", "compatible": true, "model": "gpt6_astra", "module": "Exportitem032", "rc": 0, "seconds": 3.391, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem044", "rc": 0, "seconds": 3.463, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem044", "rc": 0, "seconds": 3.431, "status": "compatible"}
+{"candidate_type": "ℤ → String → List String → Bool", "compatible": true, "model": "gpt6_astra", "module": "Exportitem044", "rc": 0, "seconds": 3.372, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem048", "rc": 0, "seconds": 3.485, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem048", "rc": 0, "seconds": 3.36, "status": "compatible"}
+{"candidate_type": "ℤ → Bool → Bool → Bool", "compatible": true, "model": "gpt6_astra", "module": "Exportitem048", "rc": 0, "seconds": 3.408, "status": "compatible"}
+{"model": "claude_opus_5_5", "module": "Exportitem056", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Exportitem056", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Exportitem056", "status": "extraction_failed"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem064", "rc": 0, "seconds": 3.394, "status": "compatible"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem064", "rc": 0, "seconds": 8.551, "status": "compatible"}
+{"candidate_type": "ℕ → ℕ → ℕ → Bool", "compatible": true, "model": "gpt6_astra", "module": "Exportitem064", "rc": 0, "seconds": 3.522, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "claude_opus_5_5", "module": "Exportitem072", "rc": 0, "seconds": 3.561, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "gemini4_neon_med", "module": "Exportitem072", "rc": 0, "seconds": 3.492, "status": "compatible"}
+{"candidate_type": "ℤ → Bool", "compatible": true, "model": "gpt6_astra", "module": "Exportitem072", "rc": 0, "seconds": 3.491, "status": "compatible"}
+{"model": "claude_opus_5_5", "module": "Exportitem074", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Exportitem074", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Exportitem074", "status": "extraction_failed"}
+{"model": "claude_opus_5_5", "module": "Exportitem092", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Exportitem092", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Exportitem092", "status": "extraction_failed"}
+{"model": "claude_opus_5_5", "module": "Exportitem100", "status": "extraction_failed"}
+{"model": "gemini4_neon_med", "module": "Exportitem100", "status": "extraction_failed"}
+{"model": "gpt6_astra", "module": "Exportitem100", "status": "extraction_failed"}

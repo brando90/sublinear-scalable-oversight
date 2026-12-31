@@ -1,0 +1,30 @@
+{
+  "conditional": [
+    {
+      "unsupported": 24,
+      "hidden": 1,
+      "allowed_5pct": 23,
+      "zero_alarms": 23
+    },
+    {
+      "unsupported": 24,
+      "hidden": 5,
+      "allowed_5pct": 10,
+      "zero_alarms": 10
+    }
+  ],
+  "reference": [
+    {
+      "unsupported": 100,
+      "hidden": 1,
+      "allowed_5pct": 95,
+      "zero_alarms": 95
+    },
+    {
+      "unsupported": 100,
+      "hidden": 5,
+      "allowed_5pct": 44,
+      "zero_alarms": 45
+    }
+  ]
+}

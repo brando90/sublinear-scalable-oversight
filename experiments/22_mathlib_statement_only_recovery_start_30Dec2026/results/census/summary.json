@@ -1,0 +1,39 @@
+{
+  "gates": {
+    "H22a": {
+      "count": 16,
+      "n": 40,
+      "tasks": 18,
+      "ci95": [
+        0.24444444444444444,
+        0.5652173913043478
+      ],
+      "minimum": 20,
+      "verdict": "NOT_SUPPORTED"
+    },
+    "H22b": {
+      "count": 76,
+      "n": 100,
+      "tasks": 25,
+      "ci95": [
+        0.65,
+        0.86
+      ],
+      "minimum": 80,
+      "verdict": "NOT_SUPPORTED"
+    },
+    "H22c": {
+      "count": 9,
+      "n": 13,
+      "tasks": 13,
+      "ci95": [
+        0.46153846153846156,
+        0.9230769230769231
+      ],
+      "minimum": 11,
+      "verdict": "NOT_SUPPORTED"
+    }
+  },
+  "additional_links": 213,
+  "additional_statements": 501
+}

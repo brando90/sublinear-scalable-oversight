@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/paper_latex_and_notes/README.md>
 
-As of 12-30-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [20-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–20 and all 14 Lean 4.36.0 modules (163 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
+As of 12-30-2026, the [8-page ICML 2027 manuscript](icml2027_paper/main.pdf) ([preprint](icml2027_paper/main_arxiv.pdf), [verifier](icml2027_paper/verify_paper.py)) and [23-study technical report](mega_tech_report/mega_tech_report.pdf) cover Experiments 01–23 and all 15 Lean 4.36.0 modules (168 verified declarations via [check_theorems_17.py](exp17_integration_27Dec2026/check_theorems_17.py)). Earlier 01–09 edition records remain preserved in [exp09_integration_20Dec2026/](exp09_integration_20Dec2026/STATUS.md).
 
 The [frozen judge replay](../experiments/09_real_defect_judge_dt_and_dependency_aware_rare_defect_audit_start_20Dec2026/results.md) found that no judge passed all five folds at 36 draws. The cutoff fit held out tasks, but the budget used pooled Argon rates from the same panel. One panel cannot establish judge scaling. In the single-name counterfactual, grouping reduced expected reads without changing linear growth. A deterministic grouped scan was cheaper than either pointer or group sampling with replacement.
 
@@ -16,12 +16,19 @@ Run from the repository root. The measured environment used Python 3.11.6, NumPy
 (cd lean && lake build)
 python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py
 python3 -m pytest -q
+python3 experiments/22_mathlib_statement_only_recovery_start_30Dec2026/scripts/verify_numbers.py
 (cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex)
 (cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main_arxiv.tex && bibtex main_arxiv && pdflatex -interaction=nonstopmode main_arxiv.tex && pdflatex -interaction=nonstopmode main_arxiv.tex)
 python3 paper_latex_and_notes/icml2027_paper/verify_paper.py
 cmp -s AGENTS.md CLAUDE.md
 git diff --check
 ```
+
+### Native extraction and direct review
+
+The [full-file extractor](../experiments/21_mathlib_contract_extraction_start_30Dec2026/RESULTS_extraction.md) and [header recovery](../experiments/22_mathlib_statement_only_recovery_start_30Dec2026/RESULTS_headers.md) use the external packet's Lean 4.22.0 and Mathlib checkout. The receipt verifier above works offline. Pass `--ttj PATH` to also check the pinned external inputs. Compiler timeouts can change on other machines. The [review bound](../experiments/23_unsupported_file_review_budget_start_30Dec2026/RESULTS_review.md) uses the library's Lean 4.36.0. Recompute its arithmetic by running `python3 experiments/23_unsupported_file_review_budget_start_30Dec2026/scripts/verify_review.py` and its conditional illustration by adding `--coverage experiments/22_mathlib_statement_only_recovery_start_30Dec2026/results/census/summary.json`.
+
+When compiling LaTeX out of tree, set `PAPER_LOG_ROOT` to a directory containing `main/main.log` and `main_arxiv/main_arxiv.log`. The verifier reads those final-pass logs and the two PDFs in the paper directory.
 
 ### Full numerical replay
 
@@ -48,7 +55,7 @@ To rebuild the current combined technical report ([mega_tech_report.pdf](mega_te
 (cd paper_latex_and_notes/mega_tech_report && pdflatex -interaction=nonstopmode mega_tech_report.tex && pdflatex -interaction=nonstopmode mega_tech_report.tex)
 ```
 
-*(Historical 9-study edition)* The archived 12-20-2026 9-study checksum manifest (`mega_tech_report/source_sha256.txt`) and `exp09_integration_20Dec2026/check_report.py` target commit `a6226a5` before Lean Modules 10–13 were imported through `lean/SublinearOversight.lean`; for full current Lean verification use `python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py` above.
+The current source manifest is checked from the repository root with `shasum -a 256 -c paper_latex_and_notes/mega_tech_report/source_sha256.txt`. The historical 9-study checksum manifest and `exp09_integration_20Dec2026/check_report.py` target commit `a6226a5` before Lean Modules 10–13 were imported through `lean/SublinearOversight.lean`; for full current Lean verification use `python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py` above.
 
 ## Earlier records
 

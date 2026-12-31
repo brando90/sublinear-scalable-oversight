@@ -2,7 +2,7 @@
 \kicker{Synthesis}
 \section*{Limitations and next experiments}\label{limits}
 \textbf{The audit contract determines what a small sample buys.}
-For a batch of $N$ statements, sublinear work means that the fraction of the batch read tends to zero as $N$ grows. The rate gap in \study{2} gives a way to achieve this for a screening decision if it stays positive, sampling assumptions hold and context stays cheap. For a single omission the chance of hitting the relevant position can instead shrink as $1/N$.
+For a batch of $N$ statements, sublinear work means that the fraction of the batch read tends to zero as $N$ grows. In \study{2}, this needs a positive rate gap, valid sampling and cheap context. For a single omission the chance of hitting the relevant position can instead shrink as $1/N$.
 
 \subsection*{What differential testing changed}
 The \href{\record/experiments/01_rubinfeld_sublinear_oversight_taxonomy_and_pilot_start_14Dec2026/dt_assumption_registry.md}{assumption registry} connects each observation to the mathematical model. Each revision makes the condition for using a bound more explicit.
@@ -28,14 +28,9 @@ A variance bound alone cannot predict majority accuracy.\\
 
 \subsection*{What would change the conclusion?}
 \textbf{Specification coverage.}
-Studies 11--19 closed A4, A5, and A6 across 13 frontier-judge panels, verified constructive dual-witness zero-FP recovery on frozen structured benchmarks (0/94 unique clean FP, 0/282 evals; 31.5x--47.6x query savings), blinded live pure-Lean \texttt{P12} (0/10 FP, 20/20 sens.; 23.2x--26.9x wall-clock and 4.38x--4.44x token-proxy savings), non-replicated modular scaling ($-0.9935$ / $-0.9888$) vs.\ kernel \texttt{Init}+\texttt{Std} hub growth ($-0.3259$) and bounded-ball decay ($-0.7443$), $r=5$ persistent-FP repeat barriers (ICC 0.78--0.87), hardened wild semantic counterexample synthesis (\texttt{P11} 5/20 = 25.0\% at 0/20 empirical FP; unseen 461-theorem \texttt{P13b} 11/13 = 84.6\% Gemini 4 and 6/13 = 46.2\% GPT-6 Astra file-only), and pre-registered contract-aligned \texttt{P13b} synthesis lifting \emph{all three} independent frontier companies (Gemini 4, GPT-6 Astra, Claude Opus 5.5) to 13/13 (100.0\%, Astra $p_{\mathrm{Holm}}=0.015625$, 0/39 clean FP, 26/26 adversarial exploits blocked under two-process OS isolation, 14.83x--21.06x balanced / 24.29x--39.07x reweighted CP95 modeled savings).
-Remaining open gates: automating Mathlib-level \texttt{SpecPred} extraction directly from arbitrary wild files without hand-projected pure \texttt{Init}+\texttt{Std} templates, expanding beyond 13 defective wild tasks, and empirically timing human review costs ($h = 100\times$ is currently parameterized).
+On structured panels there were no alarms on 94 unique clean files. Each of three models found 13/13 planted omissions with hand-written contracts on the same 13 tasks. On human-rated files the strongest tested method flagged 5/20 low scores. In Studies 21--22, automatic extraction recovered 76/100 originals and all three archived programs fit on 9/13 tasks. A useful next test would require proof of every retained native obligation and a verified in-domain disagreement on new tasks, counting unsupported files as misses. Study 23 explains why this denominator matters.
 
 \textbf{Training decisions.} Freeze a predictor before collecting independent blends. Compare with fixed HL under matched training seeds and reserve new prompts. In the released panel, 350 of 1,024 prompts at 14B also appeared at 8B. No evaluation IDs matched training IDs exactly, but 14/1,000 evaluation prompts reached word five-gram Jaccard similarity of at least 0.7. \negative{New-run generalization\enspace NOT\_ESTABLISHED.}
 
 \subsection*{Reproduction and proof scope}
-Experiments 01--14 and 20 use archived observations / deterministic exact math with no new inference or training; Experiments 15--19 execute blinded zero-spend local CLI evaluations with saved receipts (full untruncated per-attempt receipts in Experiment 19).
-The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} imports fourteen modules.
-All 163 tracked declarations (113 general theorems, 47 numeric/conditional instances, and 3 tracked definitions) compile cleanly with standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only.
-They establish conditional mathematical statements; empirical labels, parsers, sampling assumptions, and numerical fits remain outside the Lean proofs.
-See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.
+The \href{\record/lean/SublinearOversight.lean}{Lean 4.36.0 root} checks 168 declarations in 15 modules under the standard axioms. The proofs rely on assumptions about labels, sampling and extraction. See the \audit{} and \href{\repo/blob/main/paper_latex_and_notes/README.md}{reproduction guide}.

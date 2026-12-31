@@ -1,0 +1,34 @@
+%% title: How much can theorem headers recover?
+%% result-date: 12-30-2026
+%% result-time: 15:36
+%% experiment: 22_mathlib_statement_only_recovery_start_30Dec2026
+%% headline: Reprocessing failures added 16 files. The combined method covered 76/100 originals.
+\label{sec:exp22}
+The first method compiles an entire file even though the reviewer only wants the statements. We tested a fallback on every failed original, including timeouts. We designed it after observing 12 successes in the first 24 originals. We froze the second plan before collecting any second-pass measurements.
+
+\subsection*{Retain the statement without asserting it}
+For each named proposition $T$ we check the reflexive equivalence $T\leftrightarrow T$ under the original binders, then remove the wrapper. Definitions and scopes remain. The compiler skips examples and diagnostics and permits fresh theorem universe parameters. The kernel equality now concerns re-elaborated headers. It cannot certify equivalence with every original environment.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrrrrl@{}}
+\toprule
+Check & Pass/all & Tasks & 95\% range & Min. & Decision \\
+\midrule
+Recovery among failures & 16/40 & 18 & 24.4--56.5\% & 20 & \negative{Not supported} \\
+Either route reconstructs & 76/100 & 25 & 65.0--86.0\% & 80 & \negative{Not supported} \\
+Three programs fit after either route & 9/13 & 13 & 46.2--92.3\% & 11 & \negative{Not supported} \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Higher counts are better. The decision uses the fixed minimum. Intervals are the 2.5th and 97.5th percentiles of 10,000 bootstrap draws of whole tasks with replacement, sorted identifiers, file-weighted ratios, linear quantiles and NumPy seed 20261230 reset per check. They describe task mix, excluding machine-load uncertainty.}
+
+\subsection*{What changed on the same files?}
+The fallback added 501 statements, 213 linked to the selected function. Coverage on the human-rated subset changed from 18/40 to 28/40. The new method bundles several changes and the compiler load varied. Neither the improvement nor individual failures can be attributed to any single change.
+
+\textbf{Remaining failures.} Five files failed name resolution and five failed the wrapper check. Three required extra axioms and three lacked targets. Parsing, header errors and polymorphic targets accounted for two each. One left a residual reference and one timed out. These files need separate treatment if their defects might differ from those on the supported files.
+
+\subsection*{Unchanged programs after both passes}
+Of 39 programs on 13 shared tasks, 28 fit, six had incompatible types, two failed to compile and three had no contract. On one recovered task only the Opus program compiled. The Gemini and Astra programs used \texttt{String.ofList}, unavailable in the pinned environment. The count of tasks where all three fit therefore remained at 9/13. This measures portability. Proving the recovered requirements is a separate step.
+
+\note{After five provisional rows we corrected scoped declaration handling and rejection of generated lemmas. Only corrected rows count. One additional local CPU worker ran Lean and Mathlib 4.22.0 with a 120-second limit, totaling 423.0 seconds across recovery attempts and 22.2 across type checks. No new model calls or paid spend.}
+\sourcecommit{e91f30d}

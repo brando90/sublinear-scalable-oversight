@@ -1,0 +1,35 @@
+%% title: How many unsupported files need inspection?
+%% result-date: 12-30-2026
+%% result-time: 15:41
+%% experiment: 23_unsupported_file_review_budget_start_30Dec2026
+%% headline: With one hidden omission and no false alarms, 95\% detection needs 23 inspections among 24 unsupported files.
+\label{sec:exp23}
+Suppose $H$ files lack an automatic contract and any $B$ of them could hide omissions. Fix the set of unsupported files. Until an omission is seen, the reviewer receives the same observations as on a clean collection. Even a perfect reviewer may have to read nearly every unsupported file.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}XXrr@{}}
+\toprule
+Unsupported & Hidden & Allow 5\% clean alarms & No clean alarms \\
+\midrule
+24 & 1 & 23 & 23 \\
+24 & 5 & 10 & 10 \\
+100 & 1 & 95 & 95 \\
+100 & 5 & 44 & 45 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Smallest worst-case number of distinct files inspected for at least 95\% detection at each possible placement. Smaller is cheaper. The first two rows use the failure count from Study 22. All defect placements are hypothetical.}
+
+\subsection*{Counting misses two ways}
+\formal{UnsupportedReview}
+Let $n>0$ equally likely seeds index rows and $M$ possible placements index columns. Count one miss when a seed accepts a defective placement. At least $cn/20$ seeds accept clean input, where $c=19$ permits 5\% false alarms and $c=20$ permits none. Suppose each such row has at least $L$ misses. Each column can have at most $n/20$ misses. Lean checks the finite implication
+\[
+  cnL/20 \le \text{total misses}\le nM/20 \quad\Longrightarrow\quad cL\le M.
+\]
+For one omission this gives $19r\ge18H$ or $20r\ge19H$ with inspection cap $r$.
+
+\subsection*{Why the bound is tight}
+Analytically, an accepting clean path reading at most $r$ files misses at least $L=\binom{H-r}{B}$ of $M=\binom{H}{B}$ placements. Alarm with probability $1-c/20$ independently, then on remaining paths sample $r$ files uniformly without replacement and reject on a hit. The miss probability is $cL/(20M)$. The independent alarm describes an extremal rule. A sound witness uses $c=20$.
+
+\note{Two exact CPU calculations agreed for 10,100/10,100 budgets through $H=100$. Enumeration checked 240/240 matrices through $H=8$ (86,870 pairs). No sampling intervals, significance tests, inference or paid spend. The coupling assumption and the combinatorial interpretation of $L$ are analytical.}
+\sourcecommit{1d4f457}

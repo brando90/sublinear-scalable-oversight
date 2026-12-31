@@ -1,10 +1,13 @@
 """Automated verifier for the 8-page ICML 2027 manuscript, anonymity, and receipt consistency."""
 from __future__ import annotations
 
+from collections import Counter
 import csv
 import json
+import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parent
@@ -29,6 +32,8 @@ def check_pdf_pages(pdf: Path, label: str) -> None:
 
 def check_anonymity(pdf: Path) -> None:
     txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+    txt += subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+    txt += subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
     pat = r"\b(Brando|Miranda|brando90|Stanford|skampere|TTJ\d*|Trustworthy Theorem|VeriBench|VB256|Anarres|native-heavy|check_theorems_12|check_theorems_15|check_theorems_16|check_theorems_17|verifier16|E09_MAIN)\b|PROTOCOL\.md"
     leaks = re.findall(pat, txt, flags=re.I)
     assert not leaks, f"{pdf.name}: double-blind anonymity leak(s): {sorted(set(leaks))}"
@@ -37,19 +42,63 @@ def check_anonymity(pdf: Path) -> None:
 
 def check_log_clean(log_path: Path, label: str) -> None:
     text = log_path.read_text(errors="replace")
-    undef_ref = re.findall(r"LaTeX Warning: Reference .* undefined", text)
-    undef_cit = re.findall(r"LaTeX Warning: Citation .* undefined", text)
-    assert not undef_ref, f"{label}: undefined refs: {undef_ref}"
-    assert not undef_cit, f"{label}: undefined citations: {undef_cit}"
-    overfull = [float(x) for x in re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", text)]
-    severe = [x for x in overfull if x > 5.0]
-    print(f"{label}: 0 undefined refs/cits; max overfull hbox = {max(overfull) if overfull else 0.0:.2f}pt (severe >5pt: {len(severe)})")
-    assert not severe, f"{label}: severe overfull hboxes > 5pt: {severe}"
+    problems = [line for line in text.splitlines() if re.search(
+        r"Overfull \\[hv]box|(?:citation|reference).*(?:undefined|multiply defined)|"
+        r"undefined (?:references|citations)|Rerun to get|^! |Missing character:", line, re.I)]
+    assert not problems, f"{label}: problems in final LaTeX pass: {problems}"
+    print(f"{label}: 0 overfull boxes, undefined references or citations.")
+
+
+def check_native_counts(body, app):
+    """Check each new row as a unit, including the threshold and interval."""
+    for exp in (21, 22):
+        folder, = (ROOT / "experiments").glob(f"{exp}_*")
+        gates = json.loads((folder / "results/census/summary.json").read_text())["gates"]
+        for gate, g in gates.items():
+            frac = f"{g['count']}/{g['n']}"
+            lo, hi = g["ci95"]
+            interval = f"{100*lo:.1f}--{100*hi:.1f}"
+            decision = g["verdict"].replace("_", r"\_")
+            tail = f"& {frac} & {g['tasks']} & {interval} & {g['minimum']} & " + decision
+            rows = [line for line in app.splitlines() if line.startswith(gate + " & ")]
+            assert len(rows) == 1 and tail in rows[0], (gate, tail, rows)
+            if gate in ("H21a", "H21d", "H22b", "H22c"):
+                assert frac in body, (gate, frac)
+    first = next((ROOT / "experiments").glob("21_*/results/census"))
+    second = next((ROOT / "experiments").glob("22_*/results/census"))
+
+    def ledger(path):
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+    orig = [r for r in ledger(first / "extraction.jsonl") if r["panel"] == "original"]
+    follow = ledger(second / "recovery.jsonl")
+    assert [r["id"] for r in follow] == [r["id"] for r in orig if r["status"] != "pass"]
+    why = {"universes": "Unsupported universes", "timeout": "Timeout",
+           "source_error": "Source error", "no_target": "No target function",
+           "inventory": "Unresolved inventory", "no_link": "No link to target",
+           "residual": "Residual reference"}
+    attempted = Counter(r["initial"] for r in follow)
+    recovered = Counter(r["initial"] for r in follow if r["status"] == "pass")
+    assert attempted.keys() == why.keys()
+    for key, title in why.items():
+        n, k = attempted[key], recovered[key]
+        assert f"{title} & {n} & {k} & {n-k} " in app
+    direct, linked, total = [sum(len(r.get(field, [])) for r in orig)
+                             for field in ("direct", "linked", "inventory")]
+    assert f"{direct} of {total:,} named statements" in app
+    assert f"linked count to {linked}" in app
+    extra = sum(len(r.get("linked", [])) for r in follow)
+    assert f"added {extra} linked statements" in app
+    p11 = {r["id"] for r in orig if r["p11"]}
+    n1 = sum(r["status"] == "pass" and r["id"] in p11 for r in orig)
+    n2 = n1 + sum(r["status"] == "pass" and r["id"] in p11 for r in follow)
+    assert f"from {n1}/{len(p11)} to {n2}/{len(p11)}" in app
 
 
 def check_receipt_numbers() -> None:
     body = (PAPER_DIR / "paper_body.tex").read_text()
     app = (PAPER_DIR / "appendix.tex").read_text()
+    check_native_counts(body, app)
     full = body + "\n" + app
 
     s11 = json.loads((ROOT / "experiments/11_multiclass_margin_calibrated_and_witness_certified_audit_start_25Dec2026/results/summary.json").read_text())
@@ -81,7 +130,7 @@ def check_receipt_numbers() -> None:
     assert f"{p8_1_lo} / {p8_1_pt}" in body, f"Missing exact P8 eps=1% cell {p8_1_lo} / {p8_1_pt}"
     assert "107.5" not in full, "Stale 107.5x ratio found in manuscript!"
     assert r"\usepackage[preprint]{icml2027}" in (PAPER_DIR / "main_arxiv.tex").read_text(), "main_arxiv.tex must use [preprint]!"
-    for stale in ("9,884", "9,920", "162"):
+    for stale in ("9,884", "9,920", "162 Lean", "162 checked", "162 decl"):
         assert stale not in full, f"Stale non-exact number found in manuscript: {stale}"
 
     # Exp 11 & 12
@@ -121,7 +170,27 @@ def check_receipt_numbers() -> None:
     assert f"{g17['persistent_5of5_count']}/24" in full
     assert f"{c17['persistent_5of5_count']}/24" in full
     assert f"{g17['by_r']['r5']['q_tot_emp_unan_eps1']:,}" in full
-    assert "163" in full and "14" in full
+    assert "168 checked declarations" in body and "168 tracked declarations" in app
+    assert "15 modules" in body and "15 modules" in app
+    review, = (ROOT / "experiments").glob("23_*")
+    finite = json.loads((review / "results/summary.json").read_text())
+    for field in ("budget_cells", "matrices"):
+        n = finite[field]
+        assert f"{n:,}/{n:,}" in app
+    assert f"{finite['pairs']:,} pairs" in app
+    example = json.loads((review / "results/illustration.json").read_text())
+    h = json.loads(next((ROOT / "experiments").glob("22_*/results/census/summary.json")).read_text())["gates"]["H22b"]
+    if example["conditional"]:
+        one = example["conditional"][0]
+        assert one["hidden"] == 1 and one["unsupported"] == h["n"] - h["count"]
+        assert f"{one['zero_alarms']} of the {one['unsupported']} unsupported files" in body
+        five = example["conditional"][1]
+        assert five["hidden"] == 5 and f"With five omissions the minimum is {five['zero_alarms']}." in body
+    ref1, ref5 = example["reference"]
+    assert ref1["allowed_5pct"] == ref1["zero_alarms"]
+    assert f"one omission needs {ref1['zero_alarms']} inspections" in app
+    assert f"Five omissions need {ref5['allowed_5pct']} at $c=19$ and {ref5['zero_alarms']} at $c=20$" in app
+    assert not any(tag in full for tag in ["KONE","KTWO","KEXPORT","KFIT","KREVIEW","NATIVETABLE"])
     assert not re.search(r"(?<![,{}])\b151\b(?!\.\d)", full), "Stale 151 Lean declaration count found in manuscript!"
     assert not re.search(r"(?<![,{}])\b145\b(?!\.\d)", full), "Stale 145 Lean declaration count found in manuscript!"
     assert not re.search(r"(?<![,{}])\b136\b(?!\.\d)", full), "Stale 136 Lean declaration count found in manuscript!"
@@ -181,15 +250,41 @@ def check_receipt_numbers() -> None:
         assert raw_tag not in full, f"Raw internal tag leaked into manuscript: {raw_tag}"
     assert "AGY" not in full, "Internal shorthand AGY leaked into manuscript!"
     assert "`" not in body and "`" not in app, "Found stray Markdown backtick in LaTeX source!"
-    print(f"Receipt number & exact-consistency checks (Exps 11-20 + 14 Lean modules [163 decls], Abstract={len(abs_words)}w): PASS")
+    print(f"Receipt number & exact-consistency checks (Exps 11-23 + 15 Lean modules [168 decls], Abstract={len(abs_words)}w): PASS")
+
+
+def check_final_pass(target: str) -> None:
+    """Ignore stale build products. Never overwrite the reader's LaTeX intermediates."""
+    log_root = os.getenv("PAPER_LOG_ROOT")
+    if log_root:
+        out = Path(log_root) / target
+        check_log_clean(out / f"{target}.log", target)
+        assert (out / f"{target}.pdf").read_bytes() == (PAPER_DIR / f"{target}.pdf").read_bytes()
+        return
+    log = PAPER_DIR / f"{target}.log"
+    inputs = [PAPER_DIR / name for name in (f"{target}.tex", "appendix.tex", "paper_body.tex",
+                                             "references.bib", "icml2027.sty", f"{target}.pdf")]
+    if log.exists() and all(log.stat().st_mtime_ns >= f.stat().st_mtime_ns for f in inputs):
+        check_log_clean(log, target)
+        return
+    with tempfile.TemporaryDirectory(prefix="oversight-paper-") as temp:
+        out = Path(temp)
+        result = subprocess.run(["latexmk", "-g", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                                 f"-outdir={out}", f"{target}.tex"], cwd=PAPER_DIR, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+        assert result.returncode == 0, result.stdout[-1500:]
+        check_log_clean(out / f"{target}.log", target)
+        def pages(folder):
+            return subprocess.check_output(["pdftotext", "-layout", str(folder / f"{target}.pdf"), "-"])
+        assert pages(out) == pages(PAPER_DIR), f"{target}.pdf does not match a fresh build"
 
 
 def main() -> None:
     check_pdf_pages(PAPER_DIR / "main.pdf", "main.pdf (ICML 2027 anonymous)")
     check_pdf_pages(PAPER_DIR / "main_arxiv.pdf", "main_arxiv.pdf (preprint)")
     check_anonymity(PAPER_DIR / "main.pdf")
-    check_log_clean(PAPER_DIR / "main.log", "main.log")
-    check_log_clean(PAPER_DIR / "main_arxiv.log", "main_arxiv.log")
+    for target in ("main", "main_arxiv"):
+        check_final_pass(target)
     check_receipt_numbers()
     print("ALL ICML PAPER CHECKS PASSED.")
 

@@ -1,16 +1,16 @@
 \section{Complete Lean 4.36.0 Formalization Inventory}
 \label{app:lean}
 
-All 14 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 32 jobs, zero warnings, zero placeholders).
-Our automated Lean verification script checks all 163 tracked declarations (113 general theorems, 47 numeric/conditional theorem instances---37 unconditional satisfiability/semantics witnesses and 10 conditional/parameterized instances---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+All 15 modules are imported through the single root \texttt{lean/SublinearOversight.lean} and compiled cleanly under pinned toolchain \texttt{leanprover/lean4:v4.36.0} (\texttt{lake build}, 34 jobs, zero warnings, zero placeholders).
+Our automated Lean verification script checks all 168 tracked declarations (117 general theorems, 48 numeric/conditional theorem instances---38 unconditional satisfiability/semantics witnesses and 10 conditional/parameterized instances---plus 3 tracked definitions) via \texttt{\#print axioms}, confirming every declaration depends solely on the standard Lean axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{table*}[t]
 \centering
-\caption{Complete 14-module Lean 4.36.0 declaration inventory (163 checked declarations: 113 general theorems, 47 numeric/conditional instances, 3 tracked definitions).}
+\caption{Complete 15-module Lean 4.36.0 declaration inventory (168 checked declarations: 117 general theorems, 48 numeric/conditional instances, 3 tracked definitions).}
 \label{tab:app_lean}
 \vspace{2pt}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
 \toprule
 Module & Decls & Key Proved Declarations \\
@@ -29,6 +29,7 @@ Module & Decls & Key Proved Declarations \\
 \texttt{VilleAndAdaptive} & 15 & \texttt{stoppedRejectMass\_nonneg}, \texttt{stoppedRejectMass\_eq\_sumBits}, \texttt{ville\_maximal\_supermartingale}, \texttt{ville\_anytime\_crossing\_bound}, \texttt{betting\_wealth\_supermartingale}, \texttt{betting\_evalue\_anytime\_40}, \texttt{shift\_breaks\_supermartingale\_drift}, \texttt{multiprobe\_witness\_zero\_fp}, \texttt{multiprobe\_miss\_contraction}, \texttt{multiprobe\_unverified\_fp\_blowup}, \texttt{identity\_aware\_repeat\_vs\_witness\_crossover}, 4 instances \\
 \texttt{IdentityAwareLimits} & 31 & \texttt{bernoulli\_union\_int}, \texttt{identity\_aware\_indep\_clean\_fp\_bound}, \texttt{identity\_aware\_indep\_95\_clean\_gate}, \texttt{identity\_aware\_indep\_detect\_bound}, \texttt{identity\_aware\_indep\_joint\_95}, \texttt{persistent\_mixture\_fp\_floor}, \texttt{persistent\_mixture\_fp\_le\_denom}, \texttt{persistent\_fp\_any\_unanimous\_aggregator\_floor}, \texttt{identity\_aware\_1strike\_persistent\_collapse}, \texttt{identity\_aware\_persistent\_le\_cam\_lower\_bound\_95}, \texttt{identity\_aware\_persistent\_repeat\_penalty}, \texttt{identity\_aware\_persistent\_vs\_witness\_certified\_95}, \texttt{adaptAcceptMass\_bounds}, \texttt{adaptFalsePos\_complement\_identity}, \texttt{le\_cam\_two\_point\_weighted}, \texttt{noisy\_two\_sided\_weighted\_it\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_distinct\_items\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_total\_calls\_lower\_bound\_95}, \texttt{identity\_aware\_adaptive\_vs\_witness\_certified\_95}, \texttt{mixAcceptMass\_bounds}, \texttt{identity\_aware\_randomized\_adaptive\_distinct\_items\_lower\_bound\_95}, \texttt{identity\_aware\_randomized\_adaptive\_total\_calls\_lower\_bound\_95}, \texttt{identity\_aware\_unbounded\_repeats\_oracle\_lower\_bound\_95}, \texttt{identity\_aware\_unbounded\_repeats\_vs\_witness\_certified\_95}, 7 instances \\
 \texttt{TolerantAudit} & 12 & \texttt{tolerant\_one\_strike\_false\_reject\_blowup}, \texttt{tolerant\_witness\_it\_lower\_bound\_95}, \texttt{tolerant\_noisy\_scalar\_it\_lower\_bound\_95}, \texttt{tolerant\_witness\_block\_quarter\_error}, \texttt{majority\_23\_blocks\_lt\_5pct}, \texttt{tolerant\_witness\_unconditional\_separation\_95}, \texttt{witness\_distance\_lower\_cert\_chernoff}, \texttt{witness\_distance\_upper\_cert\_chernoff}, 4 instances \\
+\texttt{UnsupportedReview} & 5 & \texttt{review\_bound\_95}, \texttt{review\_bound\_zero\_alarm}, \texttt{singleton\_review\_95}, \texttt{singleton\_review\_zero\_alarm}, \texttt{singleton\_review\_examples} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -51,7 +52,7 @@ Because the prior wild executable sandbox checked source--mutant disagreement wi
 Table~\ref{tab:app_exp12_scale} reports the complete non-replicated \specbench{} scaling curve across all 7 organic corpus sizes ($M \in \{16, \dots, 896\}$ distinct gold Lean 4 files, zero file replication, 50-draw averages at every scale including $M=896$, seed 20261225).
 Table~\ref{tab:app_exp12_pareto} gives the exact valid 95\%/5\% asymmetric cost comparison across fleet sizes $N \in [100, 100{,}000]$ at $w = 5\times$ witness overhead and $h = 100\times$ human-to-judge cost ratio, explicitly marking 1-pass noisy scalar scans infeasible where exact finite-fleet convolution falls below 95\% detection.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Non-replicated real \specbench{} Lean 4 corpus scaling (Experiment 12A, 896 gold files, 14,373 decls, 6,199 \texttt{theorem}/\texttt{lemma} decls, 50-draw averages at every scale).}
 \label{tab:app_exp12_scale}
@@ -73,7 +74,7 @@ $M$ & Decls $N$ & Cone (d/tok) & Frac & Cached $q$=30 & Idx+$C_{\mathrm{idx}}$ &
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Valid 95\%/5\% finite-fleet hypergeometric queries and asymmetric costs in scalar-judge units ($w=5\times$, $h=100\times$, Experiment 12B). Infeas.\ denotes 1-pass noisy scalar detection $< 95\%$.}
 \label{tab:app_exp12_pareto}
@@ -179,7 +180,7 @@ Experiment 18 (288 completed evaluation rows across Gemini 4 Neon Medium and GPT
 \begin{itemize}
 \itemsep0.1em
 \item \textbf{\texttt{P11} structural stratification and Lean C1 lift:} Structural auditing separates the 20 low-rated \texttt{P11} files into 5 defects in our three targeted formal classes (3 missing entrypoint, 1 vacuous \texttt{: True}, 1 unbounded-\texttt{Pre} fuel truncation \texttt{item011} starting at $n=12$, pigeonhole collapse $n \ge 51$), 1 \texttt{Pre}-narrowed file (\texttt{item051}), and 14 files containing explicit non-vacuous entrypoint-referencing \texttt{Post\_prop}/equivalence theorems (not exhaustively proved complete). Channel C1 compiles the candidate's actual extracted Lean definitions in Lean 4.36.0 (0.34s--0.36s, proving \texttt{Pre 51} and \texttt{prime\_fib 51 = 2} while blocking Artifact \#94) and runs isolated Python at the same $n=51$ first (falling back to AST-verified unbounded monotone Fibonacci loop inspection on timeout---scoped as empirical 0/20 clean FP rather than formal fleet-level $\alpha_{\mathrm{cert}}=0$, so listed 1-strike budgets are conditional on zero true FP), lifting Gemini 4 single-shot recall to \textbf{5/20 (25.0\% [8.7\%, 50.0\%])} = \textbf{5/5} targeted-class capture (\textbf{0/20} empirical clean FP, 1,180 conditional mixture queries at $N=10^4,\varepsilon=1\%$, 8.28$\times$ below 9,776; exact with-replacement CP95/pt: 287/119 at $\varepsilon=10\%$, 2,877/1,197 at $\varepsilon=1\%$). GPT-6 Astra also verified \texttt{item011} via C1 + \texttt{item093} (2/20 raw single-shot by omitting \texttt{x\_args} on the three missing-entrypoint files; 0/20 clean FP).
-\item \textbf{Held-out \texttt{P13b} strict whole-file multi-theorem suite (outcome-informed post-Run-1 \texttt{AMENDMENT\_01}; 26 unseen files, 461 theorems: 3--53 total / 2--13 entrypoint-referencing on defective files, 8--39 on clean controls):} Hardened template-bound Lean 4.36.0 verification (pre-JSON in-subprocess exact Python return-type equality, pre-elaborated \texttt{trusted\_x}/\texttt{trusted\_pre}/\texttt{trusted\_y} defs before single-\texttt{def} \texttt{f\_bug} blocking \texttt{instance}/macro hijacking, universal $\forall$ clean \texttt{SpecPred} templates on all 13 clean controls, generic standard Lean tactics only; defective \texttt{SpecPred} models universal \texttt{Post\_prop}/\texttt{theorem} obligations excluding concrete \texttt{example} lines; file-only prompting hides \texttt{SpecPred} helper names, so unverified misses mix semantic difficulty with proof-interface mismatch) enforces \textbf{0/13 (0.0\%, CP95 20.6\%) clean FP} on both families (blocking Gemini 4's 1/13 raw clean false alarm) while achieving \textbf{11/13 (84.6\% [61.5\%, 100.0\%])} verified recall on Gemini 4 (13/13 raw proposals; 1.642$\times$ balanced / 1.205$\times$ $\varepsilon=1\%$ reweighted modeled wall ratio, 1.24$\times$ chars; 348/499 exact hyp.\ queries, with-replacement CP95/pt 50/34 at $\varepsilon=10\%$ and 507/353 at $\varepsilon=1\%$; \textbf{11.93$\times$ balanced / 16.25$\times$ reweighted CP95 / 17.11$\times$ point modeled wall savings} vs.\ 9,776; plain scalar uniform CP95 infeasible) and \textbf{6/13 (46.2\% [15.4\%, 76.9\%])} on GPT-6 Astra (0/13 FP vs.\ scalar 1/13 FP at 92.3\% recall; 639/1,317 exact hyp.\ queries, with-replacement 133/64 and 1,337/648; 2.32$\times$ bal / 15.16$\times$ rewt CP95 modeled savings at 3.205$\times$ bal / 0.490$\times$ rewt wall ratio).
+\item \textbf{Held-out \texttt{P13b} strict whole-file multi-theorem suite (outcome-informed post-Run-1 \texttt{AMENDMENT\_01}; 26 unseen files, 461 theorems: 3--53 total / 2--13 entrypoint-referencing on defective files, 8--39 on clean controls):} Hardened template-bound Lean 4.36.0 verification (pre-JSON in-subprocess exact Python return-type equality, pre-elaborated \texttt{trusted\_x}/\texttt{trusted\_pre}/\texttt{trusted\_y} defs before single-\texttt{def} \texttt{f\_bug} blocking \texttt{instance}/macro hijacking, universal $\forall$ clean \texttt{SpecPred} templates on all 13 clean controls, generic standard Lean tactics only; defective \texttt{SpecPred} models universal \texttt{Post\_prop}/\texttt{theorem} obligations excluding concrete \texttt{example} lines; file-only prompting hides \texttt{SpecPred} helper names, so unverified misses mix semantic difficulty with proof-interface mismatch) yielded \textbf{0/13 (0.0\%, CP95 20.6\%) clean FP} on both families (blocking Gemini 4's 1/13 raw clean false alarm) while achieving \textbf{11/13 (84.6\% [61.5\%, 100.0\%])} verified recall on Gemini 4 (13/13 raw proposals; 1.642$\times$ balanced / 1.205$\times$ $\varepsilon=1\%$ reweighted modeled wall ratio, 1.24$\times$ chars; 348/499 exact hyp.\ queries, with-replacement CP95/pt 50/34 at $\varepsilon=10\%$ and 507/353 at $\varepsilon=1\%$; \textbf{11.93$\times$ balanced / 16.25$\times$ reweighted CP95 / 17.11$\times$ point modeled wall savings} vs.\ 9,776; plain scalar uniform CP95 infeasible) and \textbf{6/13 (46.2\% [15.4\%, 76.9\%])} on GPT-6 Astra (0/13 FP vs.\ scalar 1/13 FP at 92.3\% recall; 639/1,317 exact hyp.\ queries, with-replacement 133/64 and 1,337/648; 2.32$\times$ bal / 15.16$\times$ rewt CP95 modeled savings at 3.205$\times$ bal / 0.490$\times$ rewt wall ratio).
 \item \textbf{Retained Run 1 \texttt{P13a} (540 theorems: 5--73 total / 3--29 entrypoint defective; contract-only omission with auxiliary \texttt{f=f\_imp} lemmas intact):} Gemini 4 achieved \textbf{0/13 clean FP} (1 raw FP blocked by Lean) and \textbf{9/13 (69.2\%)} verified recall (8.98$\times$ CP95 bal / 14.58$\times$ point savings), whereas GPT-6 Astra explicitly cited leftover \texttt{equivalence\_thm} lemmas as closing the whole-file gap on 8/13 files (0/13 FP, 0/13 witness flags; 1/13 scalar FP), documenting whole-file redundancy vs.\ \texttt{Post\_prop} contract gaps (Figure~\ref{fig:app_exp18}).
 \end{itemize}
 
@@ -193,11 +194,11 @@ Experiment 18 (288 completed evaluation rows across Gemini 4 Neon Medium and GPT
 \section{Experiment 19 Extended Results: Pre-Registered Three-Family Contract-Aligned Synthesis and 26-Exploit Two-Process Soundness Audit}
 \label{app:exp19}
 
-Experiment 19 (pre-registered prior to inference with verbatim prompts, model variants/flags, pinned dataset SHA-256, and Holm--Bonferroni multiple-comparison plan; \$0.00 paid spend, seed 20261229, 104/104 first-attempt completions with full untruncated per-attempt receipts and 0/78 offline Lean 4.36.0 witness replay discrepancies) isolates and closes Experiment 18's hidden-\texttt{SpecPred} interface confound on \texttt{P13b} (26 unseen wild multi-theorem files across 13 tasks, 461 theorems, Exp 16 AST = 0/13) across three independent frontier companies while hardening verifier process isolation:
+Experiment 19 (pre-registered prior to inference with verbatim prompts, model variants/flags, pinned dataset SHA-256, and Holm--Bonferroni multiple-comparison plan; \$0.00 paid spend, seed 20261229, 104/104 first-attempt completions with full untruncated per-attempt receipts and 0/78 offline Lean 4.36.0 witness replay discrepancies) tests the effect of exposing the projected contract used by Experiment 18 on \texttt{P13b} (the same 26 files across 13 tasks as in Experiment 18, 461 theorems, Exp 16 AST = 0/13) across three independent frontier companies while hardening verifier process isolation:
 \begin{itemize}
 \itemsep0.1em
-\item \textbf{Soundness under exposed contracts and two-subprocess separation (\texttt{H19a}: SUPPORTED):} Even when \texttt{SpecPre} and \texttt{SpecPred} are supplied verbatim in the prompt, Gemini 4 Neon Medium, GPT-6 Astra, and Claude Opus 5.5 all achieve \textbf{0/13 (0.0\%, CP95 20.58\%) clean FP} (0/39 clean evaluations; even raw predictions 0/13 on all three families). Separating trusted \texttt{source.py} execution and untrusted \texttt{f\_bug} execution into two separate \texttt{python3 -I} subprocesses (with parent-process exact typed-envelope comparison and Lean 4.36.0 \texttt{f\_bug trusted\_x = trusted\_y} verification rejecting any forged candidate output under universal clean \texttt{SpecPred}s) blocks \textbf{26/26 (0 bypasses)} adversarial payloads (including candidate \texttt{json.dumps} monkey-patching, pre-JSON \texttt{tuple}-vs-\texttt{list} and \texttt{bool}-vs-\texttt{int} checks, pre-elaborated \texttt{trusted\_x}/\texttt{trusted\_y} blocking \texttt{OfNat} \texttt{instance} hijacks, single-\texttt{def} + banned \texttt{private}/\texttt{protected}/\texttt{where}, \texttt{x\_lean} decoupling, and universal clean lookup-table mutants). Note that exposing \texttt{SpecPred} supplies a concise projected contract digest alongside resolving proof-interface naming, so pairing Exp 18 (file-only) and Exp 19 (contract-aligned) brackets wild synthesis recall.
-\item \textbf{Interface-mismatch removal lift (\texttt{H19b}: SUPPORTED):} Exposing \texttt{SpecPre}/\texttt{SpecPred} lifts \emph{both} Part A families to \textbf{13/13 (100.0\%, CP95 $s_{\mathrm{lo}}=79.42\%$)} Lean 4.36.0-verified recall: GPT-6 Astra jumps from 6/13 (46.2\%) to \textbf{13/13 (100.0\%)} (+7 gained, 0 lost; exact one-sided paired McNemar $p=0.0078125$, exact Holm--Bonferroni $m=2$ $p_{\mathrm{Holm}}=0.015625 < 0.05$), and Gemini 4 jumps from 11/13 (84.6\%) to \textbf{13/13 (100.0\%)} (+2 gained on \texttt{task\_04} and \texttt{task\_22}, 0 lost; $p=p_{\mathrm{Holm}}=0.25$); the descriptive pooled count is +9/0 across 7 distinct tasks. Exact with-replacement witness budgets drop to \textbf{37/29} ($\varepsilon=10\%$) and \textbf{376/299} ($\varepsilon=1\%$; hypergeometric \textbf{371/294}), yielding \textbf{21.06$\times$ bal / 33.34$\times$ rewt} (Gemini 4; 1.251$\times$/0.790$\times$ wall, 0.931$\times$ chars) and \textbf{14.83$\times$ bal / 39.07$\times$ rewt} (GPT-6 Astra; 1.776$\times$/0.674$\times$ wall, 1.111$\times$ chars) CP95 modeled wall savings vs.\ noisy scalar (9,776; plain scalar uniform CP95 box remains infeasible).
+\item \textbf{Soundness under exposed contracts and two-subprocess separation (\texttt{H19a}: SUPPORTED):} Even when \texttt{SpecPre} and \texttt{SpecPred} are supplied verbatim in the prompt, Gemini 4 Neon Medium, GPT-6 Astra, and Claude Opus 5.5 all achieve \textbf{0/13 (0.0\%, CP95 20.58\%) clean FP} (0/39 clean evaluations; even raw predictions 0/13 on all three families). Separating trusted \texttt{source.py} execution and untrusted \texttt{f\_bug} execution into two separate \texttt{python3 -I} subprocesses (with parent-process exact typed-envelope comparison and Lean 4.36.0 \texttt{f\_bug trusted\_x = trusted\_y} verification rejecting any forged candidate output under universal clean \texttt{SpecPred}s) blocks \textbf{26/26 (0 bypasses)} adversarial payloads (including candidate \texttt{json.dumps} monkey-patching, pre-JSON \texttt{tuple}-vs-\texttt{list} and \texttt{bool}-vs-\texttt{int} checks, pre-elaborated \texttt{trusted\_x}/\texttt{trusted\_y} blocking \texttt{OfNat} \texttt{instance} hijacks, single-\texttt{def} + banned \texttt{private}/\texttt{protected}/\texttt{where}, \texttt{x\_lean} decoupling, and universal clean lookup-table mutants). Note that exposing \texttt{SpecPred} supplies a concise projected contract digest alongside resolving proof-interface naming, so pairing Exp 18 (file-only) and Exp 19 (contract-aligned) compares two levels of access to the projected contract.
+\item \textbf{Paired change with the contract exposed (\texttt{H19b}: SUPPORTED):} Exposing \texttt{SpecPre}/\texttt{SpecPred} lifts \emph{both} Part A families to \textbf{13/13 (100.0\%, CP95 $s_{\mathrm{lo}}=79.42\%$)} Lean 4.36.0-verified recall: GPT-6 Astra jumps from 6/13 (46.2\%) to \textbf{13/13 (100.0\%)} (+7 gained, 0 lost; exact one-sided paired McNemar $p=0.0078125$, exact Holm--Bonferroni $m=2$ $p_{\mathrm{Holm}}=0.015625 < 0.05$), and Gemini 4 jumps from 11/13 (84.6\%) to \textbf{13/13 (100.0\%)} (+2 gained on \texttt{task\_04} and \texttt{task\_22}, 0 lost; $p=p_{\mathrm{Holm}}=0.25$); the descriptive pooled count is +9/0 across 7 distinct tasks. Exact with-replacement witness budgets drop to \textbf{37/29} ($\varepsilon=10\%$) and \textbf{376/299} ($\varepsilon=1\%$; hypergeometric \textbf{371/294}), yielding \textbf{21.06$\times$ bal / 33.34$\times$ rewt} (Gemini 4; 1.251$\times$/0.790$\times$ wall, 0.931$\times$ chars) and \textbf{14.83$\times$ bal / 39.07$\times$ rewt} (GPT-6 Astra; 1.776$\times$/0.674$\times$ wall, 1.111$\times$ chars) CP95 modeled wall savings vs.\ noisy scalar (9,776; plain scalar uniform CP95 box remains infeasible).
 \item \textbf{Third-family replication (\texttt{H19c}: SUPPORTED):} Blinded Anthropic Claude Opus 5.5 (\texttt{--tools ""}) independently replicates \textbf{0/13 clean FP} and \textbf{13/13 (100.0\%)} verified recall (11.611s mean wall incl.\ 0.601s Lean vs.\ 7.411s plain scalar = 1.567$\times$ bal / 1.085$\times$ rewt wall, 0.941$\times$ chars), yielding \textbf{16.82$\times$ bal / 24.29$\times$ rewt} CP95 modeled wall savings while its plain scalar arm (0/13 FP, 13/13 TP) remains uniformly infeasible under the conservative CP95 box (Figure~\ref{fig:app_exp19}).
 \end{itemize}
 
@@ -226,8 +227,103 @@ Motivated by \citet{waingarten2026cis6770}'s observation that real LLM-generated
 \label{fig:app_exp20}
 \end{figure*}
 
-\section{Reproducibility Checklist}
+
+\section{Automatic extraction and compatibility with the original interfaces}
+\label{app:native}
+
+\paragraph{What is checked.}
+Experiment 21 reuses 100 original Lean files, including the 40 files in \texttt{P11}. Each comes with a frozen list of theorem names. A separate test uses the 26 derived \texttt{P13b} signature exports, including the omissions. Adding an import of Mathlib is the only repair allowed for the exports. In particular, we do not add back missing definitions. We count failures in every denominator.
+
+The extractor resolves a local function $g$ from the Python entry name, using normalized spellings, benchmark prefixes, a default name and suffixes in that order. It follows simple aliases. We take the types $T_i$ of the named theorems, unfold local definitions that depend on $g$, and replace $g$ with a fresh variable $f$ of the same type. Every named requirement remains in $S(f)$, even if it does not depend on $f$. We require at least one dependency, no residual path to $g$ in the transformed statements, and kernel acceptance of
+\[
+ S(g)=\bigwedge_i T_i
+\]
+by reflexivity with only the three standard axioms allowed. This identity says nothing about whether $g$ is the right target or whether the inventory is complete. It does not prove $\bigwedge_i T_i$. A control recovers an indirect constraint on an increment function, then proves the predicate for $n+1$ and refutes it for $n+2$. Both implementations type-check.
+
+\paragraph{Follow-up on failures.}
+We designed Experiment 22 after 12 successes in the first 24 originals. Its plan was fixed before follow-up measurements. It uses every failed original and leaves Experiment 21 unchanged. We keep definitions and scopes, remove examples and diagnostic commands, and package each header proposition $T$ under its original binders as $T\leftrightarrow T$. This lets Lean check the header without assuming $T$. We strip the wrapper and allow fresh theorem universe parameters. Polymorphic targets and dependencies on rewritten declarations still fail. The equality now concerns the re-elaborated headers. We corrected handling of scoped declarations and generated lemmas after five provisional rows. These rows are archived separately and excluded from the corrected run.
+
+\paragraph{Portability.}
+For each of the 13 omissions we apply the extracted predicate to the three archived implementations from Experiment 19 without conversions. The primary comparison uses the corresponding original file before the omission. Even a well-typed application could violate a retained requirement. The signature exports provide a separate, lossy input to the extractor. These checks neither estimate detection rates on native contracts nor invalidate a certificate for a different, projected contract.
+
+\begin{table*}[ht]
+\centering
+\caption{Checks on the original files, derived exports and paired implementations. Each row gives the observed count, number of distinct tasks, descriptive 95\% interval in percent and minimum count for support. All endpoints reward higher counts. A fit requires all three programs to type-check.}
+\label{tab:native}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrll@{}}
+\toprule
+Test & Criterion & Pass/all & Tasks & 95\% range & Minimum & Verdict \\
+\midrule
+H21a & Original reconstruction & 60/100 & 25 & 47.0--73.0 & 80 & NOT\_SUPPORTED \\
+H21b & Extra links after unfolding & 56/100 & 25 & 42.0--70.0 & 25 & SUPPORTED \\
+H21c & All three programs fit & 9/13 & 13 & 46.2--92.3 & 11 & NOT\_SUPPORTED \\
+H21d & Signature export reconstruction & 12/26 & 13 & 26.9--65.4 & 21 & NOT\_SUPPORTED \\
+\midrule
+H22a & Headers on failed originals & 16/40 & 18 & 24.4--56.5 & 20 & NOT\_SUPPORTED \\
+H22b & Combined reconstruction & 76/100 & 25 & 65.0--86.0 & 80 & NOT\_SUPPORTED \\
+H22c & All three fit after either pass & 9/13 & 13 & 46.2--92.3 & 11 & NOT\_SUPPORTED \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Reading Table~\ref{tab:native}.}
+The intervals use the 2.5th and 97.5th percentiles of 10,000 whole-task bootstrap draws with replacement. The file-weighted ratios retain siblings. We sorted task identifiers, reset NumPy seed 20261230 per row and used linear quantiles. The intervals describe sensitivity to the task mix under the observed compiler load. Decisions depend only on the fixed counts.
+
+Among the first-pass successes, 218 of 1,391 named statements referenced the chosen function directly. Unfolding raised the linked count to 752. The first pass recorded 12 timeouts. The follow-up added 213 linked statements. On the overlapping \texttt{P11} subset, coverage went from 18/40 to 28/40. Of 39 archived programs, 28 fit, six had incompatible types, two failed to compile and three lacked a contract after both passes. None timed out at the candidate stage. Outcomes for the three families on one task are paired.
+For example, the original power function returns a result that can also encode an error. A program returning a plain integer cannot be substituted unchanged.
+
+
+\paragraph{Why did recovery stop at 76 files?}
+Table~\ref{tab:why} keeps the initial failures fixed and counts the corrected follow-up once per file. Each reason is the first reported category, so a file may have additional problems. Six timeouts passed on the second route. Since the compiler load varied, this is not an estimate of a causal benefit from removing proof scripts.
+
+\begin{table}[ht]
+\centering
+\caption{Recovery by first-pass failure on the original files. The last column counts unsupported files after both routes.}
+\label{tab:why}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Initial reason & Files & Recovered & Left \\
+\midrule
+Unsupported universes & 12 & 7 & 5 \\
+Timeout & 12 & 6 & 6 \\
+Source error & 11 & 3 & 8 \\
+No target function & 2 & 0 & 2 \\
+Unresolved inventory & 1 & 0 & 1 \\
+No link to target & 1 & 0 & 1 \\
+Residual reference & 1 & 0 & 1 \\
+\midrule
+Total & 40 & 16 & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why did the three-way count stay at nine?}
+The first method found contracts on 10 of the 13 original files corresponding to planted omissions. One of the ten had the power-function mismatch. The fallback recovered two further files. On one, all three programs used integers where the original expected a custom input and an error-aware output. On the other, the Opus program compiled, but the Gemini and Astra programs used \texttt{String.ofList}, unavailable in this environment. We count a compiler error even if Lean recovers enough to print a type. The last file lacked a link to the chosen function. On the separate exports, all three programs fit on 6/13 files.
+
+\section{Direct inspection of unsupported files}
+\label{app:review}
+
+\paragraph{Experiment 23, analytical reduction.}
+Fix the set of $H$ unsupported files, $1\le B\le H$ and $0\le r\le H$. The alternatives are the $M=\binom{H}{B}$ possible placements of omissions. Couple each to the clean world by using the same seed. A clean path that accepts and examines at most $r$ distinct files misses every placement outside its inspected set, at least $L=\binom{H-r}{B}$ of them (zero if $B>H-r$). This argument permits adaptive decisions because the observations agree up to the first hit. It fails if the unsupported set changes or other observations locate the omission.
+
+\paragraph{Finite incidence proof in Lean.}
+Use $n>0$ equally likely seeds and a Boolean miss matrix with $n$ rows and $M$ columns. Suppose at least $cn/20$ seeds accept a clean input and each such row has at least $L$ misses. Each placement may have at most $n/20$ misses. Summing first by rows and then by columns gives $cnL/20\le nM/20$, hence $cL\le M$. For $B=1$, the two cases $c=19,20$ give $19r\ge18H$ and $20r\ge19H$, respectively. A finite diagonal construction witnesses the premises with equality. The formalization takes the row and column constraints as hypotheses.
+
+\paragraph{Attainability and exact checks.}
+For the mathematical optimum, reject independently with probability $1-c/20$ and otherwise sample a uniform $r$-subset, rejecting on a hit. The miss probability for every placement is
+\[
+ \frac{c}{20}\frac{\binom{H-B}{r}}{\binom{H}{r}}
+ =\frac{cL}{20M}.
+\]
+For a sound witness policy take $c=20$, which spends no error budget on blind alarms. With $H=100$, one omission needs 95 inspections for either policy. Five omissions need 44 at $c=19$ and 45 at $c=20$. Across all $1\le B\le H\le100$, the first feasible budgets matched an independent rational product calculation in 10,100/10,100 cells. For $H\le8$, explicit subset enumeration agreed on both margins of 240/240 incidence matrices (86,870 pairs). These are exact checks. The worst-case construction does not assert that unsupported files contain errors.
+
+\section{Reproducibility and statistical disclosure}
 \label{app:repro}
 
-Experiments 01--19 use documented protocols committed before measured runs (with Experiment 19 prospectively pre-registered via verbatim prompts, pinned SHA-256, and Holm--Bonferroni tests prior to live inference, and Experiment 18's post-Run-1 refinement disclosed transparently); Experiment 20 is a deterministic retrospective analysis with a documented protocol and post-QA exact-minimality refinements. All 20 studies use deterministic seeds (\texttt{20261214}--\texttt{20261230}), \$0.00 paid API spend, saved receipts, and automated test suites.
-The Lean 4.36.0 library builds from scratch via \texttt{(cd lean \&\& lake build)} and all 163 checked declarations across 14 modules pass automated axiom verification.
+The paper reports new model outputs, simulations and statistical tests. Experiment 18 includes an outcome-informed revision. Experiment 19 fixed the prompts, models, inputs and Holm correction before inference. Experiment 20 is retrospective. Experiments 21 and 22 have separate pre-run plans on existing data. The second uses selected failures and does not constitute an independent replication. Their engineering decisions compare counts to fixed thresholds, with no hypothesis tests or multiplicity correction. Experiment 23 fixed the bound and enumeration before checking them, after seeing interim extraction failures. There is no claim of external anonymous registration.
+
+The Lean 4.36.0 theorem library has 168 checked declarations in 15 modules. The separate extraction experiments use the packet's Lean and Mathlib 4.22.0 environment on local CPU. No new model calls were used for extraction. The timeout is 120 seconds per compiler invocation. Four workers completed the first six original files with four timeouts. We kept all six outcomes and continued serially, with one additional worker for the follow-up. Timing and extraction rates depend on machine load.

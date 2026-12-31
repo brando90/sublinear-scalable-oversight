@@ -1,0 +1,35 @@
+%% title: Can Lean recover the contract from a source file?
+%% result-date: 12-30-2026
+%% result-time: 15:17
+%% experiment: 21_mathlib_contract_extraction_start_30Dec2026
+%% headline: 60/100 original files passed the kernel check. All three archived programs fit on 9/13 tasks.
+\label{sec:exp21}
+Each of three models found all 13 planted omissions when the task supplied a hand-written contract. Would the same programs even have the right type if a reviewer started with the original Mathlib file?
+
+\subsection*{A check on the translation}
+A frozen list identifies the named theorem statements. The extractor uses the Python entry name and local aliases to choose an implementation $g$. It unfolds dependent definitions and replaces $g$ by a variable in the conjunction of all listed statements. Lean must accept that substituting $g$ back reproduces that conjunction by reflexivity. This checks the translation at one point. An omitted requirement, a wrong target or an irrelevant theorem can survive the check.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrrrrl@{}}
+\toprule
+Check & Pass/all & Tasks & 95\% range & Min. & Decision \\
+\midrule
+Full-file reconstruction & 60/100 & 25 & 47.0--73.0\% & 80 & \negative{Not supported} \\
+Extra links after unfolding & 56/100 & 25 & 42.0--70.0\% & 25 & {\color{sea}Supported} \\
+Three programs fit the original interface & 9/13 & 13 & 46.2--92.3\% & 11 & \negative{Not supported} \\
+Export reconstruction & 12/26 & 13 & 26.9--65.4\% & 21 & \negative{Not supported} \\
+\bottomrule
+\end{tabularx}
+\end{data}
+\note{Higher counts are better. The decision uses the fixed minimum. Intervals are the 2.5th and 97.5th percentiles of 10,000 bootstrap draws of whole tasks with replacement, sorted identifiers, file-weighted ratios, linear quantiles and NumPy seed 20261230 reset per check. They describe task mix, excluding machine-load uncertainty.}
+
+\subsection*{What a direct search misses}
+Of 1,391 named statements on successful originals, 218 referenced the chosen function directly and 752 reached it after unfolding. On the overlapping human-rated subset, 18/40 files passed. The 26 exports are derived from the original panel and may omit supporting definitions. We never pool them.
+
+\textbf{Full-file failures.} Twelve files timed out, 12 required unsupported universe parameters and 11 had source errors. Two had no target. The last three failed at name resolution, dependency detection and removal of a residual reference, respectively. We kept all timeouts, including four among the first six attempts with four workers. Subsequent attempts ran serially under the same 120-second limit.
+
+\subsection*{Does the previously accepted program fit?}
+Of 39 programs on 13 shared tasks, 27 fit. Three returned plain integers where the interface required a result or an error. Nine had no extracted contract. On the exported signatures all three programs fit on 6/13 tasks. The frozen programs came from Gemini 4 Neon Medium, GPT-6 Astra and Claude Opus 5.5. The original files predate the omissions. A type check is a prerequisite for verification and cannot demonstrate satisfaction.
+
+\note{Preregistered before measurement. Lean and Mathlib 4.22.0 on local CPU. Summed wall time of completed compiler invocations was 3116.1 seconds on originals, 108.8 on exports and 218.6 for type checks. No new model calls or paid spend.}
+\sourcecommit{5ff312c}

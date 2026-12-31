@@ -22,6 +22,9 @@
 18 & 12-28-2026 & 18 & Hardened Lean synthesis lifts \texttt{P11} to 25.0\% (0/20 FP) and hits 84.6\%/46.2\% (0/13 FP) on 461-thm \texttt{P13b}. \\
 19 & 12-29-2026 & 19 & All three models found 13/13 omissions under hand-written contracts. The adjusted $p=0.015625$ applies to the Astra comparison. \\
 20 & 12-30-2026 & 20 & With baseline defects, counting witnesses saved queries on 6/7 settings against the reference under uncertain sensitivity. \\
+21 & 12-30-2026 & 21 & 60/100 original files passed the kernel check. All three archived programs fit on 9/13 tasks. \\
+22 & 12-30-2026 & 22 & Reprocessing failures added 16 files. The combined method covered 76/100 originals. \\
+23 & 12-30-2026 & 23 & With one hidden omission and no false alarms, 95\% detection needs 23 inspections among 24 unsupported files. \\
 \bottomrule
 \end{longtable}
 
@@ -124,3 +127,18 @@
 \section{How many defects can a witness audit tolerate?}
 \ResultMeta{20}{20}{12-30-2026 12:25}{20_waingarten_cis6770_tolerant_and_distance_cert_start_30Dec2026}
 \input{results/20_tolerant_and_distance_cert}
+
+\clearpage
+\section{Can Lean recover the contract from a source file?}
+\ResultMeta{21}{21}{12-30-2026 15:17}{21_mathlib_contract_extraction_start_30Dec2026}
+\input{results/21_native_contracts}
+
+\clearpage
+\section{How much can theorem headers recover?}
+\ResultMeta{22}{22}{12-30-2026 15:36}{22_mathlib_statement_only_recovery_start_30Dec2026}
+\input{results/22_header_recovery}
+
+\clearpage
+\section{How many unsupported files need inspection?}
+\ResultMeta{23}{23}{12-30-2026 15:41}{23_unsupported_file_review_budget_start_30Dec2026}
+\input{results/23_unsupported_review}

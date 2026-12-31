@@ -2,29 +2,30 @@
 
 **Doc link:** <https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/28_partitioned_search_replay_start_30Dec2026/CKPT_partition.md>
 
-**TLDR:** Follow-up frozen. No smaller groups run yet.
+**TLDR:** The smaller-group replay is running.
 
 Created: 12-30-2026 22:50 PST
 
-Last updated: 12-30-2026 22:50 PST
+Last updated: 12-30-2026 23:00 PST
 
 ## Goal
-Recheck 298 lost universal proofs in smaller groups.
+Retest exactly the 298 lost universal checks in ten groups.
 
 ## What ran
-Design only. Codex is the sole writer.
+Codex (personal-codex / codexd), sole writer and notifier. Local CPU, no cluster jobs, no model inference for data, zero paid budget. Toy checks passed, first 60 slots completed.
 
 ## Results
-Pending.
+No decision until the designated checks finish.
 
 ## Stuck / blocked
-None.
+No active jobs on a cluster.
 
 ## Next steps
-1. Complete the original trial and run the smaller groups once.
+1. Verify receipts with python3 scripts/verify_partition.py.
 
 ## Brando to-do
 None.
 
 ## Log
 12-30-2026 22:50 PST -- Froze replay in response to one group timeout.
+12-30-2026 23:00 PST -- Started after the first search stopped. The 84 missing Mathlib proof sides remain misses.

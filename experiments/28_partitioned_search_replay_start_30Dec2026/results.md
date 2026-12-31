@@ -4,11 +4,11 @@
 
 **Status:** RUNNING (started 12-30-2026 22:50 PST)
 
-**Last updated:** 12-30-2026 22:50 PST
+**Last updated:** 12-30-2026 23:00 PST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Frozen plan](PREREG.md) |
-| Replay | PENDING | No data |
+| Replay | IN PROGRESS | Controls passed. First 60/298 slots completed |
 
-**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 22:50 PST, no smaller-group outcomes exist.
+**TLDR-end:** [sublinear-scalable-oversight: Wave 4] As of 12-30-2026 23:00 PST, the replay is underway.

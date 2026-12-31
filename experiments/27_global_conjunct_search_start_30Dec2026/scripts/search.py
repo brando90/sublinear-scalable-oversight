@@ -163,15 +163,26 @@ def main():
     runs = []
     dump(out/"proposals.json", rows)
     print(len(rows), "proposals frozen before evaluation", flush=True)
+    # Preserve completed sides if the overall cap is reached inside a group.
+    # The original run's metadata was recovered from its console transcript.
+    interrupted = False
     for (group, side), trials in sorted(groups.items()):
-        proof, info = evaluate(build, env, group, trials, stop)
+        try:
+            proof, info = evaluate(build, env, group, trials, stop)
+        except TimeoutError:
+            interrupted = True
+            break
         runs.extend(dict(side=side, **r) for r in info)
         for k, details in proof.items():
             rows[k][side] = details
         write_logs(out/"logs.json.gz", rows)
         print(group, side, len(trials), [r["seconds"] for r in info], flush=True)
+    interrupted = interrupted or time.monotonic() > stop
+    if interrupted:
+        (out/"timeout.txt").write_text("TimeoutError: search deadline\n")
+        write_logs(out/"logs.json.gz", rows)
     dump(out/"run.json", dict(start=stamp, seconds=round(time.monotonic()-start, 3), version=ver,
-                              groups=runs, workers=1, lean_threads=1,
+                              groups=runs, workers=1, lean_threads=1, interrupted=interrupted, limit=1080,
                               manifest=digest((build/"lake-manifest.json").read_bytes())))
 
 

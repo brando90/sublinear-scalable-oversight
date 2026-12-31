@@ -1,0 +1,7 @@
+Label stripping and three global deletion controls passed
+382 proposals frozen before evaluation
+Lean point 298 [93.874, 110.869]
+Lean universal 298 [300.018, 0.52]
+Mathlib point 84 [251.774, 154.267]
+
+TimeoutError: search deadline

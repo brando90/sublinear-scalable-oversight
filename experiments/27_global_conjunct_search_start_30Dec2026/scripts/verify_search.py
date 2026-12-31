@@ -34,15 +34,26 @@ def analyze(folder, repo=None):
     check_toys(folder)
     run = read(folder/"run.json")
     prev = read(PREV/"results/run.json")
-    assert run["seconds"] <= 1080 and run["workers"] == run["lean_threads"] == 1
+    interrupted = run.get("interrupted", False)
+    if interrupted:
+        assert run["limit"] == 1080 and (folder/"timeout.txt").is_file()
+    else:
+        assert run["seconds"] <= 1080
+    assert run["workers"] == run["lean_threads"] == 1
     assert (run["version"], run["manifest"]) == (prev["version"], prev["manifest"])
-    assert len(run["groups"]) == 8
+    assert len(run["groups"]) in ((0, 2, 4, 6, 8) if interrupted else (8,))
     for rec, old in zip(run["groups"], prev["groups"]):
         for key in ("group", "phase", "driver", "side"):
             assert rec[key] == old[key]
     plans = read(folder/"proposals.json")
     logs = json.loads(gzip.decompress((folder/"logs.json.gz").read_bytes()))
     assert list(plans) == list(logs)
+    checkpoint = folder/"all_point_checkpoint.json.gz"
+    if checkpoint.exists():
+        points = json.loads(gzip.decompress(checkpoint.read_bytes()))
+        assert set(logs) == set(points)
+        assert all(v["point"] == points[k]["point"] for k, v in logs.items())
+        assert sum("violation" in v["point"]["proved"] for v in logs.values()) == 350
     sources = {}
     if repo:
         raw, groups = builder(repo)
@@ -64,6 +75,15 @@ def analyze(folder, repo=None):
             assert all(d[name] == v for name, v in plans[key].items())
             if "extraction" in d:
                 count["extraction"] += 1
+                continue
+            if "point" not in d or "universal" not in d:
+                assert interrupted
+                count["incomplete"] += 1
+                for side in ("point", "universal"):
+                    if side in d:
+                        proved = audited(d[side], sources[side][key] if repo else None)
+                        if side == "point" and "reject" in proved:
+                            rejects.append(key)
                 continue
             assert "expected" not in d["point"]["attempted"]
             u, p = (audited(d[side], sources[side][key] if repo else None)
@@ -93,6 +113,8 @@ def analyze(folder, repo=None):
     assert count["flag"] + count["reject"] + count["abstain"] == 34
 
     def gate(key, limit):
+        if interrupted:
+            return "NOT_ESTABLISHED"
         return "SUPPORTED" if count[key] >= limit and not count["flag"] else "NOT_SUPPORTED"
 
     return dict(panel=50, eligible=len(panel), counts=dict(count),

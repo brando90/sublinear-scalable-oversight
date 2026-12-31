@@ -1,0 +1,97 @@
+{
+  "id": "verina_basic_47",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 123,
+      "log": "Check.lean:26:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "c48bd4d2c1a0c1040b7a0ca499484fcec057fd2eb60397dabe5c7ca00c07a2fd"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 132,
+      "log": "Check.lean:26:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "c48bd4d2c1a0c1040b7a0ca499484fcec057fd2eb60397dabe5c7ca00c07a2fd"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [
+        "propext",
+        "Quot.sound"
+      ],
+      "violation": [
+        "propext",
+        "Quot.sound"
+      ],
+      "reject": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 385,
+      "log": "Check.lean:26:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Classical.choice, Quot.sound]\nCheck.lean:117:98: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:117:98: error: `grind` failed\ncase grind.1\nhh : 1 ≤ [1, 2, 3, 4, 5].length\nh_1 : ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 1 ≤ [1, 2, 3, 4, 5].length\n    [prop] ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0 ∨ -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n    [prop] ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0\n  [eqc] True propositions\n    [prop] 1 ≤ [1, 2, 3, 4, 5].length\n    [prop] ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0 ∨ -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n    [prop] ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0\n  [eqc] False propositions\n    [prop] -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0\n  [cases] Case analyses\n    [cases] [1/2]: ¬-1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 14 = 0 ∨\n          -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[1, 2, 3, 4, 5].length」 := 1\n  [cutsat] Assignment satisfying integer contraints\n    [assign] 「sumTo { toList := [1, 2, 3, 4, 5] } 5」 := 0\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'w24outer' depends on axioms: [propext, Quot.sound]\nCheck.lean:139:98: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:139:98: error: `grind` failed\ncase grind\nhh : 1 ≤ [1, 2, 3, 4, 5].length\nh : -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 1 ≤ [1, 2, 3, 4, 5].length\n    [prop] -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n  [eqc] True propositions\n    [prop] 1 ≤ [1, 2, 3, 4, 5].length\n    [prop] -1 * sumTo { toList := [1, 2, 3, 4, 5] } 5 + 15 ≤ 0\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[1, 2, 3, 4, 5].length」 := 1\n  [cutsat] Assignment satisfying integer contraints\n    [assign] 「sumTo { toList := [1, 2, 3, 4, 5] } 5」 := 15\n'w24drop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "code": 1,
+      "sha256": "c7d4ede77ef23e269b3418fbfc2f5bfa40c25525997ed3f9ac2ed8fd450e8541"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 273,
+      "log": "Check.lean:26:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'w24outer' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "aebde7b447526d09de8171a284a1844871f992288027df31a70852dc21a19cbf"
+    },
+    "proved": {
+      "preserve": [
+        "propext",
+        "Quot.sound"
+      ],
+      "retain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outer": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

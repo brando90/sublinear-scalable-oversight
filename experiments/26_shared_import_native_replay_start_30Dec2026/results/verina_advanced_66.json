@@ -1,0 +1,83 @@
+{
+  "id": "verina_advanced_66",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 209,
+      "log": "Check.lean:14:26: warning: unused variable `words_str`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:39: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:56:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext]\n'w24different' depends on axioms: [propext]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "c1db568502652e93cc49d42dd7529ac5b9b01ffbe6d927b03a5e9f6e9b7469fa"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 203,
+      "log": "Check.lean:14:26: warning: unused variable `words_str`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:39: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:56:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext]\n'w24different' depends on axioms: [propext]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "c1db568502652e93cc49d42dd7529ac5b9b01ffbe6d927b03a5e9f6e9b7469fa"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [
+        "propext"
+      ],
+      "different": [
+        "propext"
+      ],
+      "violation": [
+        "propext",
+        "Quot.sound"
+      ],
+      "reject": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "outer"
+    ],
+    "probe": {
+      "ms": 56,
+      "log": "Check.lean:14:26: warning: unused variable `words_str`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:39: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:56:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext]\nCheck.lean:81:80: error: W24_NO_OUTER_AND\nCheck.lean:83:23: error: type mismatch\n  ok.2\nhas type\n  ok.1 = List.filter (fun w => decide (w ≠ \"\")) u0.splitOn ∧ y = \" \".intercalate ok.1.reverse : Prop\nbut is expected to have type\n  w24tail u0 hh y : Prop\n'w24outer' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "bc403f57bc6f8880a03b6bd8e41de99ce97743b363e978859c6a04b7c7546ab2"
+    },
+    "selected": [
+      "preserve"
+    ],
+    "replay": {
+      "ms": 22,
+      "log": "Check.lean:14:26: warning: unused variable `words_str`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:39: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:56:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext]",
+      "code": 0,
+      "sha256": "3ffeb4685dc1816e60f7dc5070cc178b3f8a865f94e5bcdf2e2d89c23f573bfd"
+    },
+    "proved": {
+      "preserve": [
+        "propext"
+      ]
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": false,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

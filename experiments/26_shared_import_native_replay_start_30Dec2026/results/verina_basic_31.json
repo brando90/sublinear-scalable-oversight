@@ -1,0 +1,81 @@
+{
+  "id": "verina_basic_31",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 64,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "7cb65d10cebc54cd645ae0ee0c8a0200056825738f620163851f811feac7192c"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 66,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "7cb65d10cebc54cd645ae0ee0c8a0200056825738f620163851f811feac7192c"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 315,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:94:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:94:101: error: `grind` failed\ncase grind.1\nh_1 : ¬\"hello, world!\".length = \"Hello, World!\".length\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ¬\"hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n    [prop] ¬\"hello, world!\".length = \"Hello, World!\".length\n  [eqc] True propositions\n    [prop] ¬\"hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n    [prop] ¬\"hello, world!\".length = \"Hello, World!\".length\n  [eqc] False propositions\n    [prop] \"hello, world!\".length = \"Hello, World!\".length\n  [cases] Case analyses\n    [cases] [1/2]: ¬\"hello, world!\".length = \"Hello, World!\".length ∨\n          (∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = true ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A')) ∨\n            ∃ x,\n              x + 1 ≤ \"Hello, World!\".length ∧\n                isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A') = false ∧\n                  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A' =\n                      ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][x]?.getD 'A'\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:116:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:116:101: error: `grind` failed\ncase grind.1\ni : Nat\nh : i + 1 ≤ \"Hello, World!\".length\nleft : isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\nright :\n  ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n      shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] i + 1 ≤ \"Hello, World!\".length\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\n    [prop] ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n            shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] ¬(['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val =\n            (shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')).val\n  [eqc] True propositions\n    [prop] i + 1 ≤ \"Hello, World!\".length\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n          ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n              shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n            shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true\n  [eqc] False propositions\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false\n    [prop] isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n          ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n              ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n    [prop] ['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n          shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')\n    [prop] (['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val =\n          (shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A')).val\n  [eqc] Equivalence classes\n    [eqc] {isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'), true}\n  [cases] Case analyses\n    [cases] [1/2]: isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = true ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                shiftMinus32 (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') ∨\n          isLowerCase (['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A') = false ∧\n            ¬['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A' =\n                ['H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A'\n  [offset] Assignment satisfying offset contraints\n    [assign] i := 0\n    [assign] 「\"Hello, World!\".length」 := 1\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "f809a0c483850b1cc8503d3c9acabe648c7ac501ecf5f1d6938128043febe7c6"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 130,
+      "log": "Check.lean:19:25: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:30:30: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:44:56: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "code": 0,
+      "sha256": "08da35b36bbe1a14847439f40ec55a8309206e982ed34de6fa0e6ee7ccfcaf7e"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

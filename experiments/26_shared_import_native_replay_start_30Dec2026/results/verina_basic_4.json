@@ -1,0 +1,91 @@
+{
+  "id": "verina_basic_4",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 71,
+      "log": "Check.lean:26:44: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:67: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "15218a40f117cd30547df07c476d295eb6b609dacc571592aa95498204f8f3df"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 74,
+      "log": "Check.lean:26:44: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:67: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' depends on axioms: [propext, Quot.sound]\n'w24violation' depends on axioms: [propext, Quot.sound]\n'w24reject' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "15218a40f117cd30547df07c476d295eb6b609dacc571592aa95498204f8f3df"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [
+        "propext",
+        "Quot.sound"
+      ],
+      "violation": [
+        "propext",
+        "Quot.sound"
+      ],
+      "reject": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 204,
+      "log": "Check.lean:26:44: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:67: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:81:100: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:81:100: error: `grind` failed\ncase intro.grind\nhh : 1 ≤ [10, 20, 30, 40, 50].length\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 1 ≤ [10, 20, 30, 40, 50].length\n  [eqc] True propositions\n    [prop] 1 ≤ [10, 20, 30, 40, 50].length\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[10, 20, 30, 40, 50].length」 := 1\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\nCheck.lean:92:92: error: W24_NO_OUTER_AND\nCheck.lean:94:26: error: invalid projection, structure has only 0 field(s)\n  ok\nhas type\n  kthElement_postcond u0 u1 y hh = true\n'w24outer' depends on axioms: [propext, sorryAx]\nCheck.lean:102:14: error: failed to rewrite using equation theorems for 'w24mut'.\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "35c415b43d32f868ab504a502b477e5b40db1179615b4c3d0331847ad646d2ed"
+    },
+    "selected": [
+      "preserve",
+      "retain"
+    ],
+    "replay": {
+      "ms": 93,
+      "log": "Check.lean:26:44: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:67: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\n'w24retain' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "b9efdeb8f82143f67b63c0b4efff1841f80824fc050761f36162915b116cc076"
+    },
+    "proved": {
+      "preserve": [
+        "propext",
+        "Quot.sound"
+      ],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

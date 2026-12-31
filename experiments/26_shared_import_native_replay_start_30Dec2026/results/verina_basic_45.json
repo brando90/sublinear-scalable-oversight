@@ -1,0 +1,74 @@
+{
+  "id": "verina_basic_45",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 178,
+      "log": "Check.lean:39:34: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:53:57: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\nCheck.lean:121:42: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:121:42: error: `grind` failed\ncase grind.1\nh :\n  match firstEvenOddIndices [2, 3, 4, 5] with\n  | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n  | none => True\nei oi : Nat\nh_1 : firstEvenOddIndices [2, 3, 4, 5] = some (ei, oi)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] match firstEvenOddIndices [2, 3, 4, 5] with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n    [prop] firstEvenOddIndices [2, 3, 4, 5] = some (ei, oi)\n    [prop] (match some (ei, oi) with\n          | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n          | none => True) =\n          (8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0)\n  [eqc] True propositions\n    [prop] match firstEvenOddIndices [2, 3, 4, 5] with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n    [prop] (match some (ei, oi) with\n          | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n          | none => True) =\n          (8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0)\n    [prop] 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n    [prop] match some (ei, oi) with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n  [eqc] Equivalence classes\n    [eqc] {[2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0, 8}\n    [eqc] {firstEvenOddIndices [2, 3, 4, 5], some (ei, oi)}\n  [cases] Case analyses\n    [cases] [1/2]: match firstEvenOddIndices [2, 3, 4, 5] with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n  [ematch] E-matching patterns\n    [thm] findProduct.match_1.eq_1: [findProduct.match_1 #4 (@some `[Nat × Nat] (@Prod.mk `[Nat] `[Nat] #3 #2)) #1 #0]\n    [thm] findProduct.match_1.eq_2: [findProduct.match_1 #2 `[none] #1 #0]\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] findProduct.match_1.eq_1 ↦ 1\n'w24violation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'w24reject' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "code": 1,
+      "sha256": "ebb11623ff3d95ab500b0fd2b935ff4a8bf78d1b66457bd029d92529b248dc9d"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different"
+    ],
+    "replay": {
+      "ms": 53,
+      "log": "Check.lean:39:34: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:53:57: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms",
+      "code": 0,
+      "sha256": "d26add98c0634bab17e5f7e38e778a5bf7eeeabfb6f9dafc5f5a94b8cad757a1"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": []
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 153,
+      "log": "Check.lean:39:34: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:53:57: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]\nCheck.lean:101:101: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:101:101: error: `grind` failed\ncase grind.1\nleft : 2 ≤ [2, 3, 4, 5].length\nw : Int\nleft_2 : w ∈ [2, 3, 4, 5]\nright_1 : isEven w = true\nw_1 : Int\nleft_3 : w_1 ∈ [2, 3, 4, 5]\nright_3 : isOdd w_1 = true\nh_2 :\n  ¬match firstEvenOddIndices [2, 3, 4, 5] with\n    | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n    | none => True\nei oi : Nat\nh_3 : firstEvenOddIndices [2, 3, 4, 5] = some (ei, oi)\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 2 ≤ [2, 3, 4, 5].length\n    [prop] w ∈ [2, 3, 4, 5]\n    [prop] isEven w = true\n    [prop] w_1 ∈ [2, 3, 4, 5]\n    [prop] isOdd w_1 = true\n    [prop] ¬match firstEvenOddIndices [2, 3, 4, 5] with\n          | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n          | none => True\n    [prop] firstEvenOddIndices [2, 3, 4, 5] = some (ei, oi)\n    [prop] (match some (ei, oi) with\n          | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n          | none => True) =\n          (8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0)\n  [eqc] True propositions\n    [prop] 2 ≤ [2, 3, 4, 5].length\n    [prop] w ∈ [2, 3, 4, 5]\n    [prop] w_1 ∈ [2, 3, 4, 5]\n    [prop] (match some (ei, oi) with\n          | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n          | none => True) =\n          (8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0)\n  [eqc] False propositions\n    [prop] match firstEvenOddIndices [2, 3, 4, 5] with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n    [prop] 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n    [prop] match some (ei, oi) with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n  [eqc] Equivalence classes\n    [eqc] {firstEvenOddIndices [2, 3, 4, 5], some (ei, oi)}\n    [eqc] {isEven w, isOdd w_1, true}\n  [cases] Case analyses\n    [cases] [1/2]: match firstEvenOddIndices [2, 3, 4, 5] with\n        | some (ei, oi) => 8 = [2, 3, 4, 5][ei]?.getD 0 * [2, 3, 4, 5][oi]?.getD 0\n        | none => True\n  [ematch] E-matching patterns\n    [thm] findProduct.match_1.eq_1: [findProduct.match_1 #4 (@some `[Nat × Nat] (@Prod.mk `[Nat] `[Nat] #3 #2)) #1 #0]\n    [thm] findProduct.match_1.eq_2: [findProduct.match_1 #2 `[none] #1 #0]\n  [offset] Assignment satisfying offset contraints\n    [assign] 「[2, 3, 4, 5].length」 := 2\n[grind] Issues\n  [issue] #1 other goal(s) were not fully processed due to previous failures, threshold: `(failures := 1)`\n[grind] Diagnostics\n  [thm] E-Matching instances\n    [thm] findProduct.match_1.eq_1 ↦ 1\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\nCheck.lean:112:78: error: W24_NO_OUTER_AND\nCheck.lean:114:23: error: invalid projection, structure expected\n  ok\nhas type\n  findProduct_postcond u0 y hh\nCheck.lean:114:23: error: invalid projection, structure expected\n  ok\nhas type\n  match firstEvenOddIndices u0 with\n  | some (ei, oi) => y = u0[ei]! * u0[oi]!\n  | none => True\n'w24outer' depends on axioms: [sorryAx]\nCheck.lean:122:14: error: failed to rewrite using equation theorems for 'w24mut'.\n'w24drop' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "d6993ca4ec00c4f27d48c84180c8b43bb7e6c9faa8810ac393f83c7b67ff62ba"
+    },
+    "selected": [
+      "preserve",
+      "retain"
+    ],
+    "replay": {
+      "ms": 52,
+      "log": "Check.lean:39:34: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:53:57: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]",
+      "code": 0,
+      "sha256": "e995c53f8c8631cf35ceea13eef843c18c90144a5fb1403dad153fcc1641f5f0"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext"
+      ]
+    }
+  },
+  "outcome": {
+    "independent": false,
+    "certified": false,
+    "flag": false,
+    "reject": false,
+    "conditional": false,
+    "conjunct": false
+  }
+}

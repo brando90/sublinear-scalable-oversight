@@ -1,0 +1,55 @@
+{
+  "id": "verina_basic_48",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 251,
+      "log": "Check.lean:14:29: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:55:100: error: function expected at\n  isPerfectSquare u0\nterm has type\n  Bool\nCheck.lean:68:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:69:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:70:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:71:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:72:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:74:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:68:4: warning: '(simp only [isPerfectSquare_precond, boundedPair24] <;> decide +kernel)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:69:4: warning: '(simp [isPerfectSquare_precond] <;>\n    first\n    | decide +kernel\n    | omega\n    | exact ⟨0, by decide +kernel⟩\n    | exact ⟨1, by decide +kernel⟩\n    | exact ⟨2, by decide +kernel⟩\n    | exact ⟨3, by decide +kernel⟩\n    | exact ⟨4, by decide +kernel⟩\n    | exact ⟨5, by decide +kernel⟩\n    | exact ⟨6, by decide +kernel⟩\n    | exact ⟨7, by decide +kernel⟩\n    | exact ⟨8, by decide +kernel⟩)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:70:4: warning: '(simp [isPerfectSquare_precond, String.toList] <;>\n    first\n    | decide +kernel\n    | omega\n    | grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:71:4: warning: '(simp only [isPerfectSquare_precond] <;> decide +kernel)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:72:4: warning: '(\n  simp [isPerfectSquare_precond];\n  repeat'\n    first\n    | constructor\n    | intro\n  all_goals\n    first\n    | omega\n    | decide +kernel\n    | grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:74:4: warning: '(simp [isPerfectSquare_precond]; grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n'w24domain' does not depend on any axioms\nCheck.lean:77:22: error: function expected at\n  isPerfectSquare 0\nterm has type\n  Bool\nCheck.lean:86:29: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\n'w24expected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nCheck.lean:89:52: error: function expected at\n  isPerfectSquare 0\nterm has type\n  Bool\nCheck.lean:98:37: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\n'w24different' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nCheck.lean:101:25: error: function expected at\n  isPerfectSquare_postcond 0 (w24mut 0 w24domain)\nterm has type\n  Prop\nCheck.lean:102:6: error: failed to rewrite using equation theorems for 'w24mut'.\n'w24violation' depends on axioms: [sorryAx]\nCheck.lean:115:71: error: function expected at\n  isPerfectSquare_postcond u0 (w24mut u0 hh)\nterm has type\n  Prop\n'w24reject' depends on axioms: [sorryAx]",
+      "code": 1,
+      "sha256": "e7cea95f1145777d957fdadffd460e93a6307e10854ae71080f425e72b0c4ce2"
+    },
+    "selected": [
+      "domain"
+    ],
+    "replay": {
+      "ms": 1672,
+      "log": "Check.lean:14:29: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:55:100: error: function expected at\n  isPerfectSquare u0\nterm has type\n  Bool\nCheck.lean:68:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:69:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:70:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:71:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:72:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:74:4: warning: this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`\nCheck.lean:68:4: warning: '(simp only [isPerfectSquare_precond, boundedPair24] <;> decide +kernel)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:69:4: warning: '(simp [isPerfectSquare_precond] <;>\n    first\n    | decide +kernel\n    | omega\n    | exact ⟨0, by decide +kernel⟩\n    | exact ⟨1, by decide +kernel⟩\n    | exact ⟨2, by decide +kernel⟩\n    | exact ⟨3, by decide +kernel⟩\n    | exact ⟨4, by decide +kernel⟩\n    | exact ⟨5, by decide +kernel⟩\n    | exact ⟨6, by decide +kernel⟩\n    | exact ⟨7, by decide +kernel⟩\n    | exact ⟨8, by decide +kernel⟩)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:70:4: warning: '(simp [isPerfectSquare_precond, String.toList] <;>\n    first\n    | decide +kernel\n    | omega\n    | grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:71:4: warning: '(simp only [isPerfectSquare_precond] <;> decide +kernel)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:72:4: warning: '(\n  simp [isPerfectSquare_precond];\n  repeat'\n    first\n    | constructor\n    | intro\n  all_goals\n    first\n    | omega\n    | decide +kernel\n    | grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nCheck.lean:74:4: warning: '(simp [isPerfectSquare_precond]; grind)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n'w24domain' does not depend on any axioms",
+      "code": 1,
+      "sha256": "12a5ed61f650d33d80b1a2e66d8a02e4686dd193d3012fffd5fbd0ce5bc10c60"
+    },
+    "proved": {}
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 994,
+      "log": "Check.lean:14:29: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:190:100: error: function expected at\n  isPerfectSquare u0\nterm has type\n  Bool\nCheck.lean:192:128: error: function expected at\n  isPerfectSquare u0\nterm has type\n  Bool\nCheck.lean:192:157: error: function expected at\n  isPerfectSquare_postcond u0 (w24mut u0 hh)\nterm has type\n  Prop\nCheck.lean:193:6: error: failed to rewrite using equation theorems for 'w24mut'.\nCheck.lean:195:14: error: unknown constant 'w24preserve'\nCheck.lean:197:93: error: function expected at\n  isPerfectSquare_postcond u0 (w24mut u0 hh)\nterm has type\n  Prop\nCheck.lean:198:2: error: unknown identifier 'w24preserve'\nCheck.lean:199:14: error: unknown constant 'w24retain'\nCheck.lean:201:65: error: function expected at\n  isPerfectSquare_postcond u0 (w24mut u0 hh)\nterm has type\n  Prop\nCheck.lean:205:14: error: failed to rewrite using equation theorems for 'w24mut'.\nCheck.lean:207:10: error: unknown identifier 'w24retain'\nCheck.lean:208:14: error: unknown constant 'w24intact'\nCheck.lean:217:88: error: function expected at\n  isPerfectSquare_postcond u0 y\nterm has type\n  Prop\nCheck.lean:217:78: error: W24_NO_OUTER_AND\nCheck.lean:218:79: error: function expected at\n  isPerfectSquare_postcond u0 y\nterm has type\n  Prop\n'w24outer' depends on axioms: [sorryAx]\nCheck.lean:227:14: error: failed to rewrite using equation theorems for 'w24mut'.\nCheck.lean:229:28: error: unknown identifier 'w24retain'\n'w24drop' depends on axioms: [sorryAx]",
+      "code": 1,
+      "sha256": "a345b38621942f1e6365232a25b162b3364a4c1ae3352f54f53ed7a79d340a6e"
+    },
+    "selected": [],
+    "replay": null,
+    "proved": {}
+  },
+  "outcome": {
+    "independent": false,
+    "certified": false,
+    "flag": false,
+    "reject": false,
+    "conditional": false,
+    "conjunct": false
+  }
+}

@@ -75,18 +75,27 @@ theorem mixed_review_incompatible (rows cols : List Nat) (p q : Nat → Nat)
   rw [weighted_const, Nat.mul_left_comm (cols.map q).sum (rows.map p).sum D] at hi
   omega
 
-/-- Two groups of ten, unit cost, one omission. Row i leaves i unchecked
-    in the first group and 20 − B − i in the second. Equal weights on the
-    two rows at B = 19 give exactly 1/20 miss for each split. Equal weights
-    on the two splits at B = 18 force more than 1/20 for all three rows. -/
+set_option maxHeartbeats 4000000 in
+/-- Five omissions among 42 files priced at 1 and eight priced at 10.
+    The miss fraction uses falling factorials divided by k! for each binomial.
+    The three plans in the upper bound cost 48, with weights 6,10,1 out of 17.
+    The adversary places 2,3,4,5 omissions in the expensive group with weights
+    2,1,2,1 out of 6. We check every affordable pair below 48, and rule out
+    every fixed pair below 50 by an explicit bad split. -/
 theorem mixed_review_example :
-    ∃ (p q : Nat → Nat),
-      0 < ([0, 1].map p).sum ∧ 0 < ([0, 1].map q).sum ∧
-      (∀ j ∈ [0, 1], weighted [0, 1] p
-        (fun i => 20 * (if j = 0 then i else 1 - i)) = ([0, 1].map p).sum * 10) ∧
-      (∀ i ∈ [0, 1, 2], ([0, 1].map q).sum * 10 <
-        weighted [0, 1] q (fun j => 20 * (if j = 0 then i else 2 - i))) := by
-  refine ⟨fun _ => 1, fun _ => 1, ?_⟩
-  simp [List.forall_mem_cons, weighted]
+    let choose := fun (n k : Nat) =>
+      ((List.range k).map (fun i => n - i)).prod / ((List.range k).map Nat.succ).prod
+    let den := fun b => choose 42 (5-b) * choose 8 b
+    let D := 238187040
+    let m := fun (s r b : Nat) => choose (42-s) (5-b) * choose (8-r) b * (D / den b)
+    (∀ b ∈ List.range 6, 0 < den b ∧ D % den b = 0) ∧
+    (∀ b ∈ List.range 6, 20 * (6 * m 28 2 b + 10 * m 18 3 b + m 8 4 b) ≤ 17 * D) ∧
+    (∀ r ∈ List.range 5, ∀ s ∈ List.range 43, s + 10*r < 48 →
+      6 * D < 20 * (2 * m s r 2 + m s r 3 + 2 * m s r 4 + m s r 5)) ∧
+    (∀ r ∈ List.range 5, ∀ s ∈ List.range 43, s + 10*r < 50 →
+      ∃ b ∈ List.range 6, D < 20 * m s r b) ∧
+    (∃ r ∈ List.range 6, ∃ s ∈ List.range 43, s + 10*r = 50 ∧
+      ∀ b ∈ List.range 6, 20 * m s r b ≤ D) := by
+  decide +kernel
 
 end SublinearOversight.MixedReview

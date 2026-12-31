@@ -1,0 +1,19 @@
+{
+  "file": "SublinearOversight/MixedReview.lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "declarations": [
+    "SublinearOversight.MixedReview.weighted",
+    "SublinearOversight.MixedReview.mixed_review_incompatible",
+    "SublinearOversight.MixedReview.mixed_review_example"
+  ],
+  "axioms": {
+    "SublinearOversight.MixedReview.weighted": [],
+    "SublinearOversight.MixedReview.mixed_review_example": [],
+    "SublinearOversight.MixedReview.mixed_review_incompatible": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

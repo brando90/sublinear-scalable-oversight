@@ -1,0 +1,103 @@
+{
+  "n": 50,
+  "counts": {
+    "coerced_fields": 2,
+    "matched_sources": 49,
+    "independent": 46,
+    "certified": 40,
+    "flag": 0,
+    "reject": 46,
+    "conditional": 46,
+    "conjunct": 5,
+    "retain": 41,
+    "outer": 34,
+    "timeout": 0,
+    "technical": 9,
+    "recovered": 8,
+    "abstain": 4
+  },
+  "pairs": {
+    "00": 10,
+    "01": 8,
+    "10": 0,
+    "11": 32
+  },
+  "reasons": {
+    "timeout_pass": [
+      "verina_basic_99",
+      "verina_basic_15",
+      "verina_basic_66",
+      "verina_basic_32",
+      "verina_basic_1",
+      "verina_basic_3",
+      "verina_basic_6"
+    ],
+    "hit_pass": [
+      "verina_basic_14",
+      "verina_basic_4",
+      "verina_basic_9",
+      "verina_basic_2",
+      "verina_basic_50",
+      "verina_basic_92",
+      "verina_basic_42",
+      "verina_basic_36",
+      "verina_basic_10",
+      "verina_basic_97",
+      "verina_basic_44",
+      "verina_basic_81",
+      "verina_basic_12",
+      "verina_basic_96",
+      "verina_basic_29",
+      "verina_basic_53",
+      "verina_basic_11",
+      "verina_basic_49",
+      "verina_basic_13",
+      "verina_basic_19",
+      "verina_basic_30",
+      "verina_basic_95",
+      "verina_basic_8",
+      "verina_basic_91",
+      "verina_basic_5",
+      "verina_basic_16",
+      "verina_basic_47",
+      "verina_basic_26",
+      "verina_basic_31",
+      "verina_basic_78",
+      "verina_basic_17",
+      "verina_basic_55"
+    ],
+    "other_miss": [
+      "verina_basic_45",
+      "verina_basic_65",
+      "verina_advanced_66",
+      "verina_basic_35",
+      "verina_advanced_5",
+      "verina_advanced_68",
+      "verina_advanced_73",
+      "verina_advanced_14",
+      "verina_basic_56"
+    ],
+    "extraction_pass": [
+      "verina_basic_68"
+    ],
+    "timeout_miss": [
+      "verina_basic_48"
+    ]
+  },
+  "intervals": {
+    "certified": [
+      0.66281689,
+      0.89969776
+    ],
+    "flag": [
+      0.0,
+      0.07112174
+    ],
+    "abstain": [
+      0.02222796,
+      0.19234278
+    ]
+  },
+  "H26a": "SUPPORTED",
+  "H26b": "SUPPORTED"
+}

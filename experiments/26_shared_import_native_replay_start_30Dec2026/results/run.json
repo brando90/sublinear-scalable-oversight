@@ -1,0 +1,82 @@
+{
+  "start": "2026-12-31T06:35:39.987188+00:00",
+  "seconds": 126.414,
+  "version": "Lean (version 4.18.0, arm64-apple-darwin23.6.0, commit 11ccbced7964, Release)",
+  "groups": [
+    {
+      "side": "point",
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 39,
+      "seconds": 4.364,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "side": "point",
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 39,
+      "seconds": 3.686,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "side": "universal",
+      "phase": "probe",
+      "group": "Lean",
+      "code": 0,
+      "size": 39,
+      "seconds": 8.501,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "side": "universal",
+      "phase": "replay",
+      "group": "Lean",
+      "code": 0,
+      "size": 39,
+      "seconds": 5.449,
+      "driver": "d05ec69a7fec5326d7a3803697fb74920da93d7687779812a701d58868cb8f21"
+    },
+    {
+      "side": "point",
+      "phase": "probe",
+      "group": "Mathlib",
+      "code": 0,
+      "size": 11,
+      "seconds": 19.096,
+      "driver": "b951041c62d4bec04db31c14e2c3e3e77390afc9eab8870b26a905fdc4c38408"
+    },
+    {
+      "side": "point",
+      "phase": "replay",
+      "group": "Mathlib",
+      "code": 0,
+      "size": 11,
+      "seconds": 53.318,
+      "driver": "b951041c62d4bec04db31c14e2c3e3e77390afc9eab8870b26a905fdc4c38408"
+    },
+    {
+      "side": "universal",
+      "phase": "probe",
+      "group": "Mathlib",
+      "code": 0,
+      "size": 11,
+      "seconds": 13.261,
+      "driver": "b951041c62d4bec04db31c14e2c3e3e77390afc9eab8870b26a905fdc4c38408"
+    },
+    {
+      "side": "universal",
+      "phase": "replay",
+      "group": "Mathlib",
+      "code": 0,
+      "size": 10,
+      "seconds": 17.287,
+      "driver": "b951041c62d4bec04db31c14e2c3e3e77390afc9eab8870b26a905fdc4c38408"
+    }
+  ],
+  "workers": 1,
+  "lean_threads": 1,
+  "manifest": "09fe8c190c7c2a1f34c042f1b2748aa5fbe556274b6742f788fd1644672d60d5"
+}

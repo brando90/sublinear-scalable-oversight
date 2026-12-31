@@ -1,0 +1,80 @@
+{
+  "id": "verina_basic_78",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 36,
+      "log": "Check.lean:14:29: warning: unused variable `x`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:14:39: warning: unused variable `y`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:41: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:72: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "b6ffdb8831aac6c39e9e0ca3969bd0d7971f56b1910dc5edd6f7c2bfb608a4ee"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 35,
+      "log": "Check.lean:14:29: warning: unused variable `x`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:14:39: warning: unused variable `y`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:41: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:72: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "b6ffdb8831aac6c39e9e0ca3969bd0d7971f56b1910dc5edd6f7c2bfb608a4ee"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 73,
+      "log": "Check.lean:14:29: warning: unused variable `x`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:14:39: warning: unused variable `y`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:41: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:72: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]\nCheck.lean:75:105: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:75:105: error: `grind` failed\ncase intro.grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24intact' depends on axioms: [propext, sorryAx]\n'w24outer' does not depend on any axioms\nCheck.lean:97:105: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:97:105: error: `grind` failed\ncase intro.grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24drop' depends on axioms: [propext, sorryAx]",
+      "code": 1,
+      "sha256": "b11e4749e5dbeca7a863a52992bd52a38af9acddaf60f1340a19d55cc5893fa9"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 51,
+      "log": "Check.lean:14:29: warning: unused variable `x`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:14:39: warning: unused variable `y`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:41: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:39:72: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext]\n'w24outer' does not depend on any axioms",
+      "code": 0,
+      "sha256": "4055355371a8014628e0c32f85eb4129aef0f8e42aecad5f59bb3c6c9318629f"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext"
+      ],
+      "outer": []
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

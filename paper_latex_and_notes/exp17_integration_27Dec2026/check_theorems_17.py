@@ -1,4 +1,4 @@
-"""Verify all 15 Lean 4.36.0 modules through SublinearOversight root and write receipt."""
+"""Verify all 16 Lean 4.36.0 modules through SublinearOversight root and write receipt."""
 import json
 import re
 import subprocess
@@ -11,7 +11,8 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 def generate_module_receipt(rel_path: str, ns: str, out_name: str) -> Path:
     src = LEAN / rel_path
-    names = re.findall(r"^theorem (\w+)", src.read_text(), re.M)
+    kinds = "theorem|def" if src.stem == "MixedReview" else "theorem"
+    names = re.findall(rf"^(?:{kinds}) (\w+)", src.read_text(), re.M)
     full_names = [f"{ns}.{n}" for n in names]
     mod_import = rel_path.replace("/", ".").removesuffix(".lean")
     query = [f"import {mod_import}"]
@@ -76,13 +77,18 @@ def main() -> None:
     receipts.append(id_receipt)
     receipts.append(tol_receipt)
     receipts.append(review_receipt)
+    receipts.append(generate_module_receipt(
+        "SublinearOversight/MixedReview.lean",
+        "SublinearOversight.MixedReview",
+        "mixed_review_lean_check.json",
+    ))
     modules, expected = {}, {}
     for path in receipts:
         record = json.loads(path.read_text())
         if record["outcome"] != "passed" or record["problems"]:
             raise ValueError(f"Failed receipt: {path}")
         source = LEAN / record["file"]
-        kinds = "theorem|def" if source.stem in ("RealDefectAudit", "JudgeAwareAudit") else "theorem"
+        kinds = "theorem|def" if source.stem in ("RealDefectAudit", "JudgeAwareAudit", "MixedReview") else "theorem"
         names = re.findall(rf"^(?:{kinds}) (\w+)", source.read_text(), re.M)
         mapping = {n.split(".")[-1]: n for n in record["declarations"]}
         if sorted(names) != sorted(mapping) or source.stem in modules:
@@ -95,8 +101,8 @@ def main() -> None:
                 raise ValueError(f"Duplicate name or unapproved axioms: {name} {axioms}")
             expected[name] = axioms
 
-    if len(modules) != 15:
-        raise ValueError(f"Expected 15 modules, got {len(modules)}")
+    if len(modules) != 16:
+        raise ValueError(f"Expected 16 modules, got {len(modules)}")
 
     query = ["import SublinearOversight"]
     query.extend(f"#print axioms {name}" for name in sorted(expected))

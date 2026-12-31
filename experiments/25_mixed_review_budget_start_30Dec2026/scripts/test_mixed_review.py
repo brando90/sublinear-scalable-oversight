@@ -40,3 +40,13 @@ def test_strict_dual_at_threshold():
     result["fixed"] += 1
     with pytest.raises(AssertionError):
         check.verify(result)
+
+
+def test_small_integer_certificate_in_lean_example():
+    """Same preset K=5 cell, with shorter weights than the LP returned."""
+    from fractions import Fraction
+
+    row = dict(H=8, K=5, c=10, fixed=50, mixed=48,
+               quotas=[[28, 2, "6/17"], [18, 3, "10/17"], [8, 4, "1/17"]],
+               adversary=[[2, "1/3"], [3, "1/6"], [4, "1/3"], [5, "1/6"]])
+    assert check.verify(row) == (Fraction(1247, 24990), Fraction(2123, 41328))

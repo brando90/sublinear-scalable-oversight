@@ -1,0 +1,81 @@
+{
+  "id": "verina_basic_26",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 36,
+      "log": "Check.lean:15:20: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:22: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:46: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "a80cf3f3fee88e366e3651e53f1ae43ee9f3446af8b07b0ba42d969ed6ee251a"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 35,
+      "log": "Check.lean:15:20: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:22: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:46: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "a80cf3f3fee88e366e3651e53f1ae43ee9f3446af8b07b0ba42d969ed6ee251a"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 70,
+      "log": "Check.lean:15:20: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:22: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:46: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:74:96: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:74:96: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:96:96: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:96:96: error: `grind` failed\ncase grind\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "79e9c3bc0128fa82d098212eb6569e61f7a465e883b918d83e41b566cba01a30"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 50,
+      "log": "Check.lean:15:20: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:22: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:38:46: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "code": 0,
+      "sha256": "980f8b71d5ef6ffc41e109b2bc168dbeb83a9e368fc752f16eecc0b8a7d2e6bc"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

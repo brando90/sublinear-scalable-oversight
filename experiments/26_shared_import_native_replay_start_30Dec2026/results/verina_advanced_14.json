@@ -1,0 +1,76 @@
+{
+  "id": "verina_advanced_14",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 201,
+      "log": "Check.lean:14:27: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:29: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:50:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext, Quot.sound]\n'w24different' depends on axioms: [propext, Quot.sound]\nCheck.lean:116:44: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:116:44: error: `grind` failed\ncase grind\nx : Nat\nh : 0 = 4 ^ x\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] 0 = 4 ^ x\n  [eqc] Equivalence classes\n    [eqc] {4 ^ x, 0}\n'w24violation' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24reject' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "371283e55f3cbeaec572f60587e9aae189eb67565aa047b232b30c0418fb87d6"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different"
+    ],
+    "replay": {
+      "ms": 122,
+      "log": "Check.lean:14:27: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:29: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:50:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' depends on axioms: [propext, Quot.sound]\n'w24different' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "3266c36d9ddc5db5aa56b80737dc56938ae95109674630447f972ae76023de51"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [
+        "propext",
+        "Quot.sound"
+      ],
+      "different": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "outer"
+    ],
+    "probe": {
+      "ms": 129,
+      "log": "Check.lean:14:27: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:29: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:50:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]\nCheck.lean:73:76: error: W24_NO_OUTER_AND\nCheck.lean:75:23: error: type mismatch\n  ok.mpr\nhas type\n  (∃ m, u0 = 4 ^ m) → y = true : Prop\nbut is expected to have type\n  w24tail u0 hh y : Prop\n'w24outer' depends on axioms: [sorryAx]",
+      "code": 1,
+      "sha256": "59c9296f9a1ef69903464a6f437f87edf3e9e800ca2b40b6c34ae956a9199e9a"
+    },
+    "selected": [
+      "preserve"
+    ],
+    "replay": {
+      "ms": 100,
+      "log": "Check.lean:14:27: warning: unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:25:29: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:50:53: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' depends on axioms: [propext, Quot.sound]",
+      "code": 0,
+      "sha256": "9fc49f79e0230aac37e1690ae86c5745f8879274f10c484fdc7e89a3484cf637"
+    },
+    "proved": {
+      "preserve": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "outcome": {
+    "independent": false,
+    "certified": false,
+    "flag": false,
+    "reject": false,
+    "conditional": false,
+    "conjunct": false
+  }
+}

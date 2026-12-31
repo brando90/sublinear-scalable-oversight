@@ -1,0 +1,81 @@
+{
+  "id": "verina_basic_16",
+  "converted": [],
+  "point": {
+    "attempted": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "probe": {
+      "ms": 64,
+      "log": "Check.lean:15:26: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:39: warning: unused variable `oldChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:56: warning: unused variable `newChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:91: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "ec9333c84e8b6b6cdba896c254fcd951bc5400fda7ddff69434edfb3b2f0a872"
+    },
+    "selected": [
+      "domain",
+      "expected",
+      "different",
+      "violation",
+      "reject"
+    ],
+    "replay": {
+      "ms": 63,
+      "log": "Check.lean:15:26: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:39: warning: unused variable `oldChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:56: warning: unused variable `newChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:91: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24domain' does not depend on any axioms\n'w24expected' does not depend on any axioms\n'w24different' does not depend on any axioms\n'w24violation' does not depend on any axioms\n'w24reject' does not depend on any axioms",
+      "code": 0,
+      "sha256": "ec9333c84e8b6b6cdba896c254fcd951bc5400fda7ddff69434edfb3b2f0a872"
+    },
+    "proved": {
+      "domain": [],
+      "expected": [],
+      "different": [],
+      "violation": [],
+      "reject": []
+    }
+  },
+  "universal": {
+    "attempted": [
+      "preserve",
+      "retain",
+      "intact",
+      "outer",
+      "drop"
+    ],
+    "probe": {
+      "ms": 186,
+      "log": "Check.lean:15:26: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:39: warning: unused variable `oldChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:56: warning: unused variable `newChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:91: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\nCheck.lean:87:102: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:87:102: error: application type mismatch\n  Eq.mp\n    (Lean.Grind.imp_false_eq\n      ((['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = 59))\n    fun {a} => Eq.mp (eq_false h_2) (Char.ext a)\nargument\n  fun {a} => Eq.mp (eq_false h_2) (Char.ext a)\nhas type\n  ∀ {a : (['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = ';'.val}, False : Prop\nbut is expected to have type\n  (['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = 59 → False : Prop\n'w24intact' depends on axioms: [propext, sorryAx, Quot.sound]\n'w24outer' does not depend on any axioms\nCheck.lean:109:102: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects\nCheck.lean:109:102: error: application type mismatch\n  Eq.mp\n    (Lean.Grind.imp_false_eq\n      ((['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = 59))\n    fun {a} => Eq.mp (eq_false h_2) (Char.ext a)\nargument\n  fun {a} => Eq.mp (eq_false h_2) (Char.ext a)\nhas type\n  ∀ {a : (['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = ';'.val}, False : Prop\nbut is expected to have type\n  (['h', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'][i]?.getD 'A').val = 59 → False : Prop\n'w24drop' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "code": 1,
+      "sha256": "51ae23c3b70ea0498efa7ace31bb3b61c1eb329739854cc14a5b754f0e1c8660"
+    },
+    "selected": [
+      "preserve",
+      "retain",
+      "outer"
+    ],
+    "replay": {
+      "ms": 74,
+      "log": "Check.lean:15:26: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:39: warning: unused variable `oldChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:15:56: warning: unused variable `newChar`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:26:65: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nCheck.lean:40:91: warning: unused variable `h_precond`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'w24preserve' does not depend on any axioms\n'w24retain' depends on axioms: [propext, Quot.sound]\n'w24outer' does not depend on any axioms",
+      "code": 0,
+      "sha256": "6fec7d201e0829cb7b12360af262cbf06d57a3f858d8fdd650aa55d24d08cd55"
+    },
+    "proved": {
+      "preserve": [],
+      "retain": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outer": []
+    }
+  },
+  "outcome": {
+    "independent": true,
+    "certified": true,
+    "flag": false,
+    "reject": true,
+    "conditional": true,
+    "conjunct": false
+  }
+}

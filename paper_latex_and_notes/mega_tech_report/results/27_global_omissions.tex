@@ -1,4 +1,4 @@
-%% title: Searching without the published answers
+%% title: Building a witness for a known deletion
 %% result-date: 12-30-2026
 %% result-time: 22:48
 %% experiment: 27_global_conjunct_search_start_30Dec2026
@@ -7,9 +7,9 @@
 Deleting the obligation at one particular input gives the auditor a clue. Instead, we remove the left part of a requirement $L\land R$ for every input. Can the reviewer find a program that always satisfies $R$ but violates $L$ somewhere?
 
 \subsection*{A proposal is cheap. A certificate needs two proofs.}
-We took the 34 confirmed conjunctions from \study{26}. For each task the proposer saw only the signature and up to three published input dictionaries. It tried a fixed list of constants for each output type. For integers these were $-1,0,1,2$. The proposer received no published test answers. Each of the 382 candidates changes the reference on one proposed input.
+We took the 34 confirmed conjunctions from \study{26}. For each task the proposer saw only the signature and up to three published input dictionaries. We saw the output types before fixing the lists of constants. For integers these were $-1,0,1,2$. The proposer received no published test answers. Each of the 382 candidates returns a constant at one input and calls the reference elsewhere.
 
-The checker can use the native reference and its supplied proof to establish the surviving requirement on every valid input. A second check, without the supplied proof, must establish the input domain, a disagreement and a violated original postcondition. Of 382 proposals, 350 produced a verified point violation. This does not establish the other proof.
+The checker needs the reference proof for unchanged inputs. Five of 34 tasks lacked one. A second check, without the supplied proof, must establish the input domain, a disagreement and a violated original postcondition. Of 382 proposals, 350 produced a verified point violation. This does not establish the other proof.
 
 \begin{data}
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}

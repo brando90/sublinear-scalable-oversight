@@ -403,12 +403,12 @@ Wall times were 1,228.095 and 126.414 seconds respectively, including toy contro
 \paragraph{Experiments 27 and 28.}
 In the shared-import run, 34 of the 50 contracts reduced to an outer conjunction $L\land R$.
 Removing $L$ globally and using the supplied candidate yielded five certificates.
-We froze a search after seeing these results.
+We fixed the menus after seeing the return types and these results. The experimenters chose which conjunct to delete.
 For each of the 34 tasks the generator took the signature and up to three public test inputs in order, without the published output labels.
 It proposed two Boolean values or up to four fixed literals per return type.
 For example, the integer menu was $-1,0,1,2$.
 Each proposed program returns the chosen literal at one input and calls the reference elsewhere. The array example below was selected after observing the results.
-The checker needs the reference and available satisfaction proof.
+Away from the proposed input the checker reuses the reference satisfaction proof, supplied for only 29/34 tasks.
 It requires $R$ on all valid inputs, including the changed one.
 A separate check of the domain, disagreement and violation of the original postcondition uses no satisfaction proof.
 
@@ -436,17 +436,17 @@ One group timed out on the universal obligation, costing 298 candidates their en
 The overall deadline then interrupted the universal checks for all 84 remaining candidates.
 All 382 point checks finished, with verified violations in 350 cases.
 Each of the 34 intact controls had a refuted candidate, but none of the altered contracts had a complete universal replay.
-Both original criteria were therefore inconclusive.
+Both original criteria were therefore inconclusive (H27a and H27b, NOT\_ESTABLISHED).
 The follow-up split the first 298 candidates into ten groups of at most 30 with identical probe hashes, leaving the point results and the other 84 candidates untouched.
 Table~\ref{tab:global} counts every missing certificate as a miss.
 Of all 50 tasks, including 16 outside the eligible set, the yields were 0/50 and 11/50.
 \paragraph{What could still be recovered?} The criteria were at least three recoveries and five additional discoveries, each with zero flags.
-The technical replay finished all 298 slots, but the joint discovery criterion failed.
+The replay processed all 298 slots (H28a, SUPPORTED). It exceeded the additions target with ten but recovered only one known case (H28b, NOT\_SUPPORTED).
+The checkpoint after 150 slots recorded seven provisional successes among tasks. Those slots are part of the 298.
 Three of five known cases belonged to the eight unfinished tasks, so the maximum possible recovery count was two.
 We retained the original denominator.
 This failure cannot isolate the quality of the proposal rule.
 Three successful tasks were variants of a swap.
-The eight tasks covered by the other 84 candidates remain incomplete and count as misses.
 The follow-up reuses the same tasks and does not identify a causal effect of group size.
 
 \paragraph{A verified omission without a supplied wrong answer.}
@@ -474,7 +474,7 @@ Inspecting $s$ and $r$ distinct files uniformly without replacement in the two g
  \frac{\binom{H-r}{b}}{\binom{H}{b}} .
 \]
 Use $\max(0,K-S)\le b\le\min(K,H)$, $0\le s\le S$, $0\le r\le H$.
-The objective is the smallest per-path ceiling $B$ on $s+cr$ giving at least 95\% detection for every placement, at zero clean alarms.
+The objective is the smallest per-path ceiling $W$ on $s+cr$ giving at least 95\% detection for every placement, at zero clean alarms.
 
 \begin{table*}[t]
 \centering\small
@@ -509,10 +509,9 @@ Conversely, drawing counts from any such $p$, sampling uniformly within each gro
 A larger set of omissions contains a $K$-subset so the same policy still works.
 
 \paragraph{Optimality certificates.}
-At $B-1$, a distribution $q$ over splits with $Mq>\mathbf{1}/20$ rules out every affordable lottery.
+At $W-1$, a distribution $q$ over splits with $Mq>\mathbf{1}/20$ rules out every affordable lottery.
 Indeed, $p^\top Mq$ cannot be both at most and strictly greater than $1/20$.
-Lean checks this finite weighted contradiction after clearing denominators. It also checks the specific inequalities below.
-The coupling and combinatorial reduction are analytical. Table~\ref{tab:mixed} reports both optima.
+Lean checks this finite weighted contradiction after clearing denominators. The coupling, the reduction to counts and the identification of product ratios with binomial ratios are analytical. Table~\ref{tab:mixed} reports both optima.
 For every cell, a linear program proposed weights where needed.
 A separate verifier checked both inequalities using exact rational products, including dominated actions for the lower bound.
 Explicit enumeration agreed on 165,688 pairs of subsets in 3,696 cells up to $N=7$.
@@ -525,7 +524,7 @@ The maximum miss probability is $1247/24990<1/20$.
 At cost at most 47, assign probabilities $(2,1,2,1)/6$ to $b=2,3,4,5$.
 Every affordable pair then has mean miss probability at least $2123/41328>1/20$.
 The first feasible fixed pair costs 50.
-Lean verifies the threshold comparisons for both mixtures and the fixed optimum by finite enumeration.
+Separately from the general theorem, Lean checks the scaled inequalities for both mixtures and the fixed optimum by finite enumeration.
 The remaining 299 cells have exact arithmetic checks in Python.
 
 We set $H$ to eight missing proof blocks or to the 18 first-pass misses, as illustrations only.
@@ -539,5 +538,11 @@ In particular, high pooled coverage can coexist with zero worst-case power on a 
 The paper reports new model outputs, simulations and statistical tests. Experiment 18 includes an outcome-informed revision. Experiment 19 fixed the prompts, models, inputs and Holm correction before inference. Experiment 20 is retrospective. Experiments 21 and 22 have separate pre-run plans on existing data. The second uses selected failures and does not constitute an independent replication. Their engineering decisions compare counts to fixed thresholds, with no hypothesis tests or multiplicity correction. Experiment 23 fixed the bound and enumeration before checking them, after seeing interim extraction failures. We fixed Experiment 24 before selection and committed the inventory before generation.
 Interim results motivated separate plans for Experiments 25 and 26, each frozen before its own calculations.
 Experiment 27 used the five known cases from Experiment 26. Experiment 28 followed a timeout. Each plan preceded its respective run. No external anonymous registration is claimed.
+
+The measured VERINA runs were sequential on December 30, 2026 (Pacific time).
+Experiment 24 ran from 22:15:02 to 22:35:30 and Experiment 26 from 22:35:40 to 22:37:46.
+Two control runs of under four seconds each overlapped the last two first-pass tasks, after all timeout cases.
+Experiment 27 ran from approximately 22:41:26 to 22:59:27 (console timestamps) and Experiment 28 from 22:59:29 to 23:03:09.
+The other times use recorded starts and durations. Other local work overlapped these runs.
 
 The Lean 4.36.0 theorem library has 171 checked declarations in 16 modules. The separate extraction experiments use the packet's Lean and Mathlib 4.22.0 environment on local CPU. No new model calls were used for extraction. The timeout is 120 seconds per compiler invocation. Four workers completed the first six original files with four timeouts. We kept all six outcomes and continued serially, with one additional worker for the follow-up. Timing and extraction rates depend on machine load.

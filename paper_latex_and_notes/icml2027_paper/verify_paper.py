@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 import csv
+import gzip
 import json
 import os
 import re
@@ -139,8 +140,41 @@ def check_wave4(body: str, app: str) -> None:
         assert f"{data['hit']}/34" in body and f"{data['hit']}/50" in app
     search_dir, = (ROOT / "experiments").glob("27_*")
     replay_dir, = (ROOT / "experiments").glob("28_*")
+    inventory, = (ROOT / "experiments").glob("24_*/inventory.json")
+    tasks = json.loads(inventory.read_text())["tasks"]
+    supplied = {t["id"] for t in tasks if t["supplied"]}
+    assert len(tasks) == len({t["id"] for t in tasks}) == first["n"]
+    assert len(supplied) == first["counts"]["supplied"] == 42
+    assert f"{len(supplied)}/{len(tasks)} had one" in body
+
     with (replay_dir / "results/tasks.csv").open() as src:
-        example, = [r for r in csv.DictReader(src) if r["name"] == "removeElement"]
+        rows = list(csv.DictReader(src))
+    eligible = {r["id"] for r in rows}
+    assert len(eligible) == len(rows) == summary(28)["eligible"]
+    assert eligible <= {t["id"] for t in tasks}
+    assert len(eligible - supplied) == 5
+    assert f"supplied for only {len(eligible & supplied)}/{len(eligible)} tasks" in app
+    assert all(r["id"] in supplied for r in rows if r["hit"] == "True")
+
+    # The original run completed the point checks. Its unstarted or unfinished
+    # universal proofs stayed outside the partitioned replay by design.
+    with gzip.open(search_dir / "results/logs.json.gz", "rt") as src:
+        slots = json.load(src)
+    with gzip.open(replay_dir / "results/universal.json.gz", "rt") as src:
+        replayed = json.load(src)
+    unfinished = {k for k, v in slots.items() if "universal" not in v}
+    assert set(replayed) == set(slots) - unfinished
+    assert len(replayed) == summary(28)["attempts"] == 298
+    assert len(unfinished) == summary(27)["counts"]["incomplete"] == 84
+    missing = {slots[k]["task"] for k in unfinished}
+    known = {r["id"] for r in rows if r["known"] == "True"}
+    assert missing.isdisjoint({slots[k]["task"] for k in replayed})
+    assert (len(missing), len(missing & known), len(known - missing)) == (8, 3, 2)
+    assert all(r["hit"] == "False" for r in rows if r["id"] in missing)
+    checkpoint = json.loads((replay_dir / "results/checkpoint_150/checkpoint.json").read_text())
+    assert checkpoint["attempts"] == 150 and checkpoint["counts"]["hit"] == 7
+    assert checkpoint["attempts"] + checkpoint["counts"]["unresolved"] == len(replayed)
+    example, = [r for r in rows if r["name"] == "removeElement"]
     choice = json.loads((search_dir / "results/proposals.json").read_text())[example["first"]]
     assert choice == dict(task="verina_basic_29", index=2, slot=1, alt="#[]")
     assert "s=[10,20,30,40]" in app and "k=0" in app and "removeElement" in app

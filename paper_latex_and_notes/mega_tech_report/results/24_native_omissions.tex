@@ -7,7 +7,7 @@
 In \study{22}, a proposed program could have the correct type without satisfying a single requirement. Here we ask for a proof of every remaining requirement, then independently check that the omitted case matters.
 
 \subsection*{How to omit one case}
-Choose the first published test input $a$ and first listed unexpected return $b$. Given the original function $f$, construct $g$ by returning $b$ at $a$ and $f(x)$ elsewhere. If the original requirement says $Q(x,g(x))$ whenever $D(x)$ holds, the new requirement says the same for every $x\ne a$ in the domain. A second Lean process checks the domain, the expected value of $f(a)$, disagreement and $\neg Q(a,g(a))$. It cannot use the original satisfaction theorem.
+Choose the first published test input $a$ and first listed unexpected return $b$. Given the original function $f$, construct $g$ by returning $b$ at $a$ and $f(x)$ elsewhere. If the original requirement says $Q(x,g(x))$ whenever $D(x)$ holds, the new requirement says the same for every $x\ne a$ in the domain. Away from $a$, the proof rewrites $g(x)$ to $f(x)$ and uses the supplied proof for $f$. A second Lean process checks the domain, the expected value of $f(a)$, disagreement and $\neg Q(a,g(a))$. It cannot use the original satisfaction theorem.
 
 \begin{data}
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}

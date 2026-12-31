@@ -29,7 +29,7 @@ For $H=8$, $c=10$ and $K=5$, draw one of three pairs of cheap and direct counts.
 \subsection*{Why 47 cannot work}
 Place two, three, four or five omissions in the expensive group with probabilities $2/6,1/6,2/6,1/6$, uniformly within each split. Every affordable pair at cost 47 has mean miss at least $2123/41328>1/20$. Until detection, adaptive queries follow the corresponding clean path. Averaging over such paths preserves this lower bound. The argument from paths to counts is analytical.
 
-Lean checks the weighted contradiction and this numerical example, including the best fixed cost of 50. With only cheap checks, a complete scan can guarantee detection exactly when $K>H$.
+Lean proves the weighted contradiction. A separate computation checks scaled inequalities including the fixed optimum of 50. Identifying the products with binomial ratios is analytical. With only cheap checks, a complete scan can guarantee detection exactly when $K>H$.
 
 \note{H25a and H25b SUPPORTED. Exact rational checks passed for 300/300 budgets and enumeration agreed for 165,688 subset pairs in 3,696 small cases. The independent verifier rejected an earlier pruning error before the final computation. Local CPU, no sampling uncertainty, models or significance tests.}
 \sourcecommit{63ecf2d}

@@ -7,7 +7,7 @@ Three models each exposed 13/13 planted omissions with hand-written contracts.
 Automatic extraction recovered the named requirements on 76/100 original files.
 On 50 further tasks selected for proof availability, we supplied a program and an input. We required proof of every retained obligation and a violation at that input.
 The verifier certified 32/50 omissions initially and 40/50 on the same tasks after changes to parsing and compilation.
-When we removed an entire conjunct, a finite search without test answers certified 11/34 cases after a partial replay.
+Given the reference implementation, a search constructed witnesses for 11/34 known conjunct deletions after a partial replay.
 If one omission can hide among unsupported files, even perfect direct review must inspect at least $18/19$ of them in the worst case at 95\% detection and 5\% false alarms.
 \end{abstract}
 
@@ -325,18 +325,18 @@ Only $12/26$ exports passed directly.
 All three archived programs fit the original interface on $9/13$ tasks (Exps.~21--22, App.~\ref{app:native}).
 A type match alone says nothing about satisfaction.
 
-On 50 VERINA tasks new to our study \citep{ye2025verina}, we removed one input case and supplied a program intended to differ there.
-Lean had to prove the entire remaining contract and independently verify a violation at the omitted input.
-The first pass fell short of our target at $32/50$. A revised setup reached $40/50$ on the same pairs, recovering eight of nine technical misses.
-Neither flagged an intact contract. This checks consistency because a flag would require contradictory proofs. The two runs abstained on 12 and 4 controls respectively.
-Selection favored tasks with a supplied proof.
-This measures verification given a witness.
+On 50 new VERINA tasks \citep{ye2025verina}, we omitted one input and supplied a program that calls the reference elsewhere.
+Lean reused the reference proof there and independently checked the violation at the omitted input.
+Selection favored proofs, yet only 42/50 had one.
+The first pass missed our target at $32/50$. A revised setup reached $40/50$ on the same pairs, recovering eight of nine technical misses.
+Intact flags require contradictory proofs. We saw none, with 12 and 4 abstentions respectively.
 
-We then deleted a whole conjunct across all inputs.
-A search without test answers tried 382 programs on 34 eligible tasks.
-Timeouts blocked both universal proof groups.
+We then chose a conjunct to delete globally on 34 tasks.
+Five lacked the required source proof.
+Given the reference and public inputs without test answers, we tried 382 programs.
 The interrupted search certified 0/34. Rechecking 298 candidates in smaller groups yielded 11/34, counting eight unfinished tasks as misses (App.~\ref{app:paired}).
-Without a length clause, deleting index zero could return an empty array. Both index checks passed vacuously. Some deletions may be redundant, so these counts cannot estimate sensitivity.
+Without a length clause, deleting index zero could return an empty array. Both index checks passed vacuously.
+Some deletions may be redundant, so yield cannot estimate sensitivity.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/exp12_nonreplicated_and_pareto.pdf}
@@ -357,7 +357,7 @@ One hidden omission requires inspecting 23 of the 24 unsupported files.
 With five omissions the minimum is 10.
 
 If omissions can occur in either group, varying the allocation across seeds can help.
-With 42 cheap checks and eight costing ten times as much, five arbitrary omissions require a cost ceiling of 48, versus 50 for fixed quotas.
+With 42 cheap files and eight costing ten times as much, five arbitrary omissions require a cost ceiling of 48, versus 50 for fixed quotas.
 This assumes known groups and perfect checks within each (App.~\ref{app:mixed}).
 
 \paragraph{What did verification cost?}

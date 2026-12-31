@@ -25,12 +25,12 @@ Abstentions on intact requirements & 0/34 & 0/34 \\
 \subsection*{What was rechecked?}
 The replay processed 298/298 designated universal checks, with 0 unresolved after timeouts or interruption. Probe hashes must match before a result can count. The 382 independent point results and the other 84 candidates were frozen. The first successful input was at position one, two or three on 4, 3, 4 tasks respectively.
 
-\textbf{H28a SUPPORTED.} \negative{H28b NOT\_SUPPORTED.} The technical criterion required all 298 checks to escape their group timeout. The discovery criterion required at least three of the five known cases and five of the 29 other cases, with no intact flags.
+\textbf{H28a SUPPORTED.} \negative{H28b NOT\_SUPPORTED.} The technical criterion required all 298 checks to escape their group timeout. The joint criterion required three recoveries, five additions and zero intact flags. Only recovery fell short.
 
 \subsection*{Where does the evidence end?}
 One example explains the stakes. On \thm{removeElement}, deleting index zero from $[10,20,30,40]$ should leave three entries. Without the length clause, an empty result passes both index checks. No indices precede zero, and an empty array has no output indices.
 
-The 84 programs on eight Mathlib tasks still lack universal checks. These include three of the five known deletions. The required three recoveries were therefore impossible. This failure cannot be attributed to the proposer alone. The remaining 29 deletions could be redundant. The result measures finite search with a reference implementation. It cannot establish the prevalence of genuine omissions or the detection probability on a fresh batch.
+The 84 programs on eight Mathlib tasks still lack universal checks. These include three of the five known deletions. The required three recoveries were therefore impossible. This failure cannot be attributed to the proposer alone. Some unwitnessed deletions may be redundant. The search used a known deletion and the reference implementation. It cannot establish the prevalence of genuine omissions or the detection probability on a fresh batch.
 
 \note{The replay added 219.956 seconds of single-thread local CPU execution with Lean 4.18.0. Machine load may have changed. No independent replication, model generation, p-values or sampling uncertainty.}
 \sourcecommit{71fcaad}

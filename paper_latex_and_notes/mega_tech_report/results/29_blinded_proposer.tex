@@ -1,0 +1,30 @@
+%% title: Is the blinded contract review ready to run?
+%% result-date: 12-31-2026
+%% result-time: 15:30
+%% experiment: 29_blinded_proposer_start_31Dec2026
+%% headline: The offline interface passed 31 checks. A fresh panel remains unavailable, with zero held-out cases run.
+\label{sec:exp29}
+\negative{The scientific result remains unestablished.} The proposer would see only one public brief and one version of the contract. To count a discovery, an independent check must establish that the proposed witness is admissible, meets the retained requirements and violates the withheld one. The previously inspected tasks in \study{26} are ineligible.
+
+\kicker{What the interface tests cover}
+The local Python tests passed 31 of 31 checks. They used 50 synthetic contract pairs, with an omission and an intact version per pair. The interface issued 100 individual packets. It rejected deliberately inserted diffs, witness clues, reused families and exposed answers. These tests measure implementation behavior only.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Frozen decision rule & Synthetic example & Required on fresh panel \\
+\midrule
+Discoveries among 50 omissions & 40 & At least 40 \\
+False flags among 50 intact controls & 0 & 0 \\
+Abstentions among 50 intact controls & 5 & At most 5 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+
+All three requirements apply together. The example includes one omission abstention among ten misses. Changing just one count to 39 discoveries, one flag or six intact abstentions made the implementation reject the example.
+
+\kicker{What remains open}
+Zero held-out cases ran. The study still needs 50 fresh task families with one nonredundant omission and one matched intact control per family. Each needs an exposure history, evidence of eligibility and independent verification. The model and verification settings must be fixed before any proposal.
+
+\note{These deterministic checks ran on local CPU with Python 3.11.6. No model generation, Lean execution or sampling inference.}
+\sourcecommit{cb6485d}

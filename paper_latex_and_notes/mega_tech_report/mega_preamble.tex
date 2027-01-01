@@ -27,7 +27,9 @@
   {\sffamily\small\color{muted}Study #2\quad / \quad #3 Pacific\hfill
   \href{\record/experiments/#4/results.md}{Results}\quad
   \href{\record/experiments/#4/PROTOCOL.md}{Protocol}\quad
-  \href{\repo/tree/\snapshot/experiments/#4/results}{Data}\par}
+  \ifnum#2=29 \href{\record/experiments/#4/test_blinded_proposer.py}{Tests}%
+  \else\ifnum#2=30 \href{\record/experiments/#4/results.json}{Data}%
+  \else\href{\repo/tree/\snapshot/experiments/#4/results}{Data}\fi\fi\par}
   \smallskip{\color{hair}\hrule}\medskip}
 \newcommand{\study}[1]{\hyperref[study:#1]{Study #1}}
 \newcommand{\sourcecommit}[1]{\vfill{\small\sffamily\color{muted}First result on main\enspace

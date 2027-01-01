@@ -30,6 +30,8 @@
 26 & 12-30-2026 & 26 & Rechecking the same panel recovered eight of nine technical misses. The result reached exactly 40/50 with four clean abstentions. \\
 27 & 12-30-2026 & 27 & A group of 298 candidates lost its universal proofs to a timeout. The original search certified 0/34 global deletions. \\
 28 & 12-30-2026 & 28 & The same search yielded 11/34 certificates after rechecking a timed-out group. The original search remains separate. \\
+29 & 12-31-2026 & 29 & The offline interface passed 31 checks. A fresh panel remains unavailable, with zero held-out cases run. \\
+30 & 01-01-2027 & 30 & At two minutes the first run had 11 certificates and the separate replay had 30. The eight gains took 49.333 seconds of direct replay work. \\
 \bottomrule
 \end{longtable}
 
@@ -172,3 +174,13 @@
 \section{What did smaller compiler groups recover?}
 \ResultMeta{28}{28}{12-30-2026 23:02}{28_partitioned_search_replay_start_30Dec2026}
 \input{results/28_partitioned_search}
+
+\clearpage
+\section{Is the blinded contract review ready to run?}
+\ResultMeta{29}{29}{12-31-2026 15:30}{29_blinded_proposer_start_31Dec2026}
+\input{results/29_blinded_proposer}
+
+\clearpage
+\section{When were omission certificates ready?}
+\ResultMeta{30}{30}{01-01-2027 12:38}{30_certificate_replay_cost_start_01Jan2027}
+\input{results/30_certificate_replay_cost}

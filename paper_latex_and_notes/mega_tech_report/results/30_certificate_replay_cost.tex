@@ -1,0 +1,31 @@
+%% title: When were omission certificates ready?
+%% result-date: 01-01-2027
+%% result-time: 12:38
+%% experiment: 30_certificate_replay_cost_start_01Jan2027
+%% headline: At two minutes the first run had 11 certificates and the separate replay had 30. The eight gains took 49.333 seconds of direct replay work.
+\label{sec:exp30}
+We reconstructed \study{24} and \study{26} on the same 50 exposed omission tasks and 50 matched intact controls. The replay retained all 32 earlier certificates and added eight. Seven gains followed timeouts on identical probes. One followed an extraction failure with no comparable first probe. Both sides of all 49 comparable probes matched.
+
+\begin{data}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Minutes from each start & 1 & 2 & 3 & 5 & 10 & 20 \\
+\midrule
+First run, certificates out of 50 & 11 & 11 & 13 & 15 & 20 & 32 \\
+First run, certificates per minute & 11.00 & 5.50 & 4.33 & 3.00 & 2.00 & 1.60 \\
+Replay, certificates out of 50 & 30 & 30 & 40 & 40 & 40 & 40 \\
+Replay, certificates per minute & 30.00 & 15.00 & 13.33 & 8.00 & 4.00 & 2.00 \\
+\bottomrule
+\end{tabularx}
+\end{data}
+
+\kicker{Three workers, one deadline}
+We assigned each job in order to the earliest available worker, deducting one millisecond per recorded attempt for rounding. We then delayed proposed misses until after each deadline and propagated the remaining queue. A schedule exceeding 1,228.096 seconds was infeasible. Rows 2--13 had finished by 38.332 seconds. The next certificate required at least 121.392 seconds. At two minutes one intact case had an abstention and 38 were pending. At 20 minutes ten had abstentions and two or three were pending.
+
+\kicker{Work and elapsed time}
+The first run took 1,228.095 seconds. Fifteen timeout attempts used 1,354.672 worker-seconds across concurrent workers. Their completion times are censored. The eight gains used 49.333 seconds of timed replay work. The full replay took 126.414 seconds, or 15.802 seconds per gain charging all costs. Shared setup prevents exact attribution. The timers include message rendering and cannot isolate a single theorem. All eight gains became available 124.954--126.415 seconds after replay started.
+
+Neither run flagged an intact case. Abstentions fell from 12 to four. Six of the eight cases without a supplied proof passed all independent point checks. Two established disagreement without proving violation. The exposed panel remains ineligible for \study{29}.
+
+\note{Retrospective bounds on two local CPU runs with Lean 4.18.0. No model calls or new proof search. The different parser, scheduling and time limits preclude causal inference. There is no sampling interval. \href{\repo/commit/f537b93}{FIFO refinement and tests}.}
+\sourcecommit{f7d58a2}

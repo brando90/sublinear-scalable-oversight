@@ -6,7 +6,7 @@
 
 **As of 12-30-2026**, Lean certified 32/50 supplied witnesses to omitted input cases on the first pass, below the 40/50 target. A replay with changes to parsing and compilation reached exactly 40/50 on the same tasks. We then chose a conjunct to delete from each of 34 contracts. Given the reference, the search constructed witnesses for 11/34 known deletions after a partial replay. Eight unfinished tasks counted as misses. Some deletions may be redundant, so 11/34 measures certificate yield. The true number of defects is unknown.
 
-[Anonymous manuscript, eight main pages](paper_latex_and_notes/icml2027_paper/main.pdf) · [Preprint](paper_latex_and_notes/icml2027_paper/main_arxiv.pdf) · [28-study technical report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Lean library, 171 declarations](lean/SublinearOversight.lean) · [Dated research update](https://docs.google.com/document/d/1wLJ41ROTbR4VeWjqYK3FSEDhF7QTF9ZZ-LT_8yrcHIc/edit) · [Reproduction guide](paper_latex_and_notes/README.md#reproduction)
+[Anonymous manuscript, eight main pages](paper_latex_and_notes/icml2027_paper/main.pdf) · [Preprint](paper_latex_and_notes/icml2027_paper/main_arxiv.pdf) · [Technical report through Study 30](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Lean library, 171 declarations](lean/SublinearOversight.lean) · [Dated research update](https://docs.google.com/document/d/1wLJ41ROTbR4VeWjqYK3FSEDhF7QTF9ZZ-LT_8yrcHIc/edit) · [Reproduction guide](paper_latex_and_notes/README.md#reproduction)
 
 ## Submission assessment on 12-30-2026
 

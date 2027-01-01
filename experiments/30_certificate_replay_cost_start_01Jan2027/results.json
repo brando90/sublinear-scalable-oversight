@@ -1,0 +1,4620 @@
+{
+  "budgets": {
+    "1": {
+      "certificates": {
+        "first": [
+          0,
+          11
+        ],
+        "historical": [
+          0,
+          11
+        ],
+        "replay": [
+          30,
+          30
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          11.0
+        ],
+        "historical": [
+          0.0,
+          11.0
+        ],
+        "replay": [
+          30.0,
+          30.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          1
+        ],
+        "historical": [
+          0,
+          1
+        ],
+        "replay": [
+          3,
+          3
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          38,
+          50
+        ],
+        "historical": [
+          38,
+          50
+        ],
+        "replay": [
+          11,
+          11
+        ]
+      }
+    },
+    "2": {
+      "certificates": {
+        "first": [
+          0,
+          13
+        ],
+        "historical": [
+          0,
+          13
+        ],
+        "replay": [
+          30,
+          30
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          6.5
+        ],
+        "historical": [
+          0.0,
+          6.5
+        ],
+        "replay": [
+          15.0,
+          15.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          1
+        ],
+        "historical": [
+          0,
+          1
+        ],
+        "replay": [
+          3,
+          3
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          36,
+          50
+        ],
+        "historical": [
+          36,
+          50
+        ],
+        "replay": [
+          11,
+          11
+        ]
+      }
+    },
+    "3": {
+      "certificates": {
+        "first": [
+          11,
+          14
+        ],
+        "historical": [
+          11,
+          14
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          3.6667,
+          4.6667
+        ],
+        "historical": [
+          3.6667,
+          4.6667
+        ],
+        "replay": [
+          13.3333,
+          13.3333
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          1,
+          2
+        ],
+        "historical": [
+          1,
+          2
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          34,
+          38
+        ],
+        "historical": [
+          34,
+          38
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "5": {
+      "certificates": {
+        "first": [
+          13,
+          17
+        ],
+        "historical": [
+          13,
+          17
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          2.6,
+          3.4
+        ],
+        "historical": [
+          2.6,
+          3.4
+        ],
+        "replay": [
+          8.0,
+          8.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          1,
+          5
+        ],
+        "historical": [
+          1,
+          5
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          28,
+          36
+        ],
+        "historical": [
+          28,
+          36
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "10": {
+      "certificates": {
+        "first": [
+          18,
+          25
+        ],
+        "historical": [
+          18,
+          25
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.8,
+          2.5
+        ],
+        "historical": [
+          1.8,
+          2.5
+        ],
+        "replay": [
+          4.0,
+          4.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          6,
+          7
+        ],
+        "historical": [
+          6,
+          7
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          18,
+          26
+        ],
+        "historical": [
+          18,
+          26
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "20": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          32,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.6,
+          1.6
+        ],
+        "historical": [
+          1.6,
+          1.6
+        ],
+        "replay": [
+          2.0,
+          2.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          10,
+          12
+        ],
+        "historical": [
+          10,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          5
+        ],
+        "historical": [
+          0,
+          5
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "21": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          32,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.5238,
+          1.5238
+        ],
+        "historical": [
+          1.5238,
+          1.5238
+        ],
+        "replay": [
+          1.9048,
+          1.9048
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          12,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "22": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          32,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.4545,
+          1.4545
+        ],
+        "historical": [
+          1.4545,
+          1.4545
+        ],
+        "replay": [
+          1.8182,
+          1.8182
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          12,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "23": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          40,
+          40
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.3913,
+          1.3913
+        ],
+        "historical": [
+          1.7391,
+          1.7391
+        ],
+        "replay": [
+          1.7391,
+          1.7391
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          4,
+          4
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "budgets_original_first_upper": {
+    "1": {
+      "certificates": {
+        "first": [
+          0,
+          11
+        ],
+        "historical": [
+          0,
+          11
+        ],
+        "replay": [
+          30,
+          30
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          11.0
+        ],
+        "historical": [
+          0.0,
+          11.0
+        ],
+        "replay": [
+          30.0,
+          30.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          1
+        ],
+        "historical": [
+          0,
+          1
+        ],
+        "replay": [
+          3,
+          3
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          38,
+          50
+        ],
+        "historical": [
+          38,
+          50
+        ],
+        "replay": [
+          11,
+          11
+        ]
+      }
+    },
+    "2": {
+      "certificates": {
+        "first": [
+          0,
+          13
+        ],
+        "historical": [
+          0,
+          13
+        ],
+        "replay": [
+          30,
+          30
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          6.5
+        ],
+        "historical": [
+          0.0,
+          6.5
+        ],
+        "replay": [
+          15.0,
+          15.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          1
+        ],
+        "historical": [
+          0,
+          1
+        ],
+        "replay": [
+          3,
+          3
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          36,
+          50
+        ],
+        "historical": [
+          36,
+          50
+        ],
+        "replay": [
+          11,
+          11
+        ]
+      }
+    },
+    "3": {
+      "certificates": {
+        "first": [
+          0,
+          14
+        ],
+        "historical": [
+          0,
+          14
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          4.6667
+        ],
+        "historical": [
+          0.0,
+          4.6667
+        ],
+        "replay": [
+          13.3333,
+          13.3333
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          2
+        ],
+        "historical": [
+          0,
+          2
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          34,
+          50
+        ],
+        "historical": [
+          34,
+          50
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "5": {
+      "certificates": {
+        "first": [
+          0,
+          17
+        ],
+        "historical": [
+          0,
+          17
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          3.4
+        ],
+        "historical": [
+          0.0,
+          3.4
+        ],
+        "replay": [
+          8.0,
+          8.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          5
+        ],
+        "historical": [
+          0,
+          5
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          28,
+          50
+        ],
+        "historical": [
+          28,
+          50
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "10": {
+      "certificates": {
+        "first": [
+          0,
+          25
+        ],
+        "historical": [
+          0,
+          25
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          2.5
+        ],
+        "historical": [
+          0.0,
+          2.5
+        ],
+        "replay": [
+          4.0,
+          4.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          7
+        ],
+        "historical": [
+          0,
+          7
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          18,
+          50
+        ],
+        "historical": [
+          18,
+          50
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "20": {
+      "certificates": {
+        "first": [
+          0,
+          32
+        ],
+        "historical": [
+          0,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          0.0,
+          1.6
+        ],
+        "historical": [
+          0.0,
+          1.6
+        ],
+        "replay": [
+          2.0,
+          2.0
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          0,
+          12
+        ],
+        "historical": [
+          0,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          50
+        ],
+        "historical": [
+          0,
+          50
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "21": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          32,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.5238,
+          1.5238
+        ],
+        "historical": [
+          1.5238,
+          1.5238
+        ],
+        "replay": [
+          1.9048,
+          1.9048
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          12,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "22": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          32,
+          32
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.4545,
+          1.4545
+        ],
+        "historical": [
+          1.4545,
+          1.4545
+        ],
+        "replay": [
+          1.8182,
+          1.8182
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          12,
+          12
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    },
+    "23": {
+      "certificates": {
+        "first": [
+          32,
+          32
+        ],
+        "historical": [
+          40,
+          40
+        ],
+        "replay": [
+          40,
+          40
+        ]
+      },
+      "certificates_per_budget_minute": {
+        "first": [
+          1.3913,
+          1.3913
+        ],
+        "historical": [
+          1.7391,
+          1.7391
+        ],
+        "replay": [
+          1.7391,
+          1.7391
+        ]
+      },
+      "intact_abstentions": {
+        "first": [
+          12,
+          12
+        ],
+        "historical": [
+          4,
+          4
+        ],
+        "replay": [
+          4,
+          4
+        ]
+      },
+      "intact_flags": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      },
+      "intact_pending": {
+        "first": [
+          0,
+          0
+        ],
+        "historical": [
+          0,
+          0
+        ],
+        "replay": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "first": {
+    "certificates": 32,
+    "certificates_per_measured_minute": 1.5634,
+    "intact": {
+      "abstain": 12,
+      "clear": 38,
+      "flag": 0
+    },
+    "ms": 1228095,
+    "timeout_limit_ms": 90000,
+    "uncredited_worker_capacity_upper_ms": 67016,
+    "work": {
+      "probe": {
+        "attempts": 98,
+        "timeout_work_ms": 1263890,
+        "timeouts": 14,
+        "work_ms": 2425573
+      },
+      "replay": {
+        "attempts": 84,
+        "timeout_work_ms": 90782,
+        "timeouts": 1,
+        "work_ms": 1191881
+      }
+    },
+    "workers": 3
+  },
+  "gains": {
+    "all_gains_available_ms": [
+      124954,
+      126415
+    ],
+    "all_gains_proof_ms": [
+      120150,
+      126415
+    ],
+    "count": 8,
+    "first_gain_proof_ms": [
+      108088,
+      114353
+    ],
+    "first_work": {
+      "probe": {
+        "attempts": 14,
+        "timeout_work_ms": 1083589,
+        "timeouts": 12,
+        "work_ms": 1172346
+      },
+      "replay": {
+        "attempts": 2,
+        "timeout_work_ms": 90782,
+        "timeouts": 1,
+        "work_ms": 156921
+      }
+    },
+    "gains_per_full_replay_minute": 3.79705,
+    "replay_attribution_excluding_other_cohort": {
+      "bounds_ms": [
+        49301,
+        92959
+      ],
+      "group": "Mathlib"
+    },
+    "replay_attribution_ms": [
+      49301,
+      95157
+    ],
+    "replay_work": {
+      "probe": {
+        "attempts": 16,
+        "timeout_work_ms": 0,
+        "timeouts": 0,
+        "work_ms": 9416
+      },
+      "replay": {
+        "attempts": 16,
+        "timeout_work_ms": 0,
+        "timeouts": 0,
+        "work_ms": 39917
+      }
+    },
+    "replay_work_by_first_reason": {
+      "extraction": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2167
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 9926
+        }
+      },
+      "timeout": {
+        "probe": {
+          "attempts": 14,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 7249
+        },
+        "replay": {
+          "attempts": 14,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 29991
+        }
+      }
+    },
+    "seconds_per_gain_if_charged_full_replay": 15.80175
+  },
+  "historical": {
+    "certificates_per_elapsed_minute": 1.75933,
+    "certificates_per_measured_minute": 1.77186,
+    "end_ms": 1364155.699,
+    "gap_ms": 9646.699,
+    "measured_runs_ms": 1354509,
+    "start_offset_ms": 1237741.699
+  },
+  "paired": {
+    "00": 10,
+    "01": 8,
+    "10": 0,
+    "11": 32
+  },
+  "paired_intact": {
+    "abstain -> abstain": 4,
+    "abstain -> clear": 8,
+    "clear -> clear": 38
+  },
+  "panel_pairs": 50,
+  "replay": {
+    "certificates": 40,
+    "certificates_per_measured_minute": 18.98524,
+    "groups": [
+      {
+        "group": "Lean",
+        "ms": 4364,
+        "phase": "probe",
+        "side": "point",
+        "size": 39
+      },
+      {
+        "group": "Lean",
+        "ms": 3686,
+        "phase": "replay",
+        "side": "point",
+        "size": 39
+      },
+      {
+        "group": "Lean",
+        "ms": 8501,
+        "phase": "probe",
+        "side": "universal",
+        "size": 39
+      },
+      {
+        "group": "Lean",
+        "ms": 5449,
+        "phase": "replay",
+        "side": "universal",
+        "size": 39
+      },
+      {
+        "group": "Mathlib",
+        "ms": 19096,
+        "phase": "probe",
+        "side": "point",
+        "size": 11
+      },
+      {
+        "group": "Mathlib",
+        "ms": 53318,
+        "phase": "replay",
+        "side": "point",
+        "size": 11
+      },
+      {
+        "group": "Mathlib",
+        "ms": 13261,
+        "phase": "probe",
+        "side": "universal",
+        "size": 11
+      },
+      {
+        "group": "Mathlib",
+        "ms": 17287,
+        "phase": "replay",
+        "side": "universal",
+        "size": 10
+      }
+    ],
+    "in_group_residual": {
+      "bounds_ms": [
+        43997,
+        44411
+      ],
+      "nominal_ms": 44204
+    },
+    "intact": {
+      "abstain": 4,
+      "clear": 46,
+      "flag": 0
+    },
+    "ms": 126414,
+    "out_of_group_residual": {
+      "bounds_ms": [
+        1443,
+        1461
+      ],
+      "nominal_ms": 1452
+    },
+    "possible_imports": {
+      "Lean": 39,
+      "Mathlib": 11
+    },
+    "serial_group_ms": 124962,
+    "work": {
+      "probe": {
+        "attempts": 100,
+        "timeout_work_ms": 0,
+        "timeouts": 0,
+        "work_ms": 24397
+      },
+      "replay": {
+        "attempts": 99,
+        "timeout_work_ms": 0,
+        "timeouts": 0,
+        "work_ms": 56361
+      }
+    },
+    "workers": 1
+  },
+  "rows": [
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        239134,
+        306150
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 90131,
+          "timeouts": 1,
+          "work_ms": 172998
+        },
+        "replay": {
+          "attempts": 1,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 66139
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        108088,
+        114353
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 760
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2656
+        }
+      },
+      "row": 1,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        1801,
+        148529
+      ],
+      "first_finalization_ms": [
+        1801,
+        148529
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 955
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 850
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16574,
+        18586
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 133
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 71
+        }
+      },
+      "row": 2,
+      "sequential_certificate_ms": [
+        1801,
+        148529
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        2078,
+        149406
+      ],
+      "first_finalization_ms": [
+        2078,
+        149406
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1130
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 952
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16666,
+        18678
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 275
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 167
+        }
+      },
+      "row": 3,
+      "sequential_certificate_ms": [
+        2078,
+        149406
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        2934,
+        150355
+      ],
+      "first_finalization_ms": [
+        2934,
+        150355
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1249
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1089
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16841,
+        18853
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 415
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 271
+        }
+      },
+      "row": 4,
+      "sequential_certificate_ms": [
+        2934,
+        150355
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        3282,
+        150788
+      ],
+      "first_finalization_ms": [
+        3282,
+        150788
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1046
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 947
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16869,
+        18881
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 236
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 123
+        }
+      },
+      "row": 5,
+      "sequential_certificate_ms": [
+        3282,
+        150788
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        25869,
+        173375
+      ],
+      "first_finalization_ms": [
+        25869,
+        173375
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 14317
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 9600
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        108392,
+        114657
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 585
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2644
+        }
+      },
+      "row": 6,
+      "sequential_certificate_ms": [
+        25869,
+        173375
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        4524,
+        159223
+      ],
+      "first_finalization_ms": [
+        4524,
+        159223
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 913
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 881
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16928,
+        18940
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 126
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 97
+        }
+      },
+      "row": 7,
+      "sequential_certificate_ms": [
+        4524,
+        159223
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        5102,
+        159801
+      ],
+      "first_finalization_ms": [
+        5102,
+        159801
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 917
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 859
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        16976,
+        18988
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 155
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 95
+        }
+      },
+      "row": 8,
+      "sequential_certificate_ms": [
+        5102,
+        159801
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        6025,
+        160724
+      ],
+      "first_finalization_ms": [
+        6025,
+        160724
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1153
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 955
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17063,
+        19075
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 357
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 162
+        }
+      },
+      "row": 9,
+      "sequential_certificate_ms": [
+        6025,
+        160724
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        6642,
+        161341
+      ],
+      "first_intact": "abstain",
+      "first_reason": "proof_obligation",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1125
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 899
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "abstain",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 331
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 105
+        }
+      },
+      "row": 10,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        7263,
+        161962
+      ],
+      "first_finalization_ms": [
+        7263,
+        161962
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1057
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 914
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17173,
+        19185
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 266
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 138
+        }
+      },
+      "row": 11,
+      "sequential_certificate_ms": [
+        7263,
+        161962
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        8017,
+        162716
+      ],
+      "first_finalization_ms": [
+        8017,
+        162716
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1074
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 996
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17279,
+        19291
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 280
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 182
+        }
+      },
+      "row": 12,
+      "sequential_certificate_ms": [
+        8017,
+        162716
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        8688,
+        163387
+      ],
+      "first_finalization_ms": [
+        8688,
+        163387
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1090
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 962
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17388,
+        19400
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 308
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 190
+        }
+      },
+      "row": 13,
+      "sequential_certificate_ms": [
+        8688,
+        163387
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        110813,
+        265512
+      ],
+      "first_finalization_ms": [
+        110813,
+        265512
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 10557
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 92937
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        109002,
+        115267
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1307
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 4018
+        }
+      },
+      "row": 14,
+      "sequential_certificate_ms": [
+        110813,
+        265512
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        202154,
+        383378
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 90191,
+          "timeouts": 1,
+          "work_ms": 96081
+        },
+        "replay": {
+          "attempts": 1,
+          "timeout_work_ms": 90782,
+          "timeouts": 1,
+          "work_ms": 90782
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        109724,
+        115989
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1227
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 3065
+        }
+      },
+      "row": 15,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        71652,
+        280667
+      ],
+      "first_finalization_ms": [
+        71652,
+        280667
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 10765
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 11101
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17430,
+        19442
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 91
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 107
+        }
+      },
+      "row": 16,
+      "sequential_certificate_ms": [
+        71652,
+        280667
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        237630,
+        446644
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 180554,
+          "timeouts": 2,
+          "work_ms": 180554
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        109889,
+        116154
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 590
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2280
+        }
+      },
+      "row": 17,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        159650,
+        368664
+      ],
+      "first_finalization_ms": [
+        159650,
+        368664
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 21587
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 20805
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17480,
+        19492
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 105
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 84
+        }
+      },
+      "row": 18,
+      "sequential_certificate_ms": [
+        159650,
+        368664
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        182220,
+        391235
+      ],
+      "first_finalization_ms": [
+        182220,
+        391235
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 25895
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 24938
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17646,
+        19658
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 499
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 257
+        }
+      },
+      "row": 19,
+      "sequential_certificate_ms": [
+        182220,
+        391235
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 2,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        148334,
+        357349
+      ],
+      "first_intact": "abstain",
+      "first_reason": "extraction",
+      "first_work": {
+        "probe": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "no_first_source",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        111100,
+        117365
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2167
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 9926
+        }
+      },
+      "row": 20,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        328830,
+        537845
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 180498,
+          "timeouts": 2,
+          "work_ms": 180498
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        111975,
+        118240
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1446
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 5272
+        }
+      },
+      "row": 21,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        264291,
+        473306
+      ],
+      "first_finalization_ms": [
+        264291,
+        473306
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 26487
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 29309
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17730,
+        19742
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 279
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 206
+        }
+      },
+      "row": 22,
+      "sequential_certificate_ms": [
+        264291,
+        473306
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        266296,
+        475310
+      ],
+      "first_finalization_ms": [
+        266296,
+        475310
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 16701
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 22502
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        17778,
+        19790
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 107
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 82
+        }
+      },
+      "row": 23,
+      "sequential_certificate_ms": [
+        266296,
+        475310
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        339886,
+        548901
+      ],
+      "first_finalization_ms": [
+        339886,
+        548901
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 50504
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 49223
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        18242,
+        20254
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 671
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 543
+        }
+      },
+      "row": 24,
+      "sequential_certificate_ms": [
+        339886,
+        548901
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        454507,
+        663522
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 181105,
+          "timeouts": 2,
+          "work_ms": 181105
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        112723,
+        118988
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 716
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 2899
+        }
+      },
+      "row": 25,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        433612,
+        642626
+      ],
+      "first_finalization_ms": [
+        433612,
+        642626
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 62746
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 37098
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        18476,
+        20488
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 425
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 308
+        }
+      },
+      "row": 26,
+      "sequential_certificate_ms": [
+        433612,
+        642626
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        474574,
+        683588
+      ],
+      "first_finalization_ms": [
+        474574,
+        683588
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 70508
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 37018
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        18784,
+        20796
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 662
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 469
+        }
+      },
+      "row": 27,
+      "sequential_certificate_ms": [
+        474574,
+        683588
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        535535,
+        744550
+      ],
+      "first_finalization_ms": [
+        535535,
+        744550
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 66466
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 66181
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        19419,
+        21431
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 881
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 727
+        }
+      },
+      "row": 28,
+      "sequential_certificate_ms": [
+        535535,
+        744550
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        564293,
+        773307
+      ],
+      "first_finalization_ms": [
+        564293,
+        773307
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 53171
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 64019
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        19787,
+        21799
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 580
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 452
+        }
+      },
+      "row": 29,
+      "sequential_certificate_ms": [
+        564293,
+        773307
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        572656,
+        781670
+      ],
+      "first_finalization_ms": [
+        572656,
+        781670
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 46099
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 40392
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        19853,
+        21865
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 113
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 100
+        }
+      },
+      "row": 30,
+      "sequential_certificate_ms": [
+        572656,
+        781670
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        579352,
+        788366
+      ],
+      "first_finalization_ms": [
+        579352,
+        788366
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 31771
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 32587
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        19906,
+        21918
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 114
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 86
+        }
+      },
+      "row": 31,
+      "sequential_certificate_ms": [
+        579352,
+        788366
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        591437,
+        800452
+      ],
+      "first_finalization_ms": [
+        591437,
+        800452
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 30652
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 24340
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        19952,
+        21964
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 100
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 79
+        }
+      },
+      "row": 32,
+      "sequential_certificate_ms": [
+        591437,
+        800452
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        616197,
+        825212
+      ],
+      "first_finalization_ms": [
+        616197,
+        825212
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 32132
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 29291
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20025,
+        22037
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 250
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 137
+        }
+      },
+      "row": 33,
+      "sequential_certificate_ms": [
+        616197,
+        825212
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        658765,
+        867780
+      ],
+      "first_finalization_ms": [
+        658765,
+        867780
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 34939
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 48579
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20297,
+        22309
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 508
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 405
+        }
+      },
+      "row": 34,
+      "sequential_certificate_ms": [
+        658765,
+        867780
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        662004,
+        871019
+      ],
+      "first_finalization_ms": [
+        662004,
+        871019
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 25690
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 33229
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20346,
+        22358
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 106
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 85
+        }
+      },
+      "row": 35,
+      "sequential_certificate_ms": [
+        662004,
+        871019
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        696466,
+        905480
+      ],
+      "first_finalization_ms": [
+        696466,
+        905480
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 41038
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 32704
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20475,
+        22487
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 379
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 196
+        }
+      },
+      "row": 36,
+      "sequential_certificate_ms": [
+        696466,
+        905480
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        695308,
+        904323
+      ],
+      "first_finalization_ms": [
+        695308,
+        904323
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 27808
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 20197
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20525,
+        22537
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 109
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 86
+        }
+      },
+      "row": 37,
+      "sequential_certificate_ms": [
+        695308,
+        904323
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        843606,
+        1052621
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 180301,
+          "timeouts": 2,
+          "work_ms": 180301
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "abstain",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1245
+        },
+        "replay": {
+          "attempts": 1,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1672
+        }
+      },
+      "row": 38,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        756667,
+        965682
+      ],
+      "first_finalization_ms": [
+        756667,
+        965682
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 22823
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 10441
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20650,
+        22662
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 365
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 188
+        }
+      },
+      "row": 39,
+      "sequential_certificate_ms": [
+        756667,
+        965682
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        914987,
+        1124001
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 180495,
+          "timeouts": 2,
+          "work_ms": 180495
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        115267,
+        121532
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 1557
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 7116
+        }
+      },
+      "row": 40,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": [
+        808619,
+        1017634
+      ],
+      "first_finalization_ms": [
+        808619,
+        1017634
+      ],
+      "first_intact": "clear",
+      "first_reason": "hit",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 7494
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 6471
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        21996,
+        23457
+      ],
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": [
+        20702,
+        22714
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 92
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 82
+        }
+      },
+      "row": 41,
+      "sequential_certificate_ms": [
+        808619,
+        1017634
+      ],
+      "transition": "11"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        979925,
+        1188939
+      ],
+      "first_intact": "abstain",
+      "first_reason": "timeout",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 180615,
+          "timeouts": 2,
+          "work_ms": 180615
+        },
+        "replay": {
+          "attempts": 0,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 0
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": [
+        124954,
+        126415
+      ],
+      "replay_finalization_ms": [
+        124954,
+        126415
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Mathlib"
+      ],
+      "replay_proof_ms": [
+        120150,
+        126415
+      ],
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 953
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 6703
+        }
+      },
+      "row": 42,
+      "sequential_certificate_ms": [
+        1362695,
+        1364157
+      ],
+      "transition": "01"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        913266,
+        1122281
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 24591
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 29163
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 85
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 85
+        }
+      },
+      "row": 43,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        953635,
+        1162649
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 41283
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 34923
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 265
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 225
+        }
+      },
+      "row": 44,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        969262,
+        1178277
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 29091
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 37342
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 131
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 131
+        }
+      },
+      "row": 45,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        1047086,
+        1228096
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 57639
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 64475
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 535
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 547
+        }
+      },
+      "row": 46,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        1061047,
+        1228096
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 56889
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 38482
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 380
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 347
+        }
+      },
+      "row": 47,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        1073939,
+        1228096
+      ],
+      "first_intact": "clear",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 44954
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 31520
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "clear",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 106
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 107
+        }
+      },
+      "row": 48,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        1084165,
+        1228096
+      ],
+      "first_intact": "abstain",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 33481
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 27729
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "abstain",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 330
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 222
+        }
+      },
+      "row": 49,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    },
+    {
+      "converted_fields": 0,
+      "first_certificate_ms": null,
+      "first_finalization_ms": [
+        1104556,
+        1228096
+      ],
+      "first_intact": "abstain",
+      "first_reason": "missing_proof",
+      "first_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 43139
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 18060
+        }
+      },
+      "probe_source": "identical",
+      "replay_certificate_ms": null,
+      "replay_finalization_ms": [
+        21996,
+        23457
+      ],
+      "replay_intact": "abstain",
+      "replay_possible_imports": [
+        "Lean"
+      ],
+      "replay_proof_ms": null,
+      "replay_work": {
+        "probe": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 694
+        },
+        "replay": {
+          "attempts": 2,
+          "timeout_work_ms": 0,
+          "timeouts": 0,
+          "work_ms": 166
+        }
+      },
+      "row": 50,
+      "sequential_certificate_ms": null,
+      "transition": "00"
+    }
+  ],
+  "source": "cb6485dd693cb21668dd702707ff61bef8749b26",
+  "source_comparison": {
+    "changed": 0,
+    "identical": 49,
+    "no_first_source": 1
+  },
+  "timing_unit": "millisecond",
+  "transitions_by_reason": {
+    "extraction": {
+      "01": 1
+    },
+    "hit": {
+      "11": 32
+    },
+    "missing_proof": {
+      "00": 8
+    },
+    "proof_obligation": {
+      "00": 1
+    },
+    "timeout": {
+      "00": 1,
+      "01": 7
+    }
+  }
+}

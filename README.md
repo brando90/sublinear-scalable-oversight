@@ -20,7 +20,7 @@
 
 **Constructing a witness for a known deletion.** [Experiment 27](experiments/27_global_conjunct_search_start_30Dec2026/results.md) used menus chosen after we saw the output types. The proposer saw public inputs without test answers. The checker needed the reference and a proof, available in 29/34 cases. The run hit its deadline, leaving both criteria NOT_ESTABLISHED. [Experiment 28](experiments/28_partitioned_search_replay_start_30Dec2026/results.md) rechecked only the 298 candidates lost to one timeout. The other 84 candidates spanned eight unfinished tasks, including three of the five previously witnessed deletions. This made the recovery threshold of three unreachable. The replay added 10 witnesses against a target of five, but recovered only one of the five known cases. The joint criterion was NOT_SUPPORTED. The [array example](experiments/28_partitioned_search_replay_start_30Dec2026/RESULTS_empty_array.md) shows why preserving a length constraint matters.
 
-[Experiment 30](experiments/30_certificate_replay_cost_start_01Jan2027/README.md) reconstructs the time needed to verify supplied omission witnesses so an oversight system can budget how many specifications it can inspect.
+As of 01-01-2027, [Experiment 30](experiments/30_certificate_replay_cost_start_01Jan2027/results.md) reconstructs how many supplied omission witnesses a reviewer could verify on the exposed 50-task panel. At two minutes the three-worker first pass had 11 certificates and the separate replay had 30. The eight recoveries took 49.333 seconds of direct replay work. Replaying all 50 tasks took 126.414 wall seconds. The fresh-panel question remains open.
 
 **Cost of unsupported files.** [Experiment 25](experiments/25_mixed_review_budget_start_30Dec2026/results.md) treats the partition as known and checks within each group as perfect. With five omissions anywhere among 42 cheap files and eight files at ten times the price, varying inspection counts lowers the worst-case cost from 50 to 48 at 95% detection with no clean alarms. The prices are hypothetical.
 
@@ -101,6 +101,7 @@ python3 experiments/25_mixed_review_budget_start_30Dec2026/scripts/verify_number
 python3 experiments/26_shared_import_native_replay_start_30Dec2026/scripts/verify_replay.py
 python3 experiments/27_global_conjunct_search_start_30Dec2026/scripts/verify_search.py
 python3 experiments/28_partitioned_search_replay_start_30Dec2026/scripts/verify_partition.py
+python3 -B experiments/30_certificate_replay_cost_start_01Jan2027/analyze.py --check experiments/30_certificate_replay_cost_start_01Jan2027/results.json
 (cd lean && lake build)
 python3 paper_latex_and_notes/exp17_integration_27Dec2026/check_theorems_17.py
 (cd paper_latex_and_notes/icml2027_paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex)

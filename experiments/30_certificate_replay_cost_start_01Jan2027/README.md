@@ -4,6 +4,8 @@
 
 The [registered protocol](PROTOCOL.md) defines the receipt join, timing bounds and fixed budgets. The criterion for reporting a measured quantity is a complete pair of historical receipts and an identifiable denominator. Where timestamps or costs are missing, report a bound or an unknown. The panel was already exposed and does not qualify for [Study 29](../29_blinded_proposer_start_31Dec2026/README.md).
 
+The retrospective FIFO refinement uses all three workers and the full run ceiling. At two minutes it identifies 11 first-pass certificates (5.50 per minute). The JSON field `budgets` uses this refinement. The original outer bounds remain in `budgets_original_first_upper` and `budgets_prefix_slack`. The timed operation fields cover the complete universal replay, including message formatting. Individual theorem times are unknown. `first_unmet` and `replay_unmet` record overlapping obligations separately from each row's primary reason.
+
 ## Reproduce
 
 Run these from the repository root with Python 3.11 or later. The analyzer reads the pinned local Git objects associated with the published Study 24 and 26 receipts, including in a sparse checkout. It needs neither external files nor a Lean installation. The output uses milliseconds and original panel row numbers. Run without `--check` to print the reconstructed machine-readable result.

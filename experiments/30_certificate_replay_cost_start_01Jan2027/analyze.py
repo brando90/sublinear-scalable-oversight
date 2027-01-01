@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 import io
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -135,6 +136,21 @@ def first_reason(certified, supplied, old):
     return "proof_obligation" if supplied else "missing_proof"
 
 
+def unmet_checks(record, table):
+    """Use saved status fields only. An absent proof is not a disproof."""
+    point = record.get("point", {}).get("proved", {})
+    universal = record.get("universal", {}).get("proved", {})
+    needed = ("domain", "expected", "different", "violation")
+    independent = all(name in point for name in needed)
+    retain = "retain" in universal
+    require(record["outcome"]["independent"] is independent
+            and table["independent"] == str(independent)
+            and table["retain"] == str(retain)
+            and record["outcome"]["certified"] is (independent and retain),
+            "Obligation statuses disagree with saved decision")
+    return [name for name in needed if name not in point] + ([] if retain else ["retain"])
+
+
 def load():
     inventory = f"{FIRST}/inventory.json"
     panel = keyed(load_json(git_blobs([inventory])[inventory])["tasks"])
@@ -171,7 +187,8 @@ def load():
                 "Recovery disagrees with saved table")
         tasks.append(dict(rank=rank, old=old, new=new, a=a, b=b,
                           source=compare_probes(old, new), conversions=len(records[1]["converted"]),
-                          reason=reason))
+                          reason=reason, first_unmet=unmet_checks(records[0], tables[0][key]),
+                          replay_unmet=unmet_checks(records[1], tables[1][key])))
     return runs, tasks
 
 
@@ -179,8 +196,8 @@ def work(timers, bound=lambda ms: ms):
     return sum(bound(attempt.ms) for attempt in timers.values())
 
 
-def first_windows(tasks, run_ms, workers, tighten=True):
-    """Bound finalization from FIFO dispatch and measured worker time."""
+def prefix_windows(tasks, run_ms, workers, tighten=True):
+    """Original outer bounds, retained for comparison with full FIFO constraints."""
     work_times = [work(task["old"], lower) for task in tasks]
     slack = workers * (run_ms + 1) - sum(work_times)
     require(slack >= 0, "Impossible total worker time")
@@ -199,6 +216,61 @@ def first_windows(tasks, run_ms, workers, tighten=True):
         windows.append((earliest, latest))
         previous.append(own)
     return windows
+
+
+@dataclass(frozen=True)
+class FIFO:
+    """One queue, lower bounds on service, and a common elapsed-time ceiling in ms."""
+    durations: tuple[int, ...]
+    workers: int
+    ceiling: int
+
+    def __post_init__(self):
+        require(self.workers >= 1 and self.durations and min(self.durations) >= 0,
+                "Expected workers and nonnegative work durations")
+        require(max(self.schedule()) <= self.ceiling, "FIFO timings exceed run ceiling")
+
+    def schedule(self, delayed=(), floor=0):
+        """Earliest componentwise completions with specified jobs finishing >= floor."""
+        free = [0] * self.workers
+        finishes = []
+        for i, duration in enumerate(self.durations):
+            end = free[0] + duration
+            if i in delayed:
+                end = max(end, floor)
+            # Replacing the minimum and sorting preserves coordinatewise order.
+            free[0] = end
+            free.sort()
+            finishes.append(end)
+        return finishes
+
+    def windows(self):
+        """Latest per-row completion consistent with the *remaining* workload."""
+        bounds = []
+        for i, start in enumerate(self.schedule()):
+            lo, hi = start, self.ceiling
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                if max(self.schedule({i}, mid)) <= self.ceiling:
+                    lo = mid
+                else:
+                    hi = mid - 1
+            bounds.append((start, lo))
+        return bounds
+
+    def count(self, windows, indices, cutoff):
+        """Exact deadline range. Individual upper endpoints need not coexist."""
+        upper = sum(windows[i][0] <= cutoff for i in indices)
+        uncertain = [i for i in indices if windows[i][0] <= cutoff < windows[i][1]]
+        # Only one uncertain row at any published deadline. For synthetic
+        # schedules, force candidate misses jointly, largest subsets first.
+        # All constants are integer ms. Rounding any feasible real finishes
+        # upward preserves service lower bounds, order and the run ceiling.
+        for n in range(len(uncertain), 0, -1):
+            for subset in combinations(uncertain, n):
+                if max(self.schedule(set(subset), cutoff + 1)) <= self.ceiling:
+                    return upper - n, upper
+        return upper, upper
 
 
 def batch_receipts(tasks, run):
@@ -250,7 +322,7 @@ def group_options(tasks, groups):
 
 
 def replay_windows(tasks, groups, options, run_ms):
-    """Bound internal proof completion and availability of saved decisions."""
+    """Bound end of the timed universal replay and release of the group decision."""
     starts, ends = {}, {}
     prefix = 0
     suffix = sum(lower(ms) for ms, _ in groups.values())
@@ -269,7 +341,7 @@ def replay_windows(tasks, groups, options, run_ms):
             # The caller writes both-side decisions after universal replay and
             # before starting any later group.
             available = ends[final]
-            verified = None
+            timed_end = None
             if task["b"][0]:
                 phase = "universal", "replay"
                 _, size = groups[final]
@@ -282,9 +354,11 @@ def replay_windows(tasks, groups, options, run_ms):
                 before = sum(sorted(earlier)[:max(0, size - 1 - len(later))])
                 after = sum(sorted(later)[:max(0, size - 1 - len(earlier))])
                 own = lower(task["new"][phase].ms)
-                verified = (starts[final] + before + own, available[1] - after)
-                require(verified[0] <= verified[1], "Impossible in-group timing")
-            possible[group] = dict(available=available, verified=verified)
+                # Includes all selected declarations and rendering messages.
+                # No timer isolates the theorem needed for certification.
+                timed_end = (starts[final] + before + own, available[1] - after)
+                require(timed_end[0] <= timed_end[1], "Impossible in-group timing")
+            possible[group] = dict(available=available, timed_end=timed_end)
         windows.append(possible)
     return windows
 
@@ -336,13 +410,15 @@ def batch_count(tasks, windows, size, cutoff, metric, offset=None, cumulative=Fa
     return tuple(capacity_count(values, size, upper) for upper in (False, True))
 
 
-def fixed_budgets(tasks, first, replay, size, offset, first_end):
+def fixed_budgets(tasks, first, replay, size, offset, first_end, queue=None):
     table = {}
     for minutes in BUDGETS:
         cutoff = minutes * 60_000
         metrics = {}
         for name, metric in METRICS.items():
-            a = count_by([t for task, t in zip(tasks, first) if metric(task["a"])], cutoff)
+            indices = [i for i, task in enumerate(tasks) if metric(task["a"])]
+            a = (queue.count(first, indices, cutoff) if queue is not None
+                 else count_by([first[i] for i in indices], cutoff))
             b = batch_count(tasks, replay, size, cutoff, metric)
             historical = a
             if cutoff >= offset[0]:
@@ -406,7 +482,7 @@ def task_rows(tasks, first, replay, offset):
     for task, first_window, choices in zip(tasks, first, replay):
         after = span([entry["available"] for entry in choices.values()])
         a, b = task["a"][0], task["b"][0]
-        proof = span([entry["verified"] for entry in choices.values()]) if b else None
+        timed_end = span([entry["timed_end"] for entry in choices.values()]) if b else None
         sequence = None
         if a:
             sequence = first_window
@@ -415,10 +491,11 @@ def task_rows(tasks, first, replay, offset):
         rows.append(dict(
             row=task["rank"], probe_source=task["source"], converted_fields=task["conversions"],
             first_reason=task["reason"], transition=f"{int(a)}{int(b)}",
+            first_unmet=task["first_unmet"], replay_unmet=task["replay_unmet"],
             first_intact=task["a"][1], replay_intact=task["b"][1],
             first_work=work_summary([task], "old"), replay_work=work_summary([task], "new"),
             first_finalization_ms=first_window, first_certificate_ms=first_window if a else None,
-            replay_finalization_ms=after, replay_proof_ms=proof,
+            replay_finalization_ms=after, replay_timed_operation_end_ms=timed_end,
             replay_certificate_ms=after if b else None, sequential_certificate_ms=sequence,
             replay_possible_imports=sorted(choices),
         ))
@@ -432,8 +509,10 @@ def analyze(runs, tasks):
     offset_us = delta // timedelta(microseconds=1)
     offset = offset_us // 1000, -(-offset_us // 1000)
     require(offset[0] > first_ms + 1, "Historical stages overlap")
-    first = first_windows(tasks, first_ms, a["workers"])
-    primary_first = first_windows(tasks, first_ms, a["workers"], tighten=False)
+    queue = FIFO(tuple(work(t["old"], lower) for t in tasks), a["workers"], first_ms + 1)
+    first = queue.windows()
+    prefix_first = prefix_windows(tasks, first_ms, a["workers"])
+    primary_first = prefix_windows(tasks, first_ms, a["workers"], tighten=False)
     groups = batch_receipts(tasks, b)
     options = group_options(tasks, groups)
     replay = replay_windows(tasks, groups, options, replay_ms)
@@ -464,6 +543,7 @@ def analyze(runs, tasks):
         },
         paired_intact=dict(Counter(f"{r['first_intact']} -> {r['replay_intact']}" for r in rows)),
         first=dict(ms=first_ms, workers=a["workers"], timeout_limit_ms=1000*a["timeout"],
+                   earliest_fifo_end_ms=max(queue.schedule()), run_ceiling_ms=queue.ceiling,
                    work=work_summary(tasks, "old"), certificates=n_a,
                    intact={key: first_intact[key] for key in ("clear", "flag", "abstain")},
                    uncredited_worker_capacity_upper_ms=(
@@ -493,9 +573,12 @@ def analyze(runs, tasks):
             replay_attribution_excluding_other_cohort=cohort_cost(
                 tasks, groups, options, gained, replay_ms
             ),
-            first_gain_proof_ms=tuple(min(r["replay_proof_ms"][k] for r in gain_rows)
-                                      for k in (0, 1)),
-            all_gains_proof_ms=tuple(max(r["replay_proof_ms"][k] for r in gain_rows) for k in (0, 1)),
+            first_gain_timed_operation_end_ms=tuple(
+                min(r["replay_timed_operation_end_ms"][k] for r in gain_rows) for k in (0, 1)
+            ),
+            all_gains_timed_operation_end_ms=tuple(
+                max(r["replay_timed_operation_end_ms"][k] for r in gain_rows) for k in (0, 1)
+            ),
             all_gains_available_ms=tuple(max(r["replay_certificate_ms"][k] for r in gain_rows)
                                          for k in (0, 1)),
             seconds_per_gain_if_charged_full_replay=round(replay_ms / 1000 / len(gained), 6),
@@ -507,7 +590,10 @@ def analyze(runs, tasks):
             certificates_per_measured_minute=round(union_count * 60000 / (first_ms + replay_ms), 5),
             certificates_per_elapsed_minute=round(union_count * 60000 / end_ms, 5),
         ),
-        budgets=fixed_budgets(tasks, first, replay, size, offset, first_ms + 1),
+        budgets=fixed_budgets(tasks, first, replay, size, offset, first_ms + 1, queue),
+        budgets_prefix_slack=fixed_budgets(
+            tasks, prefix_first, replay, size, offset, first_ms + 1
+        ),
         budgets_original_first_upper=fixed_budgets(
             tasks, primary_first, replay, size, offset, first_ms + 1
         ),

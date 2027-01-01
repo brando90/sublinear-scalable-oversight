@@ -6,7 +6,7 @@
 
 A certificate requires a clean replay proving the retained contract and an independent in-domain violation of the omitted requirement. The fixed-panel difference, Study 26 minus Study 24, was **+8/50 certificates** (+16 percentage points). All 32 first-pass certificates were retained. Ten tasks remained misses.
 
-| First-pass status on the 50 omission cases | Replay certified | Replay missed | Probe comparison |
+| Primary first-pass status on the 50 omission cases | Replay certified | Replay missed | Probe comparison |
 |---|---:|---:|---|
 | Certificate | 32 | 0 | Source-identical on both proof sides |
 | Timeout | 7 | 1 | Source-identical on both proof sides |
@@ -15,7 +15,9 @@ A certificate requires a clean replay proving the retained contract and an indep
 | Failed proof obligation | 0 | 1 | Source-identical on both proof sides |
 | **Total** | **40** | **10** | **49 identical, 0 observed hash changes, 1 incomparable** |
 
-The remaining first-pass timeout turned into a compiler error during replay. The other failed proof obligation had an independently established disagreement without a proof of violation. An intact flag requires incompatible proofs in this harness. The **0/50** flags in each run check consistency. Intact abstentions fell from **12/50 to 4/50**, with eight changing to a proved rejection of the candidate and 38 earlier rejections preserved. These are distinct from omission misses. [Saved decisions and compiler receipts, Study 24](../24_native_verina_omissions_start_30Dec2026/results/) · [Saved decisions and compiler receipts, Study 26](../26_shared_import_native_replay_start_30Dec2026/results/)
+The primary categories partition the panel. Unmet obligations overlap. Of the eight cases without a supplied proof, **6/8** passed all independent point checks in both studies. Rows 49–50 established disagreement without proving violation and also lacked a proof of the retained contract. Row 10 proved the retained contract and disagreement but lacked a violation proof. Row 38, the remaining timeout, had a compiler error on replay and lacked evidence on both sides. Thus among the ten persistent misses, nine lacked a retained-contract proof and four lacked a complete independent point check, with three missing both. An unmet check denotes absent evidence in that run.
+
+An intact flag requires incompatible proofs in this harness. The **0/50** flags in each run check consistency. Intact abstentions fell from **12/50 to 4/50**, with eight changing to a proved rejection of the candidate and 38 earlier rejections preserved. These are distinct from omission misses. [Saved decisions and compiler receipts, Study 24](../24_native_verina_omissions_start_30Dec2026/results/) · [Saved decisions and compiler receipts, Study 26](../26_shared_import_native_replay_start_30Dec2026/results/)
 
 ## Elapsed time and verifier work
 
@@ -34,7 +36,7 @@ Study 24 spent **1,354.672 worker-seconds** on 15 timeouts across eight tasks, i
 
 Study 26 spent **124.962 wall seconds** in its eight serial groups. Subtracting internal task time leaves **44.204 seconds** of group residual (rounding band **43.997–44.411**). The remaining **1.452 seconds** outside groups (rounding band **1.443–1.461**) include controls and harness work. Group residual includes import and startup work, receipt writing, and other uninstrumented time. The timers do not isolate those components. Zero of the eight groups timed out.
 
-Group sizes, elapsed capacity and per-task receipt presence identify every import assignment under the saved harness's common-header and serial-order assumptions. All eight gains fell in Mathlib. The first gained proof finished internally **108.088–114.353 seconds** after replay start. The last finished internally **120.150–126.415 seconds** after start. The verifier had both sides and made all eight results available by **124.954–126.415 seconds** after start, or **1,362.695–1,364.157 seconds** from Study 24 start. Exact internal completion and availability timestamps were unrecorded.
+Group sizes, elapsed capacity and per-task receipt presence identify every import assignment under the saved harness's common-header and serial-order assumptions. All eight gains fell in Mathlib. Among the gains, the first timed universal replay operation ended **108.088–114.353 seconds** after replay start and the last ended **120.150–126.415 seconds** after start. These timers include several declarations and message rendering. For example, row 42 spent 4.884 seconds on `preserve`, `retain`, `outer` and `drop` together. The individual `retain` theorem could have finished before 120.150 seconds. Its completion time is unknown. The verifier made all eight decisions available **124.954–126.415 seconds** after replay start, or **1,362.695–1,364.157 seconds** from Study 24 start.
 
 Charging the eight gains for their own measured work and anywhere from none to all of the unassigned run time gives **49.301–95.157 seconds** of attributable elapsed time, including receipt rounding. Restricting shared batch charges to the cohort that processed the gains narrows that band to **49.301–92.959 seconds**. These are allocation bounds on the run that happened. A separate run targeting eight cases would have different setup, scheduling and task interactions. Its time is unmeasured. [Run metadata, Study 24](../24_native_verina_omissions_start_30Dec2026/results/run.json) · [Run metadata, Study 26](../26_shared_import_native_replay_start_30Dec2026/results/run.json) · [Computed timing and 50 paired rows](results.json)
 
@@ -44,23 +46,33 @@ Each cell shows certificate count out of the same 50 exposed omission cases and 
 
 | Budget | Study 24 from its start | Study 26 from its start | Historical sequence from Study 24 start |
 |---:|---:|---:|---:|
-| 1 min | 0–11 (0–11.00) | 30 (30.00) | 0–11 (0–11.00) |
-| 2 min | 0–13 (0–6.50) | 30 (15.00) | 0–13 (0–6.50) |
-| 3 min | 11–14 (3.67–4.67) | 40 (13.33) | 11–14 (3.67–4.67) |
-| 5 min | 13–17 (2.60–3.40) | 40 (8.00) | 13–17 (2.60–3.40) |
-| 10 min | 18–25 (1.80–2.50) | 40 (4.00) | 18–25 (1.80–2.50) |
+| 1 min | 11 (11.00) | 30 (30.00) | 11 (11.00) |
+| 2 min | 11 (5.50) | 30 (15.00) | 11 (5.50) |
+| 3 min | 13 (4.33) | 40 (13.33) | 13 (4.33) |
+| 5 min | 15 (3.00) | 40 (8.00) | 15 (3.00) |
+| 10 min | 20 (2.00) | 40 (4.00) | 20 (2.00) |
 | 20 min | 32 (1.60) | 40 (2.00) | 32 (1.60) |
 | 21 min | 32 (1.52) | 40 (1.90) | 32 (1.52) |
 | 22 min | 32 (1.45) | 40 (1.82) | 32 (1.45) |
 | 23 min | 32 (1.39) | 40 (1.74) | 40 (1.74) |
 
-Study 26 had **0 flags, 3 abstentions and 11 pending intact decisions out of 50** at one and two minutes. At three minutes it had **0 flags, 4 abstentions and 0 pending**. The [machine-readable budget table](results.json) gives flags, abstentions and pending decisions at every deadline on all three clocks, including the original looser first-pass bounds. For example, at 20 historical minutes the tighter bounds put abstentions at **10–12/50** and pending decisions at **0–5/50**. A pending decision contributes to neither the flags nor the abstentions.
+All three clocks show zero intact flags at every budget. At one and two minutes, Study 24 had **1 abstention and 38 pending intact decisions out of 50**. At three, five and ten minutes, it had 1, 4 and 7 abstentions and 36, 31 and 23 pending, respectively. At 20 minutes both the first and historical clocks had **10 abstentions and 2–3 pending decisions**. Rows 49–50 could finish no earlier than 1,216.514 and 1,225.498 seconds. Only row 47, ultimately cleared, could fall on either side of 20 minutes. At 21 and 22 minutes both clocks had 12 abstentions and none pending. At 23 minutes the historical clock had the replay's four abstentions and Study 24 still had 12.
+
+Study 26 had **3 abstentions and 11 pending intact decisions out of 50** at one and two minutes. From three minutes onward it had four abstentions and none pending. The [budget tables](results.json) include the counts on all three clocks. Pending decisions contribute to neither flags nor abstentions.
 
 Over whole measured runs, Study 24 yielded **1.563 certificates per minute** and Study 26 yielded **18.985**, including **3.797 new-to-the-pair certificates per replay minute**. The replay started **9.647 seconds** after the first measured run ended. The combined sequence yielded **1.772 distinct certificates per measured minute** excluding that gap, and **1.759 per elapsed minute** including it. The 40 certificates on the combined sequence are counted once per task.
 
 ## What the receipts identify
 
-The bands are deterministic partial-identification bounds on one observed run per configuration. There is no sampling confidence interval or significance test. The original Study 24 bound uses recorded work lengths and first-in, first-out dispatch with three workers. The tighter sensitivity bound uses the full **67.016 worker-second** conservative slack allowance to bound task finalization. Before a task dispatches, only earlier tasks can use credited process time. After dispatch, its worker's elapsed time contains its own credited process work and at most the unspent slack. The reconstruction therefore needs neither observed per-task starts nor simulated service times. For Study 26, preceding and following group durations bound group endpoints, and receipt ordering and counts bound the task's final proof. A one-millisecond allowance per recorded interval covers rounding. Wall clock and monotonic run timestamps are assumed aligned across the two runs when reporting their gap.
+The bands are deterministic bounds from one observed run per configuration. There is no sampling confidence interval or significance test. The full first-in, first-out (FIFO) calculation below is a retrospective refinement after review. Both original outer bounds remain available as sensitivity analyses in `budgets_original_first_upper` and `budgets_prefix_slack`. They cap completion by run end and then also by prefix work plus a conservative **67.016 worker-second** slack allowance. The latter allowed an outer range of 0–13 certificates at two minutes. The full queue constraints identify exactly 11.
+
+Start three worker availability times at zero. For each task in panel order, add its minimum recorded work to the earliest free time, replace that time with the result and sort. Minimum work sums the nonnegative durations after deducting one millisecond per attempt for rounding. Unmeasured delays can extend any task. Every feasible schedule has sorted availability times at least as large at each step. This follows by induction because replacing the smallest entry by its value plus work and then sorting preserves coordinatewise order.
+
+To test a proposed completion lower bound, raise that task's finish to at least the proposed time and propagate the rest of the queue. This still gives the earliest possible schedule subject to the constraint. Reject the bound if the last worker finishes after the run ceiling of 1,228.096 seconds. Otherwise the constructed schedule fits, with any unused time available for cleanup. Binary search gives each row's latest finish. The unconstrained minimum run length is 1,225.498 seconds. Rows 2–13 all finish by 38.332 seconds and include 11 certificates. The next certificate, row 14, cannot finish before 121.392 seconds.
+
+A finish exactly at a deadline counts. To bound the number finished, the earliest schedule maximizes that count. For the minimum, force subsets of uncertain rows to miss the deadline together, retaining the largest feasible subset. At integer-millisecond deadlines a miss can be tested at the deadline plus one millisecond. Rounding every finish upward preserves worker order, integer lower durations and the integer ceiling, so a fractional miss is covered. Joint feasibility matters because two rows that can each finish late individually may be unable to do so together.
+
+For Study 26, preceding and following group durations bound group endpoints. Receipt ordering, counts and task durations bound the end of each complete timed operation. A one-millisecond allowance per recorded interval covers rounding. Wall and monotonic run timestamps are assumed aligned across the two runs when reporting their gap.
 
 Exact phase timestamps, pure import costs, worker idle time, parsing and formatting time, shared setup attribution, and machine load are unavailable from the run metadata and drivers of Studies 24 and 26. There is no counterfactual timing trace at matched parser, concurrency and timeout settings. The proof-enriched selection, related functions, proof reuse, different harness and deadline, and the one parser repair prevent interpreting the differences as a causal estimate or as performance on new tasks. [First-pass driver](../24_native_verina_omissions_start_30Dec2026/scripts/run.py) · [Batch driver](../26_shared_import_native_replay_start_30Dec2026/scripts/Batch.lean) · [Replay orchestration](../26_shared_import_native_replay_start_30Dec2026/scripts/replay.py)
 
@@ -68,4 +80,4 @@ Exact phase timestamps, pure import costs, worker idle time, parsing and formatt
 
 ## Implementation verification
 
-**22/22 deterministic tests passed** with Python 3.11.6 on local CPU. Eighteen synthetic tests cover receipt joins, source comparison, censored attempts, bounds on concurrent and serial work, assignment capacity, and decisions at deadlines. Four integration tests check the saved historical decision and timing totals, the fixed budgets, and exact reproduction of the aggregate and all 50 anonymized rows. These counts concern the implementation. [Tests](test_analyze.py)
+**27/27 deterministic tests passed** with Python 3.11.6 on local CPU. Synthetic tests include independent exhaustive enumeration of four-job schedules with one to three workers, equality at a deadline and incompatible simultaneous misses. Six integration tests check the saved decisions, overlapping obligations, timed operations, all three clocks and exact reproduction of the aggregate and all 50 anonymized rows. [Tests](test_analyze.py)
